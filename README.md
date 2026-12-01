@@ -53,7 +53,7 @@ test scores.
 | `OCR-JIT-main/` | The course starter kit: data, scorer, LoRA trainer |
 
 Earlier experiments that were tried and dropped are not included. The project page can be served with GitHub Pages
-from the repository root (Settings, Pages, branch `main`, folder `/`), at `https://<user>.github.io/<repo>/docs/`.
+from the repository root (Settings, Pages, branch `main`, folder `/`), at `https://<user>.github.io/<repo>/`.
 
 ## The final method
 
