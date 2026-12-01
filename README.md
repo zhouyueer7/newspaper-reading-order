@@ -16,7 +16,7 @@ LightGBM classifier decides whether to jump or keep box order.
 
 > This repository includes course data (OCR lines, labels, page crops), shared with the course staff's permission.
 
-**[Report](report.pdf)** · **[Poster](poster.pdf)** · **[Project page](docs/index.html)** · **[Interactive viewer](demo/viewer/index.html)** · **[Video](https://youtu.be/BcJQwHRfqAI)**
+**[Report](report.pdf)** · **[Poster](poster.pdf)** · **[Project page](https://zhouyueer7.github.io/newspaper-reading-order/)** · **[Interactive viewer](demo/viewer/index.html)** · **[Video](https://youtu.be/BcJQwHRfqAI)**
 
 ## Quick start: replay the final system (CPU, about one second)
 
@@ -38,22 +38,23 @@ how each system breaks it, what text is read in between, and the block as each s
 writes its data by mapping every system's output lines back to the OCR lines, and its means reproduce the reported
 test scores.
 
-**Project page:** `docs/index.html`, a short visual version of the report.
+**Project page:** `index.html` (with `assets/`), a short visual version of the report, online at
+https://zhouyueer7.github.io/newspaper-reading-order/.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `report.pdf`, `poster.pdf` | Final report and poster |
-| `docs/` | Project page |
+| `index.html`, `assets/` | Project page |
 | `analysis/` | The final method: the 19 scripts that produced the reported number, as they ran on the SC cluster |
 | `analysis/slurm/` | The job scripts of the final pipeline (cluster paths, SLURM settings) |
 | `demo/replay.py`, `demo/data/` | CPU replay of the final system (above) |
 | `demo/viewer/`, `demo/build_viewer.py` | Interactive viewer and the script that builds its data |
 | `OCR-JIT-main/` | The course starter kit: data, scorer, LoRA trainer |
 
-Earlier experiments that were tried and dropped are not included. The project page can be served with GitHub Pages
-from the repository root (Settings, Pages, branch `main`, folder `/`), at `https://<user>.github.io/<repo>/`.
+Earlier experiments that were tried and dropped are not included. The project page is served with GitHub Pages from the
+repository root (Settings, Pages, branch `main`, folder `/`).
 
 ## The final method
 
