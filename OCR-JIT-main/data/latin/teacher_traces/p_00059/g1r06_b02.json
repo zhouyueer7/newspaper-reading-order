@@ -1,0 +1,637 @@
+{
+ "leaf": "p_00059",
+ "region": "g1r06",
+ "unit": "g1r06_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 83-line region g1r06 of leaf p_00059 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-77 of the image; 2 small stroke(s) just off the line\n  L3: rows 77-113 of the image; 1 small stroke(s) just off the line\n  L4: rows 113-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-184 of the image; 3 small stroke(s) just off the line\n  L6: rows 184-217 of the image; 2 small stroke(s) just off the line\n  L7: rows 217-251 of the image\n  L8: rows 251-286 of the image; 1 small stroke(s) just off the line\n  M10: large, at x 1105-1147, y 19-77 (85% across, 6% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tentat̃ punitur affectus ⁊ ſinoſeq̄tur dixis defint.\n  ſignis ⁊ oīes c. ut .i. l. ſignis nōdica ⁊ de hoc dicent ibi.\n  a. Officiū .i. offici\n  alē. acc. intatis.\n  b. Solleꝑ .i. p̄fecti.\n  c. Id nō ſad eꝑ.\n  uocatus. ſic ergo\n  d. Preſtit̃. ſecudo\n  effecū punitat̃ aduo\n  catus ſꝫ in officia\n  libralindſit uti\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"paraph-like stroke after 'uocatus' (punctus/virgula)\",\"position\":\"after uocatus\"},{\"line\":1,\"mark\":\"interlinear addition 'd emi' (small hand)\",\"position\":\"right of 'ergo', just off the line\"},{\"line\":2,\"mark\":\"suspension stroke (tilde-like) over final t of 'Preſtit'\",\"position\":\"word 2, final letter\"},{\"line\":2,\"mark\":\"small vertical strokes above 'tit'\",\"position\":\"above Preſtit, just off the line\"},{\"line\":2,\"mark\":\"macron over u of 'ſecudo'\",\"position\":\"word 3\"},{\"line\":3,\"mark\":\"stroke over c/u of 'effcu'\",\"position\":\"word 1\"},{\"line\":3,\"mark\":\"stroke through or over p of 'pſtat'\",\"position\":\"word 2\"},{\"line\":4,\"mark\":\"ꝫ (3-shaped) after ſ\",\"position\":\"word 2\"},{\"line\":5,\"mark\":\"semicolon-like ꝫ/; after 'lib'\",\"position\":\"word 1\"},{\"line\":5,\"mark\":\"stroke on ascender of d in 'aliud'\",\"position\":\"word 2\"},{\"line\":6,\"mark\":\"stroke over/through h in 'h…ētatõ'\",\"position\":\"word 3\"},{\"line\":6,\"mark\":\"macron over e\",\"position\":\"word 3\"},{\"line\":6,\"mark\":\"superscript stroke over final o\",\"position\":\"word 3\"},{\"line\":7,\"mark\":\"ꝛ-shaped mark after q\",\"position\":\"word 1\"},{\"line\":7,\"mark\":\"stroke over p / final t of 'pnit'\",\"position\":\"word 3\"},{\"line\":8,\"mark\":\"stroke on the letter group after 'hic'\",\"position\":\"word 3\"},{\"line\":8,\"mark\":\"puncti around '.i.'\",\"position\":\"line end\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"uocatus. ſic ergo  [interlinear: d emi]\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"d. Preſtit̃. ſecũdo\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"effc̄u p̄ſtat aduo\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"catus ſꝫ in officia\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"libꝫ aliuď ſit uti\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"modo dixi h[...2...]tatõ\",\"unresolved_spans\":[\"[...2...] after h: either 'ē' alone or 'ēr', undetermined\"]},\n{\"line\":7,\"text\":\"qꝛ [...2...]atiuus p̄nit̃\",\"unresolved_spans\":[\"[...2...] at the start of word 2: ſt or gr\"]},\n{\"line\":8,\"text\":\"ut hic [...2...]. oms .i.\",\"unresolved_spans\":[\"[...2...]: d plus a mark, perhaps dꝛ\"]}],\n\"context_named\":\"Gloss lemmata c. and d. on an advocate (aduocatus) who 'praestitit' (performed) his officium. The gloss contrasts the effect the advocate brings about with a liberal service (officia liberalia), and it treats the matter as gratuitous. I made no bank calls, so no reading here rests on an authority.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"uocatus. ſic ergo  [interl.: d emi]\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"d. Preſtit̃. ſecũdo\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"effc̄u p̄ſtat aduo\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"catus ſꝫ in officia\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"libꝫ aliuď ſit uti\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"modo dixi h[...2...]tatõ\",\"unresolved_spans\":[\"[...2...]\"]},\n{\"line\":7,\"text\":\"qꝛ [...2...]atiuus p̄nit̃\",\"unresolved_spans\":[\"[...2...]\"]},\n{\"line\":8,\"text\":\"ut hic [...2...]. oms .i.\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[\n{\"line\":2,\"text\":\"Prestitit. secundo\"},\n{\"line\":3,\"text\":\"effectum prestat aduo-\"},\n{\"line\":4,\"text\":\"-catus set in officia\"},\n{\"line\":5,\"text\":\"liberalibus aliud sit (?) uti\"},\n{\"line\":6,\"text\":\"modo dixi h[..]tatõ (expansion withheld)\"},\n{\"line\":7,\"text\":\"quia [..]atiuus (expansion withheld)\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 6, word 3 and line 7, word 2 are left as gaps. A reading like 'gratuitus' would come from context, not from the letters.\",\"Line 5: I read 'aliuď ſit' from the letters, but 'ſit' could also be 'fit'.\",\"Line 1, interlinear 'd emi': I could not identify what it means, so I have not expanded it.\"],\n\"unclassified_marks\":[\"Top edge, above line 1: the cut-off bottoms of the previous line ('c.' with an initial and the end of a word with a ꝑ-like letter). This is ink from the line before and cannot be read here.\"],\n\"ink_checklist\":{\"lines\":[\n{\"line\":1,\"strokes\":\"Read in line 1 as the interlinear 'd emi'. The descenders of the line above are noted as unclassified.\"},\n{\"line\":2,\"strokes\":\"Attached to Preſtit̃ as abbreviation strokes, and to ſecũdo as its macron.\"},\n{\"line\":3,\"strokes\":\"Attached to effc̄u as its suspension stroke.\"},\n{\"line\":4,\"strokes\":\"Attached to ſꝫ as part of the ꝫ mark.\"},\n{\"line\":5,\"strokes\":\"Attached to libꝫ and aliuď as their marks. The stroke after 'uti' is not writing: it looks like a line-end filler or punctus.\"},\n{\"line\":6,\"strokes\":\"Attached to h[..]tatõ as the marks over h and over o.\"},\n{\"line\":7,\"strokes\":\"No strokes off the line.\"},\n{\"line\":8,\"strokes\":\"Attached to the [...2...] group after hic as its abbreviation stroke.\"}],\n\"items\":[{\"id\":\"M10\",\"answer\":\"Read in line 1 as 'ergo'. Its g descender reaches down toward the line 2 ending 'ſecũdo'.\"}]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":2,\"blind\":\"ſecũdo\",\"constrained\":\"ſecũdo\",\"second_seat\":\"ſecudo\",\"why_it_differs\":\"The second seat leaves out the macron over u that I see.\"},\n{\"id\":\"D2\",\"line\":3,\"blind\":\"effc̄u p̄ſtat\",\"constrained\":\"effc̄u p̄ſtat\",\"second_seat\":\"effecū punitat̃\",\"why_it_differs\":\"The second seat reads 'punitat̃' where I read ſ-t after p. It also writes out 'effecū' as a full word, while I read an abbreviated 'effc̄u'.\"},\n{\"id\":\"D3\",\"line\":5,\"blind\":\"libꝫ aliuď ſit uti\",\"constrained\":\"libꝫ aliuď ſit uti\",\"second_seat\":\"libralindſit uti\",\"why_it_differs\":\"The second seat runs the letters together into 'libral ind'. I see 'lib' with a ꝫ mark, then 'aliuď'. The word division and the minims need adjudicating.\"},\n{\"id\":\"D4\",\"line\":6,\"blind\":\"modo dixi h[...2...]tatõ\",\"constrained\":\"same\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat's transcription stops before this line.\"},\n{\"id\":\"D5\",\"line\":7,\"blind\":\"qꝛ [...2...]atiuus p̄nit̃\",\"constrained\":\"same\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat has no reading for this line.\"},\n{\"id\":\"D6\",\"line\":8,\"blind\":\"ut hic [...2...]. oms .i.\",\"constrained\":\"same\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat has no reading for this line.\"},\n{\"id\":\"D7\",\"line\":1,\"blind\":\"uocatus. ſic ergo [interl. d emi]\",\"constrained\":\"same\",\"second_seat\":\"uocatus. ſic ergo\",\"why_it_differs\":\"The second seat leaves out the interlinear addition 'd emi'.\"},\n{\"id\":\"D8\",\"line\":0,\"blind\":\"(cut-off line above: treated as unclassified)\",\"constrained\":\"same\",\"second_seat\":\"c. Id nō ſad eꝑ. (and earlier lines)\",\"why_it_differs\":\"The second seat transcribes lines that are outside this region and are painted out or cut off in this image.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 83-line region g1r06 of leaf p_00059 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-77 of the image; 2 small stroke(s) just off the line\n  L3: rows 77-113 of the image; 1 small stroke(s) just off the line\n  L4: rows 113-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-184 of the image; 3 small stroke(s) just off the line\n  L6: rows 184-217 of the image; 2 small stroke(s) just off the line\n  L7: rows 217-251 of the image\n  L8: rows 251-286 of the image; 1 small stroke(s) just off the line\n  M10: large, at x 1105-1147, y 19-77 (85% across, 6% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"ſecũdo\", \"constrained\": \"ſecũdo\", \"second_seat\": \"ſecudo\", \"why_it_differs\": \"The second seat leaves out the macron over u that I see.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"effc̄u p̄ſtat\", \"constrained\": \"effc̄u p̄ſtat\", \"second_seat\": \"effecū punitat̃\", \"why_it_differs\": \"The second seat reads 'punitat̃' where I read ſ-t after p. It also writes out 'effecū' as a full word, while I read an abbreviated 'effc̄u'.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"libꝫ aliuď ſit uti\", \"constrained\": \"libꝫ aliuď ſit uti\", \"second_seat\": \"libralindſit uti\", \"why_it_differs\": \"The second seat runs the letters together into 'libral ind'. I see 'lib' with a ꝫ mark, then 'aliuď'. The word division and the minims need adjudicating.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"modo dixi h[...2...]tatõ\", \"constrained\": \"same\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat's transcription stops before this line.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"qꝛ [...2...]atiuus p̄nit̃\", \"constrained\": \"same\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat has no reading for this line.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ut hic [...2...]. oms .i.\", \"constrained\": \"same\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat has no reading for this line.\"}, {\"id\": \"D7\", \"line\": 1, \"blind\": \"uocatus. ſic ergo [interl. d emi]\", \"constrained\": \"same\", \"second_seat\": \"uocatus. ſic ergo\", \"why_it_differs\": \"The second seat leaves out the interlinear addition 'd emi'.\"}, {\"id\": \"D8\", \"line\": 0, \"blind\": \"(cut-off line above: treated as unclassified)\", \"constrained\": \"same\", \"second_seat\": \"c. Id nō ſad eꝑ. (and earlier lines)\", \"why_it_differs\": \"The second seat transcribes lines that are outside this region and are painted out or cut off in this image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016yfMZVCzdoa6owrDV3FMxd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01HUjaLzYLTcCrhrRcpe5fkQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_019sbzX6e2Njz3F8fmVgRyib",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Wgjna1ouEoLdcQoEo8fVf9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01AuAZLnggdoAxnhijawLxnX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01BZynnteiA8ddqhtJr7fx7P",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01WtnVkE1CeCNBFfBSuz6RvU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016yfMZVCzdoa6owrDV3FMxd",
+   "content": "line 1: rows 0-53, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HUjaLzYLTcCrhrRcpe5fkQ",
+   "content": "line 2: rows 37-85, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019sbzX6e2Njz3F8fmVgRyib",
+   "content": "line 3: rows 69-121, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wgjna1ouEoLdcQoEo8fVf9",
+   "content": "line 5: rows 140-192, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AuAZLnggdoAxnhijawLxnX",
+   "content": "line 6: rows 176-225, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BZynnteiA8ddqhtJr7fx7P",
+   "content": "line 7: rows 209-259, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WtnVkE1CeCNBFfBSuz6RvU",
+   "content": "line 8: rows 243-294, magnified x1.23; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r06_b02__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the zoomed crops of lines 1–3 and 5–8. The ink settles four of the eight items, three stay as gaps, and one line falls outside this region. I used none of the reference lists.\n\n- **Settled by the ink:**\n  - **D1, line 2:** there is a stroke over the u, so it reads \"ſecũdo\".\n  - **D2, line 3:** after p there is a long s, not minims, so it reads \"p̄ſtat\" and not \"punitat̃\". There is no e between \"ff\" and \"c\", so it is abbreviated \"effc̄u\", not \"effecū\".\n  - **D3, line 5:** the ꝫ mark after \"lib\" and a separate \"aliuď\" are both visible.\n  - **D7, line 1:** the small interlinear \"d emi\" is there.\n- **Still gaps:** in lines 6, 7 and 8 I can't make out two characters each, so they stay as two-character gaps (D4–D6).\n- **Outside the region:** the cut-off top line belongs to another region, so it isn't transcribed here (D8).\n\nLine 4 had no disagreement, so I didn't zoom it.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"ſecũdo\", \"text\": \"ſecũdo\", \"evidence\": \"G\", \"why\": \"A stroke is visible above the u in the zoom, so the macron stands.\", \"authority\": null, \"rejected_rivals\": [\"ſecudo\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"effc̄u p̄ſtat\", \"text\": \"effc̄u p̄ſtat\", \"evidence\": \"G\", \"why\": \"After p comes a tall ſ, then t-a-t, with no minims for 'puni'. There is no e between ff and c.\", \"authority\": null, \"rejected_rivals\": [\"effecū punitat̃\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"libꝫ aliuď ſit uti\", \"text\": \"libꝫ aliuď ſit uti\", \"evidence\": \"G\", \"why\": \"A clear ꝫ follows lib. 'aliud' has an i stroke and a u before the d, not 'ind'.\", \"authority\": null, \"rejected_rivals\": [\"libralindſit uti\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"h[...2...]tatõ\", \"text\": \"h[...2...]tatõ\", \"evidence\": \"unresolved\", \"why\": \"The marks after h (7-shaped stroke, c-like letter) don't settle which two letters these are.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"[...2...]atiuus\", \"text\": \"[...2...]atiuus\", \"evidence\": \"unresolved\", \"why\": \"The capital and the next stroke are ambiguous and can't be pinned to letters.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"[...2...].\", \"text\": \"[...2...].\", \"evidence\": \"unresolved\", \"why\": \"The two characters before the point have unclear form; no reading is fixed.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": 1, \"span\": \"[interl. d emi]\", \"text\": \"[interl. d emi]\", \"evidence\": \"G\", \"why\": \"Small interlinear letters 'd emi' are visible to the right of 'ergo' in the crop.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The cut-off ink above line 1 belongs to the previous span, outside this region; not transcribed here.\", \"authority\": null, \"rejected_rivals\": [\"c. Id nō ſad eꝑ.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "paraph-like stroke after 'uocatus' (punctus/virgula)",
+     "position": "after uocatus"
+    },
+    {
+     "line": 1,
+     "mark": "interlinear addition 'd emi' (small hand)",
+     "position": "right of 'ergo', just off the line"
+    },
+    {
+     "line": 2,
+     "mark": "suspension stroke (tilde-like) over final t of 'Preſtit'",
+     "position": "word 2, final letter"
+    },
+    {
+     "line": 2,
+     "mark": "small vertical strokes above 'tit'",
+     "position": "above Preſtit, just off the line"
+    },
+    {
+     "line": 2,
+     "mark": "macron over u of 'ſecudo'",
+     "position": "word 3"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over c/u of 'effcu'",
+     "position": "word 1"
+    },
+    {
+     "line": 3,
+     "mark": "stroke through or over p of 'pſtat'",
+     "position": "word 2"
+    },
+    {
+     "line": 4,
+     "mark": "ꝫ (3-shaped) after ſ",
+     "position": "word 2"
+    },
+    {
+     "line": 5,
+     "mark": "semicolon-like ꝫ/; after 'lib'",
+     "position": "word 1"
+    },
+    {
+     "line": 5,
+     "mark": "stroke on ascender of d in 'aliud'",
+     "position": "word 2"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over/through h in 'h…ētatõ'",
+     "position": "word 3"
+    },
+    {
+     "line": 6,
+     "mark": "macron over e",
+     "position": "word 3"
+    },
+    {
+     "line": 6,
+     "mark": "superscript stroke over final o",
+     "position": "word 3"
+    },
+    {
+     "line": 7,
+     "mark": "ꝛ-shaped mark after q",
+     "position": "word 1"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over p / final t of 'pnit'",
+     "position": "word 3"
+    },
+    {
+     "line": 8,
+     "mark": "stroke on the letter group after 'hic'",
+     "position": "word 3"
+    },
+    {
+     "line": 8,
+     "mark": "puncti around '.i.'",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "uocatus. ſic ergo  [interlinear: d emi]",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "d. Preſtit̃. ſecũdo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "effc̄u p̄ſtat aduo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "catus ſꝫ in officia",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "libꝫ aliuď ſit uti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "modo dixi h[...2...]tatõ",
+     "unresolved_spans": [
+      "[...2...] after h: either 'ē' alone or 'ēr', undetermined"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "qꝛ [...2...]atiuus p̄nit̃",
+     "unresolved_spans": [
+      "[...2...] at the start of word 2: ſt or gr"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ut hic [...2...]. oms .i.",
+     "unresolved_spans": [
+      "[...2...]: d plus a mark, perhaps dꝛ"
+     ]
+    }
+   ],
+   "context_named": "Gloss lemmata c. and d. on an advocate (aduocatus) who 'praestitit' (performed) his officium. The gloss contrasts the effect the advocate brings about with a liberal service (officia liberalia), and it treats the matter as gratuitous. I made no bank calls, so no reading here rests on an authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "uocatus. ſic ergo  [interl.: d emi]",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "d. Preſtit̃. ſecũdo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "effc̄u p̄ſtat aduo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "catus ſꝫ in officia",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "libꝫ aliuď ſit uti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "modo dixi h[...2...]tatõ",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "qꝛ [...2...]atiuus p̄nit̃",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ut hic [...2...]. oms .i.",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "Prestitit. secundo"
+    },
+    {
+     "line": 3,
+     "text": "effectum prestat aduo-"
+    },
+    {
+     "line": 4,
+     "text": "-catus set in officia"
+    },
+    {
+     "line": 5,
+     "text": "liberalibus aliud sit (?) uti"
+    },
+    {
+     "line": 6,
+     "text": "modo dixi h[..]tatõ (expansion withheld)"
+    },
+    {
+     "line": 7,
+     "text": "quia [..]atiuus (expansion withheld)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 6, word 3 and line 7, word 2 are left as gaps. A reading like 'gratuitus' would come from context, not from the letters.",
+    "Line 5: I read 'aliuď ſit' from the letters, but 'ſit' could also be 'fit'.",
+    "Line 1, interlinear 'd emi': I could not identify what it means, so I have not expanded it."
+   ],
+   "unclassified_marks": [
+    "Top edge, above line 1: the cut-off bottoms of the previous line ('c.' with an initial and the end of a word with a ꝑ-like letter). This is ink from the line before and cannot be read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "strokes": "Read in line 1 as the interlinear 'd emi'. The descenders of the line above are noted as unclassified."
+     },
+     {
+      "line": 2,
+      "strokes": "Attached to Preſtit̃ as abbreviation strokes, and to ſecũdo as its macron."
+     },
+     {
+      "line": 3,
+      "strokes": "Attached to effc̄u as its suspension stroke."
+     },
+     {
+      "line": 4,
+      "strokes": "Attached to ſꝫ as part of the ꝫ mark."
+     },
+     {
+      "line": 5,
+      "strokes": "Attached to libꝫ and aliuď as their marks. The stroke after 'uti' is not writing: it looks like a line-end filler or punctus."
+     },
+     {
+      "line": 6,
+      "strokes": "Attached to h[..]tatõ as the marks over h and over o."
+     },
+     {
+      "line": 7,
+      "strokes": "No strokes off the line."
+     },
+     {
+      "line": 8,
+      "strokes": "Attached to the [...2...] group after hic as its abbreviation stroke."
+     }
+    ],
+    "items": [
+     {
+      "id": "M10",
+      "answer": "Read in line 1 as 'ergo'. Its g descender reaches down toward the line 2 ending 'ſecũdo'."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "ſecũdo",
+     "constrained": "ſecũdo",
+     "second_seat": "ſecudo",
+     "why_it_differs": "The second seat leaves out the macron over u that I see."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "effc̄u p̄ſtat",
+     "constrained": "effc̄u p̄ſtat",
+     "second_seat": "effecū punitat̃",
+     "why_it_differs": "The second seat reads 'punitat̃' where I read ſ-t after p. It also writes out 'effecū' as a full word, while I read an abbreviated 'effc̄u'."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "libꝫ aliuď ſit uti",
+     "constrained": "libꝫ aliuď ſit uti",
+     "second_seat": "libralindſit uti",
+     "why_it_differs": "The second seat runs the letters together into 'libral ind'. I see 'lib' with a ꝫ mark, then 'aliuď'. The word division and the minims need adjudicating."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "modo dixi h[...2...]tatõ",
+     "constrained": "same",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat's transcription stops before this line."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "qꝛ [...2...]atiuus p̄nit̃",
+     "constrained": "same",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat has no reading for this line."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ut hic [...2...]. oms .i.",
+     "constrained": "same",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat has no reading for this line."
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "blind": "uocatus. ſic ergo [interl. d emi]",
+     "constrained": "same",
+     "second_seat": "uocatus. ſic ergo",
+     "why_it_differs": "The second seat leaves out the interlinear addition 'd emi'."
+    },
+    {
+     "id": "D8",
+     "line": 0,
+     "blind": "(cut-off line above: treated as unclassified)",
+     "constrained": "same",
+     "second_seat": "c. Id nō ſad eꝑ. (and earlier lines)",
+     "why_it_differs": "The second seat transcribes lines that are outside this region and are painted out or cut off in this image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "ſecũdo",
+     "text": "ſecũdo",
+     "evidence": "G",
+     "why": "A stroke is visible above the u in the zoom, so the macron stands.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſecudo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "effc̄u p̄ſtat",
+     "text": "effc̄u p̄ſtat",
+     "evidence": "G",
+     "why": "After p comes a tall ſ, then t-a-t, with no minims for 'puni'. There is no e between ff and c.",
+     "authority": null,
+     "rejected_rivals": [
+      "effecū punitat̃"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "libꝫ aliuď ſit uti",
+     "text": "libꝫ aliuď ſit uti",
+     "evidence": "G",
+     "why": "A clear ꝫ follows lib. 'aliud' has an i stroke and a u before the d, not 'ind'.",
+     "authority": null,
+     "rejected_rivals": [
+      "libralindſit uti"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "h[...2...]tatõ",
+     "text": "h[...2...]tatõ",
+     "evidence": "unresolved",
+     "why": "The marks after h (7-shaped stroke, c-like letter) don't settle which two letters these are.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "[...2...]atiuus",
+     "text": "[...2...]atiuus",
+     "evidence": "unresolved",
+     "why": "The capital and the next stroke are ambiguous and can't be pinned to letters.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "[...2...].",
+     "text": "[...2...].",
+     "evidence": "unresolved",
+     "why": "The two characters before the point have unclear form; no reading is fixed.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "span": "[interl. d emi]",
+     "text": "[interl. d emi]",
+     "evidence": "G",
+     "why": "Small interlinear letters 'd emi' are visible to the right of 'ergo' in the crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The cut-off ink above line 1 belongs to the previous span, outside this region; not transcribed here.",
+     "authority": null,
+     "rejected_rivals": [
+      "c. Id nō ſad eꝑ."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5770,
+  7957,
+  6448
+ ],
+ "usd": 0.1848,
+ "protocol": "compact-fresh-adj"
+}

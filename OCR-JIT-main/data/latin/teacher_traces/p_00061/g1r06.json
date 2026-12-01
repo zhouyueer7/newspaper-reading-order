@@ -1,0 +1,323 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r06",
+ "unit": "g1r06",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 2 line(s), 4 item(s).\n  L1: rows 126-175 of the image; 2 small stroke(s) just off the line\n  L2: rows 175-222 of the image\n  M1: isolated, at x 396-400, y 33-57 (69% across, 14% down)\n  M2: isolated, at x 327-340, y 63-72 (57% across, 26% down)\n  M3: large, at x 318-470, y 71-124 (56% across, 30% down)\n  M4: isolated, at x 318-470, y 71-124 (56% across, 30% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  O no ut expo\n  depma ſ.cur. ameia\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_013VF7mF7CeRUiYQTsy43aaq",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"expoi\"}"
+     }
+    },
+    {
+     "id": "toolu_018dwCnthdUcSuBBA1gLuik8",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"depma\"}"
+     }
+    },
+    {
+     "id": "toolu_01FyHkyb9KCTvZPa7gkDz19G",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017f.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013VF7mF7CeRUiYQTsy43aaq",
+   "content": "{\"query\": \"expoi\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"expoi[r]\", \"expansions\": [\"exponitur\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018dwCnthdUcSuBBA1gLuik8",
+   "content": "{\"query\": \"depma\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FyHkyb9KCTvZPa7gkDz19G",
+   "content": "{\"query\": \"ſ.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"S\", \"expansions\": [\"70\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"70000\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"Sacer, -Salutem, -Sanctus, -Scripta, -Semis, -Sbuscripta, -Supposita, -Supra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"specialis procura\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"somministra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"word\": \"no.\", \"mark\": \"the point after 'no' is a suspension point; no other mark can be seen\"},\n {\"line\": 1, \"word\": \"ut.\", \"mark\": \"the point after 'ut' is a suspension point\"},\n {\"line\": 1, \"word\": \"expoi\", \"mark\": \"no mark can be seen above the word; the inventory form 'expoi[r]' expects marks above letters 2 and 3, and I cannot confirm them in the ink\"},\n {\"line\": 2, \"word\": \"depma\", \"mark\": \"no mark can be seen; the letters run straight on\"},\n {\"line\": 2, \"word\": \"ſ.\", \"mark\": \"long s followed by a suspension point\"},\n {\"line\": 2, \"word\": \"cur.\", \"mark\": \"the point after 'cur' is a suspension point\"},\n {\"line\": 2, \"word\": \"7\", \"mark\": \"Tironian 'et' sign standing alone\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"o no.ut.expoi\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"depma ſ.cur.7media\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a gloss fragment. Line 1 has a single 'o' standing on its own on the left, then 'no. ut. expoi' ('note: as is explained'?). Line 2 is 'depma' followed by 'ſ. cur. et media'. Does the context admit 'expoi' = exponitur? The inventory attests this form, but the mark it needs is not visible, so I flag it. 'depma' is not in the inventory; the letters are clear but the expansion is unknown. 'media' is written out in full.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"o no.ut.expoi\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"depma ſ.cur.7media\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 1, \"text\": \"o no[ta] ut expoi[...1...]\", \"unresolved_spans\": [\"expoi: the ending is undetermined because no mark can be seen\"]},\n {\"line\": 2, \"text\": \"[...5...] ſ. cur. et media\", \"unresolved_spans\": [\"depma: 5 glyphs, form not in the inventory\", \"ſ.: 1 glyph, the suspension cannot be resolved\", \"cur.: the suspension cannot be resolved\"]}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"'expoi' matches the inventory entry 'expoi[r]' = exponitur, but the marks that entry needs above letters 2 and 3 cannot be seen. I have not adopted the expansion.\",\n \"'depma' is not in the inventory. I read the letters as d-e-p-m-a and leave the expansion unresolved.\",\n \"I took 'no.' = nota from the usual gloss formula, not from a bank lookup, so it is only provisional.\",\n \"The 'o' at the left of line 1 is cut off from the rest of the line. It may be a superscript or a reference letter rather than a word.\"\n],\n\"unclassified_marks\": [\n \"M1: a thin vertical stroke above the bar, probably a pen stroke and not writing\",\n \"M2: a small curl at the left end of the bar, a flourish\",\n \"M3/M4: a large horizontal bar with a dark block in the middle and hooked ends, decoration (a line-filler or reference sign) and not writing\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'o no.ut.expoi'. I take the 2 small strokes off the line to be the separate 'o' and the suspension points; they are not separate words.\",\n  \"L2: read as 'depma ſ.cur.7media'\"\n ],\n \"items\": [\n  \"M1: not writing, a vertical pen stroke\",\n  \"M2: not writing, the curl at the end of the bar\",\n  \"M3: not writing, the decorative bar or sign\",\n  \"M4: not writing, the same bar (same coordinates as M3; it is the dark central block)\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"o no.ut.expoi\", \"constrained\": \"o no.ut.expoi\", \"second_seat\": \"O no ut expo\", \"why_it_differs\": \"The second seat leaves out the final 'i' of 'expoi' and the suspension points. The minim after the 'o' looks like real ink.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſ.cur.7media\", \"constrained\": \"ſ.cur.7media\", \"second_seat\": \"ſ.cur. ameia\", \"why_it_differs\": \"The second seat reads the Tironian 7 as 'a' and leaves out the 'd' (or the 'cl'-like strokes) of 'media'. The letters need a zoom to settle 7 against a, and whether 'd' is present.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 2 line(s), 4 item(s).\n  L1: rows 126-175 of the image; 2 small stroke(s) just off the line\n  L2: rows 175-222 of the image\n  M1: isolated, at x 396-400, y 33-57 (69% across, 14% down)\n  M2: isolated, at x 327-340, y 63-72 (57% across, 26% down)\n  M3: large, at x 318-470, y 71-124 (56% across, 30% down)\n  M4: isolated, at x 318-470, y 71-124 (56% across, 30% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"o no.ut.expoi\", \"constrained\": \"o no.ut.expoi\", \"second_seat\": \"O no ut expo\", \"why_it_differs\": \"The second seat leaves out the final 'i' of 'expoi' and the suspension points. The minim after the 'o' looks like real ink.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſ.cur.7media\", \"constrained\": \"ſ.cur.7media\", \"second_seat\": \"ſ.cur. ameia\", \"why_it_differs\": \"The second seat reads the Tironian 7 as 'a' and leaves out the 'd' (or the 'cl'-like strokes) of 'media'. The letters need a zoom to settle 7 against a, and whether 'd' is present.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01FisPuGQykAag3JSicxPHdy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_017fiaYnBThueoukgq8Vwwd1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FisPuGQykAag3JSicxPHdy",
+   "content": "line 1: rows 118-183, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017fiaYnBThueoukgq8Vwwd1",
+   "content": "line 2: rows 167-230, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r06__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Both differences can be settled from the zoomed ink alone, so the earlier readings stand. No reference bank was needed.\n\n- **D1 (line 1):** The minim after the \"o\" is real ink and the suspension points are there too. The reading stays \"no.ut.expoi\".\n- **D2 (line 2):** The mark before \"media\" drops below the line like a Tironian 7, not a closed \"a\". A round \"d\" is clearly present between \"me\" and \"ia\". The reading stays \"ſ.cur.7media\".\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"no.ut.expoi\", \"text\": \"no.ut.expoi\", \"evidence\": \"G\", \"why\": \"Zoom shows a distinct final minim 'i' after 'o' and the suspension points; the second seat's omission is wrong.\", \"authority\": null, \"rejected_rivals\": [\"no ut expo\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"ſ.cur.7media\", \"text\": \"ſ.cur.7media\", \"evidence\": \"G\", \"why\": \"The sign has the Tironian 7's descending stroke, not a closed 'a' bowl; a round 'd' sits between 'me' and 'ia'.\", \"authority\": null, \"rejected_rivals\": [\"ſ.cur. ameia\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "no.",
+     "mark": "the point after 'no' is a suspension point; no other mark can be seen"
+    },
+    {
+     "line": 1,
+     "word": "ut.",
+     "mark": "the point after 'ut' is a suspension point"
+    },
+    {
+     "line": 1,
+     "word": "expoi",
+     "mark": "no mark can be seen above the word; the inventory form 'expoi[r]' expects marks above letters 2 and 3, and I cannot confirm them in the ink"
+    },
+    {
+     "line": 2,
+     "word": "depma",
+     "mark": "no mark can be seen; the letters run straight on"
+    },
+    {
+     "line": 2,
+     "word": "ſ.",
+     "mark": "long s followed by a suspension point"
+    },
+    {
+     "line": 2,
+     "word": "cur.",
+     "mark": "the point after 'cur' is a suspension point"
+    },
+    {
+     "line": 2,
+     "word": "7",
+     "mark": "Tironian 'et' sign standing alone"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "o no.ut.expoi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "depma ſ.cur.7media",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a gloss fragment. Line 1 has a single 'o' standing on its own on the left, then 'no. ut. expoi' ('note: as is explained'?). Line 2 is 'depma' followed by 'ſ. cur. et media'. Does the context admit 'expoi' = exponitur? The inventory attests this form, but the mark it needs is not visible, so I flag it. 'depma' is not in the inventory; the letters are clear but the expansion is unknown. 'media' is written out in full.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "o no.ut.expoi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "depma ſ.cur.7media",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "o no[ta] ut expoi[...1...]",
+     "unresolved_spans": [
+      "expoi: the ending is undetermined because no mark can be seen"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...5...] ſ. cur. et media",
+     "unresolved_spans": [
+      "depma: 5 glyphs, form not in the inventory",
+      "ſ.: 1 glyph, the suspension cannot be resolved",
+      "cur.: the suspension cannot be resolved"
+     ]
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "'expoi' matches the inventory entry 'expoi[r]' = exponitur, but the marks that entry needs above letters 2 and 3 cannot be seen. I have not adopted the expansion.",
+    "'depma' is not in the inventory. I read the letters as d-e-p-m-a and leave the expansion unresolved.",
+    "I took 'no.' = nota from the usual gloss formula, not from a bank lookup, so it is only provisional.",
+    "The 'o' at the left of line 1 is cut off from the rest of the line. It may be a superscript or a reference letter rather than a word."
+   ],
+   "unclassified_marks": [
+    "M1: a thin vertical stroke above the bar, probably a pen stroke and not writing",
+    "M2: a small curl at the left end of the bar, a flourish",
+    "M3/M4: a large horizontal bar with a dark block in the middle and hooked ends, decoration (a line-filler or reference sign) and not writing"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'o no.ut.expoi'. I take the 2 small strokes off the line to be the separate 'o' and the suspension points; they are not separate words.",
+     "L2: read as 'depma ſ.cur.7media'"
+    ],
+    "items": [
+     "M1: not writing, a vertical pen stroke",
+     "M2: not writing, the curl at the end of the bar",
+     "M3: not writing, the decorative bar or sign",
+     "M4: not writing, the same bar (same coordinates as M3; it is the dark central block)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "o no.ut.expoi",
+     "constrained": "o no.ut.expoi",
+     "second_seat": "O no ut expo",
+     "why_it_differs": "The second seat leaves out the final 'i' of 'expoi' and the suspension points. The minim after the 'o' looks like real ink."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ſ.cur.7media",
+     "constrained": "ſ.cur.7media",
+     "second_seat": "ſ.cur. ameia",
+     "why_it_differs": "The second seat reads the Tironian 7 as 'a' and leaves out the 'd' (or the 'cl'-like strokes) of 'media'. The letters need a zoom to settle 7 against a, and whether 'd' is present."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "no.ut.expoi",
+     "text": "no.ut.expoi",
+     "evidence": "G",
+     "why": "Zoom shows a distinct final minim 'i' after 'o' and the suspension points; the second seat's omission is wrong.",
+     "authority": null,
+     "rejected_rivals": [
+      "no ut expo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ſ.cur.7media",
+     "text": "ſ.cur.7media",
+     "evidence": "G",
+     "why": "The sign has the Tironian 7's descending stroke, not a closed 'a' bowl; a round 'd' sits between 'me' and 'ia'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſ.cur. ameia"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3968,
+  4164,
+  10251
+ ],
+ "usd": 0.1033,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,515 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b03: 8 line(s), 2 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-80 of the image; 2 small stroke(s) just off the line\n  L3: rows 80-115 of the image; 1 small stroke(s) just off the line\n  L4: rows 115-146 of the image\n  L5: rows 146-182 of the image\n  L6: rows 182-220 of the image\n  L7: rows 220-254 of the image\n  L8: rows 254-287 of the image\n  M3: large, at x 226-292, y -20-110 (33% across, -7% down)\n  M4: large, at x 227-409, y 151-257 (33% across, 51% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ⁊ elli .L. cum i\n  clicis ⁊ deſa\n  cto .ſ. ec .L. pla\n  cat. herticos li\n  cer clicos ul\n  ſacdotes cor\n  quos ſic app\n  ellant. acc.\n  .c\n  ¶ Nibici. ſic\n  ergo queſt\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"after 'cio', 'ſ' and 'cc', before 'l'\", \"mark\": \"punctus pairs around the sigla ſ, cc and l (siglum points)\"},\n  {\"line\": 2, \"position\": \"after the first word 'cet'\", \"mark\": \"punctus or comma\"},\n  {\"line\": 2, \"position\": \"over 'he' of the second word\", \"mark\": \"horizontal stroke (general abbreviation mark); one of the 2 off-line strokes\"},\n  {\"line\": 2, \"position\": \"around or above 'heticos'\", \"mark\": \"box or underline stroke joined to the overline; the second off-line stroke\"},\n  {\"line\": 2, \"position\": \"after 'heticos'\", \"mark\": \"punctus\"},\n  {\"line\": 3, \"position\": \"over 'cl' of 'clicos'\", \"mark\": \"overline (contraction); the 1 off-line stroke\"},\n  {\"line\": 3, \"position\": \"on the final 'l' of 'ul'\", \"mark\": \"hooked stroke through or after l\"},\n  {\"line\": 4, \"position\": \"over 'acd' of 'ſacdotes'\", \"mark\": \"superscript or overline contraction, faint\"},\n  {\"line\": 6, \"position\": \"after 'ellant' and after 'acc'\", \"mark\": \"punctus\"},\n  {\"line\": 7, \"position\": \"line start\", \"mark\": \"large paraph or bracket (pilcrow-like)\"},\n  {\"line\": 7, \"position\": \"after 'ſubici'\", \"mark\": \"punctus\"},\n  {\"line\": 8, \"position\": \"on the final 't' of 'queſt'\", \"mark\": \"descending tail stroke (truncation)\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"cio .ſ. cc .l. pla\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cet, heticos. li\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"cet clicos ul\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſacdotes cor\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"quos ſic app\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ellant. acc.\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"¶ ⁊ ſubici. ſic\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"ergo queſt\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss: a cross-reference ('.ſ. ... l. placet') leading into a remark that clerics are not permitted to call heretics 'clerics' or 'priests'. It is signed 'acc.' (the siglum of Accursius). After it comes a new gloss marked with a paraph: '⁊ subici. sic ergo quest[io]'.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"cio .ſ. cc .l. pla\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cet, hēticos. li\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"cet clīcos ul'\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſacdotes cor\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"quos ſic app\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ellant. acc.\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"¶ ⁊ ſubici. ſic\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"ergo queſt\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"[...]cio .s[upra]. cc .l. pla-\"},\n  {\"line\": 2, \"text\": \"cet, he[re]ticos li-\"},\n  {\"line\": 3, \"text\": \"cet cl[er]icos vel\"},\n  {\"line\": 4, \"text\": \"sac[er]dotes cor[um?]\"},\n  {\"line\": 5, \"text\": \"quos sic app-\"},\n  {\"line\": 6, \"text\": \"ellant. Acc[ursius].\"},\n  {\"line\": 7, \"text\": \"¶ et subici. sic\"},\n  {\"line\": 8, \"text\": \"ergo quest[io]\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L1: 'cc' is left as written. It could also be 'ec' (eodem); I did not consult the authority bank, so it stays as read.\",\n  \"L2: I read the first letters as 'cet'; 'cer' is also possible because c, t and r are ambiguous in this hand. 'placet' rests on context alone.\",\n  \"L4: the ending 'cor' may be a truncation (corum?); I did not expand it.\",\n  \"L7: in 'ſubici' the first letter could be ſ or N. I read ſ.\",\n  \"None of the bank lookups were called, so no reading is constrained by an authority.\"\n],\n\"unclassified_marks\": [\n  \"Rows 0-8: a cut-off line of ink fragments above L1 ('ccrc…'). It belongs to the line above this block and I did not transcribe it.\",\n  \"Left of L7 at about x 170-205: a marginal '-c' (a reference siglum or nota mark), outside the text column.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 read as 'cio .ſ. cc .l. pla'\",\n    \"L2 read as 'cet, hēticos. li'; its 2 off-line strokes are attached to 'heticos' as the overline and the box stroke\",\n    \"L3 read as 'cet clīcos ul''; its 1 off-line stroke is attached to 'clicos' as the overline\",\n    \"L4 read as 'ſacdotes cor'\",\n    \"L5 read as 'quos ſic app'\",\n    \"L6 read as 'ellant. acc.'\",\n    \"L7 read as '¶ ⁊ ſubici. ſic'\",\n    \"L8 read as 'ergo queſt'\"\n  ],\n  \"items\": [\n    \"M3: not writing. A large stroke at the left of lines 1-3 (and the area above them), taken as the bracket or box line joined to the 'heticos' mark, or bleed from another region. No letters.\",\n    \"M4: attached to L7 as the large paraph or bracket that opens the new gloss '⁊ ſubici'. Its extent across lines 5-7 is that decorative stroke.\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"⁊ elli .L. cum i / clicis ⁊ deſa\", \"why_it_differs\": \"The second seat transcribes two lines that are not in this image (they come before row 8). They belong to an earlier block.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"cio .ſ. cc .l. pla\", \"constrained\": \"cio .ſ. cc .l. pla\", \"second_seat\": \"cto .ſ. ec .L. pla\", \"why_it_differs\": \"It is unclear whether the second letter is i or t, and whether the siglum is cc or ec.\"},\n  {\"id\": \"D3\", \"line\": 2, \"blind\": \"cet, heticos. li\", \"constrained\": \"cet, hēticos. li\", \"second_seat\": \"cat. herticos li\", \"why_it_differs\": \"It is unclear whether the vowel is e or a; the second seat writes the mark over 'he' out as an inserted r ('herticos').\"},\n  {\"id\": \"D4\", \"line\": 3, \"blind\": \"cet clicos ul\", \"constrained\": \"cet clīcos ul'\", \"second_seat\": \"cer clicos ul\", \"why_it_differs\": \"It is unclear whether the final letter of the first word is t or r; the marks are recorded differently.\"},\n  {\"id\": \"D5\", \"line\": 6, \"blind\": \"ellant. acc.\", \"constrained\": \"ellant. acc.\", \"second_seat\": \"ellant. acc. / .c\", \"why_it_differs\": \"The second seat gives the marginal '.c' a line of its own; I treat it as a marginal mark.\"},\n  {\"id\": \"D6\", \"line\": 7, \"blind\": \"¶ ⁊ ſubici. ſic\", \"constrained\": \"¶ ⁊ ſubici. ſic\", \"second_seat\": \"¶ Nibici. ſic\", \"why_it_differs\": \"The second seat reads the ⁊ and ſ as a single N, so it does not separate the conjunction from the start of the word.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b03: 8 line(s), 2 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-80 of the image; 2 small stroke(s) just off the line\n  L3: rows 80-115 of the image; 1 small stroke(s) just off the line\n  L4: rows 115-146 of the image\n  L5: rows 146-182 of the image\n  L6: rows 182-220 of the image\n  L7: rows 220-254 of the image\n  L8: rows 254-287 of the image\n  M3: large, at x 226-292, y -20-110 (33% across, -7% down)\n  M4: large, at x 227-409, y 151-257 (33% across, 51% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"⁊ elli .L. cum i / clicis ⁊ deſa\", \"why_it_differs\": \"The second seat transcribes two lines that are not in this image (they come before row 8). They belong to an earlier block.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"cio .ſ. cc .l. pla\", \"constrained\": \"cio .ſ. cc .l. pla\", \"second_seat\": \"cto .ſ. ec .L. pla\", \"why_it_differs\": \"It is unclear whether the second letter is i or t, and whether the siglum is cc or ec.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"cet, heticos. li\", \"constrained\": \"cet, hēticos. li\", \"second_seat\": \"cat. herticos li\", \"why_it_differs\": \"It is unclear whether the vowel is e or a; the second seat writes the mark over 'he' out as an inserted r ('herticos').\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"cet clicos ul\", \"constrained\": \"cet clīcos ul'\", \"second_seat\": \"cer clicos ul\", \"why_it_differs\": \"It is unclear whether the final letter of the first word is t or r; the marks are recorded differently.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"ellant. acc.\", \"constrained\": \"ellant. acc.\", \"second_seat\": \"ellant. acc. / .c\", \"why_it_differs\": \"The second seat gives the marginal '.c' a line of its own; I treat it as a marginal mark.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"¶ ⁊ ſubici. ſic\", \"constrained\": \"¶ ⁊ ſubici. ſic\", \"second_seat\": \"¶ Nibici. ſic\", \"why_it_differs\": \"The second seat reads the ⁊ and ſ as a single N, so it does not separate the conjunction from the start of the word.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01DYYnQCPfP6qFErF5JS45pf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01HptK2sU95ze6MfST899rov",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01C2BfNgbYzCp84BBc7ScWfx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01TW3rhBnoADTejonspPjnTJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01X5cBy2BT6LCc6NqnrCnRjE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DYYnQCPfP6qFErF5JS45pf",
+   "content": "line 1: rows 0-53, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HptK2sU95ze6MfST899rov",
+   "content": "line 2: rows 37-88, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C2BfNgbYzCp84BBc7ScWfx",
+   "content": "line 3: rows 72-123, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TW3rhBnoADTejonspPjnTJ",
+   "content": "line 6: rows 174-228, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X5cBy2BT6LCc6NqnrCnRjE",
+   "content": "line 7: rows 212-262, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b03__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "These are my decisions on D1–D6. I checked each against magnified crops of lines 1, 2, 3, 6 and 7. All six rest on the ink alone, and I didn't need the reference lists for any of them.\n\n- **D1:** The two lines the second seat added start above row 8, so they belong to an earlier block. Nothing is added here.\n- **D2:** The second letter of `cio` is `i`, a short stroke with no crossbar, so the second seat's `t` doesn't fit. The two letters after `.ſ.` are both `c`, so it's `cc`, not `ec`.\n- **D3:** The vowel in `cet` is `e`. The second seat spelled out the mark over `he` as an extra `r`; I keep the mark as a mark.\n- **D4:** The last letter of `cet` has a visible crossbar, so it's `t`, not `r`. The mark over `cli` and the apostrophe after `ul` are both in the ink.\n- **D5:** The marginal `.c` sits level with line 7, not line 6. Line 6 stays as `ellant. acc.`. I left the `.c` out of the decisions because it's not part of any line's text.\n- **D6:** The 7-shaped `⁊` and the long `ſ` are written separately, so the second seat's single `N` is wrong.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The second seat's lines start above row 8, outside this region; they belong to the earlier block.\", \"authority\": null, \"rejected_rivals\": [\"⁊ elli .L. cum i / clicis ⁊ deſa\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"cio .ſ. cc .l. pla\", \"text\": \"cio .ſ. cc .l. pla\", \"evidence\": \"G\", \"why\": \"Second letter is a short i with no crossbar; both letters of the siglum are c.\", \"authority\": null, \"rejected_rivals\": [\"cto .ſ. ec .L. pla\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 2, \"span\": \"cet, hēticos. li\", \"text\": \"cet, hēticos. li\", \"evidence\": \"G\", \"why\": \"Vowel is e. The mark over he stays a mark, not an inserted r.\", \"authority\": null, \"rejected_rivals\": [\"cat. herticos li\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 3, \"span\": \"cet clīcos ul'\", \"text\": \"cet clīcos ul'\", \"evidence\": \"G\", \"why\": \"Final letter has a clear crossbar, so t. The mark over cli and the apostrophe after ul are visible.\", \"authority\": null, \"rejected_rivals\": [\"cer clicos ul\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 6, \"span\": \"ellant. acc.\", \"text\": \"ellant. acc.\", \"evidence\": \"G\", \"why\": \"Marginal .c sits level with line 7, not line 6; line 6 is unchanged.\", \"authority\": null, \"rejected_rivals\": [\"ellant. acc. / .c\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 7, \"span\": \"¶ ⁊ ſubici. ſic\", \"text\": \"¶ ⁊ ſubici. ſic\", \"evidence\": \"G\", \"why\": \"The 7-shaped ⁊ and the long ſ are written separately; they are not one N.\", \"authority\": null, \"rejected_rivals\": [\"¶ Nibici. ſic\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "after 'cio', 'ſ' and 'cc', before 'l'",
+     "mark": "punctus pairs around the sigla ſ, cc and l (siglum points)"
+    },
+    {
+     "line": 2,
+     "position": "after the first word 'cet'",
+     "mark": "punctus or comma"
+    },
+    {
+     "line": 2,
+     "position": "over 'he' of the second word",
+     "mark": "horizontal stroke (general abbreviation mark); one of the 2 off-line strokes"
+    },
+    {
+     "line": 2,
+     "position": "around or above 'heticos'",
+     "mark": "box or underline stroke joined to the overline; the second off-line stroke"
+    },
+    {
+     "line": 2,
+     "position": "after 'heticos'",
+     "mark": "punctus"
+    },
+    {
+     "line": 3,
+     "position": "over 'cl' of 'clicos'",
+     "mark": "overline (contraction); the 1 off-line stroke"
+    },
+    {
+     "line": 3,
+     "position": "on the final 'l' of 'ul'",
+     "mark": "hooked stroke through or after l"
+    },
+    {
+     "line": 4,
+     "position": "over 'acd' of 'ſacdotes'",
+     "mark": "superscript or overline contraction, faint"
+    },
+    {
+     "line": 6,
+     "position": "after 'ellant' and after 'acc'",
+     "mark": "punctus"
+    },
+    {
+     "line": 7,
+     "position": "line start",
+     "mark": "large paraph or bracket (pilcrow-like)"
+    },
+    {
+     "line": 7,
+     "position": "after 'ſubici'",
+     "mark": "punctus"
+    },
+    {
+     "line": 8,
+     "position": "on the final 't' of 'queſt'",
+     "mark": "descending tail stroke (truncation)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "cio .ſ. cc .l. pla",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cet, heticos. li",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cet clicos ul",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſacdotes cor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "quos ſic app",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ellant. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "¶ ⁊ ſubici. ſic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ergo queſt",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss: a cross-reference ('.ſ. ... l. placet') leading into a remark that clerics are not permitted to call heretics 'clerics' or 'priests'. It is signed 'acc.' (the siglum of Accursius). After it comes a new gloss marked with a paraph: '⁊ subici. sic ergo quest[io]'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "cio .ſ. cc .l. pla",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cet, hēticos. li",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cet clīcos ul'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſacdotes cor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "quos ſic app",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ellant. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "¶ ⁊ ſubici. ſic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ergo queſt",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...]cio .s[upra]. cc .l. pla-"
+    },
+    {
+     "line": 2,
+     "text": "cet, he[re]ticos li-"
+    },
+    {
+     "line": 3,
+     "text": "cet cl[er]icos vel"
+    },
+    {
+     "line": 4,
+     "text": "sac[er]dotes cor[um?]"
+    },
+    {
+     "line": 5,
+     "text": "quos sic app-"
+    },
+    {
+     "line": 6,
+     "text": "ellant. Acc[ursius]."
+    },
+    {
+     "line": 7,
+     "text": "¶ et subici. sic"
+    },
+    {
+     "line": 8,
+     "text": "ergo quest[io]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: 'cc' is left as written. It could also be 'ec' (eodem); I did not consult the authority bank, so it stays as read.",
+    "L2: I read the first letters as 'cet'; 'cer' is also possible because c, t and r are ambiguous in this hand. 'placet' rests on context alone.",
+    "L4: the ending 'cor' may be a truncation (corum?); I did not expand it.",
+    "L7: in 'ſubici' the first letter could be ſ or N. I read ſ.",
+    "None of the bank lookups were called, so no reading is constrained by an authority."
+   ],
+   "unclassified_marks": [
+    "Rows 0-8: a cut-off line of ink fragments above L1 ('ccrc…'). It belongs to the line above this block and I did not transcribe it.",
+    "Left of L7 at about x 170-205: a marginal '-c' (a reference siglum or nota mark), outside the text column."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'cio .ſ. cc .l. pla'",
+     "L2 read as 'cet, hēticos. li'; its 2 off-line strokes are attached to 'heticos' as the overline and the box stroke",
+     "L3 read as 'cet clīcos ul''; its 1 off-line stroke is attached to 'clicos' as the overline",
+     "L4 read as 'ſacdotes cor'",
+     "L5 read as 'quos ſic app'",
+     "L6 read as 'ellant. acc.'",
+     "L7 read as '¶ ⁊ ſubici. ſic'",
+     "L8 read as 'ergo queſt'"
+    ],
+    "items": [
+     "M3: not writing. A large stroke at the left of lines 1-3 (and the area above them), taken as the bracket or box line joined to the 'heticos' mark, or bleed from another region. No letters.",
+     "M4: attached to L7 as the large paraph or bracket that opens the new gloss '⁊ ſubici'. Its extent across lines 5-7 is that decorative stroke."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "⁊ elli .L. cum i / clicis ⁊ deſa",
+     "why_it_differs": "The second seat transcribes two lines that are not in this image (they come before row 8). They belong to an earlier block."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "cio .ſ. cc .l. pla",
+     "constrained": "cio .ſ. cc .l. pla",
+     "second_seat": "cto .ſ. ec .L. pla",
+     "why_it_differs": "It is unclear whether the second letter is i or t, and whether the siglum is cc or ec."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "cet, heticos. li",
+     "constrained": "cet, hēticos. li",
+     "second_seat": "cat. herticos li",
+     "why_it_differs": "It is unclear whether the vowel is e or a; the second seat writes the mark over 'he' out as an inserted r ('herticos')."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "cet clicos ul",
+     "constrained": "cet clīcos ul'",
+     "second_seat": "cer clicos ul",
+     "why_it_differs": "It is unclear whether the final letter of the first word is t or r; the marks are recorded differently."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "ellant. acc.",
+     "constrained": "ellant. acc.",
+     "second_seat": "ellant. acc. / .c",
+     "why_it_differs": "The second seat gives the marginal '.c' a line of its own; I treat it as a marginal mark."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "¶ ⁊ ſubici. ſic",
+     "constrained": "¶ ⁊ ſubici. ſic",
+     "second_seat": "¶ Nibici. ſic",
+     "why_it_differs": "The second seat reads the ⁊ and ſ as a single N, so it does not separate the conjunction from the start of the word."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's lines start above row 8, outside this region; they belong to the earlier block.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ elli .L. cum i / clicis ⁊ deſa"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "cio .ſ. cc .l. pla",
+     "text": "cio .ſ. cc .l. pla",
+     "evidence": "G",
+     "why": "Second letter is a short i with no crossbar; both letters of the siglum are c.",
+     "authority": null,
+     "rejected_rivals": [
+      "cto .ſ. ec .L. pla"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "cet, hēticos. li",
+     "text": "cet, hēticos. li",
+     "evidence": "G",
+     "why": "Vowel is e. The mark over he stays a mark, not an inserted r.",
+     "authority": null,
+     "rejected_rivals": [
+      "cat. herticos li"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "cet clīcos ul'",
+     "text": "cet clīcos ul'",
+     "evidence": "G",
+     "why": "Final letter has a clear crossbar, so t. The mark over cli and the apostrophe after ul are visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "cer clicos ul"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "ellant. acc.",
+     "text": "ellant. acc.",
+     "evidence": "G",
+     "why": "Marginal .c sits level with line 7, not line 6; line 6 is unchanged.",
+     "authority": null,
+     "rejected_rivals": [
+      "ellant. acc. / .c"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "¶ ⁊ ſubici. ſic",
+     "text": "¶ ⁊ ſubici. ſic",
+     "evidence": "G",
+     "why": "The 7-shaped ⁊ and the long ſ are written separately; they are not one N.",
+     "authority": null,
+     "rejected_rivals": [
+      "¶ Nibici. ſic"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6103,
+  7805,
+  11827
+ ],
+ "usd": 0.1852,
+ "protocol": "compact-fresh-adj"
+}

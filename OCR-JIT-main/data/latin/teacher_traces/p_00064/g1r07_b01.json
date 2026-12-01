@@ -1,0 +1,750 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r07",
+ "unit": "g1r07_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b01: 8 line(s), 1 item(s).\n  L1: rows 8-58 of the image; 1 small stroke(s) just off the line\n  L2: rows 58-92 of the image; 1 small stroke(s) just off the line\n  L3: rows 92-124 of the image\n  L4: rows 124-161 of the image\n  L5: rows 161-197 of the image; 1 small stroke(s) just off the line\n  L6: rows 197-233 of the image; 1 small stroke(s) just off the line\n  L7: rows 233-266 of the image; 1 small stroke(s) just off the line\n  L8: rows 266-302 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 524-623, y 104-240 (65% across, 34% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .a Fruitio fi\n  delitum. ut .7.\n  s. deciperis .7\n  c. l. fi. 71. ne\n  xpianum\n  ma. l. 1. seq.\n  tura ut. sin\n  dor terra lis\n  ⁊ aut conte.\n  aliques domines habent in\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014HTesc7RS8drXHnyd5tmqG",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"ne christianum mancipium\"}"
+     }
+    },
+    {
+     "id": "toolu_0155FeBakrCxqoPFmQzVjqz5",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tp\\u0304alis\"}"
+     }
+    },
+    {
+     "id": "toolu_016xAsoy1afc3NRVNDRKr9UD",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"m\\u0101.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014HTesc7RS8drXHnyd5tmqG",
+   "content": "{\"query\": \"ne christianum mancipium\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"christianum mancipium\", \"particle\": \"ne\", \"jaccard\": 0.667, \"quality\": \"derived-from-legum\", \"citations\": [\"C 1.10\"]}, {\"rubric\": \"nae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 12.37\"]}, {\"rubric\": \"NE VENDITA\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 18.4\"]}, {\"rubric\": \"NE VENDITA\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"C 4.39\"]}, {\"rubric\": \"NE DISCEDERE\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"C 4.45\"]}], \"decision_rule\": \"margin between best and second best is 0.417. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0155FeBakrCxqoPFmQzVjqz5",
+   "content": "{\"query\": \"tp̄alis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016xAsoy1afc3NRVNDRKr9UD",
+   "content": "{\"query\": \"mā.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"m[a]\", \"expansions\": [\"manus\"], \"mark_layer\": \"above:1,2|groundline:5|below:8\"}, {\"characters\": \"m[a]\", \"expansions\": [\"marchesana libra\"], \"mark_layer\": \"above:1,2|groundline:5|below:8\"}, {\"characters\": \"m[a]\", \"expansions\": [\"minam\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"m[a]\", \"expansions\": [\"marca\", \"mea\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"m[a]\", \"expansions\": [\"moza (moggi)\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"m[a]\", \"expansions\": [\"moneta\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"M[a]\", \"expansions\": [\"Materia\", \"Marca\", \"Mea\", \"Minuta\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"m[a]\", \"expansions\": [\"martyris\"], \"mark_layer\": \"above:1|groundline:5|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"there is a dot before 'a' at the far left of the line, and the a stands apart from the main text\",\"position\":\"left margin, x≈265-300\"},{\"line\":1,\"mark\":\"there is a long ascender, or a possible macron/flourish, over the start of the first word\",\"position\":\"above the first letters, x≈340-360\"},{\"line\":2,\"mark\":\"there is a stroke or macron over the final letters of the first word ('ui')\",\"position\":\"above, x≈400-415\"},{\"line\":2,\"mark\":\"a full stop follows the first word\",\"position\":\"baseline\"},{\"line\":2,\"mark\":\"a tironian-et-like sign (7) appears at the end of the line, followed by a full stop\",\"position\":\"line end\"},{\"line\":3,\"mark\":\"a full stop follows the first letter (s)\",\"position\":\"baseline\"},{\"line\":3,\"mark\":\"there is a stroke through the descender of p in the second word, a possible per/pro mark\",\"position\":\"below the line\"},{\"line\":3,\"mark\":\"a tironian-et-like sign (7) appears at the end of the line\",\"position\":\"line end\"},{\"line\":4,\"mark\":\"full stops appear after c, after l and after fi\",\"position\":\"baseline\"},{\"line\":4,\"mark\":\"a tironian-et-like sign (7) appears before the next letter\",\"position\":\"mid-line\"},{\"line\":4,\"mark\":\"there is a full stop before the last word\",\"position\":\"baseline\"},{\"line\":5,\"mark\":\"there is a stroke over the first letters (xp)\",\"position\":\"above, x≈325-345\"},{\"line\":6,\"mark\":\"there is a macron over the a of the first word, followed by a full stop\",\"position\":\"above, x≈340-350\"},{\"line\":6,\"mark\":\"full stops appear after l and after i\",\"position\":\"baseline\"},{\"line\":6,\"mark\":\"the q of the last word has a stroke on its descender, followed by a full stop\",\"position\":\"line end\"},{\"line\":7,\"mark\":\"there is a full stop after the second word\",\"position\":\"baseline\"},{\"line\":7,\"mark\":\"there is a superscript stroke or apostrophe after the last letters\",\"position\":\"above, line end\"},{\"line\":8,\"mark\":\"there is a superscript sign over the first word, a possible -us/-o mark\",\"position\":\"above, x≈345-360\"},{\"line\":8,\"mark\":\"there is a macron over the p of the second word\",\"position\":\"above, x≈385-405\"}],\n\"blind\":[{\"line\":1,\"text\":\".a fructiosi\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"delui. ut ⁊.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"s. decpis. ⁊\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"c. l. fi. ⁊ l. nc\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"xpianum\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ma. l. i. seq.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"tur. aut. sir\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"do tpalis\",\"unresolved_spans\":[]}],\n\"context_named\":\"This is a gloss marked with the reference letter 'a'. It cites C. (Codex) l. fi. and the title 'ne christianum mancipium' (C 1.10), lex 1, followed by 'sequitur' and an Authentica reference.\",\n\"diplomatic\":[{\"line\":1,\"text\":\".a [...9...]\",\"unresolved_spans\":[\"first word: the letters could be fructiosi, fructuosi or fruitio fi, 9 glyphs\"]},{\"line\":2,\"text\":\"[...5...]. ut ⁊.\",\"unresolved_spans\":[\"first word: delui or delitum is uncertain, 5 glyphs\"]},{\"line\":3,\"text\":\"s. [...6...]. ⁊\",\"unresolved_spans\":[\"second word: the letters admit 'decpis'/'deciperis', but the p-mark is uncertain, 6 glyphs\"]},{\"line\":4,\"text\":\"c. l. fi. ⁊ l. ne\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"xp̄ianum\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"mā. l. i. seq̄.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"tur. aut. [...3...]\",\"unresolved_spans\":[\"last word: sir or sit followed by a mark, 3 glyphs\"]},{\"line\":8,\"text\":\"[...2...] [...6...]\",\"unresolved_spans\":[\"first word 'dō', 2 glyphs, unexpanded\",\"second word 'tp̄alis' is absent from the inventory, 6 glyphs\"]}],\n\"expansion\":[{\"line\":4,\"text\":\"C. l. fi. et l. ne\"},{\"line\":5,\"text\":\"christianum\"},{\"line\":6,\"text\":\"mancipium l. i. sequitur\"},{\"line\":7,\"text\":\"tur. Aut. [...3...]\"}],\n\"constrained_by_authority\":[{\"line\":\"4-6\",\"reading\":\"ne christianum mancipium = C 1.10\",\"authority\":\"lookup_titulus\",\"rejected_rival\":\"nae (C 12.37), margin 0.417\"}],\n\"flags\":[\"L8: the inventory does not attest 'tp̄alis', so the span is left unresolved.\",\"L6: the 'mā' to 'mancipium' expansion comes from the title (C 1.10) and is not attested as a standalone abbreviation; the inventory gives manus/marca etc.\",\"L1-3: the readings of the first words are not secure.\"],\n\"unclassified_marks\":[\"M1: a large decorated initial S with a pen-flourished extension. It is display script from the main text, not gloss writing.\",\"The faint smudge at the far right (x≈730-800, y≈40-90) is not writing: offset/bleed-through.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"The small stroke is read in line 1 as the reference sign '.a'.\"},{\"line\":2,\"answer\":\"The small stroke is attached to the first word as a stroke above 'ui'.\"},{\"line\":3,\"answer\":\"read in line 3\"},{\"line\":4,\"answer\":\"read in line 4\"},{\"line\":5,\"answer\":\"The small stroke is attached to 'xpianum' as a suspension mark over xp.\"},{\"line\":6,\"answer\":\"The small stroke is attached to 'seq' as the q-mark.\"},{\"line\":7,\"answer\":\"The small stroke is attached to the last word as a superscript mark.\"},{\"line\":8,\"answer\":\"The small stroke is attached to 'do' as a superscript sign.\"}],\"items\":[{\"id\":\"M1\",\"answer\":\"Not gloss writing: it is the decorated initial S of the main text, with a flourish.\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"fructiosi\",\"constrained\":\"[...9...]\",\"second_seat\":\"Fruitio fi\",\"why_it_differs\":\"The letters could be ct/it, and there may or may not be a word break.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"delui\",\"constrained\":\"[...5...]\",\"second_seat\":\"delitum\",\"why_it_differs\":\"We disagree on whether the stroke over the end means -tum or is part of the letters.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"decpis\",\"constrained\":\"[...6...]\",\"second_seat\":\"deciperis\",\"why_it_differs\":\"The second seat expands the p-mark; I left it unexpanded.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"⁊ l. nc\",\"constrained\":\"⁊ l. ne\",\"second_seat\":\"71. ne\",\"why_it_differs\":\"The second seat reads 'l' as the digit 1; we also differ on c versus e.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"tur. aut. sir\",\"constrained\":\"tur. aut. [...3...]\",\"second_seat\":\"tura ut. sin\",\"why_it_differs\":\"We disagree on where the word breaks fall and on the last letter (r/t/n).\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"do tpalis\",\"constrained\":\"[...2...] [...6...]\",\"second_seat\":\"dor terra lis\",\"why_it_differs\":\"The second seat reads the superscript and the macron as letters. The inventory does not attest the form.\"},{\"id\":\"D7\",\"line\":\"9-10\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"⁊ aut conte. / aliques domines habent in\",\"why_it_differs\":\"These lines fall outside the 8 lines of this block. They are not compared.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b01: 8 line(s), 1 item(s).\n  L1: rows 8-58 of the image; 1 small stroke(s) just off the line\n  L2: rows 58-92 of the image; 1 small stroke(s) just off the line\n  L3: rows 92-124 of the image\n  L4: rows 124-161 of the image\n  L5: rows 161-197 of the image; 1 small stroke(s) just off the line\n  L6: rows 197-233 of the image; 1 small stroke(s) just off the line\n  L7: rows 233-266 of the image; 1 small stroke(s) just off the line\n  L8: rows 266-302 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 524-623, y 104-240 (65% across, 34% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"fructiosi\", \"constrained\": \"[...9...]\", \"second_seat\": \"Fruitio fi\", \"why_it_differs\": \"The letters could be ct/it, and there may or may not be a word break.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"delui\", \"constrained\": \"[...5...]\", \"second_seat\": \"delitum\", \"why_it_differs\": \"We disagree on whether the stroke over the end means -tum or is part of the letters.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"decpis\", \"constrained\": \"[...6...]\", \"second_seat\": \"deciperis\", \"why_it_differs\": \"The second seat expands the p-mark; I left it unexpanded.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"⁊ l. nc\", \"constrained\": \"⁊ l. ne\", \"second_seat\": \"71. ne\", \"why_it_differs\": \"The second seat reads 'l' as the digit 1; we also differ on c versus e.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"tur. aut. sir\", \"constrained\": \"tur. aut. [...3...]\", \"second_seat\": \"tura ut. sin\", \"why_it_differs\": \"We disagree on where the word breaks fall and on the last letter (r/t/n).\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"do tpalis\", \"constrained\": \"[...2...] [...6...]\", \"second_seat\": \"dor terra lis\", \"why_it_differs\": \"The second seat reads the superscript and the macron as letters. The inventory does not attest the form.\"}, {\"id\": \"D7\", \"line\": \"9-10\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"⁊ aut conte. / aliques domines habent in\", \"why_it_differs\": \"These lines fall outside the 8 lines of this block. They are not compared.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015gHirwB6k9WaLkUhgHN4LB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Fz9Fuu5Txaiw7MLoaLSmSz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_013U4YDdrgMcjeggwpPLcG7L",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Fe2Em4ESqfoL2i7LetS6b8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_011QgGE2GZBtU1xf3jKGGbC3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_019cPohWsM1xNzbYdtNFLUbK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015gHirwB6k9WaLkUhgHN4LB",
+   "content": "line 1: rows 0-66, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Fz9Fuu5Txaiw7MLoaLSmSz",
+   "content": "line 2: rows 50-100, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013U4YDdrgMcjeggwpPLcG7L",
+   "content": "line 3: rows 84-132, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Fe2Em4ESqfoL2i7LetS6b8",
+   "content": "line 4: rows 116-169, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011QgGE2GZBtU1xf3jKGGbC3",
+   "content": "line 7: rows 225-274, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019cPohWsM1xNzbYdtNFLUbK",
+   "content": "line 8: rows 258-310, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QtkRqLD5jrpyXtvzGcBt55",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"t\\u0304palis\"}"
+     }
+    },
+    {
+     "id": "toolu_01BSwNxvnKfL3GuMiJU8oRie",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"dc\\u0304pis\"}"
+     }
+    },
+    {
+     "id": "toolu_018VwZ4guLvMHeJACEpog3Cd",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"del\\u016bi\"}"
+     }
+    },
+    {
+     "id": "toolu_01V9QSE4F29M1CdNCTD72UZJ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"d\\u014d\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QtkRqLD5jrpyXtvzGcBt55",
+   "content": "{\"query\": \"t̄palis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BSwNxvnKfL3GuMiJU8oRie",
+   "content": "{\"query\": \"dc̄pis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018VwZ4guLvMHeJACEpog3Cd",
+   "content": "{\"query\": \"delūi\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01V9QSE4F29M1CdNCTD72UZJ",
+   "content": "{\"query\": \"dō\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻd[o]\", \"expansions\": [\"conditio\"], \"mark_layer\": \"above:3|groundline:4\"}, {\"characters\": \"d[o]\", \"expansions\": [\"dubio\", \"duo\", \"dico, -dictio\", \"debito\", \"distinguo\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"d[o]\", \"expansions\": [\"donatio\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"d[o]\", \"expansions\": [\"distinctio\", \"distinguo\"], \"mark_layer\": \"above:2|below:7\"}, {\"characters\": \"DO\", \"expansions\": [\"dare oportet\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"DO\", \"expansions\": [\"Deo Optimo\", \"Deus Omnipotens\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"do\", \"expansions\": [\"Deo\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"do\", \"expansions\": [\"domino\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TgHJSLQ5katnYbmkbNcp2M",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"sir\\u0303\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TgHJSLQ5katnYbmkbNcp2M",
+   "content": "{\"query\": \"sir̃\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Si[r]\", \"expansions\": [\"Similiter\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...9...]\", \"text\": \"[...9...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom can't separate c from t/i in the middle or confirm a word break, so the gap stays.\", \"authority\": null, \"rejected_rivals\": [\"fructiosi\", \"Fruitio fi\"], \"glyph_count\": 9},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"[...5...]\", \"text\": \"delūi\", \"evidence\": \"G\", \"why\": \"The letters d-e-l-u-i are clear and the stroke sits over them. There is no t, so 'delitum' doesn't fit. Not expanded: the inventory lacks this form.\", \"authority\": null, \"rejected_rivals\": [\"delitum\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"[...6...]\", \"text\": \"decpis\", \"evidence\": \"G\", \"why\": \"The six letters d-e-c-p-i-s are clear. The inventory doesn't attest the form, so I leave it unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"deciperis\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"⁊ l. ne\", \"text\": \"⁊ l. n[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The l has an ascender, so it's not the digit 1. The last letter's eye can't be seen, so c or e can't be decided.\", \"authority\": null, \"rejected_rivals\": [\"71.\", \"nc\", \"ne\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"[...3...]\", \"text\": \"sir̃\", \"evidence\": \"G\", \"why\": \"Dots clearly separate tur. aut. The last letter is r with a mark above it, not n. Inventory gives Si(r) = similiter.\", \"authority\": null, \"rejected_rivals\": [\"tura ut.\", \"sin\", \"sit\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"[...2...] [...6...]\", \"text\": \"dō tp̄alis\", \"evidence\": \"G\", \"why\": \"The superscript and macron are marks, not letters. The letters are clear, but tp̄alis has no attested expansion, so I leave it unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"dor terra lis\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": \"9-10\", \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Outside this block's eight lines, so I make no decision here.\", \"authority\": null, \"rejected_rivals\": [\"⁊ aut conte. / aliques domines habent in\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "there is a dot before 'a' at the far left of the line, and the a stands apart from the main text",
+     "position": "left margin, x≈265-300"
+    },
+    {
+     "line": 1,
+     "mark": "there is a long ascender, or a possible macron/flourish, over the start of the first word",
+     "position": "above the first letters, x≈340-360"
+    },
+    {
+     "line": 2,
+     "mark": "there is a stroke or macron over the final letters of the first word ('ui')",
+     "position": "above, x≈400-415"
+    },
+    {
+     "line": 2,
+     "mark": "a full stop follows the first word",
+     "position": "baseline"
+    },
+    {
+     "line": 2,
+     "mark": "a tironian-et-like sign (7) appears at the end of the line, followed by a full stop",
+     "position": "line end"
+    },
+    {
+     "line": 3,
+     "mark": "a full stop follows the first letter (s)",
+     "position": "baseline"
+    },
+    {
+     "line": 3,
+     "mark": "there is a stroke through the descender of p in the second word, a possible per/pro mark",
+     "position": "below the line"
+    },
+    {
+     "line": 3,
+     "mark": "a tironian-et-like sign (7) appears at the end of the line",
+     "position": "line end"
+    },
+    {
+     "line": 4,
+     "mark": "full stops appear after c, after l and after fi",
+     "position": "baseline"
+    },
+    {
+     "line": 4,
+     "mark": "a tironian-et-like sign (7) appears before the next letter",
+     "position": "mid-line"
+    },
+    {
+     "line": 4,
+     "mark": "there is a full stop before the last word",
+     "position": "baseline"
+    },
+    {
+     "line": 5,
+     "mark": "there is a stroke over the first letters (xp)",
+     "position": "above, x≈325-345"
+    },
+    {
+     "line": 6,
+     "mark": "there is a macron over the a of the first word, followed by a full stop",
+     "position": "above, x≈340-350"
+    },
+    {
+     "line": 6,
+     "mark": "full stops appear after l and after i",
+     "position": "baseline"
+    },
+    {
+     "line": 6,
+     "mark": "the q of the last word has a stroke on its descender, followed by a full stop",
+     "position": "line end"
+    },
+    {
+     "line": 7,
+     "mark": "there is a full stop after the second word",
+     "position": "baseline"
+    },
+    {
+     "line": 7,
+     "mark": "there is a superscript stroke or apostrophe after the last letters",
+     "position": "above, line end"
+    },
+    {
+     "line": 8,
+     "mark": "there is a superscript sign over the first word, a possible -us/-o mark",
+     "position": "above, x≈345-360"
+    },
+    {
+     "line": 8,
+     "mark": "there is a macron over the p of the second word",
+     "position": "above, x≈385-405"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".a fructiosi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "delui. ut ⁊.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "s. decpis. ⁊",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c. l. fi. ⁊ l. nc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "xpianum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ma. l. i. seq.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tur. aut. sir",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "do tpalis",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a gloss marked with the reference letter 'a'. It cites C. (Codex) l. fi. and the title 'ne christianum mancipium' (C 1.10), lex 1, followed by 'sequitur' and an Authentica reference.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".a [...9...]",
+     "unresolved_spans": [
+      "first word: the letters could be fructiosi, fructuosi or fruitio fi, 9 glyphs"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...5...]. ut ⁊.",
+     "unresolved_spans": [
+      "first word: delui or delitum is uncertain, 5 glyphs"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "s. [...6...]. ⁊",
+     "unresolved_spans": [
+      "second word: the letters admit 'decpis'/'deciperis', but the p-mark is uncertain, 6 glyphs"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "c. l. fi. ⁊ l. ne",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "xp̄ianum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "mā. l. i. seq̄.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tur. aut. [...3...]",
+     "unresolved_spans": [
+      "last word: sir or sit followed by a mark, 3 glyphs"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "[...2...] [...6...]",
+     "unresolved_spans": [
+      "first word 'dō', 2 glyphs, unexpanded",
+      "second word 'tp̄alis' is absent from the inventory, 6 glyphs"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "text": "C. l. fi. et l. ne"
+    },
+    {
+     "line": 5,
+     "text": "christianum"
+    },
+    {
+     "line": 6,
+     "text": "mancipium l. i. sequitur"
+    },
+    {
+     "line": 7,
+     "text": "tur. Aut. [...3...]"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": "4-6",
+     "reading": "ne christianum mancipium = C 1.10",
+     "authority": "lookup_titulus",
+     "rejected_rival": "nae (C 12.37), margin 0.417"
+    }
+   ],
+   "flags": [
+    "L8: the inventory does not attest 'tp̄alis', so the span is left unresolved.",
+    "L6: the 'mā' to 'mancipium' expansion comes from the title (C 1.10) and is not attested as a standalone abbreviation; the inventory gives manus/marca etc.",
+    "L1-3: the readings of the first words are not secure."
+   ],
+   "unclassified_marks": [
+    "M1: a large decorated initial S with a pen-flourished extension. It is display script from the main text, not gloss writing.",
+    "The faint smudge at the far right (x≈730-800, y≈40-90) is not writing: offset/bleed-through."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "The small stroke is read in line 1 as the reference sign '.a'."
+     },
+     {
+      "line": 2,
+      "answer": "The small stroke is attached to the first word as a stroke above 'ui'."
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3"
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4"
+     },
+     {
+      "line": 5,
+      "answer": "The small stroke is attached to 'xpianum' as a suspension mark over xp."
+     },
+     {
+      "line": 6,
+      "answer": "The small stroke is attached to 'seq' as the q-mark."
+     },
+     {
+      "line": 7,
+      "answer": "The small stroke is attached to the last word as a superscript mark."
+     },
+     {
+      "line": 8,
+      "answer": "The small stroke is attached to 'do' as a superscript sign."
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "Not gloss writing: it is the decorated initial S of the main text, with a flourish."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "fructiosi",
+     "constrained": "[...9...]",
+     "second_seat": "Fruitio fi",
+     "why_it_differs": "The letters could be ct/it, and there may or may not be a word break."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "delui",
+     "constrained": "[...5...]",
+     "second_seat": "delitum",
+     "why_it_differs": "We disagree on whether the stroke over the end means -tum or is part of the letters."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "decpis",
+     "constrained": "[...6...]",
+     "second_seat": "deciperis",
+     "why_it_differs": "The second seat expands the p-mark; I left it unexpanded."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "⁊ l. nc",
+     "constrained": "⁊ l. ne",
+     "second_seat": "71. ne",
+     "why_it_differs": "The second seat reads 'l' as the digit 1; we also differ on c versus e."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "tur. aut. sir",
+     "constrained": "tur. aut. [...3...]",
+     "second_seat": "tura ut. sin",
+     "why_it_differs": "We disagree on where the word breaks fall and on the last letter (r/t/n)."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "do tpalis",
+     "constrained": "[...2...] [...6...]",
+     "second_seat": "dor terra lis",
+     "why_it_differs": "The second seat reads the superscript and the macron as letters. The inventory does not attest the form."
+    },
+    {
+     "id": "D7",
+     "line": "9-10",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "⁊ aut conte. / aliques domines habent in",
+     "why_it_differs": "These lines fall outside the 8 lines of this block. They are not compared."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...9...]",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "Zoom can't separate c from t/i in the middle or confirm a word break, so the gap stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "fructiosi",
+      "Fruitio fi"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...5...]",
+     "text": "delūi",
+     "evidence": "G",
+     "why": "The letters d-e-l-u-i are clear and the stroke sits over them. There is no t, so 'delitum' doesn't fit. Not expanded: the inventory lacks this form.",
+     "authority": null,
+     "rejected_rivals": [
+      "delitum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "[...6...]",
+     "text": "decpis",
+     "evidence": "G",
+     "why": "The six letters d-e-c-p-i-s are clear. The inventory doesn't attest the form, so I leave it unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "deciperis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "⁊ l. ne",
+     "text": "⁊ l. n[...1...]",
+     "evidence": "unresolved",
+     "why": "The l has an ascender, so it's not the digit 1. The last letter's eye can't be seen, so c or e can't be decided.",
+     "authority": null,
+     "rejected_rivals": [
+      "71.",
+      "nc",
+      "ne"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "[...3...]",
+     "text": "sir̃",
+     "evidence": "G",
+     "why": "Dots clearly separate tur. aut. The last letter is r with a mark above it, not n. Inventory gives Si(r) = similiter.",
+     "authority": null,
+     "rejected_rivals": [
+      "tura ut.",
+      "sin",
+      "sit"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "[...2...] [...6...]",
+     "text": "dō tp̄alis",
+     "evidence": "G",
+     "why": "The superscript and macron are marks, not letters. The letters are clear, but tp̄alis has no attested expansion, so I leave it unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "dor terra lis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": "9-10",
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Outside this block's eight lines, so I make no decision here.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ aut conte. / aliques domines habent in"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14218,
+  9235,
+  15260
+ ],
+ "usd": 0.2477,
+ "protocol": "compact-fresh-adj"
+}

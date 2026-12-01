@@ -1,0 +1,553 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b01",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b01: 8 line(s), 3 item(s).\n  L1: rows 8-52 of the image; 3 small stroke(s) just off the line\n  L2: rows 52-97 of the image\n  L3: rows 97-132 of the image\n  L4: rows 132-170 of the image\n  L5: rows 170-208 of the image; 2 small stroke(s) just off the line\n  L6: rows 208-237 of the image\n  L7: rows 237-278 of the image\n  L8: rows 278-313 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 261-339, y 62-132 (52% across, 19% down)\n  M2: large, at x 432-444, y 158-293 (86% across, 49% down)\n  M3: large, at x 333-381, y 216-286 (67% across, 67% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ch̄\n  ico uillꝰ patn. acc\n  tñ colligẽtentur\n  de quo su\n  bicir᷑ sic\n  et iã dnĩm\n  primũ.\n  n\n  Dicitur\n  ut qm̃ ãf\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"apostrophe-like hook after 'ul'\",\"position\":\"superscript, after l of 'ul'\"},{\"line\":1,\"mark\":\"9-shaped (con-/-us) sign\",\"position\":\"on the line, after 'ul'' (could also read as part of the preceding word)\"},{\"line\":1,\"mark\":\"point\",\"position\":\"after 'patn'\"},{\"line\":2,\"mark\":\"tilde/bar\",\"position\":\"over n of 'tn'\"},{\"line\":2,\"mark\":\"tilde/bar\",\"position\":\"over e of 'collige' (possible; faint)\"},{\"line\":2,\"mark\":\"hairline at the end\",\"position\":\"after the final m\"},{\"line\":4,\"mark\":\"superscript loop (-ur type)\",\"position\":\"over/after t of 'bicit'\"},{\"line\":5,\"mark\":\"tilde\",\"position\":\"over a of 'ctia'\"},{\"line\":5,\"mark\":\"tilde\",\"position\":\"over i/n of 'dnin'\"},{\"line\":6,\"mark\":\"tilde/bar\",\"position\":\"over the final minims of 'primum'\"},{\"line\":6,\"mark\":\"point\",\"position\":\"after 'primum'\"},{\"line\":7,\"mark\":\"rubricated/flourished initial D\",\"position\":\"at the start of the text, x≈265-300\"},{\"line\":7,\"mark\":\"superscript stroke(s)\",\"position\":\"over the end of 'Dicet'\"},{\"line\":8,\"mark\":\"tilde/bar\",\"position\":\"over a of 'quia'\"}],\n\"blind\":[{\"line\":1,\"text\":\"ico ul' ꝯ patn. acc\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ch | tñ colligẽtentem\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"de quo su\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"bicit᷑ sic\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ctiã dnĩn\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"primũ.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"n | Dicet[...1...]\",\"unresolved_spans\":[\"final glyph under the superscript stroke, 1 glyph\"]},{\"line\":8,\"text\":\"ut quiã f\",\"unresolved_spans\":[]}],\n\"context_named\":\"Justinian's Codex, a continuous column at the right edge of the region. Lines 1-8 are the end of one passage, then a new section opens at the flourished D in L7. The marginal 'ch' and 'n' at the left are probably a reader's sigla or cross-reference letters, not text. I did not call the authority banks: nothing in these lines is a rubric, and no span needed a term of art to settle it.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ico ul'ꝯ patn. acc\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ch | tñ colligẽtentem\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"de quo su\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"bicit᷑ sic\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"etiã dnĩn\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"primũ.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"n | Dicet[...1...]\",\"unresolved_spans\":[\"final glyph, 1\"]},{\"line\":8,\"text\":\"ut quiã f\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"text\":\"tamen colligentem / colligentem (the -entem ending is retained; I do not expand it to -entur)\"},{\"line\":3,\"text\":\"de quo subicitur sic (L3-L4, a word split across the line)\"},{\"line\":5,\"text\":\"etiam dominum (the final n may stand for -um; uncertain)\"},{\"line\":6,\"text\":\"primum.\"},{\"line\":8,\"text\":\"ut quia f...\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: the 'ul'ꝯ' cluster is not expanded. The 9-sign could be con- or -us.\",\"L5: the first letter is read as e in diplomatic and c in blind; in this hand c and e are nearly the same shape.\",\"L7: 'Dicet' against 'Dicitur'. The superscript stroke may be an -ur sign. The span is left unresolved.\"],\n\"unclassified_marks\":[\"Left margin, rows ~110-135: faint note 'cast. h. t. consi... fr...' in a different, lighter hand. It is outside this column and probably another region's ink that was not fully painted out, so it is not transcribed.\",\"Small strokes off L1 (3): a tick above the start of the line (x≈130) and point(s). These are not letters.\",\"Small strokes off L5 (2): tildes above 'ctia'/'dnin', counted in the mark layer.\",\"Small stroke off L8 (1): the bar over 'quia'.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ico ul'ꝯ patn. acc'\",\"L2 read as 'tñ colligẽtentem' (marginal 'ch' at the left)\",\"L3 read as 'de quo su'\",\"L4 read as 'bicit᷑ sic'\",\"L5 read as 'etiã dnĩn'\",\"L6 read as 'primũ.'\",\"L7 read as 'Dicet[...1...]' (marginal 'n' at the left)\",\"L8 read as 'ut quiã f'\"],\"items\":[\"M1 (x261-339, y62-132): attached to 'coll-' in L2 and 'de' in L3 as their tall ascenders (the l-strokes and the d-bow).\",\"M2 (x432-444, y158-293): not writing. A thin vertical line at the right page edge, from ruling or the fold.\",\"M3 (x333-381, y216-286): attached to 'primũ.' (L6) and 'Dicet' (L7) as the overline and superscript strokes that reach down into the next line.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ico ul' ꝯ patn. acc\",\"constrained\":\"ico ul'ꝯ patn. acc\",\"second_seat\":\"ico uillꝰ patn. acc\",\"why_it_differs\":\"The second seat reads 'uill' plus -us. I see one l and a separate 9-sign.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"tñ colligẽtentem\",\"constrained\":\"tñ colligẽtentem\",\"second_seat\":\"tñ colligẽtentur\",\"why_it_differs\":\"The ending is read as -tem (m with a hairline) by me and as -tur by the second seat.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"bicit᷑ sic\",\"constrained\":\"bicit᷑ sic\",\"second_seat\":\"bicir᷑ sic\",\"why_it_differs\":\"I read t before the -ur sign; the second seat reads r.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"ctiã dnĩn\",\"constrained\":\"etiã dnĩn\",\"second_seat\":\"et iã dnĩm\",\"why_it_differs\":\"c or e at the start; the word split (et iã against one word etiã); final n against m.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"Dicet[...1...]\",\"constrained\":\"Dicet[...1...]\",\"second_seat\":\"Dicitur\",\"why_it_differs\":\"e against i in the second syllable, and whether the superscript is an -ur sign. I leave the final glyph unresolved.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"ut quiã f\",\"constrained\":\"ut quiã f\",\"second_seat\":\"ut qm̃ ãf\",\"why_it_differs\":\"I read 'quiã f'; the second seat reads 'qm̃ ãf'. The glyphs after q are contested.\"},{\"id\":\"D7\",\"line\":2,\"blind\":\"ch (marginal, placed on L2)\",\"constrained\":\"ch (marginal)\",\"second_seat\":\"ch̄ as a line of its own\",\"why_it_differs\":\"We place the marginal siglum differently and disagree on whether it carries a bar.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b01: 8 line(s), 3 item(s).\n  L1: rows 8-52 of the image; 3 small stroke(s) just off the line\n  L2: rows 52-97 of the image\n  L3: rows 97-132 of the image\n  L4: rows 132-170 of the image\n  L5: rows 170-208 of the image; 2 small stroke(s) just off the line\n  L6: rows 208-237 of the image\n  L7: rows 237-278 of the image\n  L8: rows 278-313 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 261-339, y 62-132 (52% across, 19% down)\n  M2: large, at x 432-444, y 158-293 (86% across, 49% down)\n  M3: large, at x 333-381, y 216-286 (67% across, 67% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ico ul' ꝯ patn. acc\", \"constrained\": \"ico ul'ꝯ patn. acc\", \"second_seat\": \"ico uillꝰ patn. acc\", \"why_it_differs\": \"The second seat reads 'uill' plus -us. I see one l and a separate 9-sign.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"tñ colligẽtentem\", \"constrained\": \"tñ colligẽtentem\", \"second_seat\": \"tñ colligẽtentur\", \"why_it_differs\": \"The ending is read as -tem (m with a hairline) by me and as -tur by the second seat.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"bicit᷑ sic\", \"constrained\": \"bicit᷑ sic\", \"second_seat\": \"bicir᷑ sic\", \"why_it_differs\": \"I read t before the -ur sign; the second seat reads r.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"ctiã dnĩn\", \"constrained\": \"etiã dnĩn\", \"second_seat\": \"et iã dnĩm\", \"why_it_differs\": \"c or e at the start; the word split (et iã against one word etiã); final n against m.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"Dicet[...1...]\", \"constrained\": \"Dicet[...1...]\", \"second_seat\": \"Dicitur\", \"why_it_differs\": \"e against i in the second syllable, and whether the superscript is an -ur sign. I leave the final glyph unresolved.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ut quiã f\", \"constrained\": \"ut quiã f\", \"second_seat\": \"ut qm̃ ãf\", \"why_it_differs\": \"I read 'quiã f'; the second seat reads 'qm̃ ãf'. The glyphs after q are contested.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"ch (marginal, placed on L2)\", \"constrained\": \"ch (marginal)\", \"second_seat\": \"ch̄ as a line of its own\", \"why_it_differs\": \"We place the marginal siglum differently and disagree on whether it carries a bar.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016RhXPogbDH62Pu7QNb2aMr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_016C1M9Gv2qhSJyPPWxMgZMS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01MzBC2surnbSwWUHhHJmHpq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_0123rAhshu73x8ztqVBqyQpg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_018cFb4KbtQSvsnkfJs1v3w5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Gbs3L6Btv6MWZTGQCb11EW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016RhXPogbDH62Pu7QNb2aMr",
+   "content": "line 1: rows 0-60, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016C1M9Gv2qhSJyPPWxMgZMS",
+   "content": "line 2: rows 44-105, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MzBC2surnbSwWUHhHJmHpq",
+   "content": "line 4: rows 124-178, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0123rAhshu73x8ztqVBqyQpg",
+   "content": "line 5: rows 162-216, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018cFb4KbtQSvsnkfJs1v3w5",
+   "content": "line 7: rows 229-286, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Gbs3L6Btv6MWZTGQCb11EW",
+   "content": "line 8: rows 270-321, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made a decision on all seven work items after zooming each line. Three are settled by the ink (D1, D2, D7). Four stay unresolved (D3–D6) because the ink allows more than one reading. I didn't use any of the reference banks, since none of these spans is a rubric, a term of art or an inventoried abbreviation mark.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"ul'ꝯ\", \"text\": \"ul'ꝯ\", \"evidence\": \"G\", \"why\": \"Zoom shows a single l, then an apostrophe, then a separate 9-shaped sign; nothing supports 'uill'.\", \"authority\": null, \"rejected_rivals\": [\"uillꝰ\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"colligẽtentem\", \"text\": \"colligẽtentem\", \"evidence\": \"G\", \"why\": \"No superscript -ur sign over the final t; the last minim descends, the usual final-m form.\", \"authority\": null, \"rejected_rivals\": [\"colligẽtentur\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"bicit᷑\", \"text\": \"bici[...1...]᷑\", \"evidence\": \"unresolved\", \"why\": \"The letter before the -ur sign could be t or r; its top stroke fits either form.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"etiã dnĩn\", \"text\": \"[...1...]tiã dnĩn\", \"evidence\": \"unresolved\", \"why\": \"Ink is continuous (one word, no split); last letter is n by minim count; first letter c/e unclear.\", \"authority\": null, \"rejected_rivals\": [\"et iã\", \"dnĩm\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"Dicet[...1...]\", \"text\": \"Dic[...1...]t[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The second-syllable vowel could be e or i; the superscript is not clearly an -ur sign.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"quiã\", \"text\": \"q[...3...]ã\", \"evidence\": \"unresolved\", \"why\": \"Three minims after q could be 'ui' or 'm'; only one ã, which rules out 'qm̃ ã'.\", \"authority\": null, \"rejected_rivals\": [\"qm̃ ã\"], \"glyph_count\": 3},\n{\"id\": \"D7\", \"line\": 2, \"span\": \"\", \"text\": \"ch (marginal, beside L2)\", \"evidence\": \"G\", \"why\": \"The siglum sits level with L2, left of the column; the stroke is the h loop, with no separate bar.\", \"authority\": null, \"rejected_rivals\": [\"ch̄ as own line\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "apostrophe-like hook after 'ul'",
+     "position": "superscript, after l of 'ul'"
+    },
+    {
+     "line": 1,
+     "mark": "9-shaped (con-/-us) sign",
+     "position": "on the line, after 'ul'' (could also read as part of the preceding word)"
+    },
+    {
+     "line": 1,
+     "mark": "point",
+     "position": "after 'patn'"
+    },
+    {
+     "line": 2,
+     "mark": "tilde/bar",
+     "position": "over n of 'tn'"
+    },
+    {
+     "line": 2,
+     "mark": "tilde/bar",
+     "position": "over e of 'collige' (possible; faint)"
+    },
+    {
+     "line": 2,
+     "mark": "hairline at the end",
+     "position": "after the final m"
+    },
+    {
+     "line": 4,
+     "mark": "superscript loop (-ur type)",
+     "position": "over/after t of 'bicit'"
+    },
+    {
+     "line": 5,
+     "mark": "tilde",
+     "position": "over a of 'ctia'"
+    },
+    {
+     "line": 5,
+     "mark": "tilde",
+     "position": "over i/n of 'dnin'"
+    },
+    {
+     "line": 6,
+     "mark": "tilde/bar",
+     "position": "over the final minims of 'primum'"
+    },
+    {
+     "line": 6,
+     "mark": "point",
+     "position": "after 'primum'"
+    },
+    {
+     "line": 7,
+     "mark": "rubricated/flourished initial D",
+     "position": "at the start of the text, x≈265-300"
+    },
+    {
+     "line": 7,
+     "mark": "superscript stroke(s)",
+     "position": "over the end of 'Dicet'"
+    },
+    {
+     "line": 8,
+     "mark": "tilde/bar",
+     "position": "over a of 'quia'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ico ul' ꝯ patn. acc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ch | tñ colligẽtentem",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "de quo su",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "bicit᷑ sic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ctiã dnĩn",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "primũ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "n | Dicet[...1...]",
+     "unresolved_spans": [
+      "final glyph under the superscript stroke, 1 glyph"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ut quiã f",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Justinian's Codex, a continuous column at the right edge of the region. Lines 1-8 are the end of one passage, then a new section opens at the flourished D in L7. The marginal 'ch' and 'n' at the left are probably a reader's sigla or cross-reference letters, not text. I did not call the authority banks: nothing in these lines is a rubric, and no span needed a term of art to settle it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ico ul'ꝯ patn. acc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ch | tñ colligẽtentem",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "de quo su",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "bicit᷑ sic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "etiã dnĩn",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "primũ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "n | Dicet[...1...]",
+     "unresolved_spans": [
+      "final glyph, 1"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ut quiã f",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "tamen colligentem / colligentem (the -entem ending is retained; I do not expand it to -entur)"
+    },
+    {
+     "line": 3,
+     "text": "de quo subicitur sic (L3-L4, a word split across the line)"
+    },
+    {
+     "line": 5,
+     "text": "etiam dominum (the final n may stand for -um; uncertain)"
+    },
+    {
+     "line": 6,
+     "text": "primum."
+    },
+    {
+     "line": 8,
+     "text": "ut quia f..."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the 'ul'ꝯ' cluster is not expanded. The 9-sign could be con- or -us.",
+    "L5: the first letter is read as e in diplomatic and c in blind; in this hand c and e are nearly the same shape.",
+    "L7: 'Dicet' against 'Dicitur'. The superscript stroke may be an -ur sign. The span is left unresolved."
+   ],
+   "unclassified_marks": [
+    "Left margin, rows ~110-135: faint note 'cast. h. t. consi... fr...' in a different, lighter hand. It is outside this column and probably another region's ink that was not fully painted out, so it is not transcribed.",
+    "Small strokes off L1 (3): a tick above the start of the line (x≈130) and point(s). These are not letters.",
+    "Small strokes off L5 (2): tildes above 'ctia'/'dnin', counted in the mark layer.",
+    "Small stroke off L8 (1): the bar over 'quia'."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ico ul'ꝯ patn. acc'",
+     "L2 read as 'tñ colligẽtentem' (marginal 'ch' at the left)",
+     "L3 read as 'de quo su'",
+     "L4 read as 'bicit᷑ sic'",
+     "L5 read as 'etiã dnĩn'",
+     "L6 read as 'primũ.'",
+     "L7 read as 'Dicet[...1...]' (marginal 'n' at the left)",
+     "L8 read as 'ut quiã f'"
+    ],
+    "items": [
+     "M1 (x261-339, y62-132): attached to 'coll-' in L2 and 'de' in L3 as their tall ascenders (the l-strokes and the d-bow).",
+     "M2 (x432-444, y158-293): not writing. A thin vertical line at the right page edge, from ruling or the fold.",
+     "M3 (x333-381, y216-286): attached to 'primũ.' (L6) and 'Dicet' (L7) as the overline and superscript strokes that reach down into the next line."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ico ul' ꝯ patn. acc",
+     "constrained": "ico ul'ꝯ patn. acc",
+     "second_seat": "ico uillꝰ patn. acc",
+     "why_it_differs": "The second seat reads 'uill' plus -us. I see one l and a separate 9-sign."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "tñ colligẽtentem",
+     "constrained": "tñ colligẽtentem",
+     "second_seat": "tñ colligẽtentur",
+     "why_it_differs": "The ending is read as -tem (m with a hairline) by me and as -tur by the second seat."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "bicit᷑ sic",
+     "constrained": "bicit᷑ sic",
+     "second_seat": "bicir᷑ sic",
+     "why_it_differs": "I read t before the -ur sign; the second seat reads r."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "ctiã dnĩn",
+     "constrained": "etiã dnĩn",
+     "second_seat": "et iã dnĩm",
+     "why_it_differs": "c or e at the start; the word split (et iã against one word etiã); final n against m."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "Dicet[...1...]",
+     "constrained": "Dicet[...1...]",
+     "second_seat": "Dicitur",
+     "why_it_differs": "e against i in the second syllable, and whether the superscript is an -ur sign. I leave the final glyph unresolved."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ut quiã f",
+     "constrained": "ut quiã f",
+     "second_seat": "ut qm̃ ãf",
+     "why_it_differs": "I read 'quiã f'; the second seat reads 'qm̃ ãf'. The glyphs after q are contested."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "ch (marginal, placed on L2)",
+     "constrained": "ch (marginal)",
+     "second_seat": "ch̄ as a line of its own",
+     "why_it_differs": "We place the marginal siglum differently and disagree on whether it carries a bar."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ul'ꝯ",
+     "text": "ul'ꝯ",
+     "evidence": "G",
+     "why": "Zoom shows a single l, then an apostrophe, then a separate 9-shaped sign; nothing supports 'uill'.",
+     "authority": null,
+     "rejected_rivals": [
+      "uillꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "colligẽtentem",
+     "text": "colligẽtentem",
+     "evidence": "G",
+     "why": "No superscript -ur sign over the final t; the last minim descends, the usual final-m form.",
+     "authority": null,
+     "rejected_rivals": [
+      "colligẽtentur"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "bicit᷑",
+     "text": "bici[...1...]᷑",
+     "evidence": "unresolved",
+     "why": "The letter before the -ur sign could be t or r; its top stroke fits either form.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "etiã dnĩn",
+     "text": "[...1...]tiã dnĩn",
+     "evidence": "unresolved",
+     "why": "Ink is continuous (one word, no split); last letter is n by minim count; first letter c/e unclear.",
+     "authority": null,
+     "rejected_rivals": [
+      "et iã",
+      "dnĩm"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "Dicet[...1...]",
+     "text": "Dic[...1...]t[...1...]",
+     "evidence": "unresolved",
+     "why": "The second-syllable vowel could be e or i; the superscript is not clearly an -ur sign.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "quiã",
+     "text": "q[...3...]ã",
+     "evidence": "unresolved",
+     "why": "Three minims after q could be 'ui' or 'm'; only one ã, which rules out 'qm̃ ã'.",
+     "authority": null,
+     "rejected_rivals": [
+      "qm̃ ã"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "span": "",
+     "text": "ch (marginal, beside L2)",
+     "evidence": "G",
+     "why": "The siglum sits level with L2, left of the column; the stroke is the h loop, with no separate bar.",
+     "authority": null,
+     "rejected_rivals": [
+      "ch̄ as own line"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6254,
+  7611,
+  11870
+ ],
+ "usd": 0.182,
+ "protocol": "compact-fresh-adj"
+}

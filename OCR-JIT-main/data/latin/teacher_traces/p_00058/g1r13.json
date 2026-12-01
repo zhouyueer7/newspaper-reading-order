@@ -1,0 +1,330 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r13",
+ "unit": "g1r13",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00058 (role recorded: gloss-column).\nINK CHECKLIST for g1r13: 2 line(s), 1 item(s).\n  L1: rows 48-79 of the image; 1 small stroke(s) just off the line\n  L2: rows 79-104 of the image\n  M1: interlinear, at x 78-89, y 77-86 (34% across, 46% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  In apeli\n  trinitatis\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EXLpMSNmT6fD6gJhCymaN5",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"apel\"}"
+     }
+    },
+    {
+     "id": "toolu_01LDJMhsNB4cLawL3BatjsVz",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"n\\u014d\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EXLpMSNmT6fD6gJhCymaN5",
+   "content": "{\"query\": \"apel\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LDJMhsNB4cLawL3BatjsVz",
+   "content": "{\"query\": \"nō\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nocturno\"], \"mark_layer\": \"above:2|groundline:4,5\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nonas\"], \"mark_layer\": \"above:1|groundline:4,5\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nullo\", \"numero\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nostro\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"numero\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"No\", \"expansions\": [\"Nota\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"position\": \"over the 2-glyph group before 'apel' (x≈100-112)\", \"mark\": \"a possible horizontal stroke over the second glyph; it could be a macron (nō) or the ascender of a d (nd). The ink does not settle which\"}, {\"line\": 1, \"position\": \"end of 'apel', last glyph\", \"mark\": \"the l is tall and may have a crossbar or flourish; I cannot confirm an abbreviation mark there\"}, {\"line\": 2, \"position\": \"after 'tri' (x≈118-126)\", \"mark\": \"a raised curl or hook above and after the letters, a possible suspension mark\"}, {\"line\": 2, \"position\": \"final glyph (x≈142-150)\", \"mark\": \"a small curled glyph; it could be ꝯ or an e-shaped flourish\"}, {\"line\": 1, \"position\": \"the small stroke just off the line, at the left start (x≈60-75)\", \"mark\": \"a faint curved stroke; I cannot tell if it is an abbreviation\"}], \"blind\": [{\"line\": 1, \"text\": \"[...2...] ı n[...1...] apel\", \"unresolved_spans\": [\"[...2...] faint ink at the left start of the line\", \"[...1...] the glyph after n: o with a macron, or d\"]}, {\"line\": 2, \"text\": \"tri[...1...] [...1...]\", \"unresolved_spans\": [\"[...1...] the glyph or mark after tri\", \"[...1...] the final curled glyph\"]}], \"context_named\": \"Gloss-column marginal note. 'apel' suggests appellatio/appellare, and an 'In' or 'Nota' lead-in fits glossing habits. But the bank does not have 'apel' as an abbreviation, and nothing on the page supports expanding line 2 to a full word.\", \"diplomatic\": [{\"line\": 1, \"text\": \"[...2...] ı n[...1...] apel\", \"unresolved_spans\": [\"[...2...]\", \"[...1...]\"]}, {\"line\": 2, \"text\": \"tri[...1...] [...1...]\", \"unresolved_spans\": [\"[...1...]\", \"[...1...]\"]}], \"expansion\": [{\"line\": 1, \"text\": \"[...2...] ı n[...1...] apel[...]\", \"note\": \"Not expanded. 'apel' is absent from the closed inventory, so it is flagged. 'nō' is in the inventory (nota/noster/nullo/numero), but the letters do not decide between nō and nd.\"}, {\"line\": 2, \"text\": \"tri[...1...] [...1...]\", \"note\": \"Not expanded\"}], \"constrained_by_authority\": [], \"flags\": [\"lookup_abbreviation('apel') returned 0 hits. The form is unattested in the inventory, so I have not expanded it to appellatio or any other word.\", \"lookup_abbreviation('nō') matched entries, but I did not use it to choose between nō and nd because the letters do not separate them.\", \"The second seat's 'trinitatis' needs a long suspension the ink does not clearly show. I have not adopted it.\"], \"unclassified_marks\": [\"M1: a heavy round dark dot between the lines at x 78-89, y 77-86. It could be a blot or a punctus; I cannot classify it as writing.\"], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"answer\": \"read in line 1 as '[...2...] ı n[...1...] apel'. The small stroke just off the line is the faint curve at the left start: I count it in the unresolved [...2...] and do not read it as a letter\"}, {\"line\": 2, \"answer\": \"read in line 2 as 'tri[...1...] [...1...]'\"}], \"items\": [{\"id\": \"M1\", \"answer\": \"not writing: a heavy dark dot, possibly a blot or a stray punctus, between lines 1 and 2\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...] ı n[...1...]\", \"constrained\": \"[...2...] ı n[...1...]\", \"second_seat\": \"In\", \"why_it_differs\": \"The second seat reads two glyphs, 'In'. I see a faint group at the left, an i-stroke, and then n with a following glyph or mark (nō or nd). So there are more strokes than 'In' accounts for. Decide by zooming in.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"apel\", \"constrained\": \"apel\", \"second_seat\": \"apeli\", \"why_it_differs\": \"The second seat adds a final i. In my reading the last tall stroke is l, maybe with a flourish, and I count no separate i.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"tri[...1...] [...1...]\", \"constrained\": \"tri[...1...] [...1...]\", \"second_seat\": \"trinitatis\", \"why_it_differs\": \"The second seat expands this to a full word. The ink shows 'tri', a raised mark and a curled final glyph. 'trinitatis' has no support from the banks and would be a guess.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00058 (role recorded: gloss-column).\nINK CHECKLIST for g1r13: 2 line(s), 1 item(s).\n  L1: rows 48-79 of the image; 1 small stroke(s) just off the line\n  L2: rows 79-104 of the image\n  M1: interlinear, at x 78-89, y 77-86 (34% across, 46% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...] ı n[...1...]\", \"constrained\": \"[...2...] ı n[...1...]\", \"second_seat\": \"In\", \"why_it_differs\": \"The second seat reads two glyphs, 'In'. I see a faint group at the left, an i-stroke, and then n with a following glyph or mark (nō or nd). So there are more strokes than 'In' accounts for. Decide by zooming in.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"apel\", \"constrained\": \"apel\", \"second_seat\": \"apeli\", \"why_it_differs\": \"The second seat adds a final i. In my reading the last tall stroke is l, maybe with a flourish, and I count no separate i.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"tri[...1...] [...1...]\", \"constrained\": \"tri[...1...] [...1...]\", \"second_seat\": \"trinitatis\", \"why_it_differs\": \"The second seat expands this to a full word. The ink shows 'tri', a raised mark and a curled final glyph. 'trinitatis' has no support from the banks and would be a guess.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01KpYrmTifnN9jmcmnrLvEWf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_013YGT99cheYrqh7aFU83VGw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KpYrmTifnN9jmcmnrLvEWf",
+   "content": "line 1: rows 40-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013YGT99cheYrqh7aFU83VGw",
+   "content": "line 2: rows 71-112, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r13__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r13__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked closely at both lines. Only D2 can be settled from the ink. D1 and D3 stay as gaps, with their glyph counts.\n\n- **D1, line 1:** Unresolved. Left of the i-stroke there is a faint group of about two glyphs. After the i-stroke comes n, then a looped glyph that could be \"nd\" or \"nō\" (\"n\" with a bar above for an abbreviated \"non\"). That is more strokes than the second seat's \"In\" allows, and the ink doesn't decide between the two endings. I didn't use a bank, so the span stays as it stands.\n- **D2, line 1:** Settled as \"apel\". The ink shows a, p, e and a final tall l. There is no separate i stroke after it, so the second seat's \"apeli\" is rejected.\n- **D3, line 2:** Unresolved. \"tri\" is clear, followed by a raised mark and a curled final glyph. Nothing in the ink or the banks supports expanding it to \"trinitatis\", so I didn't select a reading.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...] ı n[...1...]\", \"text\": \"[...2...] ı n[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Faint two-glyph group, i-stroke, n plus looped glyph (nd or nō); more strokes than 'In'.\", \"authority\": null, \"rejected_rivals\": [\"In\"], \"glyph_count\": 4}, {\"id\": \"D2\", \"line\": 1, \"span\": \"apel\", \"text\": \"apel\", \"evidence\": \"G\", \"why\": \"Zoom shows a-p-e and tall final l; no separate i stroke follows.\", \"authority\": null, \"rejected_rivals\": [\"apeli\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 2, \"span\": \"tri[...1...] [...1...]\", \"text\": \"tri[...1...] [...1...]\", \"evidence\": \"unresolved\", \"why\": \"tri, raised mark, curled final glyph; expansion to trinitatis unsupported by the ink.\", \"authority\": null, \"rejected_rivals\": [\"trinitatis\"], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "over the 2-glyph group before 'apel' (x≈100-112)",
+     "mark": "a possible horizontal stroke over the second glyph; it could be a macron (nō) or the ascender of a d (nd). The ink does not settle which"
+    },
+    {
+     "line": 1,
+     "position": "end of 'apel', last glyph",
+     "mark": "the l is tall and may have a crossbar or flourish; I cannot confirm an abbreviation mark there"
+    },
+    {
+     "line": 2,
+     "position": "after 'tri' (x≈118-126)",
+     "mark": "a raised curl or hook above and after the letters, a possible suspension mark"
+    },
+    {
+     "line": 2,
+     "position": "final glyph (x≈142-150)",
+     "mark": "a small curled glyph; it could be ꝯ or an e-shaped flourish"
+    },
+    {
+     "line": 1,
+     "position": "the small stroke just off the line, at the left start (x≈60-75)",
+     "mark": "a faint curved stroke; I cannot tell if it is an abbreviation"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...2...] ı n[...1...] apel",
+     "unresolved_spans": [
+      "[...2...] faint ink at the left start of the line",
+      "[...1...] the glyph after n: o with a macron, or d"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tri[...1...] [...1...]",
+     "unresolved_spans": [
+      "[...1...] the glyph or mark after tri",
+      "[...1...] the final curled glyph"
+     ]
+    }
+   ],
+   "context_named": "Gloss-column marginal note. 'apel' suggests appellatio/appellare, and an 'In' or 'Nota' lead-in fits glossing habits. But the bank does not have 'apel' as an abbreviation, and nothing on the page supports expanding line 2 to a full word.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...2...] ı n[...1...] apel",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tri[...1...] [...1...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...2...] ı n[...1...] apel[...]",
+     "note": "Not expanded. 'apel' is absent from the closed inventory, so it is flagged. 'nō' is in the inventory (nota/noster/nullo/numero), but the letters do not decide between nō and nd."
+    },
+    {
+     "line": 2,
+     "text": "tri[...1...] [...1...]",
+     "note": "Not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation('apel') returned 0 hits. The form is unattested in the inventory, so I have not expanded it to appellatio or any other word.",
+    "lookup_abbreviation('nō') matched entries, but I did not use it to choose between nō and nd because the letters do not separate them.",
+    "The second seat's 'trinitatis' needs a long suspension the ink does not clearly show. I have not adopted it."
+   ],
+   "unclassified_marks": [
+    "M1: a heavy round dark dot between the lines at x 78-89, y 77-86. It could be a blot or a punctus; I cannot classify it as writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as '[...2...] ı n[...1...] apel'. The small stroke just off the line is the faint curve at the left start: I count it in the unresolved [...2...] and do not read it as a letter"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2 as 'tri[...1...] [...1...]'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: a heavy dark dot, possibly a blot or a stray punctus, between lines 1 and 2"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...2...] ı n[...1...]",
+     "constrained": "[...2...] ı n[...1...]",
+     "second_seat": "In",
+     "why_it_differs": "The second seat reads two glyphs, 'In'. I see a faint group at the left, an i-stroke, and then n with a following glyph or mark (nō or nd). So there are more strokes than 'In' accounts for. Decide by zooming in."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "apel",
+     "constrained": "apel",
+     "second_seat": "apeli",
+     "why_it_differs": "The second seat adds a final i. In my reading the last tall stroke is l, maybe with a flourish, and I count no separate i."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "tri[...1...] [...1...]",
+     "constrained": "tri[...1...] [...1...]",
+     "second_seat": "trinitatis",
+     "why_it_differs": "The second seat expands this to a full word. The ink shows 'tri', a raised mark and a curled final glyph. 'trinitatis' has no support from the banks and would be a guess."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...] ı n[...1...]",
+     "text": "[...2...] ı n[...1...]",
+     "evidence": "unresolved",
+     "why": "Faint two-glyph group, i-stroke, n plus looped glyph (nd or nō); more strokes than 'In'.",
+     "authority": null,
+     "rejected_rivals": [
+      "In"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "apel",
+     "text": "apel",
+     "evidence": "G",
+     "why": "Zoom shows a-p-e and tall final l; no separate i stroke follows.",
+     "authority": null,
+     "rejected_rivals": [
+      "apeli"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "tri[...1...] [...1...]",
+     "text": "tri[...1...] [...1...]",
+     "evidence": "unresolved",
+     "why": "tri, raised mark, curled final glyph; expansion to trinitatis unsupported by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "trinitatis"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  3961,
+  4653,
+  9664
+ ],
+ "usd": 0.1128,
+ "protocol": "compact-fresh-adj"
+}

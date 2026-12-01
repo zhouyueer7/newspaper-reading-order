@@ -1,0 +1,320 @@
+{
+ "leaf": "p_00063",
+ "region": "g0r01",
+ "unit": "g0r01",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r01 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g0r01: 1 line(s), 5 item(s).\n  L1: rows 44-119 of the image; 7 small stroke(s) just off the line\n  M1: isolated, at x 389-396, y 35-41 (85% across, 21% down)\n  M2: interlinear, at x 108-124, y 65-83 (24% across, 40% down)\n  M3: interlinear, at x 216-245, y 72-81 (47% across, 44% down)\n  M4: isolated, at x 180-189, y 96-115 (39% across, 59% down)\n  M5: isolated, at x 358-368, y 99-107 (78% across, 61% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Mentor et ad Acisadu\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013UtK9ChFfREyAYRh9648HM",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"acusadu with bar\"}"
+     }
+    },
+    {
+     "id": "toolu_0127dcmtteoWGYFxJhDJPL9G",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"ad acusadu\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013UtK9ChFfREyAYRh9648HM",
+   "content": "{\"query\": \"acusadu with bar\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0127dcmtteoWGYFxJhDJPL9G",
+   "content": "{\"query\": \"ad acusadu\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"administratione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Administratione rerum ad civitates pertinentium\", \"Administratione rerum publicarum\", \"administratione tutorum\"]}, {\"form\": \"quadrimenstruis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quadrimenstruis tarn civilibus quam militaribus brevibus\"]}, {\"form\": \"adlegationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Si falsis adlegationibus excusatus sit\"]}, {\"form\": \"adiectionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"FISCALIS ET DE ADIECTIONIBUS\", \"adiectionibus\"]}, {\"form\": \"gladiatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Gladiatoribus penitus tollendis\"]}, {\"form\": \"adspirantibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"et de servis ad militiam vel dignitatem adspirantibus et ut nemo duplici militia vel dignitate et militia simul utatur\"]}, {\"form\": \"quernadrnodum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamentis: quernadrnodum testarnenta ordinantur\"]}, {\"form\": \"administratio\", \"source\": \"title rubric\", \"in_rubrics\": [\"nulli patriae suae administratio sine speciali permissu principis permittatur\"]}, {\"form\": \"aꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ad\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"id\": \"A1\", \"line\": 1, \"position\": \"above the end of the first word (around x 200-215); a horizontal stroke over the final r/t\", \"form\": \"overline / general suspension bar\"}, {\"id\": \"A2\", \"line\": 1, \"position\": \"M3 at x 216-245, y 72-81, a stroke over the space between the end of word 1 and the start of word 2\", \"form\": \"a possible overline or the top of a tironian et; which one is not settled\"}, {\"id\": \"A3\", \"line\": 1, \"position\": \"above the last letters of the final word (around x 330-345)\", \"form\": \"a short stroke, possibly a nasal bar over u\"}], \"blind\": [{\"line\": 1, \"text\": \"m[...1...]ntr̄ [...2...] ad acusadu\", \"unresolved_spans\": [{\"after\": \"m\", \"glyphs\": 1, \"note\": \"minim group, e or a ligature; the letter is unclear\"}, {\"position\": \"word 2\", \"glyphs\": 2, \"note\": \"the shapes look like 'o c b' or a ligatured 'et'; the ink does not decide\"}]}], \"context_named\": \"This is a short marginal note keyed to the main text by a reference sign (M2). It reads as a cross-reference of the kind 'X et ad Y'. The last word's letters admit 'acusadu' (possibly with a nasal bar for 'acusandum' or 'accusatum'), but the banks do not attest this form. The first word may be a form in -ment- with a suspension. Nothing in the banks pins down either word.\", \"diplomatic\": [{\"line\": 1, \"text\": \"m[...1...]ntr̄ [...2...] ad acusadu\", \"unresolved_spans\": [{\"after\": \"m\", \"glyphs\": 1}, {\"position\": \"word 2\", \"glyphs\": 2}]}], \"expansion\": [{\"line\": 1, \"diplomatic\": \"ad\", \"expanded\": \"ad\", \"basis\": \"written in full\"}, {\"line\": 1, \"diplomatic\": \"acusadu\", \"expanded\": \"acusadu\", \"basis\": \"not expanded: the possible bar (A3) is uncertain and lookup_abbreviation gives no hit; left as written\"}], \"constrained_by_authority\": [], \"flags\": [\"lookup_abbreviation('acusadu' with bar) returned no hit, so the form is not in the inventory. I have not supplied an expansion.\", \"lookup_term_of_art('ad acusadu') returned no form that the letters admit. I rejected 'administratione' and 'adlegationibus' as rivals the ink does not support.\", \"Word 2 may be 'et' (second seat) or the letters 'o c b'. I have left it as an unresolved span of 2 glyphs.\"], \"unclassified_marks\": [\"M1: isolated dot at x 389-396, y 35-41. Not writing: a speck or stain.\", \"M4: faint vertical stroke at x 180-189, y 96-115, inside the faint lower ghost (offset or show-through) under the line. Not writing that can be read for this region.\", \"M5: faint small stroke at x 358-368, y 99-107. Not writing: show-through or a speck.\"], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"answer\": \"read in line 1 as 'm[...1...]ntr̄ [...2...] ad acusadu'. The faint strokes under the line are offset or show-through; the 7 small strokes just off the line are the bars A1-A3 plus specks.\"}], \"items\": [{\"item\": \"M1\", \"answer\": \"not writing: an isolated speck or dot\"}, {\"item\": \"M2\", \"answer\": \"attached to the note as its reference sign (a T-shaped signe de renvoi to the left of the line)\"}, {\"item\": \"M3\", \"answer\": \"attached to the end of word 1 and the start of word 2 as an abbreviation stroke (A2): an overline or the top of a tironian et\"}, {\"item\": \"M4\", \"answer\": \"not writing: a faint stroke in the offset or ghost text under the line\"}, {\"item\": \"M5\", \"answer\": \"not writing: a faint speck or show-through\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"m[...1...]ntr̄\", \"constrained\": \"m[...1...]ntr̄\", \"second_seat\": \"Mentor\", \"why_it_differs\": \"The second seat reads the second letter as e and the end as 'or'. I see a suspension bar over the end of 'tr', with no o before the r, and I could not decide the second letter.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"et\", \"why_it_differs\": \"The second seat reads 'et'. To me the strokes look like 'o c b' or a ligature, so I left the span unresolved rather than commit to 'et'.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"acusadu\", \"constrained\": \"acusadu\", \"second_seat\": \"Acisadu\", \"why_it_differs\": \"We disagree on the third letter (u or i), and the second seat capitalises the word. The minims admit u more readily than i, and there is no capital form.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r01 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g0r01: 1 line(s), 5 item(s).\n  L1: rows 44-119 of the image; 7 small stroke(s) just off the line\n  M1: isolated, at x 389-396, y 35-41 (85% across, 21% down)\n  M2: interlinear, at x 108-124, y 65-83 (24% across, 40% down)\n  M3: interlinear, at x 216-245, y 72-81 (47% across, 44% down)\n  M4: isolated, at x 180-189, y 96-115 (39% across, 59% down)\n  M5: isolated, at x 358-368, y 99-107 (78% across, 61% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"m[...1...]ntr̄\", \"constrained\": \"m[...1...]ntr̄\", \"second_seat\": \"Mentor\", \"why_it_differs\": \"The second seat reads the second letter as e and the end as 'or'. I see a suspension bar over the end of 'tr', with no o before the r, and I could not decide the second letter.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"et\", \"why_it_differs\": \"The second seat reads 'et'. To me the strokes look like 'o c b' or a ligature, so I left the span unresolved rather than commit to 'et'.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"acusadu\", \"constrained\": \"acusadu\", \"second_seat\": \"Acisadu\", \"why_it_differs\": \"We disagree on the third letter (u or i), and the second seat capitalises the word. The minims admit u more readily than i, and there is no capital form.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013oGmmNvP6CWvTSTgare7L1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013oGmmNvP6CWvTSTgare7L1",
+   "content": "line 1: rows 36-127, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r01__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I could not settle D1 or D2 from the zoomed line, so both stay as gaps. I took D3 from the ink alone. I didn't use any of the reference lists, because none of them can pick between letter shapes the ink leaves open. I also changed the D2 gap from two letters to three.\n\n- **D1, first word:** The second letter is not clear, so that letter stays a gap. There is no o before the r, which rules out \"Mentor\", and the mark over \"tr\" is a suspension bar.\n- **D2, the short word after it:** It looks like three separate shapes (\"o\", \"c\", \"b\"), not the \"et\" sign. Since I see three letters, I've written the gap as `[...3...]` instead of `[...2...]`.\n- **D3, the last word:** The strokes after \"ac\" are the two strokes of a u, not an i. The opening a is lower-case, so the word should not be capitalised.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"m[...1...]ntr̄\", \"text\": \"m[...1...]ntr̄\", \"evidence\": \"unresolved\", \"why\": \"Second letter's minims ambiguous; no o before r, suspension bar over tr, so 'Mentor' not admitted.\", \"authority\": null, \"rejected_rivals\": [\"Mentor\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...2...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Three distinct forms (o, c/e, b-like loop); no et-sign or ligature shape visible.\", \"authority\": null, \"rejected_rivals\": [\"et\"], \"glyph_count\": 3}, {\"id\": \"D3\", \"line\": 1, \"span\": \"acusadu\", \"text\": \"acusadu\", \"evidence\": \"G\", \"why\": \"Two joined minims after c form u, not i; initial a is minuscule, no capital.\", \"authority\": null, \"rejected_rivals\": [\"Acisadu\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "A1",
+     "line": 1,
+     "position": "above the end of the first word (around x 200-215); a horizontal stroke over the final r/t",
+     "form": "overline / general suspension bar"
+    },
+    {
+     "id": "A2",
+     "line": 1,
+     "position": "M3 at x 216-245, y 72-81, a stroke over the space between the end of word 1 and the start of word 2",
+     "form": "a possible overline or the top of a tironian et; which one is not settled"
+    },
+    {
+     "id": "A3",
+     "line": 1,
+     "position": "above the last letters of the final word (around x 330-345)",
+     "form": "a short stroke, possibly a nasal bar over u"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "m[...1...]ntr̄ [...2...] ad acusadu",
+     "unresolved_spans": [
+      {
+       "after": "m",
+       "glyphs": 1,
+       "note": "minim group, e or a ligature; the letter is unclear"
+      },
+      {
+       "position": "word 2",
+       "glyphs": 2,
+       "note": "the shapes look like 'o c b' or a ligatured 'et'; the ink does not decide"
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a short marginal note keyed to the main text by a reference sign (M2). It reads as a cross-reference of the kind 'X et ad Y'. The last word's letters admit 'acusadu' (possibly with a nasal bar for 'acusandum' or 'accusatum'), but the banks do not attest this form. The first word may be a form in -ment- with a suspension. Nothing in the banks pins down either word.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "m[...1...]ntr̄ [...2...] ad acusadu",
+     "unresolved_spans": [
+      {
+       "after": "m",
+       "glyphs": 1
+      },
+      {
+       "position": "word 2",
+       "glyphs": 2
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "ad",
+     "expanded": "ad",
+     "basis": "written in full"
+    },
+    {
+     "line": 1,
+     "diplomatic": "acusadu",
+     "expanded": "acusadu",
+     "basis": "not expanded: the possible bar (A3) is uncertain and lookup_abbreviation gives no hit; left as written"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation('acusadu' with bar) returned no hit, so the form is not in the inventory. I have not supplied an expansion.",
+    "lookup_term_of_art('ad acusadu') returned no form that the letters admit. I rejected 'administratione' and 'adlegationibus' as rivals the ink does not support.",
+    "Word 2 may be 'et' (second seat) or the letters 'o c b'. I have left it as an unresolved span of 2 glyphs."
+   ],
+   "unclassified_marks": [
+    "M1: isolated dot at x 389-396, y 35-41. Not writing: a speck or stain.",
+    "M4: faint vertical stroke at x 180-189, y 96-115, inside the faint lower ghost (offset or show-through) under the line. Not writing that can be read for this region.",
+    "M5: faint small stroke at x 358-368, y 99-107. Not writing: show-through or a speck."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'm[...1...]ntr̄ [...2...] ad acusadu'. The faint strokes under the line are offset or show-through; the 7 small strokes just off the line are the bars A1-A3 plus specks."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: an isolated speck or dot"
+     },
+     {
+      "item": "M2",
+      "answer": "attached to the note as its reference sign (a T-shaped signe de renvoi to the left of the line)"
+     },
+     {
+      "item": "M3",
+      "answer": "attached to the end of word 1 and the start of word 2 as an abbreviation stroke (A2): an overline or the top of a tironian et"
+     },
+     {
+      "item": "M4",
+      "answer": "not writing: a faint stroke in the offset or ghost text under the line"
+     },
+     {
+      "item": "M5",
+      "answer": "not writing: a faint speck or show-through"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "m[...1...]ntr̄",
+     "constrained": "m[...1...]ntr̄",
+     "second_seat": "Mentor",
+     "why_it_differs": "The second seat reads the second letter as e and the end as 'or'. I see a suspension bar over the end of 'tr', with no o before the r, and I could not decide the second letter."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...2...]",
+     "constrained": "[...2...]",
+     "second_seat": "et",
+     "why_it_differs": "The second seat reads 'et'. To me the strokes look like 'o c b' or a ligature, so I left the span unresolved rather than commit to 'et'."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "acusadu",
+     "constrained": "acusadu",
+     "second_seat": "Acisadu",
+     "why_it_differs": "We disagree on the third letter (u or i), and the second seat capitalises the word. The minims admit u more readily than i, and there is no capital form."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "m[...1...]ntr̄",
+     "text": "m[...1...]ntr̄",
+     "evidence": "unresolved",
+     "why": "Second letter's minims ambiguous; no o before r, suspension bar over tr, so 'Mentor' not admitted.",
+     "authority": null,
+     "rejected_rivals": [
+      "Mentor"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Three distinct forms (o, c/e, b-like loop); no et-sign or ligature shape visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "et"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "acusadu",
+     "text": "acusadu",
+     "evidence": "G",
+     "why": "Two joined minims after c form u, not i; initial a is minuscule, no capital.",
+     "authority": null,
+     "rejected_rivals": [
+      "Acisadu"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3919,
+  4063,
+  7793
+ ],
+ "usd": 0.1001,
+ "protocol": "compact-fresh-adj"
+}

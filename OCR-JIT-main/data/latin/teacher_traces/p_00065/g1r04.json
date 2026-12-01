@@ -1,0 +1,509 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r04",
+ "unit": "g1r04",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00065 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 2 line(s), 4 item(s).\n  L1: rows 22-63 of the image; 2 small stroke(s) just off the line\n  L2: rows 63-95 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 520-523, y 32-36 (85% across, 26% down)\n  M2: large, at x 374-454, y 35-76 (61% across, 29% down)\n  M3: isolated, at x 472-487, y 37-41 (78% across, 30% down)\n  M4: isolated, at x 235-256, y 41-45 (39% across, 34% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  eode delicto non debet abscoſeque poni &amp; p̄nun\n  dic ſcripta p̄natur honori &amp; non honeſtus\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_019gScxA2Zz5TCDtuu4KfNwi",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76fseq\"}"
+     }
+    },
+    {
+     "id": "toolu_01S6FmppKYhjBNSp7DZscdbC",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304uat'\"}"
+     }
+    },
+    {
+     "id": "toolu_01CN8WUfJwM2sHMYiUgtg1QH",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"eod\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01X9R58Ku1Hqw5jSKMeACD7x",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"honorib'\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019gScxA2Zz5TCDtuu4KfNwi",
+   "content": "{\"query\": \"ꝯseq\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Seq\", \"expansions\": [\"Sequenti, -Sequitur, -Sequentia\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"seq\", \"expansions\": [\"sequenti\"], \"mark_layer\": \"above:2,3|groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S6FmppKYhjBNSp7DZscdbC",
+   "content": "{\"query\": \"p̄uat'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CN8WUfJwM2sHMYiUgtg1QH",
+   "content": "{\"query\": \"eodē\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X9R58Ku1Hqw5jSKMeACD7x",
+   "content": "{\"query\": \"honorib'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"word\":\"eode\",\"mark\":\"possible macron over final e (eodē)\",\"position\":\"above the last letter\"},\n{\"line\":1,\"word\":\"no\",\"mark\":\"macron (nō)\",\"position\":\"above o\"},\n{\"line\":1,\"word\":\"ꝯseq\",\"mark\":\"con-sign (ꝯ) at the start, a suspension bar above (= M4) and a hooked q at the end\",\"position\":\"on the line plus above, x 235-256\"},\n{\"line\":1,\"word\":\"pena\",\"mark\":\"macron over the final a (penā)\",\"position\":\"above\"},\n{\"line\":1,\"word\":\"⁊\",\"mark\":\"tironian et\",\"position\":\"on the line\"},\n{\"line\":1,\"word\":\"p̄nun\",\"mark\":\"bar through or above p; a dot/stroke above the end of the word (= M1); a hyphen-like stroke at the line end\",\"position\":\"above, x 520-523\"},\n{\"line\":2,\"word\":\"p̄uat'\",\"mark\":\"bar over p, superscript ' after t\",\"position\":\"above and superscript\"},\n{\"line\":2,\"word\":\"honorib'\",\"mark\":\"superscript us-hook (') after b\",\"position\":\"superscript\"},\n{\"line\":2,\"word\":\"nō\",\"mark\":\"macron\",\"position\":\"above o\"},\n{\"line\":2,\"word\":\"honestab'\",\"mark\":\"us-hook after b\",\"position\":\"superscript\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]\",\"unresolved_spans\":[\"[...2...] at the line end, after honestab' (perhaps 'sa'; the letters are not determined)\"]}],\n\"context_named\":\"A marginal gloss on punishing an offence: the same offence should not go unpunished, or carry a penalty, and someone is deprived of honours (honores) but not of something else. This context was used only to check the letters, never to supply them.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[\n{\"line\":1,\"text\":\"eodem delicto non debet ab [...5...] penam et [...5...]\",\"unresolved_spans\":[\"ꝯseq: the inventory has no con-form, only 'sequenti' for seq, so the expansion stays open\",\"p̄nun-: continues onto line 2 and its expansion is undetermined\"]},\n{\"line\":2,\"text\":\"dic scripta [...6...] [...8...] . non honestab' [...2...]\",\"unresolved_spans\":[\"p̄uat' is absent from the inventory, so it stays unresolved; 'privatur' is plausible but not licensed\",\"honorib' is absent from the inventory and stays unresolved; 'honoribus' is plausible\",\"honestab': the expansion is undetermined\",\"[...2...] at the line end\"]}],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"eodē is absent from the abbreviation inventory. The letters plainly read eode with a mark; the expansion 'eodem' rests on the letters, not on the inventory.\",\n\"p̄uat' and honorib' are absent from the inventory, so their expansions are declared unresolved.\",\n\"ꝯseq: the inventory gives only 'seq = sequenti'. The con-prefix is not matched, so the expansion is open.\",\n\"The break between p̄nun- and dic across the lines has an unclear word division.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\n\"lines\":[\n\"L1: read as 'eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-'. The 2 small strokes just off the line are the suspension marks M1 and M4.\",\n\"L2: read as 'dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]'. The 1 small stroke just off the line is the superscript us-hook or point near honorib'.\"],\n\"items\":[\n\"M1: attached to p̄nun (L1) as an abbreviation stroke or dot above the end of the word\",\n\"M2: read in lines 1-2 as the ink of 'penā ⁊' (L1) running into the ascenders of 'honorib'' (L2). It is a large connected stroke group, not a separate mark.\",\n\"M3: attached to ⁊ / p̄nun (L1) as a suspension bar above p\",\n\"M4: attached to ꝯseq (L1) as a suspension bar\"]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"eodē\",\"constrained\":\"eodē\",\"second_seat\":\"eode\",\"why_it_differs\":\"Whether there is a suspension mark over the final e.\"},\n{\"id\":\"D2\",\"line\":1,\"blind\":\"nō\",\"constrained\":\"nō\",\"second_seat\":\"non\",\"why_it_differs\":\"Second seat expands; mine is diplomatic. No real difference in letters.\"},\n{\"id\":\"D3\",\"line\":1,\"blind\":\"ab ꝯseq\",\"constrained\":\"ab ꝯseq\",\"second_seat\":\"abscoſeque\",\"why_it_differs\":\"Word division (ab | ꝯseq versus one word), and second seat reads 'sco' where I read the con-sign ꝯ.\"},\n{\"id\":\"D4\",\"line\":1,\"blind\":\"penā\",\"constrained\":\"penā\",\"second_seat\":\"poni\",\"why_it_differs\":\"Letter reading: I see e-n-a with a macron; second seat reads o-n-i.\"},\n{\"id\":\"D5\",\"line\":1,\"blind\":\"p̄nun-\",\"constrained\":\"p̄nun-\",\"second_seat\":\"p̄nun\",\"why_it_differs\":\"Whether the final stroke is a hyphen at the line break.\"},\n{\"id\":\"D6\",\"line\":2,\"blind\":\"p̄uat'\",\"constrained\":\"p̄uat'\",\"second_seat\":\"p̄natur\",\"why_it_differs\":\"Second seat reads n where I read u, and expands the -ur mark.\"},\n{\"id\":\"D7\",\"line\":2,\"blind\":\"honorib' .\",\"constrained\":\"honorib' .\",\"second_seat\":\"honori &\",\"why_it_differs\":\"I read 'b' plus a point; second seat reads the tironian et.\"},\n{\"id\":\"D8\",\"line\":2,\"blind\":\"honeſtab' [...2...]\",\"constrained\":\"honeſtab' [...2...]\",\"second_seat\":\"honeſtus\",\"why_it_differs\":\"Second seat reads -us and drops the final 2 glyphs; I see -ab' and then 2 glyphs I cannot determine.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00065 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 2 line(s), 4 item(s).\n  L1: rows 22-63 of the image; 2 small stroke(s) just off the line\n  L2: rows 63-95 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 520-523, y 32-36 (85% across, 26% down)\n  M2: large, at x 374-454, y 35-76 (61% across, 29% down)\n  M3: isolated, at x 472-487, y 37-41 (78% across, 30% down)\n  M4: isolated, at x 235-256, y 41-45 (39% across, 34% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"eodē\", \"constrained\": \"eodē\", \"second_seat\": \"eode\", \"why_it_differs\": \"Whether there is a suspension mark over the final e.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"nō\", \"constrained\": \"nō\", \"second_seat\": \"non\", \"why_it_differs\": \"Second seat expands; mine is diplomatic. No real difference in letters.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"ab ꝯseq\", \"constrained\": \"ab ꝯseq\", \"second_seat\": \"abscoſeque\", \"why_it_differs\": \"Word division (ab | ꝯseq versus one word), and second seat reads 'sco' where I read the con-sign ꝯ.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"penā\", \"constrained\": \"penā\", \"second_seat\": \"poni\", \"why_it_differs\": \"Letter reading: I see e-n-a with a macron; second seat reads o-n-i.\"}, {\"id\": \"D5\", \"line\": 1, \"blind\": \"p̄nun-\", \"constrained\": \"p̄nun-\", \"second_seat\": \"p̄nun\", \"why_it_differs\": \"Whether the final stroke is a hyphen at the line break.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"p̄uat'\", \"constrained\": \"p̄uat'\", \"second_seat\": \"p̄natur\", \"why_it_differs\": \"Second seat reads n where I read u, and expands the -ur mark.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"honorib' .\", \"constrained\": \"honorib' .\", \"second_seat\": \"honori &\", \"why_it_differs\": \"I read 'b' plus a point; second seat reads the tironian et.\"}, {\"id\": \"D8\", \"line\": 2, \"blind\": \"honeſtab' [...2...]\", \"constrained\": \"honeſtab' [...2...]\", \"second_seat\": \"honeſtus\", \"why_it_differs\": \"Second seat reads -us and drops the final 2 glyphs; I see -ab' and then 2 glyphs I cannot determine.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Ay1gXVEePTrkNMmHBZxUwF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01TReA7wgUQRYNnnbz5SoGTq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ay1gXVEePTrkNMmHBZxUwF",
+   "content": "line 1: rows 14-71, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TReA7wgUQRYNnnbz5SoGTq",
+   "content": "line 2: rows 55-103, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r04__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01K6742HiFUmpC7KkthqHQhL",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"p\\u0304uat' honorib'\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01K6742HiFUmpC7KkthqHQhL",
+   "content": "{\"query\": \"p̄uat' honorib'\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"emancipationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE ADOPTIONIBUS ET EMANCIPATIONIBUS ET ALUS MODIS QUIBUS POTESTAS SOLVITUR\", \"Emancipationibus liberorum\", \"emancipationibus liberorum\"]}, {\"form\": \"patrimonialibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fugitivis colonis patrimonialibus et emphyteuticis et saltuensibus ( v = patrimonialibus saltuensibus et emphyteuticis)\", \"fundi_s patrimonialibus et saltuensibus\", \"fundis patrimonialibus\"]}, {\"form\": \"relinquunpatrem\", \"source\": \"title rubric\", \"in_rubrics\": [\"His quae poenae causa ( v = nomine) relinquunpatrem et filium et de intervallis\"]}, {\"form\": \"stipulationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE STIPULATIONIBUS PRAETORIIS\", \"Stipulationibus praetoriis\", \"inutilibus stipulationibus\"]}, {\"form\": \"peraequatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"censibus et censitoribus et peraequatoribus\"]}, {\"form\": \"reputationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Reputationibus quae fiunt in iudicio in integrum restitutionis\"]}, {\"form\": \"usurpationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE USURPATIONIBUS ET USUCAPIONIBUS\", \"Usurpationibus et usucapionibus\"]}, {\"form\": \"receptatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE RECEPTATORIBUS\", \"receptatoribus\"]}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"a.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"h\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed both lines and decided all eight items from the ink. Seven stand on the letters themselves; D6 stays unresolved. The term-of-art bank was no help for D6, so none of these decisions rests on it.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"eodē\", \"text\": \"eodē\", \"evidence\": \"G\", \"why\": \"A horizontal stroke sits over the final e in the zoom, so the suspension mark is there.\", \"authority\": null, \"rejected_rivals\": [\"eode\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"nō\", \"text\": \"nō\", \"evidence\": \"G\", \"why\": \"The macron over the o is visible. Keeping the diplomatic form; same letters as 'non'.\", \"authority\": null, \"rejected_rivals\": [\"non\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"ab ꝯseq\", \"text\": \"ab ꝯseq\", \"evidence\": \"G\", \"why\": \"There is a clear space after 'ab', and the next glyph is the 9-shaped con-sign, not s-c-o.\", \"authority\": null, \"rejected_rivals\": [\"abscoſeque\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"penā\", \"text\": \"penā\", \"evidence\": \"G\", \"why\": \"The ink shows e-n-a with a macron over the a. It does not admit o-n-i.\", \"authority\": null, \"rejected_rivals\": [\"poni\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 1, \"span\": \"p̄nun-\", \"text\": \"p̄nun-\", \"evidence\": \"G\", \"why\": \"A short stroke follows 'nun' at the line end (checklist item M1), so it is a hyphen.\", \"authority\": null, \"rejected_rivals\": [\"p̄nun\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 2, \"span\": \"p̄uat'\", \"text\": \"p̄[...1...]at'\", \"evidence\": \"unresolved\", \"why\": \"The two strokes after p̄ could be u or n; the ink cannot tell them apart and no bank decides.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 2, \"span\": \"honorib' .\", \"text\": \"honorib' .\", \"evidence\": \"G\", \"why\": \"A b with a raised mark, then a separate point. The shape is not the tironian et.\", \"authority\": null, \"rejected_rivals\": [\"honori &\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 2, \"span\": \"honeſtab' [...2...]\", \"text\": \"honeſtab' [...2...]\", \"evidence\": \"G\", \"why\": \"The ink ends in -ab' (not -us), followed by two glyphs whose letters I cannot determine.\", \"authority\": null, \"rejected_rivals\": [\"honeſtus\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "eode",
+     "mark": "possible macron over final e (eodē)",
+     "position": "above the last letter"
+    },
+    {
+     "line": 1,
+     "word": "no",
+     "mark": "macron (nō)",
+     "position": "above o"
+    },
+    {
+     "line": 1,
+     "word": "ꝯseq",
+     "mark": "con-sign (ꝯ) at the start, a suspension bar above (= M4) and a hooked q at the end",
+     "position": "on the line plus above, x 235-256"
+    },
+    {
+     "line": 1,
+     "word": "pena",
+     "mark": "macron over the final a (penā)",
+     "position": "above"
+    },
+    {
+     "line": 1,
+     "word": "⁊",
+     "mark": "tironian et",
+     "position": "on the line"
+    },
+    {
+     "line": 1,
+     "word": "p̄nun",
+     "mark": "bar through or above p; a dot/stroke above the end of the word (= M1); a hyphen-like stroke at the line end",
+     "position": "above, x 520-523"
+    },
+    {
+     "line": 2,
+     "word": "p̄uat'",
+     "mark": "bar over p, superscript ' after t",
+     "position": "above and superscript"
+    },
+    {
+     "line": 2,
+     "word": "honorib'",
+     "mark": "superscript us-hook (') after b",
+     "position": "superscript"
+    },
+    {
+     "line": 2,
+     "word": "nō",
+     "mark": "macron",
+     "position": "above o"
+    },
+    {
+     "line": 2,
+     "word": "honestab'",
+     "mark": "us-hook after b",
+     "position": "superscript"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]",
+     "unresolved_spans": [
+      "[...2...] at the line end, after honestab' (perhaps 'sa'; the letters are not determined)"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss on punishing an offence: the same offence should not go unpunished, or carry a penalty, and someone is deprived of honours (honores) but not of something else. This context was used only to check the letters, never to supply them.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "eodem delicto non debet ab [...5...] penam et [...5...]",
+     "unresolved_spans": [
+      "ꝯseq: the inventory has no con-form, only 'sequenti' for seq, so the expansion stays open",
+      "p̄nun-: continues onto line 2 and its expansion is undetermined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "dic scripta [...6...] [...8...] . non honestab' [...2...]",
+     "unresolved_spans": [
+      "p̄uat' is absent from the inventory, so it stays unresolved; 'privatur' is plausible but not licensed",
+      "honorib' is absent from the inventory and stays unresolved; 'honoribus' is plausible",
+      "honestab': the expansion is undetermined",
+      "[...2...] at the line end"
+     ]
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "eodē is absent from the abbreviation inventory. The letters plainly read eode with a mark; the expansion 'eodem' rests on the letters, not on the inventory.",
+    "p̄uat' and honorib' are absent from the inventory, so their expansions are declared unresolved.",
+    "ꝯseq: the inventory gives only 'seq = sequenti'. The con-prefix is not matched, so the expansion is open.",
+    "The break between p̄nun- and dic across the lines has an unclear word division."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'eodē delicto nō debet ab ꝯseq penā ⁊ p̄nun-'. The 2 small strokes just off the line are the suspension marks M1 and M4.",
+     "L2: read as 'dic ſcripta p̄uat' honorib' . nō honeſtab' [...2...]'. The 1 small stroke just off the line is the superscript us-hook or point near honorib'."
+    ],
+    "items": [
+     "M1: attached to p̄nun (L1) as an abbreviation stroke or dot above the end of the word",
+     "M2: read in lines 1-2 as the ink of 'penā ⁊' (L1) running into the ascenders of 'honorib'' (L2). It is a large connected stroke group, not a separate mark.",
+     "M3: attached to ⁊ / p̄nun (L1) as a suspension bar above p",
+     "M4: attached to ꝯseq (L1) as a suspension bar"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "eodē",
+     "constrained": "eodē",
+     "second_seat": "eode",
+     "why_it_differs": "Whether there is a suspension mark over the final e."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "nō",
+     "constrained": "nō",
+     "second_seat": "non",
+     "why_it_differs": "Second seat expands; mine is diplomatic. No real difference in letters."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "ab ꝯseq",
+     "constrained": "ab ꝯseq",
+     "second_seat": "abscoſeque",
+     "why_it_differs": "Word division (ab | ꝯseq versus one word), and second seat reads 'sco' where I read the con-sign ꝯ."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "penā",
+     "constrained": "penā",
+     "second_seat": "poni",
+     "why_it_differs": "Letter reading: I see e-n-a with a macron; second seat reads o-n-i."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "p̄nun-",
+     "constrained": "p̄nun-",
+     "second_seat": "p̄nun",
+     "why_it_differs": "Whether the final stroke is a hyphen at the line break."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "p̄uat'",
+     "constrained": "p̄uat'",
+     "second_seat": "p̄natur",
+     "why_it_differs": "Second seat reads n where I read u, and expands the -ur mark."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "honorib' .",
+     "constrained": "honorib' .",
+     "second_seat": "honori &",
+     "why_it_differs": "I read 'b' plus a point; second seat reads the tironian et."
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "blind": "honeſtab' [...2...]",
+     "constrained": "honeſtab' [...2...]",
+     "second_seat": "honeſtus",
+     "why_it_differs": "Second seat reads -us and drops the final 2 glyphs; I see -ab' and then 2 glyphs I cannot determine."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "eodē",
+     "text": "eodē",
+     "evidence": "G",
+     "why": "A horizontal stroke sits over the final e in the zoom, so the suspension mark is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "eode"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "nō",
+     "text": "nō",
+     "evidence": "G",
+     "why": "The macron over the o is visible. Keeping the diplomatic form; same letters as 'non'.",
+     "authority": null,
+     "rejected_rivals": [
+      "non"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "ab ꝯseq",
+     "text": "ab ꝯseq",
+     "evidence": "G",
+     "why": "There is a clear space after 'ab', and the next glyph is the 9-shaped con-sign, not s-c-o.",
+     "authority": null,
+     "rejected_rivals": [
+      "abscoſeque"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "penā",
+     "text": "penā",
+     "evidence": "G",
+     "why": "The ink shows e-n-a with a macron over the a. It does not admit o-n-i.",
+     "authority": null,
+     "rejected_rivals": [
+      "poni"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": "p̄nun-",
+     "text": "p̄nun-",
+     "evidence": "G",
+     "why": "A short stroke follows 'nun' at the line end (checklist item M1), so it is a hyphen.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄nun"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "p̄uat'",
+     "text": "p̄[...1...]at'",
+     "evidence": "unresolved",
+     "why": "The two strokes after p̄ could be u or n; the ink cannot tell them apart and no bank decides.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "span": "honorib' .",
+     "text": "honorib' .",
+     "evidence": "G",
+     "why": "A b with a raised mark, then a separate point. The shape is not the tironian et.",
+     "authority": null,
+     "rejected_rivals": [
+      "honori &"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "span": "honeſtab' [...2...]",
+     "text": "honeſtab' [...2...]",
+     "evidence": "G",
+     "why": "The ink ends in -ab' (not -us), followed by two glyphs whose letters I cannot determine.",
+     "authority": null,
+     "rejected_rivals": [
+      "honeſtus"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  8625,
+  8744,
+  18521
+ ],
+ "usd": 0.2168,
+ "protocol": "compact-fresh-adj"
+}

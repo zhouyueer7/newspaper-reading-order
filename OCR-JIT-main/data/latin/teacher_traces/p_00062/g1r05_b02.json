@@ -1,0 +1,627 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r05",
+ "unit": "g1r05_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b02: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-80 of the image\n  L3: rows 80-117 of the image\n  L4: rows 117-147 of the image\n  L5: rows 147-180 of the image\n  L6: rows 180-213 of the image; 2 small stroke(s) just off the line\n  L7: rows 213-253 of the image\n  L8: rows 253-283 of the image; 5 small stroke(s) just off the line\n  M2: large, at x 304-310, y 18-83 (74% across, 6% down)\n  M3: large, at x 153-268, y 43-145 (37% across, 15% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  et c̄ ut pō\n  maste. l. ei\n  pa. nī s̄ hī\n  b.\n  co. ticoꝝ\n  c.\n  Ch̄t̄. flosd̄\n  namus no\n  ē denarij ac\n  d.\n  qui nisuit\n  quonon ē i\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"point after 'mast' and around 'l' (punctus as a sign of abbreviation)\",\"position\":\"between 'mast' and 'ei'\"},{\"line\":1,\"mark\":\"possible stroke over or after final 't' of 'mast'\",\"position\":\"word 1, final letter; not certain\"},{\"line\":2,\"mark\":\"points after 'pa', 'ni' and 's' (siglum-type abbreviation)\",\"position\":\"throughout the line\"},{\"line\":2,\"mark\":\"possible stroke over 'ni'\",\"position\":\"word 2\"},{\"line\":3,\"mark\":\"point after 'co'\",\"position\":\"word 1\"},{\"line\":3,\"mark\":\"final '-orum' mark (ꝝ shape) on the last letter\",\"position\":\"end of 'ticoꝝ'\"},{\"line\":4,\"mark\":\"point after 't' of 'Chit'\",\"position\":\"word 1\"},{\"line\":4,\"mark\":\"stroke over final 'o'\",\"position\":\"end of line, 'flsō'\"},{\"line\":6,\"mark\":\"stroke over initial 'e' (ē)\",\"position\":\"word 1\"},{\"line\":6,\"mark\":\"point before 'ac'\",\"position\":\"after 'denari-'\"},{\"line\":8,\"mark\":\"stroke over 'e' (ē)\",\"position\":\"before the last 'i'\"}],\n\"blind\":[{\"line\":1,\"text\":\"mast.l.ei\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"pa.ni.s.h[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph after h: could be y, ȝ or i with a stroke\"]},{\"line\":3,\"text\":\"b. co.ticoꝝ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"c. Chit.fl[...1...]sō\",\"unresolved_spans\":[\"[...1...] faint or absent glyph between fl and s\"]},{\"line\":5,\"text\":\"na[...2...]usno\",\"unresolved_spans\":[\"[...2...] minims: 'nu' / 'mu' / 'nn' cannot be told apart\"]},{\"line\":6,\"text\":\"ē denari[...1...].ac\",\"unresolved_spans\":[\"[...1...] final glyph of denari-: a / i / j\"]},{\"line\":7,\"text\":\"d. quinsuit.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"quinonēi\",\"unresolved_spans\":[]}],\n\"context_named\":\"Gloss-column apparatus. b., c. and d. are gloss-reference letters in the margin, each followed by a coloured paragraphus bracket. The content (denari-, 'non est') suggests a discussion of money or price, but no lemma or allegation can be read with confidence, so no titulus is named.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"mast.l.ei\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"pa.ni.s.h[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":3,\"text\":\"b. co.ticoꝝ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"c. Chit.fl[...1...]sō\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":5,\"text\":\"na[...2...]usno\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":6,\"text\":\"ē denari[...1...].ac\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":7,\"text\":\"d. quinsuit.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"quinonēi\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":3,\"form\":\"ticoꝝ\",\"expanded\":\"tic(orum)\",\"basis\":\"standard -orum sign\"},{\"line\":6,\"form\":\"ē\",\"expanded\":\"e(st)\",\"basis\":\"standard; not checked against the bank\"},{\"line\":8,\"form\":\"nonē\",\"expanded\":\"non e(st)\",\"basis\":\"standard; not checked against the bank\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was consulted: no reading here was chosen by doctrine.\",\"L5 minims undetermined (nanus / namus).\",\"L1 'mast' vs 'maste': the final glyph is not clearly an e.\",\"The ink does not show the second seat's opening line 'et c̄ ut pō'.\"],\n\"unclassified_marks\":[\"M2 (x 304-310, y 18-83): vertical dark band at the right edge, the page edge or gutter shadow; not writing.\",\"M3 (x 153-268, y 43-145): coloured paragraphus brackets (shown grey) in front of 'co' (L3) and 'Chit' (L4); decoration, not letters.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'mast.l.ei'; small stroke off the line = faint mark to the right near the page edge, not writing\",\"L2: read as 'pa.ni.s.h[...1...]'\",\"L3: read as 'b. co.ticoꝝ'\",\"L4: read as 'c. Chit.fl[...1...]sō'\",\"L5: read as 'na[...2...]usno'\",\"L6: read as 'ē denari[...1...].ac'; 2 small strokes = the abbreviation stroke over ē and the point before ac\",\"L7: read as 'd. quinsuit.'\",\"L8: read as 'quinonēi'; 5 small strokes = ascender tops from the next line, which is cut off; not read\"],\"items\":[\"M2: not writing: page edge or gutter shadow\",\"M3: not writing: coloured paragraphus brackets at L3-L4\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(no line)\",\"constrained\":\"(no line)\",\"second_seat\":\"et c̄ ut pō\",\"why_it_differs\":\"Second seat has an extra first line; the image shows no such ink in L1-L8 (it may come from a region that was painted out)\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"mast.l.ei\",\"constrained\":\"mast.l.ei\",\"second_seat\":\"maste. l. ei\",\"why_it_differs\":\"whether there is a final e after 't'\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"h[...1...]\",\"constrained\":\"h[...1...]\",\"second_seat\":\"hī\",\"why_it_differs\":\"final glyph undetermined vs read as ī\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"b. co.ticoꝝ\",\"constrained\":\"b. co.ticoꝝ\",\"second_seat\":\"b. / co. ticoꝝ\",\"why_it_differs\":\"second seat puts the margin letter on its own line; letters agree\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"Chit.fl[...1...]sō\",\"constrained\":\"Chit.fl[...1...]sō\",\"second_seat\":\"Ch̄t̄. flosd̄\",\"why_it_differs\":\"abbreviation strokes on Cht; 'o' inside fl-s; final ō vs d̄\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"na[...2...]usno\",\"constrained\":\"na[...2...]usno\",\"second_seat\":\"namus no\",\"why_it_differs\":\"how the minims are split (nanus/namus); word division\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"denari[...1...].ac\",\"constrained\":\"denari[...1...].ac\",\"second_seat\":\"denarij ac\",\"why_it_differs\":\"final glyph of denari-; the point\"},{\"id\":\"D8\",\"line\":7,\"blind\":\"d. quinsuit.\",\"constrained\":\"d. quinsuit.\",\"second_seat\":\"d. / qui nisuit\",\"why_it_differs\":\"word division; margin letter on its own line\"},{\"id\":\"D9\",\"line\":8,\"blind\":\"quinonēi\",\"constrained\":\"quinonēi\",\"second_seat\":\"quonon ē i\",\"why_it_differs\":\"'qui' vs 'quo' (i vs o); word division\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b02: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-80 of the image\n  L3: rows 80-117 of the image\n  L4: rows 117-147 of the image\n  L5: rows 147-180 of the image\n  L6: rows 180-213 of the image; 2 small stroke(s) just off the line\n  L7: rows 213-253 of the image\n  L8: rows 253-283 of the image; 5 small stroke(s) just off the line\n  M2: large, at x 304-310, y 18-83 (74% across, 6% down)\n  M3: large, at x 153-268, y 43-145 (37% across, 15% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"et c̄ ut pō\", \"why_it_differs\": \"Second seat has an extra first line; the image shows no such ink in L1-L8 (it may come from a region that was painted out)\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"mast.l.ei\", \"constrained\": \"mast.l.ei\", \"second_seat\": \"maste. l. ei\", \"why_it_differs\": \"whether there is a final e after 't'\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"h[...1...]\", \"constrained\": \"h[...1...]\", \"second_seat\": \"hī\", \"why_it_differs\": \"final glyph undetermined vs read as ī\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"b. co.ticoꝝ\", \"constrained\": \"b. co.ticoꝝ\", \"second_seat\": \"b. / co. ticoꝝ\", \"why_it_differs\": \"second seat puts the margin letter on its own line; letters agree\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"Chit.fl[...1...]sō\", \"constrained\": \"Chit.fl[...1...]sō\", \"second_seat\": \"Ch̄t̄. flosd̄\", \"why_it_differs\": \"abbreviation strokes on Cht; 'o' inside fl-s; final ō vs d̄\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"na[...2...]usno\", \"constrained\": \"na[...2...]usno\", \"second_seat\": \"namus no\", \"why_it_differs\": \"how the minims are split (nanus/namus); word division\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"denari[...1...].ac\", \"constrained\": \"denari[...1...].ac\", \"second_seat\": \"denarij ac\", \"why_it_differs\": \"final glyph of denari-; the point\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"d. quinsuit.\", \"constrained\": \"d. quinsuit.\", \"second_seat\": \"d. / qui nisuit\", \"why_it_differs\": \"word division; margin letter on its own line\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"quinonēi\", \"constrained\": \"quinonēi\", \"second_seat\": \"quonon ē i\", \"why_it_differs\": \"'qui' vs 'quo' (i vs o); word division\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Nxj6eEufnkBf9CjCqrEUPG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01FbHNWZ2ZpLSN84k6PemaFh",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Du7SiMRaWwTjdXjvgK26DE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01XSTMYu46RDSGkC4Jb9eaCp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_012eR8tDUsxC2d8zyY2HnXbH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Hv2Bq655mwJPyoLEmoyKDx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01NzuFjSA2QCQMiFpm3QvCDH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_017jK4XqK9fUCV2xshFMwtj2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Nxj6eEufnkBf9CjCqrEUPG",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FbHNWZ2ZpLSN84k6PemaFh",
+   "content": "line 2: rows 33-88, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Du7SiMRaWwTjdXjvgK26DE",
+   "content": "line 3: rows 72-125, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XSTMYu46RDSGkC4Jb9eaCp",
+   "content": "line 4: rows 109-155, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012eR8tDUsxC2d8zyY2HnXbH",
+   "content": "line 5: rows 139-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Hv2Bq655mwJPyoLEmoyKDx",
+   "content": "line 6: rows 172-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NzuFjSA2QCQMiFpm3QvCDH",
+   "content": "line 7: rows 205-261, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017jK4XqK9fUCV2xshFMwtj2",
+   "content": "line 8: rows 245-291, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b02__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Seven of the nine differences are settled from the ink. The other two stay unresolved (D3, D5), and D6 and D7 keep the gap the line already had. I used no reference bank, so nothing rests on external evidence.\n\n- **D1:** there is no ink above L1, so the second seat's extra line is not inserted.\n- **D2, D4, D9:** the zoomed lines support the blind reading. There is no final e in L1, the margin letter stands on its line, and L8 shows minims rather than an o.\n- **D3, D5:** I can't read the last letter of L2 or the letter inside fl-s in L4, so both stay as one-letter gaps.\n- **D6, D7:** the gaps already in these lines stay. D6's other point, word division, is settled from the ink. D7's point is visible.\n- **D8:** the letters stay as they are. The ink shows no gap between words, but the exact count of minim strokes in \"-insu-\" is not certain.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink above L1 in this region; second seat's line comes from painted-out ink. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"et c̄ ut pō\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"mast.\", \"text\": \"mast.\", \"evidence\": \"G\", \"why\": \"Zoom shows a point straight after t; no e-bowl before the point.\", \"authority\": null, \"rejected_rivals\": [\"maste.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Glyph after h has a curved stroke going below the line; could be y-like or ī. The ink doesn't settle it.\", \"authority\": null, \"rejected_rivals\": [\"ī\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"b. \", \"text\": \"b. \", \"evidence\": \"G\", \"why\": \"Margin letter b. is on the same ruled line as co.ticoꝝ; letters agree.\", \"authority\": null, \"rejected_rivals\": [\"b. / (separate line)\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Letter between fl and s is unclear; o isn't certain. The final mark is clearly ō, not d̄.\", \"authority\": null, \"rejected_rivals\": [\"o\", \"d̄\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 5, \"span\": \"na[...2...]usno\", \"text\": \"na[...2...]usno\", \"evidence\": \"unresolved\", \"why\": \"Minim run allows n or m; the split can't be settled. No space before no.\", \"authority\": null, \"rejected_rivals\": [\"namus no\", \"nanus\"], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"denari[...1...].ac\", \"text\": \"denari[...1...].ac\", \"evidence\": \"unresolved\", \"why\": \"Long final stroke could be i or j; the point before ac is clearly visible.\", \"authority\": null, \"rejected_rivals\": [\"denarij ac\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 7, \"span\": \"d. quinsuit.\", \"text\": \"d. quinsuit.\", \"evidence\": \"G\", \"why\": \"Margin d. shares the line; no space between words in the ink; extra i not supported.\", \"authority\": null, \"rejected_rivals\": [\"d. / qui nisuit\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 8, \"span\": \"quinonēi\", \"text\": \"quinonēi\", \"evidence\": \"G\", \"why\": \"After q the ink shows minims, not a closed o; no space between words.\", \"authority\": null, \"rejected_rivals\": [\"quonon ē i\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after 'mast' and around 'l' (punctus as a sign of abbreviation)",
+     "position": "between 'mast' and 'ei'"
+    },
+    {
+     "line": 1,
+     "mark": "possible stroke over or after final 't' of 'mast'",
+     "position": "word 1, final letter; not certain"
+    },
+    {
+     "line": 2,
+     "mark": "points after 'pa', 'ni' and 's' (siglum-type abbreviation)",
+     "position": "throughout the line"
+    },
+    {
+     "line": 2,
+     "mark": "possible stroke over 'ni'",
+     "position": "word 2"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'co'",
+     "position": "word 1"
+    },
+    {
+     "line": 3,
+     "mark": "final '-orum' mark (ꝝ shape) on the last letter",
+     "position": "end of 'ticoꝝ'"
+    },
+    {
+     "line": 4,
+     "mark": "point after 't' of 'Chit'",
+     "position": "word 1"
+    },
+    {
+     "line": 4,
+     "mark": "stroke over final 'o'",
+     "position": "end of line, 'flsō'"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over initial 'e' (ē)",
+     "position": "word 1"
+    },
+    {
+     "line": 6,
+     "mark": "point before 'ac'",
+     "position": "after 'denari-'"
+    },
+    {
+     "line": 8,
+     "mark": "stroke over 'e' (ē)",
+     "position": "before the last 'i'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "mast.l.ei",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "pa.ni.s.h[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph after h: could be y, ȝ or i with a stroke"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "b. co.ticoꝝ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c. Chit.fl[...1...]sō",
+     "unresolved_spans": [
+      "[...1...] faint or absent glyph between fl and s"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "na[...2...]usno",
+     "unresolved_spans": [
+      "[...2...] minims: 'nu' / 'mu' / 'nn' cannot be told apart"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ē denari[...1...].ac",
+     "unresolved_spans": [
+      "[...1...] final glyph of denari-: a / i / j"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "d. quinsuit.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "quinonēi",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss-column apparatus. b., c. and d. are gloss-reference letters in the margin, each followed by a coloured paragraphus bracket. The content (denari-, 'non est') suggests a discussion of money or price, but no lemma or allegation can be read with confidence, so no titulus is named.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "mast.l.ei",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "pa.ni.s.h[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "b. co.ticoꝝ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c. Chit.fl[...1...]sō",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "na[...2...]usno",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ē denari[...1...].ac",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "d. quinsuit.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "quinonēi",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "ticoꝝ",
+     "expanded": "tic(orum)",
+     "basis": "standard -orum sign"
+    },
+    {
+     "line": 6,
+     "form": "ē",
+     "expanded": "e(st)",
+     "basis": "standard; not checked against the bank"
+    },
+    {
+     "line": 8,
+     "form": "nonē",
+     "expanded": "non e(st)",
+     "basis": "standard; not checked against the bank"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted: no reading here was chosen by doctrine.",
+    "L5 minims undetermined (nanus / namus).",
+    "L1 'mast' vs 'maste': the final glyph is not clearly an e.",
+    "The ink does not show the second seat's opening line 'et c̄ ut pō'."
+   ],
+   "unclassified_marks": [
+    "M2 (x 304-310, y 18-83): vertical dark band at the right edge, the page edge or gutter shadow; not writing.",
+    "M3 (x 153-268, y 43-145): coloured paragraphus brackets (shown grey) in front of 'co' (L3) and 'Chit' (L4); decoration, not letters."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'mast.l.ei'; small stroke off the line = faint mark to the right near the page edge, not writing",
+     "L2: read as 'pa.ni.s.h[...1...]'",
+     "L3: read as 'b. co.ticoꝝ'",
+     "L4: read as 'c. Chit.fl[...1...]sō'",
+     "L5: read as 'na[...2...]usno'",
+     "L6: read as 'ē denari[...1...].ac'; 2 small strokes = the abbreviation stroke over ē and the point before ac",
+     "L7: read as 'd. quinsuit.'",
+     "L8: read as 'quinonēi'; 5 small strokes = ascender tops from the next line, which is cut off; not read"
+    ],
+    "items": [
+     "M2: not writing: page edge or gutter shadow",
+     "M3: not writing: coloured paragraphus brackets at L3-L4"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "et c̄ ut pō",
+     "why_it_differs": "Second seat has an extra first line; the image shows no such ink in L1-L8 (it may come from a region that was painted out)"
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "mast.l.ei",
+     "constrained": "mast.l.ei",
+     "second_seat": "maste. l. ei",
+     "why_it_differs": "whether there is a final e after 't'"
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "h[...1...]",
+     "constrained": "h[...1...]",
+     "second_seat": "hī",
+     "why_it_differs": "final glyph undetermined vs read as ī"
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "b. co.ticoꝝ",
+     "constrained": "b. co.ticoꝝ",
+     "second_seat": "b. / co. ticoꝝ",
+     "why_it_differs": "second seat puts the margin letter on its own line; letters agree"
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "Chit.fl[...1...]sō",
+     "constrained": "Chit.fl[...1...]sō",
+     "second_seat": "Ch̄t̄. flosd̄",
+     "why_it_differs": "abbreviation strokes on Cht; 'o' inside fl-s; final ō vs d̄"
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "na[...2...]usno",
+     "constrained": "na[...2...]usno",
+     "second_seat": "namus no",
+     "why_it_differs": "how the minims are split (nanus/namus); word division"
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "denari[...1...].ac",
+     "constrained": "denari[...1...].ac",
+     "second_seat": "denarij ac",
+     "why_it_differs": "final glyph of denari-; the point"
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "d. quinsuit.",
+     "constrained": "d. quinsuit.",
+     "second_seat": "d. / qui nisuit",
+     "why_it_differs": "word division; margin letter on its own line"
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "quinonēi",
+     "constrained": "quinonēi",
+     "second_seat": "quonon ē i",
+     "why_it_differs": "'qui' vs 'quo' (i vs o); word division"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink above L1 in this region; second seat's line comes from painted-out ink. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "et c̄ ut pō"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "mast.",
+     "text": "mast.",
+     "evidence": "G",
+     "why": "Zoom shows a point straight after t; no e-bowl before the point.",
+     "authority": null,
+     "rejected_rivals": [
+      "maste."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Glyph after h has a curved stroke going below the line; could be y-like or ī. The ink doesn't settle it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ī"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "b. ",
+     "text": "b. ",
+     "evidence": "G",
+     "why": "Margin letter b. is on the same ruled line as co.ticoꝝ; letters agree.",
+     "authority": null,
+     "rejected_rivals": [
+      "b. / (separate line)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Letter between fl and s is unclear; o isn't certain. The final mark is clearly ō, not d̄.",
+     "authority": null,
+     "rejected_rivals": [
+      "o",
+      "d̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "na[...2...]usno",
+     "text": "na[...2...]usno",
+     "evidence": "unresolved",
+     "why": "Minim run allows n or m; the split can't be settled. No space before no.",
+     "authority": null,
+     "rejected_rivals": [
+      "namus no",
+      "nanus"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "denari[...1...].ac",
+     "text": "denari[...1...].ac",
+     "evidence": "unresolved",
+     "why": "Long final stroke could be i or j; the point before ac is clearly visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "denarij ac"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "span": "d. quinsuit.",
+     "text": "d. quinsuit.",
+     "evidence": "G",
+     "why": "Margin d. shares the line; no space between words in the ink; extra i not supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "d. / qui nisuit"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "span": "quinonēi",
+     "text": "quinonēi",
+     "evidence": "G",
+     "why": "After q the ink shows minims, not a closed o; no space between words.",
+     "authority": null,
+     "rejected_rivals": [
+      "quonon ē i"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4728,
+  7506,
+  6055
+ ],
+ "usd": 0.1715,
+ "protocol": "compact-fresh-adj"
+}

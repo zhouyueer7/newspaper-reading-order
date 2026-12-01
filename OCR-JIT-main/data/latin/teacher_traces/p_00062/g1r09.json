@@ -1,0 +1,267 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 1 line(s), 0 item(s).\n  L1: rows 66-99 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  pois.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019gvnNm86adVHDwPoUCAtf5",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"poi c.\"}"
+     }
+    },
+    {
+     "id": "toolu_01Ms7reK7C82Wwr1mv1ateij",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pois.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019gvnNm86adVHDwPoUCAtf5",
+   "content": "{\"query\": \"poi c.\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ms7reK7C82Wwr1mv1ateij",
+   "content": "{\"query\": \"pois.\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I could not resolve this marginal note. Three letters are clear, the fourth is not, and nothing is expanded.\n\n```json\n{\n  \"mark_layer\": [\n    {\"line\": 1, \"position\": \"after the 4th glyph, on the baseline\", \"mark\": \"point (.)\", \"note\": \"Could be a full stop or a sign that the word is shortened. I am not interpreting it here.\"},\n    {\"line\": 1, \"position\": \"anywhere in the word\", \"mark\": \"none seen\", \"note\": \"I see no tittle, macron or cross-stroke on the descender of p. The faint ink could hide one, but I record none.\"}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"poic.\", \"unresolved_spans\": [], \"note\": \"The 4th glyph is an open curve, closest in shape to c, possibly e. It has no long stroke above or below the line, so it does not look like a long-s.\"}\n  ],\n  \"context_named\": \"A short marginal note, probably a single shortened word or a pointer. The letters p-o-i plus one more glyph and a point match no form in the closed abbreviation list. I checked both 'poi c.' and 'pois.' and found no entry for either. The context therefore cannot settle the 4th glyph, so I leave it as a declared gap.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"poi[...1...].\", \"unresolved_spans\": [{\"span\": \"[...1...]\", \"glyphs\": 1, \"letters_admitted\": \"c or e (s is less likely from the shape)\"}]}\n  ],\n  \"expansion\": [],\n  \"constrained_by_authority\": [],\n  \"flags\": [\n    \"The abbreviation list has no entry for 'poi c.' or 'pois.'. A form the closed list does not hold is either a misreading or an abbreviation not recorded there, so I give no expansion.\",\n    \"I did not use any reference list to choose the 4th glyph.\"\n  ],\n  \"unclassified_marks\": [\n    \"Faint specks to the right of the word and in the upper right of the image. They look like stains on the parchment or traces of painted-out ink, not writing.\"\n  ],\n  \"ink_checklist\": {\n    \"lines\": [\n      {\"line\": 1, \"rows\": \"66-99\", \"status\": \"read in line 1 as 'poi[...1...].'\"}\n    ],\n    \"items\": []\n  },\n  \"disagreements\": [\n    {\n      \"id\": \"D1\",\n      \"line\": 1,\n      \"blind\": \"poic.\",\n      \"constrained\": \"poi[...1...].\",\n      \"second_seat\": \"pois.\",\n      \"why_it_differs\": \"The readings differ only on the 4th glyph. My blind reading takes it as c from its open curved shape. The second reader read s, but I see no stroke rising above the line, so that is not supported by the shape. Because the list gives no help, my diplomatic reading leaves it as a one-glyph gap. Pass 5 should zoom in on this glyph and check for a top stroke (s), a cross-bar (e) or neither (c).\"\n    },\n    {\n      \"id\": \"D2\",\n      \"line\": 1,\n      \"blind\": \"a gap between 'poi' and the 4th glyph? (I did not record one)\",\n      \"constrained\": \"no gap\",\n      \"second_seat\": \"no gap\",\n      \"why_it_differs\": \"The image seems to show a small space before the 4th glyph, so it may be a separate letter ('poi c.'). Pass 5 should check the spacing.\"\n    }\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 1 line(s), 0 item(s).\n  L1: rows 66-99 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"poic.\", \"constrained\": \"poi[...1...].\", \"second_seat\": \"pois.\", \"why_it_differs\": \"The readings differ only on the 4th glyph. My blind reading takes it as c from its open curved shape. The second reader read s, but I see no stroke rising above the line, so that is not supported by the shape. Because the list gives no help, my diplomatic reading leaves it as a one-glyph gap. Pass 5 should zoom in on this glyph and check for a top stroke (s), a cross-bar (e) or neither (c).\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"a gap between 'poi' and the 4th glyph? (I did not record one)\", \"constrained\": \"no gap\", \"second_seat\": \"no gap\", \"why_it_differs\": \"The image seems to show a small space before the 4th glyph, so it may be a separate letter ('poi c.'). Pass 5 should check the spacing.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QMyiCYeAA6q7711StwVE5X",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QMyiCYeAA6q7711StwVE5X",
+   "content": "line 1: rows 58-107, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01VgqTJU6D7joz63jAt7Ubdc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"poic.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VgqTJU6D7joz63jAt7Ubdc",
+   "content": "{\"query\": \"poic.\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"c\", \"evidence\": \"G\", \"why\": \"Zoom: open curve, no ascender (rules out s), no crossbar (rules out e). Absent from abbreviation inventory: flag.\", \"authority\": null, \"rejected_rivals\": [\"s\", \"e\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"\", \"text\": \" \", \"evidence\": \"G\", \"why\": \"Zoom shows clear space between i and the fourth glyph, wider than spacing between letters inside the word.\", \"authority\": null, \"rejected_rivals\": [\"no gap\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "after the 4th glyph, on the baseline",
+     "mark": "point (.)",
+     "note": "Could be a full stop or a sign that the word is shortened. I am not interpreting it here."
+    },
+    {
+     "line": 1,
+     "position": "anywhere in the word",
+     "mark": "none seen",
+     "note": "I see no tittle, macron or cross-stroke on the descender of p. The faint ink could hide one, but I record none."
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "poic.",
+     "unresolved_spans": [],
+     "note": "The 4th glyph is an open curve, closest in shape to c, possibly e. It has no long stroke above or below the line, so it does not look like a long-s."
+    }
+   ],
+   "context_named": "A short marginal note, probably a single shortened word or a pointer. The letters p-o-i plus one more glyph and a point match no form in the closed abbreviation list. I checked both 'poi c.' and 'pois.' and found no entry for either. The context therefore cannot settle the 4th glyph, so I leave it as a declared gap.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "poi[...1...].",
+     "unresolved_spans": [
+      {
+       "span": "[...1...]",
+       "glyphs": 1,
+       "letters_admitted": "c or e (s is less likely from the shape)"
+      }
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "The abbreviation list has no entry for 'poi c.' or 'pois.'. A form the closed list does not hold is either a misreading or an abbreviation not recorded there, so I give no expansion.",
+    "I did not use any reference list to choose the 4th glyph."
+   ],
+   "unclassified_marks": [
+    "Faint specks to the right of the word and in the upper right of the image. They look like stains on the parchment or traces of painted-out ink, not writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "66-99",
+      "status": "read in line 1 as 'poi[...1...].'"
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "poic.",
+     "constrained": "poi[...1...].",
+     "second_seat": "pois.",
+     "why_it_differs": "The readings differ only on the 4th glyph. My blind reading takes it as c from its open curved shape. The second reader read s, but I see no stroke rising above the line, so that is not supported by the shape. Because the list gives no help, my diplomatic reading leaves it as a one-glyph gap. Pass 5 should zoom in on this glyph and check for a top stroke (s), a cross-bar (e) or neither (c)."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "a gap between 'poi' and the 4th glyph? (I did not record one)",
+     "constrained": "no gap",
+     "second_seat": "no gap",
+     "why_it_differs": "The image seems to show a small space before the 4th glyph, so it may be a separate letter ('poi c.'). Pass 5 should check the spacing."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "c",
+     "evidence": "G",
+     "why": "Zoom: open curve, no ascender (rules out s), no crossbar (rules out e). Absent from abbreviation inventory: flag.",
+     "authority": null,
+     "rejected_rivals": [
+      "s",
+      "e"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "",
+     "text": " ",
+     "evidence": "G",
+     "why": "Zoom shows clear space between i and the fourth glyph, wider than spacing between letters inside the word.",
+     "authority": null,
+     "rejected_rivals": [
+      "no gap"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2890,
+  2754,
+  9651
+ ],
+ "usd": 0.0705,
+ "protocol": "compact-fresh-adj"
+}

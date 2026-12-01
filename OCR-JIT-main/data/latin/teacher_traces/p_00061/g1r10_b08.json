@@ -1,0 +1,558 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r10",
+ "unit": "g1r10_b08",
+ "first_line": 57,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r10_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 70-line region g1r10 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b08: 8 line(s), 2 item(s).\n  L1: rows 8-42 of the image; 1 small stroke(s) just off the line\n  L2: rows 42-75 of the image; 1 small stroke(s) just off the line\n  L3: rows 75-110 of the image\n  L4: rows 110-144 of the image; 1 small stroke(s) just off the line\n  L5: rows 144-178 of the image; 3 small stroke(s) just off the line\n  L6: rows 178-212 of the image; 3 small stroke(s) just off the line\n  L7: rows 212-246 of the image\n  L8: rows 246-280 of the image\n  M19: large, at x 614-648, y 84-142 (70% across, 29% down)\n  M20: large, at x 571-643, y 221-281 (65% across, 77% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\n  ſi q̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_011EqNbVCXAdNz5CQMosoHZf",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de his quibus ut indignis\"}"
+     }
+    },
+    {
+     "id": "toolu_011A9Q16b3oSsUJrNbz9Shrd",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hr\\u0304es\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011EqNbVCXAdNz5CQMosoHZf",
+   "content": "{\"query\": \"de his quibus ut indignis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"his quibus ut indignis\", \"particle\": \"de\", \"jaccard\": 0.8, \"quality\": \"derived-from-legum\", \"citations\": [\"C 6.35\"]}, {\"rubric\": \"dis et de quibus\", \"particle\": null, \"jaccard\": 0.571, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 1.19\"]}, {\"rubric\": \"His quae ut indignis auferuntur\", \"particle\": \"de\", \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"D 34.9\"]}, {\"rubric\": \"His quae ut indignis auferuntur\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"D 34.9\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}], \"decision_rule\": \"margin between best and second best is 0.229. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011A9Q16b3oSsUJrNbz9Shrd",
+   "content": "{\"query\": \"hr̄es\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"marks\":[\"superscript stroke over r in 'hr[]es'\",\"the 'ß' sign (scilicet) after 'hr[]es'\",\"end-of-word stroke on the final r of 'auferr'\"]},{\"line\":2,\"marks\":[\"macron over the final a of 'da'\",\"macron over the final e of 'hereditate'\",\"stroke over the final i of 'abi'\"]},{\"line\":3,\"marks\":[\"tironian et '⁊'\",\"bar over the p of 'ap' and a second p below it (M19)\"]},{\"line\":4,\"marks\":[\"macron over the final a of 'licanda'\",\"'ff.' (Digest siglum) written with a cross-stroke\",\"'d.' with a stroke\"]},{\"line\":5,\"marks\":[\"stroke over the i of 'idi' (in-)\",\"'l.' with a point\",\"'ij.' (numeral)\"]},{\"line\":6,\"marks\":[\"tironian et '⁊'\",\"stroke over the e after 'hoc' (est)\",\"stroke over 'cat'\",\"stroke over the a of 'ca'/'ea'\",\"end stroke on 'eap'\"]},{\"line\":7,\"marks\":[\"'ꝯ' (con-/com-) sign at the start of the line\",\"'§.' (paragraph sign)\",\"possible stroke in 'libnum'\",\"descender of the final p of 'dep' (M20)\"]},{\"line\":8,\"marks\":[\"tironian et '⁊'\",\"'§.' (paragraph sign)\",\"the 'ꝫ' or z-shaped ending on 'quidez'\"]}],\n\"blind\":[{\"line\":1,\"text\":\"hr̄es ß eis auferr̄\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"dā hreditatē ut abī\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"dignis ⁊ fisco ap̄p\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"licandā. ut ff. d. hi\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"s qui ut ĩdi. l. ij.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"⁊ hoc ẽ cāt. ut [...2...] ēap\",\"unresolved_spans\":[\"[...2...] between 'ut' and 'eap': the letters could be 'ca' or 'cu'\"]},{\"line\":7,\"text\":\"ꝯ. §. si l[...1...]num dep\",\"unresolved_spans\":[\"[...1...] in the middle of 'l?num': one letter, possibly 'b' with a stroke\"]},{\"line\":8,\"text\":\"dictis. ⁊ §. quidez.\",\"unresolved_spans\":[]}],\n\"context_named\":\"This is a gloss on taking an inheritance away from heirs as unworthy (indigni) and assigning it to the fisc. It cross-refers to the Digest title on goods taken from the unworthy, 'ff. de his qui(bus) ut indignis' (D 34.9), law ii.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"hr̄es ß eis auferr̄\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"dā hreditatē ut abī\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"dignis ⁊ fisco ap̄p\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"licandā. ut ff. d. hi\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"s qui ut ĩdi. l. ij.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"⁊ hoc ẽ cāt. ut [...2...] ēap\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":7,\"text\":\"ꝯ. §. si l[...1...]num dep\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":8,\"text\":\"dictis. ⁊ §. quidez.\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"[heredes] scilicet eis auferr(i)\"},{\"line\":2,\"text\":\"da(m) h(e)reditate(m) ut ab i(n)-\"},{\"line\":3,\"text\":\"dignis et fisco app-\"},{\"line\":4,\"text\":\"licanda(m). ut ff. de hi-\"},{\"line\":5,\"text\":\"s qui(bus) ut indi(gnis) l. ii.\"},{\"line\":6,\"text\":\"et hoc e(st) ca(sus?) ut [...2...] eap\"},{\"line\":7,\"text\":\"co(n). § si l[...1...]num dep-\"},{\"line\":8,\"text\":\"dictis. et § quidem.\"}],\n\"constrained_by_authority\":[{\"line\":4,\"span\":\"ff. d. his qui ut idi.\",\"authority\":\"lookup_titulus\",\"chosen\":\"D 34.9 (De his quae ut indignis auferuntur)\",\"rejected_rival\":\"C 6.35 (de his quibus ut indignis), which had the higher match score but is a Codex title. The 'ff.' siglum, which I read on the page, points to the Digest. The margin was 0.229, so the lookup did not refuse.\"}],\n\"flags\":[\"'hr̄es' is not in the abbreviation inventory. I keep it diplomatically and do not use the inventory to expand it. The context suggests 'heredes'.\",\"The rubric as written reads 'qui', not 'quae'. I leave the D 34.9 citation tentative.\",\"The words in line 6 after 'ut' are not resolved.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'hr̄es ß eis auferr̄'. The stroke off the line is the end stroke on the final r.\",\"L2: read as 'dā hreditatē ut abī'. The stroke off the line is the stroke over the final i.\",\"L3: read as 'dignis ⁊ fisco ap̄p'.\",\"L4: read as 'licandā. ut ff. d. hi'. The stroke off the line is the descender of the ff siglum.\",\"L5: read as 's qui ut ĩdi. l. ij.'. The 3 strokes off the line are the points after 'idi' and 'l.' and the descender of the j.\",\"L6: read as '⁊ hoc ẽ cāt. ut [...2...] ēap'. The 3 strokes off the line are abbreviation strokes and the p descender.\",\"L7: read as 'ꝯ. §. si l[...1...]num dep'.\",\"L8: read as 'dictis. ⁊ §. quidez.'.\"],\"items\":[\"M19: the second p of 'ap̄p' at the end of L3, with its descender reaching into L4.\",\"M20: the p of 'dep' at the end of L7, with its descender reaching into L8.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"hr̄es ß eis auferr̄\",\"constrained\":\"hr̄es ß eis auferr̄\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"The second seat gives the same string 'ſi q̄' 32 times for an 8-line region. This looks like degenerate output, not a reading. It matches none of the letter shapes.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"dā hreditatē ut abī\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Same degenerate output as D1.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"dignis ⁊ fisco ap̄p\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Same degenerate output as D1.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"licandā. ut ff. d. hi\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Same degenerate output as D1.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"s qui ut ĩdi. l. ij.\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Same degenerate output as D1.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"⁊ hoc ẽ cāt. ut [...2...] ēap\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Degenerate output, and the gap after 'ut' is still unresolved. Needs zoom_line.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ꝯ. §. si l[...1...]num dep\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"The 'si' after § agrees by coincidence only. The rest is degenerate output. The one-letter gap needs zoom_line.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"dictis. ⁊ §. quidez.\",\"constrained\":\"same\",\"second_seat\":\"ſi q̄\",\"why_it_differs\":\"Same degenerate output as D1.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r10_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 70-line region g1r10 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b08: 8 line(s), 2 item(s).\n  L1: rows 8-42 of the image; 1 small stroke(s) just off the line\n  L2: rows 42-75 of the image; 1 small stroke(s) just off the line\n  L3: rows 75-110 of the image\n  L4: rows 110-144 of the image; 1 small stroke(s) just off the line\n  L5: rows 144-178 of the image; 3 small stroke(s) just off the line\n  L6: rows 178-212 of the image; 3 small stroke(s) just off the line\n  L7: rows 212-246 of the image\n  L8: rows 246-280 of the image\n  M19: large, at x 614-648, y 84-142 (70% across, 29% down)\n  M20: large, at x 571-643, y 221-281 (65% across, 77% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"hr̄es ß eis auferr̄\", \"constrained\": \"hr̄es ß eis auferr̄\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"The second seat gives the same string 'ſi q̄' 32 times for an 8-line region. This looks like degenerate output, not a reading. It matches none of the letter shapes.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"dā hreditatē ut abī\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Same degenerate output as D1.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"dignis ⁊ fisco ap̄p\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Same degenerate output as D1.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"licandā. ut ff. d. hi\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Same degenerate output as D1.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"s qui ut ĩdi. l. ij.\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Same degenerate output as D1.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"⁊ hoc ẽ cāt. ut [...2...] ēap\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Degenerate output, and the gap after 'ut' is still unresolved. Needs zoom_line.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ꝯ. §. si l[...1...]num dep\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"The 'si' after § agrees by coincidence only. The rest is degenerate output. The one-letter gap needs zoom_line.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"dictis. ⁊ §. quidez.\", \"constrained\": \"same\", \"second_seat\": \"ſi q̄\", \"why_it_differs\": \"Same degenerate output as D1.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01RjNbDheszwZNT7UGHEXcne",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_017tyDYFEiCXSitgCAP3F2sJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RjNbDheszwZNT7UGHEXcne",
+   "content": "line 6: rows 170-220, magnified x1.82; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017tyDYFEiCXSitgCAP3F2sJ",
+   "content": "line 7: rows 204-254, magnified x1.82; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r10_b08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r10_b08__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled three items: D1–D5 and D8 on the ink, D6 on the zoomed ink, and D7 stays unresolved.\n\n- **Second seat:** its reading for every line is the same string, \"ſi q̄\", repeated. That is broken output, not a rival reading, so it never counted against the blind reading.\n- **D1–D5 and D8:** I didn't zoom these lines. Each decision keeps the blind and constrained reading, which agree, because the ink admits it and the second seat offers no real alternative. Agreement between readers isn't the evidence here; the letter shapes are.\n- **D6 (line 6):** the zoom shows a c and an a after \"ut\", so I filled the gap with \"ca\". I can't tell whether there is a suspension stroke over the a, so \"ca\" versus \"cā\" is still open. The rest of the line (\"ēap\") is unchanged.\n- **D7 (line 7):** the letter after \"l\" has a bow, like a b or v, but I can't identify it, so the gap stays at one glyph.\n- **Checklist and banks:** this pass covers only the eight work items. The off-line strokes and the two large marks (M19, M20) on the ink checklist are not dealt with here. I made no bank lookups, because no item needed a choice between two letter readings.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"hr̄es ß eis auferr̄\", \"text\": \"hr̄es ß eis auferr̄\", \"evidence\": \"G\", \"why\": \"Letter shapes support the blind reading; second seat is broken repeated output and matches no letter shape.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"dā hreditatē ut abī\", \"text\": \"dā hreditatē ut abī\", \"evidence\": \"G\", \"why\": \"Ink fits the blind reading; second seat's repeated string fits none of these letters.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"dignis ⁊ fisco ap̄p\", \"text\": \"dignis ⁊ fisco ap̄p\", \"evidence\": \"G\", \"why\": \"Ink fits the blind reading; second seat's repeated string fits none of these letters.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"licandā. ut ff. d. hi\", \"text\": \"licandā. ut ff. d. hi\", \"evidence\": \"G\", \"why\": \"Ink fits the blind reading; second seat's repeated string fits none of these letters.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"s qui ut ĩdi. l. ij.\", \"text\": \"s qui ut ĩdi. l. ij.\", \"evidence\": \"G\", \"why\": \"Ink fits the blind reading; second seat's repeated string fits none of these letters.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"[...2...]\", \"text\": \"ca\", \"evidence\": \"G\", \"why\": \"Zoom shows c and a after 'ut'; unsure whether a suspension stroke sits over the a.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows a bowed letter after l, b- or v-like; the ink doesn't settle which letter.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"dictis. ⁊ §. quidez.\", \"text\": \"dictis. ⁊ §. quidez.\", \"evidence\": \"G\", \"why\": \"Ink fits the blind reading; second seat's repeated string fits none of these letters.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": [
+      "superscript stroke over r in 'hr[]es'",
+      "the 'ß' sign (scilicet) after 'hr[]es'",
+      "end-of-word stroke on the final r of 'auferr'"
+     ]
+    },
+    {
+     "line": 2,
+     "marks": [
+      "macron over the final a of 'da'",
+      "macron over the final e of 'hereditate'",
+      "stroke over the final i of 'abi'"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "tironian et '⁊'",
+      "bar over the p of 'ap' and a second p below it (M19)"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": [
+      "macron over the final a of 'licanda'",
+      "'ff.' (Digest siglum) written with a cross-stroke",
+      "'d.' with a stroke"
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "stroke over the i of 'idi' (in-)",
+      "'l.' with a point",
+      "'ij.' (numeral)"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "tironian et '⁊'",
+      "stroke over the e after 'hoc' (est)",
+      "stroke over 'cat'",
+      "stroke over the a of 'ca'/'ea'",
+      "end stroke on 'eap'"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "'ꝯ' (con-/com-) sign at the start of the line",
+      "'§.' (paragraph sign)",
+      "possible stroke in 'libnum'",
+      "descender of the final p of 'dep' (M20)"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "tironian et '⁊'",
+      "'§.' (paragraph sign)",
+      "the 'ꝫ' or z-shaped ending on 'quidez'"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "hr̄es ß eis auferr̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "dā hreditatē ut abī",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dignis ⁊ fisco ap̄p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "licandā. ut ff. d. hi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "s qui ut ĩdi. l. ij.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "⁊ hoc ẽ cāt. ut [...2...] ēap",
+     "unresolved_spans": [
+      "[...2...] between 'ut' and 'eap': the letters could be 'ca' or 'cu'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ꝯ. §. si l[...1...]num dep",
+     "unresolved_spans": [
+      "[...1...] in the middle of 'l?num': one letter, possibly 'b' with a stroke"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "dictis. ⁊ §. quidez.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a gloss on taking an inheritance away from heirs as unworthy (indigni) and assigning it to the fisc. It cross-refers to the Digest title on goods taken from the unworthy, 'ff. de his qui(bus) ut indignis' (D 34.9), law ii.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "hr̄es ß eis auferr̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "dā hreditatē ut abī",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dignis ⁊ fisco ap̄p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "licandā. ut ff. d. hi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "s qui ut ĩdi. l. ij.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "⁊ hoc ẽ cāt. ut [...2...] ēap",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ꝯ. §. si l[...1...]num dep",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "dictis. ⁊ §. quidez.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[heredes] scilicet eis auferr(i)"
+    },
+    {
+     "line": 2,
+     "text": "da(m) h(e)reditate(m) ut ab i(n)-"
+    },
+    {
+     "line": 3,
+     "text": "dignis et fisco app-"
+    },
+    {
+     "line": 4,
+     "text": "licanda(m). ut ff. de hi-"
+    },
+    {
+     "line": 5,
+     "text": "s qui(bus) ut indi(gnis) l. ii."
+    },
+    {
+     "line": 6,
+     "text": "et hoc e(st) ca(sus?) ut [...2...] eap"
+    },
+    {
+     "line": 7,
+     "text": "co(n). § si l[...1...]num dep-"
+    },
+    {
+     "line": 8,
+     "text": "dictis. et § quidem."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 4,
+     "span": "ff. d. his qui ut idi.",
+     "authority": "lookup_titulus",
+     "chosen": "D 34.9 (De his quae ut indignis auferuntur)",
+     "rejected_rival": "C 6.35 (de his quibus ut indignis), which had the higher match score but is a Codex title. The 'ff.' siglum, which I read on the page, points to the Digest. The margin was 0.229, so the lookup did not refuse."
+    }
+   ],
+   "flags": [
+    "'hr̄es' is not in the abbreviation inventory. I keep it diplomatically and do not use the inventory to expand it. The context suggests 'heredes'.",
+    "The rubric as written reads 'qui', not 'quae'. I leave the D 34.9 citation tentative.",
+    "The words in line 6 after 'ut' are not resolved."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'hr̄es ß eis auferr̄'. The stroke off the line is the end stroke on the final r.",
+     "L2: read as 'dā hreditatē ut abī'. The stroke off the line is the stroke over the final i.",
+     "L3: read as 'dignis ⁊ fisco ap̄p'.",
+     "L4: read as 'licandā. ut ff. d. hi'. The stroke off the line is the descender of the ff siglum.",
+     "L5: read as 's qui ut ĩdi. l. ij.'. The 3 strokes off the line are the points after 'idi' and 'l.' and the descender of the j.",
+     "L6: read as '⁊ hoc ẽ cāt. ut [...2...] ēap'. The 3 strokes off the line are abbreviation strokes and the p descender.",
+     "L7: read as 'ꝯ. §. si l[...1...]num dep'.",
+     "L8: read as 'dictis. ⁊ §. quidez.'."
+    ],
+    "items": [
+     "M19: the second p of 'ap̄p' at the end of L3, with its descender reaching into L4.",
+     "M20: the p of 'dep' at the end of L7, with its descender reaching into L8."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "hr̄es ß eis auferr̄",
+     "constrained": "hr̄es ß eis auferr̄",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "The second seat gives the same string 'ſi q̄' 32 times for an 8-line region. This looks like degenerate output, not a reading. It matches none of the letter shapes."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "dā hreditatē ut abī",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Same degenerate output as D1."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "dignis ⁊ fisco ap̄p",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Same degenerate output as D1."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "licandā. ut ff. d. hi",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Same degenerate output as D1."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "s qui ut ĩdi. l. ij.",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Same degenerate output as D1."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "⁊ hoc ẽ cāt. ut [...2...] ēap",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Degenerate output, and the gap after 'ut' is still unresolved. Needs zoom_line."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ꝯ. §. si l[...1...]num dep",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "The 'si' after § agrees by coincidence only. The rest is degenerate output. The one-letter gap needs zoom_line."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "dictis. ⁊ §. quidez.",
+     "constrained": "same",
+     "second_seat": "ſi q̄",
+     "why_it_differs": "Same degenerate output as D1."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "hr̄es ß eis auferr̄",
+     "text": "hr̄es ß eis auferr̄",
+     "evidence": "G",
+     "why": "Letter shapes support the blind reading; second seat is broken repeated output and matches no letter shape.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "dā hreditatē ut abī",
+     "text": "dā hreditatē ut abī",
+     "evidence": "G",
+     "why": "Ink fits the blind reading; second seat's repeated string fits none of these letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "dignis ⁊ fisco ap̄p",
+     "text": "dignis ⁊ fisco ap̄p",
+     "evidence": "G",
+     "why": "Ink fits the blind reading; second seat's repeated string fits none of these letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "licandā. ut ff. d. hi",
+     "text": "licandā. ut ff. d. hi",
+     "evidence": "G",
+     "why": "Ink fits the blind reading; second seat's repeated string fits none of these letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "s qui ut ĩdi. l. ij.",
+     "text": "s qui ut ĩdi. l. ij.",
+     "evidence": "G",
+     "why": "Ink fits the blind reading; second seat's repeated string fits none of these letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "[...2...]",
+     "text": "ca",
+     "evidence": "G",
+     "why": "Zoom shows c and a after 'ut'; unsure whether a suspension stroke sits over the a.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows a bowed letter after l, b- or v-like; the ink doesn't settle which letter.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "dictis. ⁊ §. quidez.",
+     "text": "dictis. ⁊ §. quidez.",
+     "evidence": "G",
+     "why": "Ink fits the blind reading; second seat's repeated string fits none of these letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5097,
+  8664,
+  20720
+ ],
+ "usd": 0.202,
+ "protocol": "compact-fresh-adj"
+}

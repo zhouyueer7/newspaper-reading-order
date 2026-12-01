@@ -1,0 +1,663 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r03",
+ "unit": "g1r03_b06",
+ "first_line": 41,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b06: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-77 of the image; 3 small stroke(s) just off the line\n  L3: rows 77-111 of the image; 3 small stroke(s) just off the line\n  L4: rows 111-145 of the image; 2 small stroke(s) just off the line\n  L5: rows 145-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-211 of the image\n  L7: rows 211-245 of the image; 3 small stroke(s) just off the line\n  L8: rows 245-278 of the image; 1 small stroke(s) just off the line\n  M10: large, at x 111-132, y 151-211 (19% across, 53% down)\n  M11: large, at x 319-359, y 183-238 (53% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  q̃ htñr.sic asinõ\n  ẽ soluroo petet re\n  sticui.ut.j.dem.p\n  pandũ.s̃.fi.ꝯi.h̾n\n  iii.l.miceritaħ\n  sequit̃ at.cazanos\n  1460\n  c\n  Cazanos.filiũ ꝯͥ\n  sinora sut̃ ui xã\n  ni ⁊ phãccorns.\n  lex cõznonimꝰat\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01Njjju5SbbCLf5MigE3kcxY",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de ui p\"}"
+     }
+    },
+    {
+     "id": "toolu_01DcW74JECABNVzuy65KywbF",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff.\"}"
+     }
+    },
+    {
+     "id": "toolu_01Nsgx6Rbu1irYwgYgHkZQ6S",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"sequit\\u0303\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Njjju5SbbCLf5MigE3kcxY",
+   "content": "{\"query\": \"de ui p\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE A.CCEPTILATIONE\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"D 46.4\"]}, {\"rubric\": \"DE ACCEPTILATIONIB US\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"C 8.43\"]}, {\"rubric\": \"ubi de possessione\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"derived-from-legum-SINGLE-VOTE\", \"citations\": [\"C 3.16\"]}, {\"rubric\": \"Vi et de vi armata\", \"particle\": \"de\", \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"D 43.16\"]}, {\"rubric\": \"exceptionibus s i v e praescriptionibus\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-ocr-mangled\", \"citations\": [\"C 8.35\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DcW74JECABNVzuy65KywbF",
+   "content": "{\"query\": \"ff.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Nsgx6Rbu1irYwgYgHkZQ6S",
+   "content": "{\"query\": \"sequit̃\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"marks\":[\"full stops after 'ſtitui', after 'ut', after 'j' and after 'deui'\"]},{\"line\":2,\"marks\":[\"tilde over the final u of 'pandu'\",\"double-f with a cross-stroke, the Digest sign 'ff'\",\"stop after 'ſi'\",\"con-sign 'ꝯ'\",\"stop after 'l'\",\"a mark over the last group of letters (shape undetermined)\"]},{\"line\":3,\"marks\":[\"stop after 'iii'\",\"stop after 'l'\",\"a possible minim or stroke over 'me...nerit'\",\"tironian et '⁊' before 'h'\"]},{\"line\":4,\"marks\":[\"superscript stroke after the t of 'ſequit'\",\"stop after 'at'\",\"stop at the end of the line\"]},{\"line\":5,\"marks\":[\"stop after 'Cazanos'\",\"tilde over the final u of 'filiu'\",\"con-sign 'ꝯ' with a superscript letter\"]},{\"line\":6,\"marks\":[\"stroke on the t of 'ſut'\",\"tilde over the a of 'xa'\"]},{\"line\":7,\"marks\":[\"tironian et '⁊'\",\"tilde over the a of 'pha'\",\"stop at the end of the line\"]},{\"line\":8,\"marks\":[\"tilde over the o of 'co'\",\"superscript stroke after the t of 'gnouit'\",\"tironian et '⁊'\"]}],\n\"blind\":[{\"line\":1,\"text\":\"ſtitui.ut.j.deui.p\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"pandũ.ff.ſi.ꝯ.l.[...3...]\",\"unresolved_spans\":[\"[...3...] at end of line: these 3 letters are not settled; the second seat reads 'h̾n'\"]},{\"line\":3,\"text\":\"iii.l.me[...1...]nerit⁊h\",\"unresolved_spans\":[\"[...1...] after 'me': a single minim or a minim with a stroke over it (could be 'mi' or 'mē')\"]},{\"line\":4,\"text\":\"ſequit̃ at.cazanos.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"Cazanos.filiũ ꝯ[...1...]\",\"unresolved_spans\":[\"[...1...] superscript letter over 'ꝯ'\"]},{\"line\":6,\"text\":\"ſinoita ſut̃ ui xã\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ni ⁊ phãccorns.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"lex cõgnouit̃⁊at\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss in a gloss column. It ends a restitution argument with an allegation 'ut j. de ui. p...' (lines 1-2), then cites the Digest ('ff.') and a law 'l. meminerit' (line 3). A new paragraph begins at 'Cazanos', marked with a paraph (M10) and a marginal 'c'. The titulus bank REFUSED to resolve 'de ui p' (margin 0.000), so I do not assign a citation.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſtitui.ut.j.deui.p\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"pandũ.ff.ſi.ꝯ.l.[...3...]\",\"unresolved_spans\":[\"[...3...]\"]},{\"line\":3,\"text\":\"iii.l.me[...1...]nerit⁊h\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"ſequit̃ at.cazanos.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"Cazanos.filiũ ꝯ[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\"ſinoita ſut̃ ui xã\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ni ⁊ phãccorns.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"lex cõgnouit̃⁊at\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"[re]stitui, ut infra de ui p-\"},{\"line\":2,\"text\":\"-randum? ff. si con- l. [...3...]  (citation not resolved)\"},{\"line\":3,\"text\":\"iii. l. me[...1...]nerit et h-\"},{\"line\":4,\"text\":\"sequit[ur?] at. Cazanos.  ('sequit̃' is not in the abbreviation bank, so the expansion stays open)\"},{\"line\":5,\"text\":\"Cazanos. filium con[...1...]\"},{\"line\":6,\"text\":\"sinoita sunt? ui xa-\"},{\"line\":7,\"text\":\"ni et pha[n?]ccorns.\"},{\"line\":8,\"text\":\"lex co[n]gnouit et at\"}],\n\"constrained_by_authority\":[{\"item\":\"'ff.' in line 2\",\"authority\":\"lookup_abbreviation ff → Digestum/Pandectae\",\"rejected_rival\":\"fratres (needs a mark above letters 1-2, which this form lacks)\"}],\n\"flags\":[\"The titulus bank refused 'de ui p' (margin 0.000), so the citation in lines 1-2 is unresolved.\",\"'sequit̃' is absent from the abbreviation inventory. The letters are clear, but the expansion is left open.\",\"Line 2 ends in 3 unread letters. The 'l.' before them is the law sign; the number or name after it is not determined.\",\"In line 3 I read 'meminerit'-type letters; the second seat reads 'miceritaħ'. The minim count is unsettled.\",\"The second seat's '1460' line is not in this region's ink; it may be a modern foliation that was painted out.\",\"Line 6 'ſinoita' and line 7 'phãccorns' are non-words as read; I kept them as written.\"],\n\"unclassified_marks\":[\"M10: grey painted paraph/initial bar in front of 'Cazanos' (line 5), possibly running into line 6. Rubrication, not letters.\",\"Marginal 'c' to the left of line 5, with a lead-in stroke: a paragraph or correction cue, not part of the text line.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'ſtitui.ut.j.deui.p'. Off-line stroke: the descender of p.\",\"L2: read as 'pandũ.ff.ſi.ꝯ.l.[...3...]'. Off-line strokes: tilde, ff cross-stroke and the mark over the end group.\",\"L3: read as 'iii.l.me[...1...]nerit⁊h'. Off-line strokes: the stroke over the minims, the ascender of h and the stop.\",\"L4: read as 'ſequit̃ at.cazanos.'. Off-line strokes: the superscript after t and the descender of q.\",\"L5: read as 'Cazanos.filiũ ꝯ[...1...]'. Off-line stroke: the superscript over ꝯ.\",\"L6: read as 'ſinoita ſut̃ ui xã'.\",\"L7: read as 'ni ⁊ phãccorns.'. Off-line strokes: the descender of p, the tilde and the descender of ⁊.\",\"L8: read as 'lex cõgnouit̃⁊at'. Off-line stroke: the tilde over the o.\"],\"items\":[\"M10: not writing: painted paraph/initial bar before 'Cazanos' in L5-L6.\",\"M11: attached to 'xã' (L6) running into 'ccorns' (L7): the long x stroke and the tilde of L6. Not separate writing.\"]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"ſtitui.ut.j.deui.p\",\"constrained\":\"ſtitui.ut.j.deui.p\",\"second_seat\":\"sticui.ut.j.dem.p\",\"why_it_differs\":\"Seat 2 reads c for t and 'dem' for 'deui'. It is a minim count and u/m confusion.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"pandũ.ff.ſi.ꝯ.l.[...3...]\",\"constrained\":\"same\",\"second_seat\":\"pandũ.s̃.fi.ꝯi.h̾n\",\"why_it_differs\":\"The disputed points are the ff-sign versus 's̃', the split of 'ſi'/'fi', 'ꝯ.l.' versus 'ꝯi.', and the unread end group.\"},\n{\"id\":\"D3\",\"line\":3,\"blind\":\"iii.l.me[...1...]nerit⁊h\",\"constrained\":\"same\",\"second_seat\":\"iii.l.miceritaħ\",\"why_it_differs\":\"The minim group after m and n/c are read differently; I read the ⁊ as a separate sign.\"},\n{\"id\":\"D4\",\"line\":4,\"blind\":\"ſequit̃ at.cazanos.\",\"constrained\":\"same\",\"second_seat\":\"sequit̃ at.cazanos\",\"why_it_differs\":\"Only the final stop differs.\"},\n{\"id\":\"D5\",\"line\":0,\"blind\":\"(not present)\",\"constrained\":\"(not present)\",\"second_seat\":\"q̃ htñr.sic asinõ / ẽ soluroo petet re / 1460 / c\",\"why_it_differs\":\"The second seat includes the lines above, a '1460' and the marginal 'c' as text lines. The two lines above belong to another region or are clipped. '1460' is not seen in this ink. The 'c' is marginal and is logged in unclassified_marks.\"},\n{\"id\":\"D6\",\"line\":5,\"blind\":\"Cazanos.filiũ ꝯ[...1...]\",\"constrained\":\"same\",\"second_seat\":\"Cazanos.filiũ ꝯͥ\",\"why_it_differs\":\"The second seat names the superscript as i; I left it unresolved.\"},\n{\"id\":\"D7\",\"line\":6,\"blind\":\"ſinoita ſut̃ ui xã\",\"constrained\":\"same\",\"second_seat\":\"sinora sut̃ ui xã\",\"why_it_differs\":\"The disputed letters are 'oita' versus 'ora', which is a minim and t reading.\"},\n{\"id\":\"D8\",\"line\":8,\"blind\":\"lex cõgnouit̃⁊at\",\"constrained\":\"same\",\"second_seat\":\"lex cõznonimꝰat\",\"why_it_differs\":\"The disputed points are g versus z, u versus n, 'it̃' versus 'im', and ⁊ versus ꝰ.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": [
+      "full stops after 'ſtitui', after 'ut', after 'j' and after 'deui'"
+     ]
+    },
+    {
+     "line": 2,
+     "marks": [
+      "tilde over the final u of 'pandu'",
+      "double-f with a cross-stroke, the Digest sign 'ff'",
+      "stop after 'ſi'",
+      "con-sign 'ꝯ'",
+      "stop after 'l'",
+      "a mark over the last group of letters (shape undetermined)"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "stop after 'iii'",
+      "stop after 'l'",
+      "a possible minim or stroke over 'me...nerit'",
+      "tironian et '⁊' before 'h'"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": [
+      "superscript stroke after the t of 'ſequit'",
+      "stop after 'at'",
+      "stop at the end of the line"
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "stop after 'Cazanos'",
+      "tilde over the final u of 'filiu'",
+      "con-sign 'ꝯ' with a superscript letter"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "stroke on the t of 'ſut'",
+      "tilde over the a of 'xa'"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "tironian et '⁊'",
+      "tilde over the a of 'pha'",
+      "stop at the end of the line"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "tilde over the o of 'co'",
+      "superscript stroke after the t of 'gnouit'",
+      "tironian et '⁊'"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſtitui.ut.j.deui.p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "pandũ.ff.ſi.ꝯ.l.[...3...]",
+     "unresolved_spans": [
+      "[...3...] at end of line: these 3 letters are not settled; the second seat reads 'h̾n'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "iii.l.me[...1...]nerit⁊h",
+     "unresolved_spans": [
+      "[...1...] after 'me': a single minim or a minim with a stroke over it (could be 'mi' or 'mē')"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ſequit̃ at.cazanos.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "Cazanos.filiũ ꝯ[...1...]",
+     "unresolved_spans": [
+      "[...1...] superscript letter over 'ꝯ'"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ſinoita ſut̃ ui xã",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ni ⁊ phãccorns.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "lex cõgnouit̃⁊at",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss in a gloss column. It ends a restitution argument with an allegation 'ut j. de ui. p...' (lines 1-2), then cites the Digest ('ff.') and a law 'l. meminerit' (line 3). A new paragraph begins at 'Cazanos', marked with a paraph (M10) and a marginal 'c'. The titulus bank REFUSED to resolve 'de ui p' (margin 0.000), so I do not assign a citation.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſtitui.ut.j.deui.p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "pandũ.ff.ſi.ꝯ.l.[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "iii.l.me[...1...]nerit⁊h",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ſequit̃ at.cazanos.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "Cazanos.filiũ ꝯ[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ſinoita ſut̃ ui xã",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ni ⁊ phãccorns.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "lex cõgnouit̃⁊at",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[re]stitui, ut infra de ui p-"
+    },
+    {
+     "line": 2,
+     "text": "-randum? ff. si con- l. [...3...]  (citation not resolved)"
+    },
+    {
+     "line": 3,
+     "text": "iii. l. me[...1...]nerit et h-"
+    },
+    {
+     "line": 4,
+     "text": "sequit[ur?] at. Cazanos.  ('sequit̃' is not in the abbreviation bank, so the expansion stays open)"
+    },
+    {
+     "line": 5,
+     "text": "Cazanos. filium con[...1...]"
+    },
+    {
+     "line": 6,
+     "text": "sinoita sunt? ui xa-"
+    },
+    {
+     "line": 7,
+     "text": "ni et pha[n?]ccorns."
+    },
+    {
+     "line": 8,
+     "text": "lex co[n]gnouit et at"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "item": "'ff.' in line 2",
+     "authority": "lookup_abbreviation ff → Digestum/Pandectae",
+     "rejected_rival": "fratres (needs a mark above letters 1-2, which this form lacks)"
+    }
+   ],
+   "flags": [
+    "The titulus bank refused 'de ui p' (margin 0.000), so the citation in lines 1-2 is unresolved.",
+    "'sequit̃' is absent from the abbreviation inventory. The letters are clear, but the expansion is left open.",
+    "Line 2 ends in 3 unread letters. The 'l.' before them is the law sign; the number or name after it is not determined.",
+    "In line 3 I read 'meminerit'-type letters; the second seat reads 'miceritaħ'. The minim count is unsettled.",
+    "The second seat's '1460' line is not in this region's ink; it may be a modern foliation that was painted out.",
+    "Line 6 'ſinoita' and line 7 'phãccorns' are non-words as read; I kept them as written."
+   ],
+   "unclassified_marks": [
+    "M10: grey painted paraph/initial bar in front of 'Cazanos' (line 5), possibly running into line 6. Rubrication, not letters.",
+    "Marginal 'c' to the left of line 5, with a lead-in stroke: a paragraph or correction cue, not part of the text line."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'ſtitui.ut.j.deui.p'. Off-line stroke: the descender of p.",
+     "L2: read as 'pandũ.ff.ſi.ꝯ.l.[...3...]'. Off-line strokes: tilde, ff cross-stroke and the mark over the end group.",
+     "L3: read as 'iii.l.me[...1...]nerit⁊h'. Off-line strokes: the stroke over the minims, the ascender of h and the stop.",
+     "L4: read as 'ſequit̃ at.cazanos.'. Off-line strokes: the superscript after t and the descender of q.",
+     "L5: read as 'Cazanos.filiũ ꝯ[...1...]'. Off-line stroke: the superscript over ꝯ.",
+     "L6: read as 'ſinoita ſut̃ ui xã'.",
+     "L7: read as 'ni ⁊ phãccorns.'. Off-line strokes: the descender of p, the tilde and the descender of ⁊.",
+     "L8: read as 'lex cõgnouit̃⁊at'. Off-line stroke: the tilde over the o."
+    ],
+    "items": [
+     "M10: not writing: painted paraph/initial bar before 'Cazanos' in L5-L6.",
+     "M11: attached to 'xã' (L6) running into 'ccorns' (L7): the long x stroke and the tilde of L6. Not separate writing."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ſtitui.ut.j.deui.p",
+     "constrained": "ſtitui.ut.j.deui.p",
+     "second_seat": "sticui.ut.j.dem.p",
+     "why_it_differs": "Seat 2 reads c for t and 'dem' for 'deui'. It is a minim count and u/m confusion."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "pandũ.ff.ſi.ꝯ.l.[...3...]",
+     "constrained": "same",
+     "second_seat": "pandũ.s̃.fi.ꝯi.h̾n",
+     "why_it_differs": "The disputed points are the ff-sign versus 's̃', the split of 'ſi'/'fi', 'ꝯ.l.' versus 'ꝯi.', and the unread end group."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "iii.l.me[...1...]nerit⁊h",
+     "constrained": "same",
+     "second_seat": "iii.l.miceritaħ",
+     "why_it_differs": "The minim group after m and n/c are read differently; I read the ⁊ as a separate sign."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ſequit̃ at.cazanos.",
+     "constrained": "same",
+     "second_seat": "sequit̃ at.cazanos",
+     "why_it_differs": "Only the final stop differs."
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "blind": "(not present)",
+     "constrained": "(not present)",
+     "second_seat": "q̃ htñr.sic asinõ / ẽ soluroo petet re / 1460 / c",
+     "why_it_differs": "The second seat includes the lines above, a '1460' and the marginal 'c' as text lines. The two lines above belong to another region or are clipped. '1460' is not seen in this ink. The 'c' is marginal and is logged in unclassified_marks."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "Cazanos.filiũ ꝯ[...1...]",
+     "constrained": "same",
+     "second_seat": "Cazanos.filiũ ꝯͥ",
+     "why_it_differs": "The second seat names the superscript as i; I left it unresolved."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "ſinoita ſut̃ ui xã",
+     "constrained": "same",
+     "second_seat": "sinora sut̃ ui xã",
+     "why_it_differs": "The disputed letters are 'oita' versus 'ora', which is a minim and t reading."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "lex cõgnouit̃⁊at",
+     "constrained": "same",
+     "second_seat": "lex cõznonimꝰat",
+     "why_it_differs": "The disputed points are g versus z, u versus n, 'it̃' versus 'im', and ⁊ versus ꝰ."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "deui",
+     "text": "de[...2...]",
+     "evidence": "unresolved",
+     "why": "Three minims after 'de' fit 'ui' and 'm' equally; t (crossed) confirmed over c in first word.",
+     "authority": null,
+     "rejected_rivals": [
+      "dem"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ff",
+     "text": "ff",
+     "evidence": "G",
+     "why": "Ink shows the doubled-stroke ff sign, not s with tilde; end group stays unresolved.",
+     "authority": null,
+     "rejected_rivals": [
+      "s̃"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "me[...1...]nerit⁊h",
+     "text": "me[...1...]nerit⁊h",
+     "evidence": "unresolved",
+     "why": "Ink shows more letters than 'miceritaħ'; one letter after 'me' undetermined; ⁊ is a separate sign.",
+     "authority": null,
+     "rejected_rivals": [
+      "miceritaħ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "cazanos.",
+     "text": "cazanos.",
+     "evidence": "G",
+     "why": "A clear point follows the final s.",
+     "authority": null,
+     "rejected_rivals": [
+      "cazanos"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines above are clipped or from another region; no '1460' ink; 'c' is a marginal mark only.",
+     "authority": null,
+     "rejected_rivals": [
+      "q̃ htñr.sic asinõ / ẽ soluroo petet re / 1460 / c"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "ꝯ[...1...]",
+     "text": "ꝯ[...1...]",
+     "evidence": "unresolved",
+     "why": "The superscript over ꝯ could be i or a hook; the ink doesn't decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝯͥ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "ſinoita",
+     "text": "ſinoita",
+     "evidence": "G",
+     "why": "Separate i minim and crossed t visible between o and a.",
+     "authority": null,
+     "rejected_rivals": [
+      "sinora"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "cõgnouit̃⁊at",
+     "text": "cõ[...6...]⁊at",
+     "evidence": "unresolved",
+     "why": "g/z shape matches z in cazanos; minims before the sign can't be counted; the sign is ⁊.",
+     "authority": null,
+     "rejected_rivals": [
+      "cõznonimꝰat"
+     ],
+     "glyph_count": 6
+    }
+   ]
+  }
+ },
+ "usage": [
+  69236,
+  10967,
+  35052
+ ],
+ "usd": 0.6055,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b06: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-77 of the image; 3 small stroke(s) just off the line\n  L3: rows 77-111 of the image; 3 small stroke(s) just off the line\n  L4: rows 111-145 of the image; 2 small stroke(s) just off the line\n  L5: rows 145-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-211 of the image\n  L7: rows 211-245 of the image; 3 small stroke(s) just off the line\n  L8: rows 245-278 of the image; 1 small stroke(s) just off the line\n  M10: large, at x 111-132, y 151-211 (19% across, 53% down)\n  M11: large, at x 319-359, y 183-238 (53% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſtitui.ut.j.deui.p\", \"constrained\": \"ſtitui.ut.j.deui.p\", \"second_seat\": \"sticui.ut.j.dem.p\", \"why_it_differs\": \"Seat 2 reads c for t and 'dem' for 'deui'. It is a minim count and u/m confusion.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"pandũ.ff.ſi.ꝯ.l.[...3...]\", \"constrained\": \"same\", \"second_seat\": \"pandũ.s̃.fi.ꝯi.h̾n\", \"why_it_differs\": \"The disputed points are the ff-sign versus 's̃', the split of 'ſi'/'fi', 'ꝯ.l.' versus 'ꝯi.', and the unread end group.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"iii.l.me[...1...]nerit⁊h\", \"constrained\": \"same\", \"second_seat\": \"iii.l.miceritaħ\", \"why_it_differs\": \"The minim group after m and n/c are read differently; I read the ⁊ as a separate sign.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ſequit̃ at.cazanos.\", \"constrained\": \"same\", \"second_seat\": \"sequit̃ at.cazanos\", \"why_it_differs\": \"Only the final stop differs.\"}, {\"id\": \"D5\", \"line\": 0, \"blind\": \"(not present)\", \"constrained\": \"(not present)\", \"second_seat\": \"q̃ htñr.sic asinõ / ẽ soluroo petet re / 1460 / c\", \"why_it_differs\": \"The second seat includes the lines above, a '1460' and the marginal 'c' as text lines. The two lines above belong to another region or are clipped. '1460' is not seen in this ink. The 'c' is marginal and is logged in unclassified_marks.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"Cazanos.filiũ ꝯ[...1...]\", \"constrained\": \"same\", \"second_seat\": \"Cazanos.filiũ ꝯͥ\", \"why_it_differs\": \"The second seat names the superscript as i; I left it unresolved.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"ſinoita ſut̃ ui xã\", \"constrained\": \"same\", \"second_seat\": \"sinora sut̃ ui xã\", \"why_it_differs\": \"The disputed letters are 'oita' versus 'ora', which is a minim and t reading.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"lex cõgnouit̃⁊at\", \"constrained\": \"same\", \"second_seat\": \"lex cõznonimꝰat\", \"why_it_differs\": \"The disputed points are g versus z, u versus n, 'it̃' versus 'im', and ⁊ versus ꝰ.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01U4bgEgyFnLFAgA9VRDqf1j",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01CpSKaJjGhGzbXo1hBVhuSs",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01CYA4367zvecEcWnb5Q7r92",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01KcRuVKrvMPUjhpn4pjbPRn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01WVmcpjM9iTCftKzVQ6ntjx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01PpHR14UpVfut2rGRXWi9jX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01VbSAxkdrJyYieCB7iBdLnx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U4bgEgyFnLFAgA9VRDqf1j",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CpSKaJjGhGzbXo1hBVhuSs",
+   "content": "line 2: rows 35-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CYA4367zvecEcWnb5Q7r92",
+   "content": "line 3: rows 69-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KcRuVKrvMPUjhpn4pjbPRn",
+   "content": "line 4: rows 103-153, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WVmcpjM9iTCftKzVQ6ntjx",
+   "content": "line 5: rows 137-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PpHR14UpVfut2rGRXWi9jX",
+   "content": "line 6: rows 172-219, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VbSAxkdrJyYieCB7iBdLnx",
+   "content": "line 8: rows 237-286, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b06__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've decided all eight work items after looking at lines 1–6 and 8. Three were settled by the ink alone (D4, D5, D7). Five are left as declared gaps (D1, D2, D3, D6, D8), and in four of them the gap covers only part of the item (all but D6). I didn't use any authority bank, because in every case where the ink allowed more than one reading, none of them was a term of art or a title the banks could choose between.\n\n- **D1 (line 1):** the first word looks like t, not c. In \"deui\", the ink after \"de\" is three minims, which fit \"ui\" and \"m\" equally, so that part stays a gap.\n- **D2 (line 2):** the sign is the doubled ff stroke, not s̃, so ff is decided from the ink. I kept \"ſi\" and \"ꝯ.l.\" as they stand. The end group is still unread.\n- **D3 (line 3):** one letter between \"me\" and \"nerit\" is still unclear. The ⁊ is a separate sign. The second seat's \"miceritaħ\" leaves out letters the ink clearly shows.\n- **D6 (line 5):** the small mark above ꝯ could be an i or a hook, so it stays unresolved.\n- **D8 (line 8):** the letter after \"cõ\" has the same shape as the z in \"cazanos\", and the minims before \"⁊\" can't be counted with confidence. The six letters between \"cõ\" and \"⁊\" stay a gap. The sign before \"at\" is ⁊, not ꝰ.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"deui\", \"text\": \"de[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Three minims after 'de' fit 'ui' and 'm' equally; t (crossed) confirmed over c in first word.\", \"authority\": null, \"rejected_rivals\": [\"dem\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"ff\", \"text\": \"ff\", \"evidence\": \"G\", \"why\": \"Ink shows the doubled-stroke ff sign, not s with tilde; end group stays unresolved.\", \"authority\": null, \"rejected_rivals\": [\"s̃\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"me[...1...]nerit⁊h\", \"text\": \"me[...1...]nerit⁊h\", \"evidence\": \"unresolved\", \"why\": \"Ink shows more letters than 'miceritaħ'; one letter after 'me' undetermined; ⁊ is a separate sign.\", \"authority\": null, \"rejected_rivals\": [\"miceritaħ\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"cazanos.\", \"text\": \"cazanos.\", \"evidence\": \"G\", \"why\": \"A clear point follows the final s.\", \"authority\": null, \"rejected_rivals\": [\"cazanos\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines above are clipped or from another region; no '1460' ink; 'c' is a marginal mark only.\", \"authority\": null, \"rejected_rivals\": [\"q̃ htñr.sic asinõ / ẽ soluroo petet re / 1460 / c\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 5, \"span\": \"ꝯ[...1...]\", \"text\": \"ꝯ[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The superscript over ꝯ could be i or a hook; the ink doesn't decide.\", \"authority\": null, \"rejected_rivals\": [\"ꝯͥ\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"ſinoita\", \"text\": \"ſinoita\", \"evidence\": \"G\", \"why\": \"Separate i minim and crossed t visible between o and a.\", \"authority\": null, \"rejected_rivals\": [\"sinora\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"cõgnouit̃⁊at\", \"text\": \"cõ[...6...]⁊at\", \"evidence\": \"unresolved\", \"why\": \"g/z shape matches z in cazanos; minims before the sign can't be counted; the sign is ⁊.\", \"authority\": null, \"rejected_rivals\": [\"cõznonimꝰat\"], \"glyph_count\": 6}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

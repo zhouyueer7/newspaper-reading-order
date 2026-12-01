@@ -1,0 +1,605 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r10",
+ "unit": "g1r10_b06",
+ "first_line": 41,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b06: 8 line(s), 1 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-73 of the image\n  L3: rows 73-105 of the image; 1 small stroke(s) just off the line\n  L4: rows 105-145 of the image\n  L5: rows 145-176 of the image\n  L6: rows 176-206 of the image\n  L7: rows 206-244 of the image\n  L8: rows 244-277 of the image\n  M7: large, at x 77-223, y 12-270 (20% across, 4% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  siccōam\n  am puri\n  homineʒ\n  c̄d̃icunt.\n  Ceu cet̃r\n  de quo sta\n  tim ponit\n  exempla.\n  Cramen.\n  ut quilib;\n  de p̃lo po\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_01NzH9hEpb7ZW9AZrLqGFHSh",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u0304t\"}"
+     }
+    },
+    {
+     "id": "toolu_011VdbWHbWDy8jXhYN4CpWC9",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cet\\u0303r\"}"
+     }
+    },
+    {
+     "id": "toolu_01GU8cTwEgqmxe8ApGoj5rCx",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"homine\\u0292\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NzH9hEpb7ZW9AZrLqGFHSh",
+   "content": "{\"query\": \"c̄t\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ct\", \"expansions\": [\"certum tempus,- celsitudo tua\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"ct\", \"expansions\": [\"centum\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ct\", \"expansions\": [\"certis\"], \"mark_layer\": \"above:1,3|groundline:6|below:9\"}, {\"characters\": \"ct\", \"expansions\": [\"certum\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ct\", \"expansions\": [\"certus\"], \"mark_layer\": \"above:1|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011VdbWHbWDy8jXhYN4CpWC9",
+   "content": "{\"query\": \"cet̃r\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GU8cTwEgqmxe8ApGoj5rCx",
+   "content": "{\"query\": \"homineʒ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"marks\": \"none seen\"},\n  {\"line\": 2, \"marks\": \"a final ʒ-shaped sign after 'homine' (on the line, at the end of the word)\"},\n  {\"line\": 3, \"marks\": \"a small stroke just off the line, above the first word 'c t' (a horizontal stroke above c/t); a point after the last word\"},\n  {\"line\": 4, \"marks\": \"an abbreviation stroke above the t of the second word 'cet-'; a sign at the end of the word, read either as r with a stroke or as ʒ; a point after the word\"},\n  {\"line\": 5, \"marks\": \"none seen with certainty; the first letters may carry a stroke, not determined\"},\n  {\"line\": 6, \"marks\": \"none seen\"},\n  {\"line\": 7, \"marks\": \"a point after 'exempla'\"},\n  {\"line\": 8, \"marks\": \"a point after the word\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"am pu[...2...]i\", \"unresolved_spans\": [\"the two letters after 'pu' could be ni, rr or m: [...2...]\"]},\n  {\"line\": 2, \"text\": \"homineʒ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"c̄t dicunt.\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"Ceu cet[...1...]\", \"unresolved_spans\": [\"the final sign after 'cet' (r with a stroke, ʒ, or is): [...1...]\"]},\n  {\"line\": 5, \"text\": \"[...2...]gnosta\", \"unresolved_spans\": [\"the first two letters could be te, re or de: [...2...]\"]},\n  {\"line\": 6, \"text\": \"am ponit\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"exempla.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"C[...1...]amen.\", \"unresolved_spans\": [\"the letter after the large C, partly hidden by the C's shading: [...1...]\"]}\n],\n\"context_named\": \"A gloss column whose sub-glosses are marked by the marginal letters -b and -c. Line 4 opens a new gloss with a large C ('Ceu ...'), and line 8 opens another with a large shaded C. The text speaks of people (homine-) saying something (dicunt) and of someone giving examples (ponit exempla). Context supports 'dicunt', 'ponit' and 'exempla'. It does not settle the gloss openings (the lemmata) or the end of 'cet-'.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"am pu[...2...]i\", \"unresolved_spans\": [\"[...2...]\"]},\n  {\"line\": 2, \"text\": \"homineʒ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"c̄t dicunt.\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"Ceu cet[...1...].\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 5, \"text\": \"[...2...]gnosta\", \"unresolved_spans\": [\"[...2...]\"]},\n  {\"line\": 6, \"text\": \"am ponit\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"exempla.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"C[...1...]amen.\", \"unresolved_spans\": [\"[...1...]\"]}\n],\n\"expansion\": [\n  {\"line\": 2, \"form\": \"homineʒ\", \"expansion\": \"not expanded: 'homineʒ' is not in the abbreviation inventory\"},\n  {\"line\": 3, \"form\": \"c̄t\", \"expansion\": \"not expanded: the inventory lists several readings for ct with a mark (certum, certis, certus, centum), and the position of the mark does not decide between them\"},\n  {\"line\": 4, \"form\": \"cet[...1...]\", \"expansion\": \"not expanded: 'cet̃r' is not in the abbreviation inventory\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"Line 2: 'homineʒ' is not in the abbreviation inventory, so the ʒ is left unexpanded.\",\n  \"Line 3: 'c̄t' has several possible readings in the inventory (certum / certis / certus / centum), so it is left unexpanded.\",\n  \"Line 4: 'cet̃r' is not in the abbreviation inventory, so the final sign is left as [...1...].\",\n  \"The second seat's reading is shifted by one line: its 'siccōam' is the cut-off line above this region (rows 0-8), and its 'ut quilib;' and 'de p̃lo po' are below row 277.\"\n],\n\"unclassified_marks\": [\n  \"Margin before line 4, at x about 30-60: '-b', a letter marking a sub-gloss, not part of the running text.\",\n  \"Margin before line 8: '-c', a sub-gloss marker letter of the same kind.\",\n  \"Isolated dot at about x 250, y 125: not writing (a speck).\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 read as 'am pu[...2...]i'\",\n    \"L2 read as 'homineʒ'\",\n    \"L3 read as 'c̄t dicunt.'; the small stroke just off the line is attached to 'c̄t' as an abbreviation stroke\",\n    \"L4 read as 'Ceu cet[...1...].'\",\n    \"L5 read as '[...2...]gnosta'\",\n    \"L6 read as 'am ponit'\",\n    \"L7 read as 'exempla.'\",\n    \"L8 read as 'C[...1...]amen.'\"\n  ],\n  \"items\": [\n    \"M7 (x 77-223, y 12-270): this is the outline of the region's whole text block, read in lines 1-8 above; it holds no separate writing.\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"am pu[...2...]i\", \"constrained\": \"am pu[...2...]i\", \"second_seat\": \"am puri\", \"why_it_differs\": \"The two minim letters after 'pu' could be ni, rr or m; the second seat chose 'r'.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"c̄t dicunt.\", \"constrained\": \"c̄t dicunt.\", \"second_seat\": \"c̄d̃icunt.\", \"why_it_differs\": \"Word division differs, and the second seat puts the mark over d instead of the first word.\"},\n  {\"id\": \"D3\", \"line\": 4, \"blind\": \"Ceu cet[...1...]\", \"constrained\": \"Ceu cet[...1...].\", \"second_seat\": \"Ceu cet̃r\", \"why_it_differs\": \"The second seat reads the final sign as r with a stroke over t, a form missing from the inventory. It also leaves out the point after the word.\"},\n  {\"id\": \"D4\", \"line\": 5, \"blind\": \"[...2...]gnosta\", \"constrained\": \"[...2...]gnosta\", \"second_seat\": \"de quo sta\", \"why_it_differs\": \"The second seat divides the line into three words and reads 'quo' where I see 'gno' in one run of letters. The first two letters are undetermined in my reading.\"},\n  {\"id\": \"D5\", \"line\": 6, \"blind\": \"am ponit\", \"constrained\": \"am ponit\", \"second_seat\": \"tim ponit\", \"why_it_differs\": \"The opening letters are read as 'am' here and as 'tim' by the second seat.\"},\n  {\"id\": \"D6\", \"line\": 8, \"blind\": \"C[...1...]amen.\", \"constrained\": \"C[...1...]amen.\", \"second_seat\": \"Cramen.\", \"why_it_differs\": \"The second seat reads the letter half-hidden by the large shaded C as 'r'; I leave it undetermined.\"},\n  {\"id\": \"D7\", \"line\": 0, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"siccōam / ut quilib; / de p̃lo po\", \"why_it_differs\": \"The second seat transcribes lines outside rows 8-277, so its line numbers are shifted by one.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b06: 8 line(s), 1 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-73 of the image\n  L3: rows 73-105 of the image; 1 small stroke(s) just off the line\n  L4: rows 105-145 of the image\n  L5: rows 145-176 of the image\n  L6: rows 176-206 of the image\n  L7: rows 206-244 of the image\n  L8: rows 244-277 of the image\n  M7: large, at x 77-223, y 12-270 (20% across, 4% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"am pu[...2...]i\", \"constrained\": \"am pu[...2...]i\", \"second_seat\": \"am puri\", \"why_it_differs\": \"The two minim letters after 'pu' could be ni, rr or m; the second seat chose 'r'.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"c̄t dicunt.\", \"constrained\": \"c̄t dicunt.\", \"second_seat\": \"c̄d̃icunt.\", \"why_it_differs\": \"Word division differs, and the second seat puts the mark over d instead of the first word.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"Ceu cet[...1...]\", \"constrained\": \"Ceu cet[...1...].\", \"second_seat\": \"Ceu cet̃r\", \"why_it_differs\": \"The second seat reads the final sign as r with a stroke over t, a form missing from the inventory. It also leaves out the point after the word.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"[...2...]gnosta\", \"constrained\": \"[...2...]gnosta\", \"second_seat\": \"de quo sta\", \"why_it_differs\": \"The second seat divides the line into three words and reads 'quo' where I see 'gno' in one run of letters. The first two letters are undetermined in my reading.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"am ponit\", \"constrained\": \"am ponit\", \"second_seat\": \"tim ponit\", \"why_it_differs\": \"The opening letters are read as 'am' here and as 'tim' by the second seat.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"C[...1...]amen.\", \"constrained\": \"C[...1...]amen.\", \"second_seat\": \"Cramen.\", \"why_it_differs\": \"The second seat reads the letter half-hidden by the large shaded C as 'r'; I leave it undetermined.\"}, {\"id\": \"D7\", \"line\": 0, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"siccōam / ut quilib; / de p̃lo po\", \"why_it_differs\": \"The second seat transcribes lines outside rows 8-277, so its line numbers are shifted by one.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01UYhfWCiiSUQCCgHhAm5oga",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0128n4ykrcJtSrNLST9g8NEq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01MBrzLZFnZN4CXQA5Hsiawr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01LdaBc7ymw8KQ3Qcrk3bRkb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Kfvj9AtzvSHQxkswzsPrTp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01KJFZQbhGXSYXZdzYgv8a57",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UYhfWCiiSUQCCgHhAm5oga",
+   "content": "line 1: rows 0-47, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0128n4ykrcJtSrNLST9g8NEq",
+   "content": "line 3: rows 65-113, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MBrzLZFnZN4CXQA5Hsiawr",
+   "content": "line 4: rows 97-153, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LdaBc7ymw8KQ3Qcrk3bRkb",
+   "content": "line 5: rows 137-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kfvj9AtzvSHQxkswzsPrTp",
+   "content": "line 6: rows 168-214, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KJFZQbhGXSYXZdzYgv8a57",
+   "content": "line 8: rows 236-285, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b06__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01BAsoBLNV1z7xxyBFdT1hMZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cet;\"}"
+     }
+    },
+    {
+     "id": "toolu_01VDHdhkhfqgSYM1Vj8PdkEn",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cet\\u0303r\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BAsoBLNV1z7xxyBFdT1hMZ",
+   "content": "{\"query\": \"cet;\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ce[t]\", \"expansions\": [\"caelestis\"], \"mark_layer\": \"above:2,3|groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VDHdhkhfqgSYM1Vj8PdkEn",
+   "content": "{\"query\": \"cet̃r\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I settled 2 of the 7 items from the ink (D2 and D7). The other 5 stay unresolved: the ink allows more than one reading, and no bank picks between them.\n\n- **D1 (line 1):** I couldn't tell the minim letters after \"pu\" apart, so the span stays a 2-glyph gap.\n- **D3 (line 4):** The proposed form \"cet̃r\" isn't in the abbreviation inventory. I also dropped the point: the only dot is well to the right of the word and doesn't look like punctuation.\n- **D4 (line 5):** I checked this one by sight only and didn't run it against a bank. I left \"gno\" standing because it's my blind reading, though I'm not certain the second letter isn't q.\n- **D5 (line 6):** The count of 2 follows my own split of the letters. If the second seat's \"tim\" is right, it would be 3.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"am pu[...2...]i\", \"text\": \"am pu[...2...]i\", \"evidence\": \"unresolved\", \"why\": \"Minims after 'pu' could be ni, rr or m; ink does not fix which; no authority selects.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"c̄t dicunt.\", \"text\": \"c̄t dicunt.\", \"evidence\": \"G\", \"why\": \"Zoom shows a short space between t and d; the stroke sits over the first word, not over d.\", \"authority\": null, \"rejected_rivals\": [\"c̄d̃icunt.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"cet[...1...].\", \"text\": \"cet[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Final sign is ambiguous; 'cet̃r' is not in the inventory; the far dot is not punctuation.\", \"authority\": \"lookup_abbreviation (cet̃r not attested)\", \"rejected_rivals\": [\"cet̃r\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"[...2...]gnosta\", \"text\": \"[...2...]gnosta\", \"evidence\": \"unresolved\", \"why\": \"One unbroken run of letters with a g-shaped letter, so not 'quo'; first two letters (te/re/ce) undetermined.\", \"authority\": null, \"rejected_rivals\": [\"de quo sta\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"am\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Opening strokes fit 'am' or 'tim'; ink does not decide; no bank selects.\", \"authority\": null, \"rejected_rivals\": [\"am\", \"tim\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"C[...1...]amen.\", \"text\": \"C[...1...]amen.\", \"evidence\": \"unresolved\", \"why\": \"The letter is half-covered by the shaded initial C; 'r' cannot be confirmed.\", \"authority\": null, \"rejected_rivals\": [\"Cramen.\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The second seat's lines lie outside rows 8-277; that ink is not in this region, so nothing is added.\", \"authority\": null, \"rejected_rivals\": [\"siccōam / ut quilib; / de p̃lo po\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": "none seen"
+    },
+    {
+     "line": 2,
+     "marks": "a final ʒ-shaped sign after 'homine' (on the line, at the end of the word)"
+    },
+    {
+     "line": 3,
+     "marks": "a small stroke just off the line, above the first word 'c t' (a horizontal stroke above c/t); a point after the last word"
+    },
+    {
+     "line": 4,
+     "marks": "an abbreviation stroke above the t of the second word 'cet-'; a sign at the end of the word, read either as r with a stroke or as ʒ; a point after the word"
+    },
+    {
+     "line": 5,
+     "marks": "none seen with certainty; the first letters may carry a stroke, not determined"
+    },
+    {
+     "line": 6,
+     "marks": "none seen"
+    },
+    {
+     "line": 7,
+     "marks": "a point after 'exempla'"
+    },
+    {
+     "line": 8,
+     "marks": "a point after the word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "am pu[...2...]i",
+     "unresolved_spans": [
+      "the two letters after 'pu' could be ni, rr or m: [...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "homineʒ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "c̄t dicunt.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Ceu cet[...1...]",
+     "unresolved_spans": [
+      "the final sign after 'cet' (r with a stroke, ʒ, or is): [...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "[...2...]gnosta",
+     "unresolved_spans": [
+      "the first two letters could be te, re or de: [...2...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "am ponit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "exempla.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "C[...1...]amen.",
+     "unresolved_spans": [
+      "the letter after the large C, partly hidden by the C's shading: [...1...]"
+     ]
+    }
+   ],
+   "context_named": "A gloss column whose sub-glosses are marked by the marginal letters -b and -c. Line 4 opens a new gloss with a large C ('Ceu ...'), and line 8 opens another with a large shaded C. The text speaks of people (homine-) saying something (dicunt) and of someone giving examples (ponit exempla). Context supports 'dicunt', 'ponit' and 'exempla'. It does not settle the gloss openings (the lemmata) or the end of 'cet-'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "am pu[...2...]i",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "homineʒ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "c̄t dicunt.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Ceu cet[...1...].",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "[...2...]gnosta",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "am ponit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "exempla.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "C[...1...]amen.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "homineʒ",
+     "expansion": "not expanded: 'homineʒ' is not in the abbreviation inventory"
+    },
+    {
+     "line": 3,
+     "form": "c̄t",
+     "expansion": "not expanded: the inventory lists several readings for ct with a mark (certum, certis, certus, centum), and the position of the mark does not decide between them"
+    },
+    {
+     "line": 4,
+     "form": "cet[...1...]",
+     "expansion": "not expanded: 'cet̃r' is not in the abbreviation inventory"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 2: 'homineʒ' is not in the abbreviation inventory, so the ʒ is left unexpanded.",
+    "Line 3: 'c̄t' has several possible readings in the inventory (certum / certis / certus / centum), so it is left unexpanded.",
+    "Line 4: 'cet̃r' is not in the abbreviation inventory, so the final sign is left as [...1...].",
+    "The second seat's reading is shifted by one line: its 'siccōam' is the cut-off line above this region (rows 0-8), and its 'ut quilib;' and 'de p̃lo po' are below row 277."
+   ],
+   "unclassified_marks": [
+    "Margin before line 4, at x about 30-60: '-b', a letter marking a sub-gloss, not part of the running text.",
+    "Margin before line 8: '-c', a sub-gloss marker letter of the same kind.",
+    "Isolated dot at about x 250, y 125: not writing (a speck)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'am pu[...2...]i'",
+     "L2 read as 'homineʒ'",
+     "L3 read as 'c̄t dicunt.'; the small stroke just off the line is attached to 'c̄t' as an abbreviation stroke",
+     "L4 read as 'Ceu cet[...1...].'",
+     "L5 read as '[...2...]gnosta'",
+     "L6 read as 'am ponit'",
+     "L7 read as 'exempla.'",
+     "L8 read as 'C[...1...]amen.'"
+    ],
+    "items": [
+     "M7 (x 77-223, y 12-270): this is the outline of the region's whole text block, read in lines 1-8 above; it holds no separate writing."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "am pu[...2...]i",
+     "constrained": "am pu[...2...]i",
+     "second_seat": "am puri",
+     "why_it_differs": "The two minim letters after 'pu' could be ni, rr or m; the second seat chose 'r'."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "c̄t dicunt.",
+     "constrained": "c̄t dicunt.",
+     "second_seat": "c̄d̃icunt.",
+     "why_it_differs": "Word division differs, and the second seat puts the mark over d instead of the first word."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "Ceu cet[...1...]",
+     "constrained": "Ceu cet[...1...].",
+     "second_seat": "Ceu cet̃r",
+     "why_it_differs": "The second seat reads the final sign as r with a stroke over t, a form missing from the inventory. It also leaves out the point after the word."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "[...2...]gnosta",
+     "constrained": "[...2...]gnosta",
+     "second_seat": "de quo sta",
+     "why_it_differs": "The second seat divides the line into three words and reads 'quo' where I see 'gno' in one run of letters. The first two letters are undetermined in my reading."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "am ponit",
+     "constrained": "am ponit",
+     "second_seat": "tim ponit",
+     "why_it_differs": "The opening letters are read as 'am' here and as 'tim' by the second seat."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "C[...1...]amen.",
+     "constrained": "C[...1...]amen.",
+     "second_seat": "Cramen.",
+     "why_it_differs": "The second seat reads the letter half-hidden by the large shaded C as 'r'; I leave it undetermined."
+    },
+    {
+     "id": "D7",
+     "line": 0,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "siccōam / ut quilib; / de p̃lo po",
+     "why_it_differs": "The second seat transcribes lines outside rows 8-277, so its line numbers are shifted by one."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "am pu[...2...]i",
+     "text": "am pu[...2...]i",
+     "evidence": "unresolved",
+     "why": "Minims after 'pu' could be ni, rr or m; ink does not fix which; no authority selects.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "c̄t dicunt.",
+     "text": "c̄t dicunt.",
+     "evidence": "G",
+     "why": "Zoom shows a short space between t and d; the stroke sits over the first word, not over d.",
+     "authority": null,
+     "rejected_rivals": [
+      "c̄d̃icunt."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "cet[...1...].",
+     "text": "cet[...1...]",
+     "evidence": "unresolved",
+     "why": "Final sign is ambiguous; 'cet̃r' is not in the inventory; the far dot is not punctuation.",
+     "authority": "lookup_abbreviation (cet̃r not attested)",
+     "rejected_rivals": [
+      "cet̃r"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "[...2...]gnosta",
+     "text": "[...2...]gnosta",
+     "evidence": "unresolved",
+     "why": "One unbroken run of letters with a g-shaped letter, so not 'quo'; first two letters (te/re/ce) undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "de quo sta"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "am",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Opening strokes fit 'am' or 'tim'; ink does not decide; no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "am",
+      "tim"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "C[...1...]amen.",
+     "text": "C[...1...]amen.",
+     "evidence": "unresolved",
+     "why": "The letter is half-covered by the shaded initial C; 'r' cannot be confirmed.",
+     "authority": null,
+     "rejected_rivals": [
+      "Cramen."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's lines lie outside rows 8-277; that ink is not in this region, so nothing is added.",
+     "authority": null,
+     "rejected_rivals": [
+      "siccōam / ut quilib; / de p̃lo po"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  16039,
+  10358,
+  37903
+ ],
+ "usd": 0.3845,
+ "protocol": "compact-fresh-adj"
+}

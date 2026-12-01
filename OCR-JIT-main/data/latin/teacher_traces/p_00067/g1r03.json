@@ -1,0 +1,401 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r03",
+ "unit": "g1r03",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r03 of leaf p_00067 (role recorded: gloss-column).\nINK CHECKLIST for g1r03: 1 line(s), 6 item(s).\n  L1: rows 30-96 of the image; 7 small stroke(s) just off the line\n  M1: large, at x 329-343, y 38-86 (62% across, 24% down)\n  M2: isolated, at x 368-383, y 46-50 (70% across, 29% down)\n  M3: interlinear, at x 239-297, y 63-83 (45% across, 40% down)\n  M4: interlinear, at x 41-85, y 67-91 (8% across, 43% down)\n  M5: isolated, at x 75-79, y 87-92 (14% across, 55% down)\n  M6: isolated, at x 31-60, y 97-109 (6% across, 62% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  2.113\n  sol\n  f\n  Aque. Throno aliquid. Thraco iter\n  soluta\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01B6ud9ZziamZ9NED9VTyKgE",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"aliqd\"}"
+     }
+    },
+    {
+     "id": "toolu_01TVxWCnW3Fq5raYSVsiD3QP",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017flib\\u00b7\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B6ud9ZziamZ9NED9VTyKgE",
+   "content": "{\"query\": \"aliqd\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"aliqd\", \"expansions\": [\"aliquod\"], \"mark_layer\": \"above:3|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TVxWCnW3Fq5raYSVsiD3QP",
+   "content": "{\"query\": \"ſlib·\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"where\": \"the stop after the 4-letter group near x 120-160\", \"mark\": \"a raised point after the 'b', and the long 's' is joined to the 'l'\", \"expanded\": false}, {\"line\": 1, \"where\": \"'aliqd' near x 300-345\", \"mark\": \"a point after the word; the 'd' has a long ascender (M1). The 'q' may carry a stroke\", \"expanded\": false}, {\"line\": 1, \"where\": \"over the start of 'Thraco' near x 368-383 (M2)\", \"mark\": \"a short level stroke above the line. It might be a suspension bar, or it might be part of the 'h'\", \"expanded\": false}, {\"line\": 1, \"where\": \"the word near x 165-235\", \"mark\": \"the doubled long 's' may have a stroke through it; this cannot be confirmed\", \"expanded\": false}, {\"line\": \"margin\", \"where\": \"left margin 'c. le' (M4)\", \"mark\": \"a point after the 'c'\", \"expanded\": false}, {\"line\": \"margin\", \"where\": \"left margin 'fco' (M6)\", \"mark\": \"a possible stroke over the group\", \"expanded\": false}], \"blind\": [{\"line\": 1, \"text\": \"a ſlib· eyſſerre aliqd· Thraco iter / soluta\", \"unresolved_spans\": []}, {\"line\": \"margin\", \"text\": \"2.113 / c. le / fco\", \"unresolved_spans\": []}], \"context_named\": \"This is an interlinear or marginal gloss line, and its sense cannot be recovered. The letters 'aliqd' match an attested abbreviation for aliquod. 'Thraco' and 'iter' are legible as letters. The interlinear 'soluta' sits under the middle of the line. The 4-letter group 'ſlib·' is not in the abbreviation inventory, so it stays unresolved. I cannot securely place the word after it as Latin, so it also stays unresolved. The left-margin notes look like an allegation or reference ('2.113', 'c. le', 'fco'), but I have not resolved them.\", \"diplomatic\": [{\"line\": 1, \"text\": \"a [...4...]· [...8...] aliqd· Thraco iter\", \"unresolved_spans\": [\"[...4...] at x~120-160\", \"[...8...] at x~165-235\"]}, {\"line\": \"1-interlinear\", \"text\": \"soluta\", \"unresolved_spans\": []}, {\"line\": \"margin\", \"text\": \"2.113 / c. le / f[...2...]\", \"unresolved_spans\": [\"[...2...] after f in M6\"]}], \"expansion\": [{\"line\": 1, \"text\": \"a [...4...] [...8...] aliquod Thraco iter\", \"note\": \"Only 'aliqd' is expanded to aliquod, because the inventory has exactly one entry for it. Nothing else is expanded.\"}, {\"line\": \"1-interlinear\", \"text\": \"soluta\"}], \"constrained_by_authority\": [{\"span\": \"aliqd\", \"authority\": \"lookup_abbreviation\", \"selected\": \"aliquod\", \"rejected_rival\": \"none: the inventory has a single entry. The second seat's 'aliquid' is not attested for this form.\"}], \"flags\": [\"'ſlib·' is not in the abbreviation inventory, so it is declared unresolved as [...4...]\", \"The word at x~165-235 cannot be read securely ('eyſſerre' on the blind pass), so it is declared unresolved as [...8...]\", \"The M2 stroke is ambiguous: it might be a suspension bar or part of the 'h' of Thraco\", \"'Thraco' is kept as written. I have not normalised it.\"], \"unclassified_marks\": [\"M5 is a small dot at x 75-79, y 87-92. It may be punctuation that belongs to the margin note, or it may be a speck.\"], \"ink_checklist\": {\"lines\": [{\"line\": \"L1\", \"answer\": \"read in line 1 as 'a [...4...]· [...8...] aliqd· Thraco iter'. The 7 small strokes just off the line are the points, the stroke over 'Thraco' and the interlinear word.\"}], \"items\": [{\"id\": \"M1\", \"answer\": \"attached to 'aliqd' as the long ascender of its 'd'\"}, {\"id\": \"M2\", \"answer\": \"attached to 'Thraco' as a stroke above the line. Whether it is a suspension bar or part of the 'h' is left open (flagged).\"}, {\"id\": \"M3\", \"answer\": \"read as the interlinear word 'soluta'\"}, {\"id\": \"M4\", \"answer\": \"read in the left margin as '2.113' over 'c. le'\"}, {\"id\": \"M5\", \"answer\": \"not writing: a small dot, possibly punctuation belonging to M4 (left unclassified)\"}, {\"id\": \"M6\", \"answer\": \"read in the left margin as 'f[...2...]' (second seat: 'f')\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"a ſlib·\", \"constrained\": \"a [...4...]·\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat leaves out the opening group. The blind letters are not in the inventory, so the diplomatic reading keeps a gap.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"eyſſerre\", \"constrained\": \"[...8...]\", \"second_seat\": \"Aque.\", \"why_it_differs\": \"The readings disagree on letter count and shapes. 'Aque' does not match the doubled long 's' I see. The ink needs a closer look.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"aliqd·\", \"constrained\": \"aliqd· (aliquod)\", \"second_seat\": \"Throno aliquid.\", \"why_it_differs\": \"The second seat puts an extra word 'Throno' before this one, which I see no ink for. It also expands to 'aliquid', but the inventory only attests 'aliquod'.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"Thraco iter\", \"constrained\": \"Thraco iter\", \"second_seat\": \"Thraco iter\", \"why_it_differs\": \"The readings agree. The only open point is the M2 stroke.\"}, {\"id\": \"D5\", \"line\": \"margin\", \"blind\": \"c. le\", \"constrained\": \"c. le\", \"second_seat\": \"sol\", \"why_it_differs\": \"The readings disagree on the second line of the margin note (M4).\"}, {\"id\": \"D6\", \"line\": \"margin\", \"blind\": \"fco\", \"constrained\": \"f[...2...]\", \"second_seat\": \"f\", \"why_it_differs\": \"Whether there are letters after the 'f' in M6 is undecided.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01R54ku6bcK3o5JGJ1nTRvm5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R54ku6bcK3o5JGJ1nTRvm5",
+   "content": "line 1: rows 22-104, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r03__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed only on line 1, and the crop does not reach M6. On the ink, only D3 and D4 can be decided. D1 and D2 stay as declared gaps, and the margin note in M4 (D5) is too faint to commit to. D6 stays unresolved because the crop shows nothing below the margin note.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"The zoom shows long s, a cramped stroke, then b with a point. The inventory has no form; nothing selects a reading.\", \"authority\": null, \"rejected_rivals\": [\"ſlib\", \"omission (second seat)\"], \"glyph_count\": 4}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...8...]\", \"text\": \"[...8...]\", \"evidence\": \"unresolved\", \"why\": \"The ink shows c/e, y, two long s, e, r-like strokes and a final e. It fits neither 'Aque' nor any word.\", \"authority\": null, \"rejected_rivals\": [\"Aque\", \"eyſſerre\"], \"glyph_count\": 8}, {\"id\": \"D3\", \"line\": 1, \"span\": \"aliqd·\", \"text\": \"aliqd·\", \"evidence\": \"external\", \"why\": \"No ink for 'Throno' before this word. The inventory attests aliqd only as aliquod.\", \"authority\": \"lookup_abbreviation: aliqd = aliquod\", \"rejected_rivals\": [\"aliquid\", \"Throno aliquid\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 1, \"span\": \"Thraco iter\", \"text\": \"Thraco iter\", \"evidence\": \"G\", \"why\": \"The zoom gives T, h, round r, a, c, o, then 'iter'. The stroke above is part of the letters, not a bar.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": \"margin\", \"span\": \"c. le\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"This second margin line is too faint to read. Neither 'c. le' nor 'sol' can be confirmed.\", \"authority\": null, \"rejected_rivals\": [\"c. le\", \"sol\"], \"glyph_count\": 3}, {\"id\": \"D6\", \"line\": \"margin\", \"span\": \"f[...2...]\", \"text\": \"f[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The zoom crop of line 1 does not include M6. Whether letters follow the f is still unknown.\", \"authority\": null, \"rejected_rivals\": [\"f\", \"fco\"], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "the stop after the 4-letter group near x 120-160",
+     "mark": "a raised point after the 'b', and the long 's' is joined to the 'l'",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "where": "'aliqd' near x 300-345",
+     "mark": "a point after the word; the 'd' has a long ascender (M1). The 'q' may carry a stroke",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "where": "over the start of 'Thraco' near x 368-383 (M2)",
+     "mark": "a short level stroke above the line. It might be a suspension bar, or it might be part of the 'h'",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "where": "the word near x 165-235",
+     "mark": "the doubled long 's' may have a stroke through it; this cannot be confirmed",
+     "expanded": false
+    },
+    {
+     "line": "margin",
+     "where": "left margin 'c. le' (M4)",
+     "mark": "a point after the 'c'",
+     "expanded": false
+    },
+    {
+     "line": "margin",
+     "where": "left margin 'fco' (M6)",
+     "mark": "a possible stroke over the group",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "a ſlib· eyſſerre aliqd· Thraco iter / soluta",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin",
+     "text": "2.113 / c. le / fco",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is an interlinear or marginal gloss line, and its sense cannot be recovered. The letters 'aliqd' match an attested abbreviation for aliquod. 'Thraco' and 'iter' are legible as letters. The interlinear 'soluta' sits under the middle of the line. The 4-letter group 'ſlib·' is not in the abbreviation inventory, so it stays unresolved. I cannot securely place the word after it as Latin, so it also stays unresolved. The left-margin notes look like an allegation or reference ('2.113', 'c. le', 'fco'), but I have not resolved them.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "a [...4...]· [...8...] aliqd· Thraco iter",
+     "unresolved_spans": [
+      "[...4...] at x~120-160",
+      "[...8...] at x~165-235"
+     ]
+    },
+    {
+     "line": "1-interlinear",
+     "text": "soluta",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin",
+     "text": "2.113 / c. le / f[...2...]",
+     "unresolved_spans": [
+      "[...2...] after f in M6"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "a [...4...] [...8...] aliquod Thraco iter",
+     "note": "Only 'aliqd' is expanded to aliquod, because the inventory has exactly one entry for it. Nothing else is expanded."
+    },
+    {
+     "line": "1-interlinear",
+     "text": "soluta"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "aliqd",
+     "authority": "lookup_abbreviation",
+     "selected": "aliquod",
+     "rejected_rival": "none: the inventory has a single entry. The second seat's 'aliquid' is not attested for this form."
+    }
+   ],
+   "flags": [
+    "'ſlib·' is not in the abbreviation inventory, so it is declared unresolved as [...4...]",
+    "The word at x~165-235 cannot be read securely ('eyſſerre' on the blind pass), so it is declared unresolved as [...8...]",
+    "The M2 stroke is ambiguous: it might be a suspension bar or part of the 'h' of Thraco",
+    "'Thraco' is kept as written. I have not normalised it."
+   ],
+   "unclassified_marks": [
+    "M5 is a small dot at x 75-79, y 87-92. It may be punctuation that belongs to the margin note, or it may be a speck."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as 'a [...4...]· [...8...] aliqd· Thraco iter'. The 7 small strokes just off the line are the points, the stroke over 'Thraco' and the interlinear word."
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "attached to 'aliqd' as the long ascender of its 'd'"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to 'Thraco' as a stroke above the line. Whether it is a suspension bar or part of the 'h' is left open (flagged)."
+     },
+     {
+      "id": "M3",
+      "answer": "read as the interlinear word 'soluta'"
+     },
+     {
+      "id": "M4",
+      "answer": "read in the left margin as '2.113' over 'c. le'"
+     },
+     {
+      "id": "M5",
+      "answer": "not writing: a small dot, possibly punctuation belonging to M4 (left unclassified)"
+     },
+     {
+      "id": "M6",
+      "answer": "read in the left margin as 'f[...2...]' (second seat: 'f')"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "a ſlib·",
+     "constrained": "a [...4...]·",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat leaves out the opening group. The blind letters are not in the inventory, so the diplomatic reading keeps a gap."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "eyſſerre",
+     "constrained": "[...8...]",
+     "second_seat": "Aque.",
+     "why_it_differs": "The readings disagree on letter count and shapes. 'Aque' does not match the doubled long 's' I see. The ink needs a closer look."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "aliqd·",
+     "constrained": "aliqd· (aliquod)",
+     "second_seat": "Throno aliquid.",
+     "why_it_differs": "The second seat puts an extra word 'Throno' before this one, which I see no ink for. It also expands to 'aliquid', but the inventory only attests 'aliquod'."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "Thraco iter",
+     "constrained": "Thraco iter",
+     "second_seat": "Thraco iter",
+     "why_it_differs": "The readings agree. The only open point is the M2 stroke."
+    },
+    {
+     "id": "D5",
+     "line": "margin",
+     "blind": "c. le",
+     "constrained": "c. le",
+     "second_seat": "sol",
+     "why_it_differs": "The readings disagree on the second line of the margin note (M4)."
+    },
+    {
+     "id": "D6",
+     "line": "margin",
+     "blind": "fco",
+     "constrained": "f[...2...]",
+     "second_seat": "f",
+     "why_it_differs": "Whether there are letters after the 'f' in M6 is undecided."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "The zoom shows long s, a cramped stroke, then b with a point. The inventory has no form; nothing selects a reading.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſlib",
+      "omission (second seat)"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...8...]",
+     "text": "[...8...]",
+     "evidence": "unresolved",
+     "why": "The ink shows c/e, y, two long s, e, r-like strokes and a final e. It fits neither 'Aque' nor any word.",
+     "authority": null,
+     "rejected_rivals": [
+      "Aque",
+      "eyſſerre"
+     ],
+     "glyph_count": 8
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "aliqd·",
+     "text": "aliqd·",
+     "evidence": "external",
+     "why": "No ink for 'Throno' before this word. The inventory attests aliqd only as aliquod.",
+     "authority": "lookup_abbreviation: aliqd = aliquod",
+     "rejected_rivals": [
+      "aliquid",
+      "Throno aliquid"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "Thraco iter",
+     "text": "Thraco iter",
+     "evidence": "G",
+     "why": "The zoom gives T, h, round r, a, c, o, then 'iter'. The stroke above is part of the letters, not a bar.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": "margin",
+     "span": "c. le",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "This second margin line is too faint to read. Neither 'c. le' nor 'sol' can be confirmed.",
+     "authority": null,
+     "rejected_rivals": [
+      "c. le",
+      "sol"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D6",
+     "line": "margin",
+     "span": "f[...2...]",
+     "text": "f[...2...]",
+     "evidence": "unresolved",
+     "why": "The zoom crop of line 1 does not include M6. Whether letters follow the f is still unknown.",
+     "authority": null,
+     "rejected_rivals": [
+      "f",
+      "fco"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  9221,
+  5035,
+  7726
+ ],
+ "usd": 0.1407,
+ "protocol": "compact"
+}

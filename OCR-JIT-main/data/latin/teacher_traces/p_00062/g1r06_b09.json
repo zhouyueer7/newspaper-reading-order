@@ -1,0 +1,547 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b09",
+ "first_line": 65,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 65-69 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b09: 5 line(s), 0 item(s).\n  L1: rows 8-32 of the image; 2 small stroke(s) just off the line\n  L2: rows 32-60 of the image; 1 small stroke(s) just off the line\n  L3: rows 60-83 of the image; 3 small stroke(s) just off the line\n  L4: rows 83-108 of the image; 1 small stroke(s) just off the line\n  L5: rows 108-146 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  de muleribus ꝯſiſta\n  D ad factum quod po\n  fit reuocare bones\n  quod pro .ar. b. d.\n  episcopus de .L. de omno\n  bid. pro plero que qui e\n  uit de veſtimentis\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n\"mark_layer\": [\n{\"line\": 1, \"mark\": \"a stroke over the last group ('bo..'), maybe a nasal or -es mark\", \"sits_on\": \"end of line, just off the line (1 of 2 small strokes)\"},\n{\"line\": 1, \"mark\": \"a fine hairline above 'reuo..'\", \"sits_on\": \"middle of the line (2 of 2 small strokes)\"},\n{\"line\": 2, \"mark\": \"q with a stroke through the descender (ꝗ type)\", \"sits_on\": \"the 2nd or 3rd group\"},\n{\"line\": 2, \"mark\": \"p with a looped stroke (ꝓ type)\", \"sits_on\": \"the group after the q\"},\n{\"line\": 2, \"mark\": \"suspension points around 'ar' and 'b'\", \"sits_on\": \"the middle of the line\"},\n{\"line\": 2, \"mark\": \"an apostrophe-like hook after 'd' (ꝯ/-us type)\", \"sits_on\": \"end of line, off the line (1 small stroke)\"},\n{\"line\": 3, \"mark\": \"a stroke over or through 'ep..'\", \"sits_on\": \"the 1st group\"},\n{\"line\": 3, \"mark\": \"a crossed sign like ꝫ or a crossed l\", \"sits_on\": \"the 2nd group\"},\n{\"line\": 3, \"mark\": \"suspension points around 'l'\", \"sits_on\": \"the middle of the line\"},\n{\"line\": 4, \"mark\": \"a period after 'bib'\", \"sits_on\": \"the 1st group\"},\n{\"line\": 4, \"mark\": \"a stroke through the descender of p (ꝑ type)\", \"sits_on\": \"the 2nd group\"},\n{\"line\": 4, \"mark\": \"q with a stroke (ꝗ type)\", \"sits_on\": \"the second-to-last group\"},\n{\"line\": 4, \"mark\": \"a stroke over the 'i'\", \"sits_on\": \"near the end\"},\n{\"line\": 5, \"mark\": \"a mark over or after the last letters of 'veſtim..'\", \"sits_on\": \"end of line, faint\"}\n],\n\"blind\": [\n{\"line\": 1, \"text\": \"rit reuocare bo[...2...]\", \"unresolved_spans\": [\"[...2...] at the end: faint letters after 'bo'\"]},\n{\"line\": 2, \"text\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"unresolved_spans\": [\"[...1...] at the start: a z/3-shaped glyph on the bracket stroke\"]},\n{\"line\": 3, \"text\": \"ept . ꝫ de .l. deo no\", \"unresolved_spans\": []},\n{\"line\": 4, \"text\": \"bib. ꝑ pli . b ꝗ i e\", \"unresolved_spans\": []},\n{\"line\": 5, \"text\": \"uit de veſt[...4...]\", \"unresolved_spans\": [\"[...4...] at the end: faded\"]}\n],\n\"context_named\": \"These are the closing lines of a marginal gloss in the gloss column. It starts with something like '...fit reuocare bona' and ends with a cross-reference: 'quod pro .ar. ...' and '... de vestimentis'. It probably points to a title on clothing or gifts. The rubric is too fragmentary to resolve, so I did not run the title lookup.\",\n\"diplomatic\": [\n{\"line\": 1, \"text\": \"[.]it reuocare bo[...2...]\", \"unresolved_spans\": [\"the first letter could be r or f\", \"[...2...] at the end\"]},\n{\"line\": 2, \"text\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"unresolved_spans\": [\"[...1...] at the start\"]},\n{\"line\": 3, \"text\": \"ep[.] . [.] de .l. de o no\", \"unresolved_spans\": [\"the letter after 'ep'\", \"the crossed sign\"]},\n{\"line\": 4, \"text\": \"bib. ꝑ pli . b ꝗ i e\", \"unresolved_spans\": []},\n{\"line\": 5, \"text\": \"uit de veſt[...4...]\", \"unresolved_spans\": [\"[...4...] at the end\"]}\n],\n\"expansion\": [\n{\"line\": 1, \"text\": \"[.]it reuocare bo[...2...]\"},\n{\"line\": 2, \"text\": \"[...1...] ti quod pro .ar. b. d[...]\"},\n{\"line\": 3, \"text\": \"ep[...] [...] de .l. de o no\"},\n{\"line\": 4, \"text\": \"bib. per pli[...] b[...] quod i[...] e\"},\n{\"line\": 5, \"text\": \"uit de vest[imentis?]\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n\"I used no authority lookups. Every expansion here comes from the letter shapes alone.\",\n\"Line 1: the first letter is r or f; I cannot tell which.\",\n\"Line 5: the ending 'imentis' is only suggested by context ('vestimentis'). It is not read, so it stays an open gap.\",\n\"The second seat has 7 lines, but this region has 5. Its first two lines ('de muleribus ꝯſiſta', 'D ad factum quod po') are outside this region; they belong to the ink painted out above row 8.\"\n],\n\"unclassified_marks\": [\n\"A vertical bracket or brace runs down the left edge of all 5 lines. It is not writing: it is the margin bracket of the gloss.\",\n\"Rows 0-8 hold cut-off ink from the line above. It is not writing in this region.\"\n],\n\"ink_checklist\": {\n\"lines\": [\n{\"line\": 1, \"answer\": \"read in line 1 as '[.]it reuocare bo[...2...]'. Of the 2 small strokes, one is attached to 'bo..' as a suspension and the other is a hairline over 'reuo', which I count as not writing (a pen trace).\"},\n{\"line\": 2, \"answer\": \"read in line 2. The 1 small stroke is attached to 'd' as a hook (d').\"},\n{\"line\": 3, \"answer\": \"read in line 3. Of the 3 small strokes, one is attached to 'ep' as an abbreviation stroke, and two are the suspension points around 'l'.\"},\n{\"line\": 4, \"answer\": \"read in line 4. The 1 small stroke is attached to 'i' as a stroke above it.\"},\n{\"line\": 5, \"answer\": \"read in line 5. Of the 2 small strokes, one is attached to 'veſt..' as a mark at the end, and the other is the foot of the bracket, which is not writing.\"}\n],\n\"items\": []\n},\n\"disagreements\": [\n{\"id\": \"D0\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"de muleribus ꝯſiſta / D ad factum quod po\", \"why_it_differs\": \"The second seat read two lines above this region, in ink that is painted out here.\"},\n{\"id\": \"D1\", \"line\": 1, \"blind\": \"rit reuocare bo[...2...]\", \"constrained\": \"[.]it reuocare bo[...2...]\", \"second_seat\": \"fit reuocare bones\", \"why_it_differs\": \"The first letter could be r or f. The ending 'nes' is not visible to me.\"},\n{\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"constrained\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"second_seat\": \"quod pro .ar. b. d.\", \"why_it_differs\": \"The second seat left out the opening glyph and 'ti'. It also reads the final hook as a period.\"},\n{\"id\": \"D3\", \"line\": 3, \"blind\": \"ept . ꝫ de .l. deo no\", \"constrained\": \"ep[.] . [.] de .l. de o no\", \"second_seat\": \"episcopus de .L. de omno\", \"why_it_differs\": \"The second seat expands 'ep' to 'episcopus' and drops the crossed sign. It also reads 'omno' where I see 'o no'.\"},\n{\"id\": \"D4\", \"line\": 4, \"blind\": \"bib. ꝑ pli . b ꝗ i e\", \"constrained\": \"bib. ꝑ pli . b ꝗ i e\", \"second_seat\": \"bid. pro plero que qui e\", \"why_it_differs\": \"Three differences: the third letter is b or d; the barred p is per or pro; and the second seat expands 'pli' and 'b ꝗ' further than the letters allow.\"},\n{\"id\": \"D5\", \"line\": 5, \"blind\": \"uit de veſt[...4...]\", \"constrained\": \"uit de veſt[...4...]\", \"second_seat\": \"uit de veſtimentis\", \"why_it_differs\": \"The second seat completes the faded ending as 'imentis'. I leave it as a gap.\"}\n]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 65-69 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b09: 5 line(s), 0 item(s).\n  L1: rows 8-32 of the image; 2 small stroke(s) just off the line\n  L2: rows 32-60 of the image; 1 small stroke(s) just off the line\n  L3: rows 60-83 of the image; 3 small stroke(s) just off the line\n  L4: rows 83-108 of the image; 1 small stroke(s) just off the line\n  L5: rows 108-146 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D0\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"de muleribus ꝯſiſta / D ad factum quod po\", \"why_it_differs\": \"The second seat read two lines above this region, in ink that is painted out here.\"}, {\"id\": \"D1\", \"line\": 1, \"blind\": \"rit reuocare bo[...2...]\", \"constrained\": \"[.]it reuocare bo[...2...]\", \"second_seat\": \"fit reuocare bones\", \"why_it_differs\": \"The first letter could be r or f. The ending 'nes' is not visible to me.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"constrained\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"second_seat\": \"quod pro .ar. b. d.\", \"why_it_differs\": \"The second seat left out the opening glyph and 'ti'. It also reads the final hook as a period.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"ept . ꝫ de .l. deo no\", \"constrained\": \"ep[.] . [.] de .l. de o no\", \"second_seat\": \"episcopus de .L. de omno\", \"why_it_differs\": \"The second seat expands 'ep' to 'episcopus' and drops the crossed sign. It also reads 'omno' where I see 'o no'.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"bib. ꝑ pli . b ꝗ i e\", \"constrained\": \"bib. ꝑ pli . b ꝗ i e\", \"second_seat\": \"bid. pro plero que qui e\", \"why_it_differs\": \"Three differences: the third letter is b or d; the barred p is per or pro; and the second seat expands 'pli' and 'b ꝗ' further than the letters allow.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"uit de veſt[...4...]\", \"constrained\": \"uit de veſt[...4...]\", \"second_seat\": \"uit de veſtimentis\", \"why_it_differs\": \"The second seat completes the faded ending as 'imentis'. I leave it as a gap.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_012Mw3iaXYTrExt96nYpMUhS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Sdd2Q6QZTHHD4XaUWqh1Ym",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01XgueTZqjPX5yMJWFmWCEuG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01QMVxhvHpAwYXfimqGSjaFB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01PvPCcdNz6HuzpyNd6LNepd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012Mw3iaXYTrExt96nYpMUhS",
+   "content": "line 1: rows 0-40, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Sdd2Q6QZTHHD4XaUWqh1Ym",
+   "content": "line 2: rows 24-68, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XgueTZqjPX5yMJWFmWCEuG",
+   "content": "line 3: rows 52-91, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QMVxhvHpAwYXfimqGSjaFB",
+   "content": "line 4: rows 75-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PvPCcdNz6HuzpyNd6LNepd",
+   "content": "line 5: rows 100-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b09__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made my decisions by looking at the zoomed lines, not by taking the majority. Line 3 was the hardest: I settled the final \"t\" and the word break from the ink, but left the first letter and the crossed sign unresolved. In line 5 the faded ending stays a 4-glyph gap. I didn't use any of the reference banks, so none of the decisions rests on outside evidence.\n\n```json\n{\"decisions\": [\n{\"id\": \"D0\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The second seat's text lies above this region; that ink is painted out, so nothing is added.\", \"authority\": null, \"rejected_rivals\": [\"de muleribus ꝯſiſta / D ad factum quod po\"], \"glyph_count\": null},\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[.]it\", \"text\": \"rit\", \"evidence\": \"G\", \"why\": \"The first letter is short with no tall stem, so r; f would rise above the line.\", \"authority\": null, \"rejected_rivals\": [\"fit\"], \"glyph_count\": null},\n{\"id\": \"D1\", \"line\": 1, \"span\": \"bo[...2...]\", \"text\": \"bo[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two glyphs after bo are unclear; the ink does not show the letters of 'nes'.\", \"authority\": null, \"rejected_rivals\": [\"bones\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"text\": \"[...1...] ti ꝗ ꝓ .ar. b. d'\", \"evidence\": \"G\", \"why\": \"The opening glyph and 'ti' have visible ink; the final mark is a raised hook, not a period.\", \"authority\": null, \"rejected_rivals\": [\"quod pro .ar. b. d.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"ep[.]\", \"text\": \"[.]pt\", \"evidence\": \"unresolved\", \"why\": \"The t is clear; the first glyph could be e or a dotted i, so it stays open.\", \"authority\": null, \"rejected_rivals\": [\"episcopus\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"[.] de\", \"text\": \"[.] de\", \"evidence\": \"unresolved\", \"why\": \"There is a crossed sign, but its exact form is not certain; it has ink, so it is not dropped.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"de o no\", \"text\": \"deo no\", \"evidence\": \"G\", \"why\": \"'deo' is written as one piece; a clear space comes before 'no'. Neither 'de o' nor 'omno' fits.\", \"authority\": null, \"rejected_rivals\": [\"de o no\", \"de omno\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"bib. ꝑ pli . b ꝗ i e\", \"text\": \"bib. ꝑ pli . b ꝗ i e\", \"evidence\": \"G\", \"why\": \"The upright looped stem is b; the stroke crosses the descender, so per; no further expansion is written.\", \"authority\": null, \"rejected_rivals\": [\"bid. pro plero que qui e\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"veſt[...4...]\", \"text\": \"veſt[...4...]\", \"evidence\": \"unresolved\", \"why\": \"The ending after veſt is faded minims and cannot be read; 'imentis' does not match.\", \"authority\": null, \"rejected_rivals\": [\"veſtimentis\"], \"glyph_count\": 4}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "a stroke over the last group ('bo..'), maybe a nasal or -es mark",
+     "sits_on": "end of line, just off the line (1 of 2 small strokes)"
+    },
+    {
+     "line": 1,
+     "mark": "a fine hairline above 'reuo..'",
+     "sits_on": "middle of the line (2 of 2 small strokes)"
+    },
+    {
+     "line": 2,
+     "mark": "q with a stroke through the descender (ꝗ type)",
+     "sits_on": "the 2nd or 3rd group"
+    },
+    {
+     "line": 2,
+     "mark": "p with a looped stroke (ꝓ type)",
+     "sits_on": "the group after the q"
+    },
+    {
+     "line": 2,
+     "mark": "suspension points around 'ar' and 'b'",
+     "sits_on": "the middle of the line"
+    },
+    {
+     "line": 2,
+     "mark": "an apostrophe-like hook after 'd' (ꝯ/-us type)",
+     "sits_on": "end of line, off the line (1 small stroke)"
+    },
+    {
+     "line": 3,
+     "mark": "a stroke over or through 'ep..'",
+     "sits_on": "the 1st group"
+    },
+    {
+     "line": 3,
+     "mark": "a crossed sign like ꝫ or a crossed l",
+     "sits_on": "the 2nd group"
+    },
+    {
+     "line": 3,
+     "mark": "suspension points around 'l'",
+     "sits_on": "the middle of the line"
+    },
+    {
+     "line": 4,
+     "mark": "a period after 'bib'",
+     "sits_on": "the 1st group"
+    },
+    {
+     "line": 4,
+     "mark": "a stroke through the descender of p (ꝑ type)",
+     "sits_on": "the 2nd group"
+    },
+    {
+     "line": 4,
+     "mark": "q with a stroke (ꝗ type)",
+     "sits_on": "the second-to-last group"
+    },
+    {
+     "line": 4,
+     "mark": "a stroke over the 'i'",
+     "sits_on": "near the end"
+    },
+    {
+     "line": 5,
+     "mark": "a mark over or after the last letters of 'veſtim..'",
+     "sits_on": "end of line, faint"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "rit reuocare bo[...2...]",
+     "unresolved_spans": [
+      "[...2...] at the end: faint letters after 'bo'"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "unresolved_spans": [
+      "[...1...] at the start: a z/3-shaped glyph on the bracket stroke"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ept . ꝫ de .l. deo no",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "bib. ꝑ pli . b ꝗ i e",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uit de veſt[...4...]",
+     "unresolved_spans": [
+      "[...4...] at the end: faded"
+     ]
+    }
+   ],
+   "context_named": "These are the closing lines of a marginal gloss in the gloss column. It starts with something like '...fit reuocare bona' and ends with a cross-reference: 'quod pro .ar. ...' and '... de vestimentis'. It probably points to a title on clothing or gifts. The rubric is too fragmentary to resolve, so I did not run the title lookup.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[.]it reuocare bo[...2...]",
+     "unresolved_spans": [
+      "the first letter could be r or f",
+      "[...2...] at the end"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "unresolved_spans": [
+      "[...1...] at the start"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ep[.] . [.] de .l. de o no",
+     "unresolved_spans": [
+      "the letter after 'ep'",
+      "the crossed sign"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "bib. ꝑ pli . b ꝗ i e",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uit de veſt[...4...]",
+     "unresolved_spans": [
+      "[...4...] at the end"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[.]it reuocare bo[...2...]"
+    },
+    {
+     "line": 2,
+     "text": "[...1...] ti quod pro .ar. b. d[...]"
+    },
+    {
+     "line": 3,
+     "text": "ep[...] [...] de .l. de o no"
+    },
+    {
+     "line": 4,
+     "text": "bib. per pli[...] b[...] quod i[...] e"
+    },
+    {
+     "line": 5,
+     "text": "uit de vest[imentis?]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I used no authority lookups. Every expansion here comes from the letter shapes alone.",
+    "Line 1: the first letter is r or f; I cannot tell which.",
+    "Line 5: the ending 'imentis' is only suggested by context ('vestimentis'). It is not read, so it stays an open gap.",
+    "The second seat has 7 lines, but this region has 5. Its first two lines ('de muleribus ꝯſiſta', 'D ad factum quod po') are outside this region; they belong to the ink painted out above row 8."
+   ],
+   "unclassified_marks": [
+    "A vertical bracket or brace runs down the left edge of all 5 lines. It is not writing: it is the margin bracket of the gloss.",
+    "Rows 0-8 hold cut-off ink from the line above. It is not writing in this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as '[.]it reuocare bo[...2...]'. Of the 2 small strokes, one is attached to 'bo..' as a suspension and the other is a hairline over 'reuo', which I count as not writing (a pen trace)."
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2. The 1 small stroke is attached to 'd' as a hook (d')."
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3. Of the 3 small strokes, one is attached to 'ep' as an abbreviation stroke, and two are the suspension points around 'l'."
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4. The 1 small stroke is attached to 'i' as a stroke above it."
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5. Of the 2 small strokes, one is attached to 'veſt..' as a mark at the end, and the other is the foot of the bracket, which is not writing."
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D0",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "de muleribus ꝯſiſta / D ad factum quod po",
+     "why_it_differs": "The second seat read two lines above this region, in ink that is painted out here."
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "rit reuocare bo[...2...]",
+     "constrained": "[.]it reuocare bo[...2...]",
+     "second_seat": "fit reuocare bones",
+     "why_it_differs": "The first letter could be r or f. The ending 'nes' is not visible to me."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "constrained": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "second_seat": "quod pro .ar. b. d.",
+     "why_it_differs": "The second seat left out the opening glyph and 'ti'. It also reads the final hook as a period."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "ept . ꝫ de .l. deo no",
+     "constrained": "ep[.] . [.] de .l. de o no",
+     "second_seat": "episcopus de .L. de omno",
+     "why_it_differs": "The second seat expands 'ep' to 'episcopus' and drops the crossed sign. It also reads 'omno' where I see 'o no'."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "bib. ꝑ pli . b ꝗ i e",
+     "constrained": "bib. ꝑ pli . b ꝗ i e",
+     "second_seat": "bid. pro plero que qui e",
+     "why_it_differs": "Three differences: the third letter is b or d; the barred p is per or pro; and the second seat expands 'pli' and 'b ꝗ' further than the letters allow."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "uit de veſt[...4...]",
+     "constrained": "uit de veſt[...4...]",
+     "second_seat": "uit de veſtimentis",
+     "why_it_differs": "The second seat completes the faded ending as 'imentis'. I leave it as a gap."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D0",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's text lies above this region; that ink is painted out, so nothing is added.",
+     "authority": null,
+     "rejected_rivals": [
+      "de muleribus ꝯſiſta / D ad factum quod po"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[.]it",
+     "text": "rit",
+     "evidence": "G",
+     "why": "The first letter is short with no tall stem, so r; f would rise above the line.",
+     "authority": null,
+     "rejected_rivals": [
+      "fit"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "bo[...2...]",
+     "text": "bo[...2...]",
+     "evidence": "unresolved",
+     "why": "Two glyphs after bo are unclear; the ink does not show the letters of 'nes'.",
+     "authority": null,
+     "rejected_rivals": [
+      "bones"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "text": "[...1...] ti ꝗ ꝓ .ar. b. d'",
+     "evidence": "G",
+     "why": "The opening glyph and 'ti' have visible ink; the final mark is a raised hook, not a period.",
+     "authority": null,
+     "rejected_rivals": [
+      "quod pro .ar. b. d."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "ep[.]",
+     "text": "[.]pt",
+     "evidence": "unresolved",
+     "why": "The t is clear; the first glyph could be e or a dotted i, so it stays open.",
+     "authority": null,
+     "rejected_rivals": [
+      "episcopus"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "[.] de",
+     "text": "[.] de",
+     "evidence": "unresolved",
+     "why": "There is a crossed sign, but its exact form is not certain; it has ink, so it is not dropped.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "de o no",
+     "text": "deo no",
+     "evidence": "G",
+     "why": "'deo' is written as one piece; a clear space comes before 'no'. Neither 'de o' nor 'omno' fits.",
+     "authority": null,
+     "rejected_rivals": [
+      "de o no",
+      "de omno"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "bib. ꝑ pli . b ꝗ i e",
+     "text": "bib. ꝑ pli . b ꝗ i e",
+     "evidence": "G",
+     "why": "The upright looped stem is b; the stroke crosses the descender, so per; no further expansion is written.",
+     "authority": null,
+     "rejected_rivals": [
+      "bid. pro plero que qui e"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "veſt[...4...]",
+     "text": "veſt[...4...]",
+     "evidence": "unresolved",
+     "why": "The ending after veſt is faded minims and cannot be read; 'imentis' does not match.",
+     "authority": null,
+     "rejected_rivals": [
+      "veſtimentis"
+     ],
+     "glyph_count": 4
+    }
+   ]
+  }
+ },
+ "usage": [
+  8293,
+  8157,
+  15026
+ ],
+ "usd": 0.2023,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,540 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r03",
+ "unit": "g1r03_b04",
+ "first_line": 25,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b04: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image; 3 small stroke(s) just off the line\n  L2: rows 45-76 of the image\n  L3: rows 76-110 of the image; 1 small stroke(s) just off the line\n  L4: rows 110-141 of the image; 2 small stroke(s) just off the line\n  L5: rows 141-179 of the image; 1 small stroke(s) just off the line\n  L6: rows 179-211 of the image; 3 small stroke(s) just off the line\n  L7: rows 211-246 of the image\n  L8: rows 246-281 of the image\n  M5: large, at x 108-229, y 142-313 (18% across, 49% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  x si defal scquit̃\n  aut rõdeuest̃ ac.\n  g\n  Item denestori\n  am suũtur iãt.\n  ut.cũ deap.co.5.i\n  gnalẽ hal̃.i.qui\n  h\n  Cacep non hinc\n  cap̃a.prelatum.\n  a\n  lib̾ia.fili. acc.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"left margin, before the initial\", \"mark\": \"small letter-like sign '6' followed by a point; it looks like a gloss reference letter (it could be 'g'). Not an abbreviation\"},\n  {\"line\": 2, \"position\": \"over the second minim group of 'su?tur'\", \"mark\": \"tilde or horizontal bar\"},\n  {\"line\": 2, \"position\": \"over the 'a' of 'iat'\", \"mark\": \"tilde or horizontal bar\"},\n  {\"line\": 2, \"position\": \"end of line\", \"mark\": \"point after 'iat'\"},\n  {\"line\": 3, \"position\": \"over the 'u' of 'cu'\", \"mark\": \"tilde or horizontal bar\"},\n  {\"line\": 3, \"position\": \"after 'ap', 'co' and the sign that follows\", \"mark\": \"points marking suspensions or separation\"},\n  {\"line\": 3, \"position\": \"after 'co.'\", \"mark\": \"a 5- or ʒ-shaped sign of uncertain value\"},\n  {\"line\": 4, \"position\": \"over the final 'e' of 'gnale'\", \"mark\": \"tilde or horizontal bar\"},\n  {\"line\": 4, \"position\": \"on 'hal'\", \"mark\": \"stroke through or over the 'l' (Second Seat writes it as a tilde)\"},\n  {\"line\": 4, \"position\": \"around 'i'\", \"mark\": \"points '.i.'\"},\n  {\"line\": 5, \"position\": \"left margin\", \"mark\": \"reference letter 'h' followed by a point\"},\n  {\"line\": 5, \"position\": \"on the final 'p' of 'Cacep'\", \"mark\": \"possible stroke on the descender or bowl (uncertain)\"},\n  {\"line\": 6, \"position\": \"after 'cip'\", \"mark\": \"points '.i.'\"},\n  {\"line\": 6, \"position\": \"on the 'p' of 'p?latum'\", \"mark\": \"superscript or hooked stroke, possibly the sign for 'pre'\"},\n  {\"line\": 7, \"position\": \"left margin\", \"mark\": \"dash and reference letter '-a'\"},\n  {\"line\": 7, \"position\": \"after 'Cibi', after 'i', after 'filij'\", \"mark\": \"points\"},\n  {\"line\": 7, \"position\": \"after 'acc'\", \"mark\": \"point marking a suspension\"},\n  {\"line\": 8, \"position\": \"left margin\", \"mark\": \"dash and reference letter '-b'\"},\n  {\"line\": 8, \"position\": \"end of line\", \"mark\": \"point after 'transacto'\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"6. Item tenestori\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"am suũtur iãt.\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"ut. cũ de ap. co. [...1...]. i\", \"unresolved_spans\": [\"[...1...] after 'co.': the sign looks like a 5 or ʒ\"]},\n  {\"line\": 4, \"text\": \"gnalẽ. hal.i. qui\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"h. Cacep non hinc\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"cip.i. p[...1...]latum.\", \"unresolved_spans\": [\"[...1...]: the stroke on the 'p'\"]},\n  {\"line\": 7, \"text\": \"-a Cibi.i. filij. acc.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"-b Cquo transacto.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a running gloss divided into short notes. Each note begins with a reference letter in the margin (6/g, h, a, b) and a decorated initial (I, C, C, C). The notes are made of explanatory clauses joined by '.i.' (id est, 'that is'). Some words run across line ends: 'tene|storiam' between lines 1 and 2, and possibly '...i|gnale' between lines 3 and 4. For the word 'p?latum' the letters plus a 'pre' sign allow 'prelatum'. I did not check that or any other expansion against the banks. The text could not be tied to a definite title, so no citation is resolved.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"6. Item tenestori\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"am suũtur iãt.\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"ut. cũ de ap. co. [...1...]. i\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 4, \"text\": \"gnalẽ. hal̃.i. qui\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"h. Cacep non hinc\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"cip.i. p̾latum.\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"-a Cibi.i. filij. acc.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"-b Cquo transacto.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 3, \"form\": \"cũ\", \"expanded\": \"cum\", \"status\": \"routine; not checked against the abbreviation bank\"},\n  {\"line\": 3, \"form\": \"co.\", \"expanded\": \"unexpanded (possibly codice)\", \"status\": \"left open\"},\n  {\"line\": 6, \"form\": \"p̾latum\", \"expanded\": \"prelatum\", \"status\": \"the letters allow this only if the stroke is the 'pre' sign; not checked against the bank\"},\n  {\"line\": 2, \"form\": \"suũtur, iãt\", \"expanded\": \"unexpanded\", \"status\": \"left open\"},\n  {\"line\": 4, \"form\": \"hal̃\", \"expanded\": \"unexpanded\", \"status\": \"left open\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No authority bank was consulted, so every expansion is unverified.\",\n  \"Line 1: 'tenestori' could be divided 'tene storiam' or 'tenes toriam'. The letters do not decide this.\",\n  \"Line 3: the sign after 'co.' is unresolved (5 or ʒ).\",\n  \"Line 6: reading the first 'c?p' as 'cip' rather than 'cap' is uncertain.\"\n],\n\"unclassified_marks\": [\n  \"A partial line at the very top of the image (rows 0-8) falls outside lines L1-L8. It is cut off and was not read.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": 1, \"answer\": \"read as '6. Item tenestori'. The 3 small strokes are the marginal '6', its point, and the tail of the initial I.\"},\n    {\"line\": 2, \"answer\": \"read as 'am suũtur iãt.'\"},\n    {\"line\": 3, \"answer\": \"read as 'ut. cũ de ap. co. [...1...]. i'. The small stroke is the abbreviation bar on 'cũ'.\"},\n    {\"line\": 4, \"answer\": \"read as 'gnalẽ. hal̃.i. qui'. The 2 small strokes are the marks on 'gnalẽ' and 'hal̃'.\"},\n    {\"line\": 5, \"answer\": \"read as 'h. Cacep non hinc'. The small stroke is the marginal 'h'.\"},\n    {\"line\": 6, \"answer\": \"read as 'cip.i. p̾latum.' The 3 small strokes are the '.i.' points and the 'pre' stroke.\"},\n    {\"line\": 7, \"answer\": \"read as '-a Cibi.i. filij. acc.'\"},\n    {\"line\": 8, \"answer\": \"read as '-b Cquo transacto.'\"}\n  ],\n  \"items\": [\n    {\"item\": \"M5\", \"answer\": \"attached to lines 5-8 as the decorated initials C (Cacep, Cibi, Cquo) with their pen flourishes. It is not separate writing.\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read; outside L1-L8)\", \"constrained\": \"(not read)\", \"second_seat\": \"x si defal scquit̃ / aut rõdeuest̃ ac.\", \"why_it_differs\": \"Second Seat reads two lines above L1. In this image that area is only a cut-off fragment (rows 0-8) or ink that was painted out.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"6.\", \"constrained\": \"6.\", \"second_seat\": \"g\", \"why_it_differs\": \"The marginal reference sign could be '6' or 'g'.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"Item tenestori\", \"constrained\": \"Item tenestori\", \"second_seat\": \"Item denestori\", \"why_it_differs\": \"The first letter after 'Item' could be 't' or 'd'.\"},\n  {\"id\": \"D4\", \"line\": 3, \"blind\": \"co. [...1...]. i\", \"constrained\": \"co. [...1...]. i\", \"second_seat\": \"co.5.i\", \"why_it_differs\": \"Second Seat commits to '5'. I left the sign unresolved.\"},\n  {\"id\": \"D5\", \"line\": 4, \"blind\": \"hal.i.\", \"constrained\": \"hal̃.i.\", \"second_seat\": \"hal̃.i.\", \"why_it_differs\": \"Whether the stroke on 'l' is an abbreviation mark. My blind reading omitted it.\"},\n  {\"id\": \"D6\", \"line\": 6, \"blind\": \"cip.i. p[...1...]latum.\", \"constrained\": \"cip.i. p̾latum.\", \"second_seat\": \"cap̃a.prelatum.\", \"why_it_differs\": \"Two questions: 'cip.i.' or 'cap̃a.' (the vowel, and whether the points or the 'a' are a mark), and whether the 'pre' should be written out.\"},\n  {\"id\": \"D7\", \"line\": 7, \"blind\": \"Cibi.i. filij.\", \"constrained\": \"Cibi.i. filij.\", \"second_seat\": \"lib̾ia.fili.\", \"why_it_differs\": \"Second Seat drops the initial C, reads 'l' and a superscript mark, and reads 'i.' as 'a'. It also reads 'filij' as 'fili'.\"},\n  {\"id\": \"D8\", \"line\": 8, \"blind\": \"-b Cquo transacto.\", \"constrained\": \"-b Cquo transacto.\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"Second Seat stops before line 8.\"},\n  {\"id\": \"D9\", \"line\": 7, \"blind\": \"-a\", \"constrained\": \"-a\", \"second_seat\": \"a\", \"why_it_differs\": \"Second Seat leaves out the dash before the marginal letter.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "left margin, before the initial",
+     "mark": "small letter-like sign '6' followed by a point; it looks like a gloss reference letter (it could be 'g'). Not an abbreviation"
+    },
+    {
+     "line": 2,
+     "position": "over the second minim group of 'su?tur'",
+     "mark": "tilde or horizontal bar"
+    },
+    {
+     "line": 2,
+     "position": "over the 'a' of 'iat'",
+     "mark": "tilde or horizontal bar"
+    },
+    {
+     "line": 2,
+     "position": "end of line",
+     "mark": "point after 'iat'"
+    },
+    {
+     "line": 3,
+     "position": "over the 'u' of 'cu'",
+     "mark": "tilde or horizontal bar"
+    },
+    {
+     "line": 3,
+     "position": "after 'ap', 'co' and the sign that follows",
+     "mark": "points marking suspensions or separation"
+    },
+    {
+     "line": 3,
+     "position": "after 'co.'",
+     "mark": "a 5- or ʒ-shaped sign of uncertain value"
+    },
+    {
+     "line": 4,
+     "position": "over the final 'e' of 'gnale'",
+     "mark": "tilde or horizontal bar"
+    },
+    {
+     "line": 4,
+     "position": "on 'hal'",
+     "mark": "stroke through or over the 'l' (Second Seat writes it as a tilde)"
+    },
+    {
+     "line": 4,
+     "position": "around 'i'",
+     "mark": "points '.i.'"
+    },
+    {
+     "line": 5,
+     "position": "left margin",
+     "mark": "reference letter 'h' followed by a point"
+    },
+    {
+     "line": 5,
+     "position": "on the final 'p' of 'Cacep'",
+     "mark": "possible stroke on the descender or bowl (uncertain)"
+    },
+    {
+     "line": 6,
+     "position": "after 'cip'",
+     "mark": "points '.i.'"
+    },
+    {
+     "line": 6,
+     "position": "on the 'p' of 'p?latum'",
+     "mark": "superscript or hooked stroke, possibly the sign for 'pre'"
+    },
+    {
+     "line": 7,
+     "position": "left margin",
+     "mark": "dash and reference letter '-a'"
+    },
+    {
+     "line": 7,
+     "position": "after 'Cibi', after 'i', after 'filij'",
+     "mark": "points"
+    },
+    {
+     "line": 7,
+     "position": "after 'acc'",
+     "mark": "point marking a suspension"
+    },
+    {
+     "line": 8,
+     "position": "left margin",
+     "mark": "dash and reference letter '-b'"
+    },
+    {
+     "line": 8,
+     "position": "end of line",
+     "mark": "point after 'transacto'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "6. Item tenestori",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "am suũtur iãt.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ut. cũ de ap. co. [...1...]. i",
+     "unresolved_spans": [
+      "[...1...] after 'co.': the sign looks like a 5 or ʒ"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "gnalẽ. hal.i. qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "h. Cacep non hinc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "cip.i. p[...1...]latum.",
+     "unresolved_spans": [
+      "[...1...]: the stroke on the 'p'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "-a Cibi.i. filij. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "-b Cquo transacto.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a running gloss divided into short notes. Each note begins with a reference letter in the margin (6/g, h, a, b) and a decorated initial (I, C, C, C). The notes are made of explanatory clauses joined by '.i.' (id est, 'that is'). Some words run across line ends: 'tene|storiam' between lines 1 and 2, and possibly '...i|gnale' between lines 3 and 4. For the word 'p?latum' the letters plus a 'pre' sign allow 'prelatum'. I did not check that or any other expansion against the banks. The text could not be tied to a definite title, so no citation is resolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "6. Item tenestori",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "am suũtur iãt.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ut. cũ de ap. co. [...1...]. i",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "gnalẽ. hal̃.i. qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "h. Cacep non hinc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "cip.i. p̾latum.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "-a Cibi.i. filij. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "-b Cquo transacto.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "cũ",
+     "expanded": "cum",
+     "status": "routine; not checked against the abbreviation bank"
+    },
+    {
+     "line": 3,
+     "form": "co.",
+     "expanded": "unexpanded (possibly codice)",
+     "status": "left open"
+    },
+    {
+     "line": 6,
+     "form": "p̾latum",
+     "expanded": "prelatum",
+     "status": "the letters allow this only if the stroke is the 'pre' sign; not checked against the bank"
+    },
+    {
+     "line": 2,
+     "form": "suũtur, iãt",
+     "expanded": "unexpanded",
+     "status": "left open"
+    },
+    {
+     "line": 4,
+     "form": "hal̃",
+     "expanded": "unexpanded",
+     "status": "left open"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No authority bank was consulted, so every expansion is unverified.",
+    "Line 1: 'tenestori' could be divided 'tene storiam' or 'tenes toriam'. The letters do not decide this.",
+    "Line 3: the sign after 'co.' is unresolved (5 or ʒ).",
+    "Line 6: reading the first 'c?p' as 'cip' rather than 'cap' is uncertain."
+   ],
+   "unclassified_marks": [
+    "A partial line at the very top of the image (rows 0-8) falls outside lines L1-L8. It is cut off and was not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read as '6. Item tenestori'. The 3 small strokes are the marginal '6', its point, and the tail of the initial I."
+     },
+     {
+      "line": 2,
+      "answer": "read as 'am suũtur iãt.'"
+     },
+     {
+      "line": 3,
+      "answer": "read as 'ut. cũ de ap. co. [...1...]. i'. The small stroke is the abbreviation bar on 'cũ'."
+     },
+     {
+      "line": 4,
+      "answer": "read as 'gnalẽ. hal̃.i. qui'. The 2 small strokes are the marks on 'gnalẽ' and 'hal̃'."
+     },
+     {
+      "line": 5,
+      "answer": "read as 'h. Cacep non hinc'. The small stroke is the marginal 'h'."
+     },
+     {
+      "line": 6,
+      "answer": "read as 'cip.i. p̾latum.' The 3 small strokes are the '.i.' points and the 'pre' stroke."
+     },
+     {
+      "line": 7,
+      "answer": "read as '-a Cibi.i. filij. acc.'"
+     },
+     {
+      "line": 8,
+      "answer": "read as '-b Cquo transacto.'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M5",
+      "answer": "attached to lines 5-8 as the decorated initials C (Cacep, Cibi, Cquo) with their pen flourishes. It is not separate writing."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read; outside L1-L8)",
+     "constrained": "(not read)",
+     "second_seat": "x si defal scquit̃ / aut rõdeuest̃ ac.",
+     "why_it_differs": "Second Seat reads two lines above L1. In this image that area is only a cut-off fragment (rows 0-8) or ink that was painted out."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "6.",
+     "constrained": "6.",
+     "second_seat": "g",
+     "why_it_differs": "The marginal reference sign could be '6' or 'g'."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "Item tenestori",
+     "constrained": "Item tenestori",
+     "second_seat": "Item denestori",
+     "why_it_differs": "The first letter after 'Item' could be 't' or 'd'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "co. [...1...]. i",
+     "constrained": "co. [...1...]. i",
+     "second_seat": "co.5.i",
+     "why_it_differs": "Second Seat commits to '5'. I left the sign unresolved."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "hal.i.",
+     "constrained": "hal̃.i.",
+     "second_seat": "hal̃.i.",
+     "why_it_differs": "Whether the stroke on 'l' is an abbreviation mark. My blind reading omitted it."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "cip.i. p[...1...]latum.",
+     "constrained": "cip.i. p̾latum.",
+     "second_seat": "cap̃a.prelatum.",
+     "why_it_differs": "Two questions: 'cip.i.' or 'cap̃a.' (the vowel, and whether the points or the 'a' are a mark), and whether the 'pre' should be written out."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "Cibi.i. filij.",
+     "constrained": "Cibi.i. filij.",
+     "second_seat": "lib̾ia.fili.",
+     "why_it_differs": "Second Seat drops the initial C, reads 'l' and a superscript mark, and reads 'i.' as 'a'. It also reads 'filij' as 'fili'."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "-b Cquo transacto.",
+     "constrained": "-b Cquo transacto.",
+     "second_seat": "(missing)",
+     "why_it_differs": "Second Seat stops before line 8."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "-a",
+     "constrained": "-a",
+     "second_seat": "a",
+     "why_it_differs": "Second Seat leaves out the dash before the marginal letter."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  52640,
+  11435,
+  31345
+ ],
+ "usd": 0.9432,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b04: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image; 3 small stroke(s) just off the line\n  L2: rows 45-76 of the image\n  L3: rows 76-110 of the image; 1 small stroke(s) just off the line\n  L4: rows 110-141 of the image; 2 small stroke(s) just off the line\n  L5: rows 141-179 of the image; 1 small stroke(s) just off the line\n  L6: rows 179-211 of the image; 3 small stroke(s) just off the line\n  L7: rows 211-246 of the image\n  L8: rows 246-281 of the image\n  M5: large, at x 108-229, y 142-313 (18% across, 49% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read; outside L1-L8)\", \"constrained\": \"(not read)\", \"second_seat\": \"x si defal scquit̃ / aut rõdeuest̃ ac.\", \"why_it_differs\": \"Second Seat reads two lines above L1. In this image that area is only a cut-off fragment (rows 0-8) or ink that was painted out.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"6.\", \"constrained\": \"6.\", \"second_seat\": \"g\", \"why_it_differs\": \"The marginal reference sign could be '6' or 'g'.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"Item tenestori\", \"constrained\": \"Item tenestori\", \"second_seat\": \"Item denestori\", \"why_it_differs\": \"The first letter after 'Item' could be 't' or 'd'.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"co. [...1...]. i\", \"constrained\": \"co. [...1...]. i\", \"second_seat\": \"co.5.i\", \"why_it_differs\": \"Second Seat commits to '5'. I left the sign unresolved.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"hal.i.\", \"constrained\": \"hal̃.i.\", \"second_seat\": \"hal̃.i.\", \"why_it_differs\": \"Whether the stroke on 'l' is an abbreviation mark. My blind reading omitted it.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"cip.i. p[...1...]latum.\", \"constrained\": \"cip.i. p̾latum.\", \"second_seat\": \"cap̃a.prelatum.\", \"why_it_differs\": \"Two questions: 'cip.i.' or 'cap̃a.' (the vowel, and whether the points or the 'a' are a mark), and whether the 'pre' should be written out.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"Cibi.i. filij.\", \"constrained\": \"Cibi.i. filij.\", \"second_seat\": \"lib̾ia.fili.\", \"why_it_differs\": \"Second Seat drops the initial C, reads 'l' and a superscript mark, and reads 'i.' as 'a'. It also reads 'filij' as 'fili'.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"-b Cquo transacto.\", \"constrained\": \"-b Cquo transacto.\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"Second Seat stops before line 8.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"-a\", \"constrained\": \"-a\", \"second_seat\": \"a\", \"why_it_differs\": \"Second Seat leaves out the dash before the marginal letter.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013N1tMWqunri3jXzgtYipiz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019qJZSCCUCPafaAg89VibBU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_017Fe9D5p5i6hDbJoHafeAML",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01MBNDhuWT2itdEC9jCBSqjS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01KA3rH2wqD85UNyukNjdnup",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01TJNFABsMmab3kJdzWW4oTM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013N1tMWqunri3jXzgtYipiz",
+   "content": "line 1: rows 0-53, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019qJZSCCUCPafaAg89VibBU",
+   "content": "line 3: rows 68-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017Fe9D5p5i6hDbJoHafeAML",
+   "content": "line 4: rows 102-149, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MBNDhuWT2itdEC9jCBSqjS",
+   "content": "line 6: rows 171-219, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KA3rH2wqD85UNyukNjdnup",
+   "content": "line 7: rows 203-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TJNFABsMmab3kJdzWW4oTM",
+   "content": "line 8: rows 238-289, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r03_b04__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

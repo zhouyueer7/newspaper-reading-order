@@ -1,0 +1,479 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r04",
+ "unit": "g1r04_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b03: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image\n  L4: rows 111-146 of the image\n  L5: rows 146-179 of the image\n  L6: rows 179-212 of the image\n  L7: rows 212-245 of the image; 1 small stroke(s) just off the line\n  L8: rows 245-280 of the image\n  M3: large, at x 82-142, y 50-146 (30% across, 17% down)\n  M4: large, at x 93-127, y 184-241 (34% across, 64% down)\n  M5: large, at x 169-194, y 218-277 (61% across, 76% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ꝯtra. &amp; ar\n  nani ꝯtm.\n  &amp; l. quicui\n  qꝫ .S. quod\n  ſi fecerint.\n  ꝯtra ſo. h\n  loquitur\n  de illis p̄\n  dijs uel\n  domibuꝰ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_011sLy1UzXstBaBpCgKbKx1r",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76ftm\"}"
+     }
+    },
+    {
+     "id": "toolu_011GecvggSNgLu6uq1aZ7ByZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\ua76b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011sLy1UzXstBaBpCgKbKx1r",
+   "content": "{\"query\": \"ꝯtm\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"t[m]\", \"expansions\": [\"tantum\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"t[m]\", \"expansions\": [\"terminum\"], \"mark_layer\": \"above:1,3|groundline:5\"}, {\"characters\": \"TM\", \"expansions\": [\"tamen\", \"terminus\", \"testimonium\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"TM\", \"expansions\": [\"Testamentum\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"tm\", \"expansions\": [\"tamen\", \"tantum\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"tm\", \"expansions\": [\"tantum\", \"testamentum\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"tm\", \"expansions\": [\"tertium\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"tm\", \"expansions\": [\"terminum\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011GecvggSNgLu6uq1aZ7ByZ",
+   "content": "{\"query\": \"qꝫ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"qus\", \"expansions\": [\"quatenus\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"word\": 2, \"mark\": \"ꝯ (con-sign) at the start of the word on the groundline; a period after 'tm'; I cannot see a suspension stroke over 'tm' at this resolution\", \"position\": \"groundline\"},\n  {\"line\": 2, \"word\": 1, \"mark\": \"& (tironian/et-ligature form)\", \"position\": \"groundline\"},\n  {\"line\": 2, \"word\": 2, \"mark\": \"period after 'l' (suspension point)\", \"position\": \"groundline\"},\n  {\"line\": 2, \"word\": 3, \"mark\": \"a small stroke just off the line, possibly a suspension over the end of 'quicui'\", \"position\": \"above\"},\n  {\"line\": 3, \"word\": 1, \"mark\": \"ꝫ (-et/-ue sign written like a 3) after q\", \"position\": \"groundline\"},\n  {\"line\": 3, \"word\": 2, \"mark\": \"paragraph sign written like an S, with periods on both sides\", \"position\": \"groundline\"},\n  {\"line\": 4, \"word\": 2, \"mark\": \"period after 'fecerint'\", \"position\": \"groundline\"},\n  {\"line\": 5, \"word\": 1, \"mark\": \"ꝯ (con-sign) at the start of the word\", \"position\": \"groundline\"},\n  {\"line\": 5, \"word\": 2, \"mark\": \"period after 'ſo' (suspension)\", \"position\": \"groundline\"},\n  {\"line\": 7, \"word\": 3, \"mark\": \"stroke over p (p̄)\", \"position\": \"above\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"nani ꝯtm.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"& l. quicui\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"qꝫ .S. quod\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſi fecerint.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"ꝯtra ſo. h\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"loquitur\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"teillis p̄\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"dis uel\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Gloss-column commentary. It cites a law ('l. quicu[m]q[ue]?') and a paragraph ('§ quod si fecerint'), then a comment: 'contra so[lutum?]. h[ic] loquitur de illis p[rae]dijs uel …'. I am not resolving the citation to a title in the Corpus: no rubric could be read in full.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"nani ꝯtm.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"& l. quicui\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"qꝫ .S. quod\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſi fecerint.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"ꝯtra ſo. h\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"loquitur\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"de illis p̄\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"dijs uel\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"nani con[tra]t[u]m? — [...4...] con.t.m. left unexpanded\", \"note\": \"The bank offers tantum, terminum, tamen and testamentum for 'tm'. None fits well after ꝯ, so I have not expanded it.\"},\n  {\"line\": 2, \"text\": \"et l(ege) quicui[...]\", \"note\": \"Probably 'quicumque' running on to the next line. I have not expanded it: the suspension stroke is not certain.\"},\n  {\"line\": 3, \"text\": \"q(ue) § quod\", \"note\": \"The ꝫ after q is most likely -ue. The bank's only entry for this mark is 'quatenus', which the context does not fit, so I have not adopted it.\"},\n  {\"line\": 4, \"text\": \"si fecerint.\"},\n  {\"line\": 5, \"text\": \"contra so(…). h(ic)\"},\n  {\"line\": 6, \"text\": \"loquitur\"},\n  {\"line\": 7, \"text\": \"de illis p(rae)-\"},\n  {\"line\": 8, \"text\": \"-dijs uel\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L1 'ꝯtm.': the bank's expansions for 'tm' are not admitted with any confidence, so this stays unexpanded.\",\n  \"L3 'qꝫ': the only bank entry is 'quatenus' (qus). The letters show q + ꝫ, not qus, so I rejected the bank entry.\",\n  \"L7: the first word looks like 'te/de' with a tall ascender. In context I read it as 'de'; the blind reading was 'teillis'.\",\n  \"L8: 'dis' vs 'dijs'. The minims after d allow i+j.\",\n  \"The citation rubric 'quod si fecerint' was not run through lookup_titulus, because only a paragraph incipit was read, not a title.\"\n],\n\"unclassified_marks\": [\n  \"Fragments of descenders cut off at the top edge (rows 0-8): ink from the line above this region, not part of the region.\",\n  \"A partial line cut off at the bottom edge (rows 280+): it belongs to the next block and is not read here.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 read as 'nani ꝯtm.'\",\n    \"L2 read as '& l. quicui'; small stroke just off the line, attached to 'quicui' as a possible suspension\",\n    \"L3 read as 'qꝫ .S. quod'\",\n    \"L4 read as 'ſi fecerint.'\",\n    \"L5 read as 'ꝯtra ſo. h'\",\n    \"L6 read as 'loquitur'\",\n    \"L7 read as 'de illis p̄'; small stroke just off the line, attached to p as the macron of p̄\",\n    \"L8 read as 'dijs uel'\"\n  ],\n  \"items\": [\n    \"M3 (x82-142, y50-146): attached to the words 'quicui', '.S.' and 'quod' in L2-L4, as the letter bodies of these words\",\n    \"M4 (x93-127, y184-241): attached to 'loquitur' (L6) and 'illis' (L7), as letter bodies\",\n    \"M5 (x169-194, y218-277): attached to 'p̄' (L7) and 'uel' (L8), as letter bodies with a descender\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line: cut-off fragments only)\", \"constrained\": \"(no line)\", \"second_seat\": \"ꝯtra. & ar\", \"why_it_differs\": \"The second seat reads a line above L1. In this image that line is only cut-off descender fragments outside the 8 lines in the checklist, so I do not read it.\"},\n  {\"id\": \"D2\", \"line\": 7, \"blind\": \"teillis p̄\", \"constrained\": \"de illis p̄\", \"second_seat\": \"de illis p̄\", \"why_it_differs\": \"In the blind reading I took the first letter for t and wrote the words joined. In context, d with a curved ascender + e, as a separate word, is admitted.\"},\n  {\"id\": \"D3\", \"line\": 8, \"blind\": \"dis uel\", \"constrained\": \"dijs uel\", \"second_seat\": \"dijs uel\", \"why_it_differs\": \"The minim count after d is uncertain: i or ij.\"},\n  {\"id\": \"D4\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"domibuꝰ\", \"why_it_differs\": \"The second seat reads a line below L8. In this image it is only partial strokes cut off at the bottom edge, outside the region's 8 lines.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "ꝯ (con-sign) at the start of the word on the groundline; a period after 'tm'; I cannot see a suspension stroke over 'tm' at this resolution",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "& (tironian/et-ligature form)",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "period after 'l' (suspension point)",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "a small stroke just off the line, possibly a suspension over the end of 'quicui'",
+     "position": "above"
+    },
+    {
+     "line": 3,
+     "word": 1,
+     "mark": "ꝫ (-et/-ue sign written like a 3) after q",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "word": 2,
+     "mark": "paragraph sign written like an S, with periods on both sides",
+     "position": "groundline"
+    },
+    {
+     "line": 4,
+     "word": 2,
+     "mark": "period after 'fecerint'",
+     "position": "groundline"
+    },
+    {
+     "line": 5,
+     "word": 1,
+     "mark": "ꝯ (con-sign) at the start of the word",
+     "position": "groundline"
+    },
+    {
+     "line": 5,
+     "word": 2,
+     "mark": "period after 'ſo' (suspension)",
+     "position": "groundline"
+    },
+    {
+     "line": 7,
+     "word": 3,
+     "mark": "stroke over p (p̄)",
+     "position": "above"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "nani ꝯtm.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "& l. quicui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "qꝫ .S. quod",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſi fecerint.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ꝯtra ſo. h",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "loquitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "teillis p̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "dis uel",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss-column commentary. It cites a law ('l. quicu[m]q[ue]?') and a paragraph ('§ quod si fecerint'), then a comment: 'contra so[lutum?]. h[ic] loquitur de illis p[rae]dijs uel …'. I am not resolving the citation to a title in the Corpus: no rubric could be read in full.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "nani ꝯtm.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "& l. quicui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "qꝫ .S. quod",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſi fecerint.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ꝯtra ſo. h",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "loquitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "de illis p̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "dijs uel",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "nani con[tra]t[u]m? — [...4...] con.t.m. left unexpanded",
+     "note": "The bank offers tantum, terminum, tamen and testamentum for 'tm'. None fits well after ꝯ, so I have not expanded it."
+    },
+    {
+     "line": 2,
+     "text": "et l(ege) quicui[...]",
+     "note": "Probably 'quicumque' running on to the next line. I have not expanded it: the suspension stroke is not certain."
+    },
+    {
+     "line": 3,
+     "text": "q(ue) § quod",
+     "note": "The ꝫ after q is most likely -ue. The bank's only entry for this mark is 'quatenus', which the context does not fit, so I have not adopted it."
+    },
+    {
+     "line": 4,
+     "text": "si fecerint."
+    },
+    {
+     "line": 5,
+     "text": "contra so(…). h(ic)"
+    },
+    {
+     "line": 6,
+     "text": "loquitur"
+    },
+    {
+     "line": 7,
+     "text": "de illis p(rae)-"
+    },
+    {
+     "line": 8,
+     "text": "-dijs uel"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 'ꝯtm.': the bank's expansions for 'tm' are not admitted with any confidence, so this stays unexpanded.",
+    "L3 'qꝫ': the only bank entry is 'quatenus' (qus). The letters show q + ꝫ, not qus, so I rejected the bank entry.",
+    "L7: the first word looks like 'te/de' with a tall ascender. In context I read it as 'de'; the blind reading was 'teillis'.",
+    "L8: 'dis' vs 'dijs'. The minims after d allow i+j.",
+    "The citation rubric 'quod si fecerint' was not run through lookup_titulus, because only a paragraph incipit was read, not a title."
+   ],
+   "unclassified_marks": [
+    "Fragments of descenders cut off at the top edge (rows 0-8): ink from the line above this region, not part of the region.",
+    "A partial line cut off at the bottom edge (rows 280+): it belongs to the next block and is not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'nani ꝯtm.'",
+     "L2 read as '& l. quicui'; small stroke just off the line, attached to 'quicui' as a possible suspension",
+     "L3 read as 'qꝫ .S. quod'",
+     "L4 read as 'ſi fecerint.'",
+     "L5 read as 'ꝯtra ſo. h'",
+     "L6 read as 'loquitur'",
+     "L7 read as 'de illis p̄'; small stroke just off the line, attached to p as the macron of p̄",
+     "L8 read as 'dijs uel'"
+    ],
+    "items": [
+     "M3 (x82-142, y50-146): attached to the words 'quicui', '.S.' and 'quod' in L2-L4, as the letter bodies of these words",
+     "M4 (x93-127, y184-241): attached to 'loquitur' (L6) and 'illis' (L7), as letter bodies",
+     "M5 (x169-194, y218-277): attached to 'p̄' (L7) and 'uel' (L8), as letter bodies with a descender"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no line: cut-off fragments only)",
+     "constrained": "(no line)",
+     "second_seat": "ꝯtra. & ar",
+     "why_it_differs": "The second seat reads a line above L1. In this image that line is only cut-off descender fragments outside the 8 lines in the checklist, so I do not read it."
+    },
+    {
+     "id": "D2",
+     "line": 7,
+     "blind": "teillis p̄",
+     "constrained": "de illis p̄",
+     "second_seat": "de illis p̄",
+     "why_it_differs": "In the blind reading I took the first letter for t and wrote the words joined. In context, d with a curved ascender + e, as a separate word, is admitted."
+    },
+    {
+     "id": "D3",
+     "line": 8,
+     "blind": "dis uel",
+     "constrained": "dijs uel",
+     "second_seat": "dijs uel",
+     "why_it_differs": "The minim count after d is uncertain: i or ij."
+    },
+    {
+     "id": "D4",
+     "line": 9,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "domibuꝰ",
+     "why_it_differs": "The second seat reads a line below L8. In this image it is only partial strokes cut off at the bottom edge, outside the region's 8 lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Zoom shows L1 'nam ꝯtra.' as top line; above it only cut-off descender fragments, not this region's writing.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝯtra. & ar"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 7,
+     "span": "teillis p̄",
+     "text": "de illis p̄",
+     "evidence": "G",
+     "why": "First letter's ascender curls back left (round d), not a flat t-crossbar; e follows; then 'illis'.",
+     "authority": null,
+     "rejected_rivals": [
+      "teillis p̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 8,
+     "span": "dijs",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Two strokes after d; second rises, no clear j descender; ink does not choose between i and ij.",
+     "authority": null,
+     "rejected_rivals": [
+      "dis",
+      "dijs"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Below L8 only partial strokes cut off at the bottom edge, outside the region's 8 lines.",
+     "authority": null,
+     "rejected_rivals": [
+      "domibuꝰ"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  43867,
+  10427,
+  29945
+ ],
+ "usd": 0.4957,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b03: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image\n  L4: rows 111-146 of the image\n  L5: rows 146-179 of the image\n  L6: rows 179-212 of the image\n  L7: rows 212-245 of the image; 1 small stroke(s) just off the line\n  L8: rows 245-280 of the image\n  M3: large, at x 82-142, y 50-146 (30% across, 17% down)\n  M4: large, at x 93-127, y 184-241 (34% across, 64% down)\n  M5: large, at x 169-194, y 218-277 (61% across, 76% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line: cut-off fragments only)\", \"constrained\": \"(no line)\", \"second_seat\": \"ꝯtra. & ar\", \"why_it_differs\": \"The second seat reads a line above L1. In this image that line is only cut-off descender fragments outside the 8 lines in the checklist, so I do not read it.\"}, {\"id\": \"D2\", \"line\": 7, \"blind\": \"teillis p̄\", \"constrained\": \"de illis p̄\", \"second_seat\": \"de illis p̄\", \"why_it_differs\": \"In the blind reading I took the first letter for t and wrote the words joined. In context, d with a curved ascender + e, as a separate word, is admitted.\"}, {\"id\": \"D3\", \"line\": 8, \"blind\": \"dis uel\", \"constrained\": \"dijs uel\", \"second_seat\": \"dijs uel\", \"why_it_differs\": \"The minim count after d is uncertain: i or ij.\"}, {\"id\": \"D4\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"domibuꝰ\", \"why_it_differs\": \"The second seat reads a line below L8. In this image it is only partial strokes cut off at the bottom edge, outside the region's 8 lines.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011iffVbXa63sBneneXxcnSN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01SsQGGyot1ccHSpCChZsCkw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    },
+    {
+     "id": "toolu_01UmG6VgYT1kMipv2s1qJjUa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011iffVbXa63sBneneXxcnSN",
+   "content": "line 7: rows 204-253, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SsQGGyot1ccHSpCChZsCkw",
+   "content": "line 8: rows 237-288, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UmG6VgYT1kMipv2s1qJjUa",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b03__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b03__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b03__adj__zoom103.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made decisions on all four work items. Only D2 is settled from the ink. D3 stays unresolved, and D1 and D4 add nothing because those lines aren't in this region.\n\n- **D1 (above L1):** Nothing is added. The zoom on L1 shows \"nam ꝯtra.\" as the top line. The second seat's \"ꝯtra. & ar\" would sit above it, and there are only cut-off descender fragments there, which don't belong to this region's 8 lines.\n- **D2 (L7):** I'm taking \"de illis p̄\" from the ink. The first letter's ascender curls back to the left, which is how a round d is written; a t would have a flat crossbar at letter height. An e follows it, then \"illis\". Splitting it into two words is an editorial choice, not something the ink shows.\n- **D3 (L8):** Unresolved, written as `[...4...]`. Two strokes follow the d, but the second one rises rather than drops below the line, so it doesn't look like a j. The ink doesn't let me choose between \"dis\" and \"dijs\", and I didn't settle it with a bank.\n- **D4 (below L8):** Nothing is added. Only partial strokes are cut off at the bottom edge, outside the region's 8 lines, so \"domibuꝰ\" isn't read here.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Zoom shows L1 'nam ꝯtra.' as top line; above it only cut-off descender fragments, not this region's writing.\", \"authority\": null, \"rejected_rivals\": [\"ꝯtra. & ar\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 7, \"span\": \"teillis p̄\", \"text\": \"de illis p̄\", \"evidence\": \"G\", \"why\": \"First letter's ascender curls back left (round d), not a flat t-crossbar; e follows; then 'illis'.\", \"authority\": null, \"rejected_rivals\": [\"teillis p̄\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 8, \"span\": \"dijs\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Two strokes after d; second rises, no clear j descender; ink does not choose between i and ij.\", \"authority\": null, \"rejected_rivals\": [\"dis\", \"dijs\"], \"glyph_count\": 4},\n{\"id\": \"D4\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Below L8 only partial strokes cut off at the bottom edge, outside the region's 8 lines.\", \"authority\": null, \"rejected_rivals\": [\"domibuꝰ\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ]
+}

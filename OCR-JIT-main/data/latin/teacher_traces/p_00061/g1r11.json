@@ -1,0 +1,491 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r11",
+ "unit": "g1r11",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 203-246 of the image\n  L2: rows 246-325 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 162-180, y 14-21 (56% across, 4% down)\n  M2: isolated, at x 230-251, y 80-93 (80% across, 20% down)\n  M3: isolated, at x 253-261, y 81-98 (88% across, 21% down)\n  M4: interlinear, at x 258-265, y 99-110 (90% across, 25% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cap\n  1\n  Recuit noī\n  m̄ p̄soni\n  de curatoꝝ\n  ut .ff. de lege\n  ni .l. mest\n  ato finaly\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Vk8vqn2gXeeYCPtECaFcXB",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff.\"}"
+     }
+    },
+    {
+     "id": "toolu_01849dgnnQdst2UKuSg6Qd6o",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de curatore\"}"
+     }
+    },
+    {
+     "id": "toolu_01Tcdsx8AJus4VKWKGABtr1w",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"m\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vk8vqn2gXeeYCPtECaFcXB",
+   "content": "{\"query\": \"ff.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01849dgnnQdst2UKuSg6Qd6o",
+   "content": "{\"query\": \"de curatore\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"curatorum\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 26.8\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Tcdsx8AJus4VKWKGABtr1w",
+   "content": "{\"query\": \"m̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻm\", \"expansions\": [\"commentator\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"M\", \"expansions\": [\"Martinus Gosia\"], \"mark_layer\": \"above:2|groundline:5\"}, {\"characters\": \"M\", \"expansions\": [\"Mulier\"], \"mark_layer\": null}, {\"characters\": \"M\", \"expansions\": [\"mihi\"], \"mark_layer\": \"above:1|groundline:5\"}, {\"characters\": \"m\", \"expansions\": [\"monetae\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"M\", \"expansions\": [\"Manerium\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"M\", \"expansions\": [\"Magnifico\"], \"mark_layer\": null}, {\"characters\": \"M\", \"expansions\": [\"Magister\"], \"mark_layer\": \"groundline:4,5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"word\":2,\"mark\":\"horizontal stroke or hook over the final letter of 'no·'\",\"position\":\"above\"},\n{\"line\":1,\"word\":3,\"mark\":\"macron over 'm'\",\"position\":\"above\"},\n{\"line\":1,\"word\":4,\"mark\":\"stroke through or above the descender of 'p'\",\"position\":\"on descender\"},\n{\"line\":1,\"word\":4,\"mark\":\"possible suspension stroke at the end of 'missi'\",\"position\":\"above, final\"},\n{\"line\":2,\"word\":2,\"mark\":\"final 'ꝝ' or 'ꝫ'-like loop after 'curato'\",\"position\":\"groundline, final\"},\n{\"line\":2,\"word\":4,\"mark\":\"'ff' with a cross-stroke and a point after it (siglum)\",\"position\":\"groundline\"},\n{\"line\":2,\"word\":8,\"mark\":\"point on both sides of 'l'\",\"position\":\"groundline\"},\n{\"line\":2,\"word\":11,\"mark\":\"looped final stroke on 'finaly'; possible underline\",\"position\":\"groundline/below\"},\n{\"region\":\"M2/M3\",\"mark\":\"stroke through the descender of the 'p' in 'cap'\",\"position\":\"on descender\"}\n],\n\"blind\":[\n{\"line\":1,\"text\":\"[...2...]cuit no[...1...] m̄ p̄missi\",\"unresolved_spans\":[\"[...2...] initial: 'fa'/'Re'/'fe'\",\"[...1...] final letter of 'no·': n or ī\"]},\n{\"line\":2,\"text\":\"de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]\",\"unresolved_spans\":[\"[...1...] final sign after 'curato': ꝝ / e\",\"[...4...] 'mest' / 'inst'\",\"[...2...] 'ly' / 'li' with flourish\"]}\n],\n\"context_named\":\"Marginal gloss giving cross-references: a statement ('...cuit non ... promissi') followed by citations 'de curatore', 'ut ff. de lega/ti(s?) . l. ...' with a final 'finali'. The free-standing 'cap' and '1' at the upper right look like a chapter/item marker. The Digest siglum 'ff.' is confirmed by the abbreviation bank. The title lookup for 'de curatore' was REFUSED (margin 0.000), so the citation stays unresolved.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"[...2...]cuit no[...1...] m̄ p̄missi\",\"unresolved_spans\":[\"[...2...]\",\"[...1...]\"]},\n{\"line\":2,\"text\":\"de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]\",\"unresolved_spans\":[\"[...1...]\",\"[...4...]\",\"[...2...]\"]}\n],\n\"expansion\":[\n{\"line\":1,\"text\":\"[...2...]cuit no[...1...] m(…) p(ro)missi\",\"note\":\"'m̄' left unexpanded: the bank's entries for m̄ (mihi, monetae, Magister…) are not settled by the context\"},\n{\"line\":2,\"text\":\"de curato[…] ut ff. (= Digestum) de lege ni . l(ex) . [...4...] ato fina[...2...]\",\"note\":\"'lege / ni' is not expanded to 'legatis': the letters show 'lege', not 'lega'\"}\n],\n\"constrained_by_authority\":[\n{\"line\":2,\"span\":\"ff.\",\"authority\":\"lookup_abbreviation\",\"chosen\":\"Digestum/Pandectae\",\"rejected_rival\":\"fratres; fiorini; fines\",\"basis\":\"the citation pattern 'ut ff. de …' and the letter shapes\"}\n],\n\"flags\":[\n\"lookup_titulus REFUSED for 'de curatore' (D 26.8 'curatorum' vs. others at margin 0.000); citation not resolved\",\n\"'de lege / ni' is a rubric that cannot be identified as read; a possible 'de legatis' is NOT adopted because the letters read 'lege' / 'ni'\",\n\"the line split follows the checklist (L1 rows 203-246, L2 rows 246-325). Visually the note runs to 6 short written lines; L1 = first two, L2 = remaining four\",\n\"no term-of-art lookup used\"\n],\n\"unclassified_marks\":[\n\"Large letter 'a' to the right of L2 rows ~285-305 (x ~210-230): a reference sign (signe de renvoi) keying this note to the text; it is not part of the running reading\",\n\"M1: short horizontal dash at the top edge; not writing: a stray stroke or residue\"\n],\n\"ink_checklist\":{\n\"lines\":[\n{\"id\":\"L1\",\"answer\":\"read in line 1 as '[...2...]cuit no[...1...] m̄ p̄missi'\"},\n{\"id\":\"L2\",\"answer\":\"read in line 2 as 'de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]'; the small off-line stroke is the large reference letter 'a' at its right (see unclassified_marks)\"}\n],\n\"items\":[\n{\"id\":\"M1\",\"answer\":\"not writing: stray horizontal dash or blot at the top margin\"},\n{\"id\":\"M2\",\"answer\":\"read as the isolated word 'ca' + 'p' (bowl): 'cap' (capitulum marker)\"},\n{\"id\":\"M3\",\"answer\":\"attached to 'cap' as the descender of 'p' with an abbreviation stroke\"},\n{\"id\":\"M4\",\"answer\":\"read as the numeral '1' beneath 'cap' (interlinear)\"}\n]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"[...2...]cuit\",\"constrained\":\"[...2...]cuit\",\"second_seat\":\"Recuit\",\"why_it_differs\":\"The second seat commits to 'Re'; the initial letters are ambiguous (fa/fe/Re)\"},\n{\"id\":\"D2\",\"line\":1,\"blind\":\"no[...1...]\",\"constrained\":\"no[...1...]\",\"second_seat\":\"noī\",\"why_it_differs\":\"Final letter plus mark: n versus ī with a macron\"},\n{\"id\":\"D3\",\"line\":1,\"blind\":\"p̄missi\",\"constrained\":\"p̄missi\",\"second_seat\":\"p̄soni\",\"why_it_differs\":\"Reading of the minims and the long s: 'missi' versus 'soni'\"},\n{\"id\":\"D4\",\"line\":2,\"blind\":\"curato[...1...]\",\"constrained\":\"curato[...1...]\",\"second_seat\":\"curatoꝝ\",\"why_it_differs\":\"The final sign is left open (ꝝ versus e); the second seat reads 'ꝝ' (-rum)\"},\n{\"id\":\"D5\",\"line\":2,\"blind\":\"[...4...]\",\"constrained\":\"[...4...]\",\"second_seat\":\"mest\",\"why_it_differs\":\"The second seat reads 'mest'; I leave it open between 'mest' and 'inst' (minims)\"},\n{\"id\":\"D6\",\"line\":2,\"blind\":\"fina[...2...]\",\"constrained\":\"fina[...2...]\",\"second_seat\":\"finaly\",\"why_it_differs\":\"Final flourish: 'ly' versus 'li'\"},\n{\"id\":\"D7\",\"line\":\"M2-M4\",\"blind\":\"cap / 1 treated as marginal items\",\"constrained\":\"same\",\"second_seat\":\"cap / 1 as lines of the note\",\"why_it_differs\":\"The second seat makes them lines of the note; the checklist makes them isolated items\"},\n{\"id\":\"D8\",\"line\":2,\"blind\":\"reference letter 'a' recorded\",\"constrained\":\"same\",\"second_seat\":\"omitted\",\"why_it_differs\":\"The second seat does not report the large 'a'\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 203-246 of the image\n  L2: rows 246-325 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 162-180, y 14-21 (56% across, 4% down)\n  M2: isolated, at x 230-251, y 80-93 (80% across, 20% down)\n  M3: isolated, at x 253-261, y 81-98 (88% across, 21% down)\n  M4: interlinear, at x 258-265, y 99-110 (90% across, 25% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...]cuit\", \"constrained\": \"[...2...]cuit\", \"second_seat\": \"Recuit\", \"why_it_differs\": \"The second seat commits to 'Re'; the initial letters are ambiguous (fa/fe/Re)\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"no[...1...]\", \"constrained\": \"no[...1...]\", \"second_seat\": \"noī\", \"why_it_differs\": \"Final letter plus mark: n versus ī with a macron\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"p̄missi\", \"constrained\": \"p̄missi\", \"second_seat\": \"p̄soni\", \"why_it_differs\": \"Reading of the minims and the long s: 'missi' versus 'soni'\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"curato[...1...]\", \"constrained\": \"curato[...1...]\", \"second_seat\": \"curatoꝝ\", \"why_it_differs\": \"The final sign is left open (ꝝ versus e); the second seat reads 'ꝝ' (-rum)\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"[...4...]\", \"constrained\": \"[...4...]\", \"second_seat\": \"mest\", \"why_it_differs\": \"The second seat reads 'mest'; I leave it open between 'mest' and 'inst' (minims)\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"fina[...2...]\", \"constrained\": \"fina[...2...]\", \"second_seat\": \"finaly\", \"why_it_differs\": \"Final flourish: 'ly' versus 'li'\"}, {\"id\": \"D7\", \"line\": \"M2-M4\", \"blind\": \"cap / 1 treated as marginal items\", \"constrained\": \"same\", \"second_seat\": \"cap / 1 as lines of the note\", \"why_it_differs\": \"The second seat makes them lines of the note; the checklist makes them isolated items\"}, {\"id\": \"D8\", \"line\": 2, \"blind\": \"reference letter 'a' recorded\", \"constrained\": \"same\", \"second_seat\": \"omitted\", \"why_it_differs\": \"The second seat does not report the large 'a'\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Q25NNHoAcjibocvEWqCukD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01JPqEf4yJXWTFYwuMBEE9k1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Q25NNHoAcjibocvEWqCukD",
+   "content": "line 1: rows 195-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JPqEf4yJXWTFYwuMBEE9k1",
+   "content": "line 2: rows 238-333, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r11__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r11__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled 4 of the 8 work items from the ink and left 4 unresolved. I didn't use any bank, because none of them could choose between the candidates.\n\n- **Settled from the ink:**\n  - **D3:** the tall stroke comes at the end of the word, so it reads \"p̄missi\", not \"p̄soni\".\n  - **D7:** M2–M4 sit far above the note, so they stay as separate marginal marks.\n  - **D8:** the large \"a\" is clearly there and stays recorded.\n- **Unresolved:**\n  - **D1:** the first two letters fit fa, fe or Re.\n  - **D2:** the last letter of \"no…\" could be n or ī with a stroke over it.\n  - **D5:** the four-letter word could be \"mest\" or \"inst\".\n  - **D6:** the final flourish could be \"ly\" or \"li\".\n- **D4 is also unresolved,** and you should know why. The last letter of \"curato…\" looks like an e with a stroke, but I can't tell that apart from ꝝ (\"-rum\") in the ink. I didn't read the context to choose, so it stays open.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...]cuit\", \"text\": \"[...2...]cuit\", \"evidence\": \"unresolved\", \"why\": \"Opening letters fit fa, fe or Re; nothing in the ink separates them.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"no[...1...]\", \"text\": \"no[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Final letter could be n or ī with a stroke; the stroke is unclear.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"p̄missi\", \"text\": \"p̄missi\", \"evidence\": \"G\", \"why\": \"Long s ascenders come at the end of the word, not right after p; 'soni' does not fit.\", \"authority\": null, \"rejected_rivals\": [\"p̄soni\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"curato[...1...]\", \"text\": \"curato[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Final sign looks like e with a stroke but ꝝ cannot be ruled out.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Ambiguous minims allow both 'mest' and 'inst'; superscript unclear.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 4},\n{\"id\": \"D6\", \"line\": 2, \"span\": \"fina[...2...]\", \"text\": \"fina[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Final flourish could be read as ly or li.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": \"M2-M4\", \"span\": \"\", \"text\": \"cap / 1 kept as isolated marginal items\", \"evidence\": \"G\", \"why\": \"The marks sit at rows 80-110, well apart from the note at rows 203-325.\", \"authority\": null, \"rejected_rivals\": [\"lines of the note\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 2, \"span\": \"\", \"text\": \"reference letter 'a' recorded\", \"evidence\": \"G\", \"why\": \"A large dark 'a' is clearly visible to the right of the note's lower lines.\", \"authority\": null, \"rejected_rivals\": [\"omitted\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "horizontal stroke or hook over the final letter of 'no·'",
+     "position": "above"
+    },
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "macron over 'm'",
+     "position": "above"
+    },
+    {
+     "line": 1,
+     "word": 4,
+     "mark": "stroke through or above the descender of 'p'",
+     "position": "on descender"
+    },
+    {
+     "line": 1,
+     "word": 4,
+     "mark": "possible suspension stroke at the end of 'missi'",
+     "position": "above, final"
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "final 'ꝝ' or 'ꝫ'-like loop after 'curato'",
+     "position": "groundline, final"
+    },
+    {
+     "line": 2,
+     "word": 4,
+     "mark": "'ff' with a cross-stroke and a point after it (siglum)",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": 8,
+     "mark": "point on both sides of 'l'",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": 11,
+     "mark": "looped final stroke on 'finaly'; possible underline",
+     "position": "groundline/below"
+    },
+    {
+     "region": "M2/M3",
+     "mark": "stroke through the descender of the 'p' in 'cap'",
+     "position": "on descender"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...2...]cuit no[...1...] m̄ p̄missi",
+     "unresolved_spans": [
+      "[...2...] initial: 'fa'/'Re'/'fe'",
+      "[...1...] final letter of 'no·': n or ī"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]",
+     "unresolved_spans": [
+      "[...1...] final sign after 'curato': ꝝ / e",
+      "[...4...] 'mest' / 'inst'",
+      "[...2...] 'ly' / 'li' with flourish"
+     ]
+    }
+   ],
+   "context_named": "Marginal gloss giving cross-references: a statement ('...cuit non ... promissi') followed by citations 'de curatore', 'ut ff. de lega/ti(s?) . l. ...' with a final 'finali'. The free-standing 'cap' and '1' at the upper right look like a chapter/item marker. The Digest siglum 'ff.' is confirmed by the abbreviation bank. The title lookup for 'de curatore' was REFUSED (margin 0.000), so the citation stays unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...2...]cuit no[...1...] m̄ p̄missi",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...4...]",
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...2...]cuit no[...1...] m(…) p(ro)missi",
+     "note": "'m̄' left unexpanded: the bank's entries for m̄ (mihi, monetae, Magister…) are not settled by the context"
+    },
+    {
+     "line": 2,
+     "text": "de curato[…] ut ff. (= Digestum) de lege ni . l(ex) . [...4...] ato fina[...2...]",
+     "note": "'lege / ni' is not expanded to 'legatis': the letters show 'lege', not 'lega'"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 2,
+     "span": "ff.",
+     "authority": "lookup_abbreviation",
+     "chosen": "Digestum/Pandectae",
+     "rejected_rival": "fratres; fiorini; fines",
+     "basis": "the citation pattern 'ut ff. de …' and the letter shapes"
+    }
+   ],
+   "flags": [
+    "lookup_titulus REFUSED for 'de curatore' (D 26.8 'curatorum' vs. others at margin 0.000); citation not resolved",
+    "'de lege / ni' is a rubric that cannot be identified as read; a possible 'de legatis' is NOT adopted because the letters read 'lege' / 'ni'",
+    "the line split follows the checklist (L1 rows 203-246, L2 rows 246-325). Visually the note runs to 6 short written lines; L1 = first two, L2 = remaining four",
+    "no term-of-art lookup used"
+   ],
+   "unclassified_marks": [
+    "Large letter 'a' to the right of L2 rows ~285-305 (x ~210-230): a reference sign (signe de renvoi) keying this note to the text; it is not part of the running reading",
+    "M1: short horizontal dash at the top edge; not writing: a stray stroke or residue"
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "id": "L1",
+      "answer": "read in line 1 as '[...2...]cuit no[...1...] m̄ p̄missi'"
+     },
+     {
+      "id": "L2",
+      "answer": "read in line 2 as 'de curato[...1...] ut ff. de lege ni . l . [...4...] ato fina[...2...]'; the small off-line stroke is the large reference letter 'a' at its right (see unclassified_marks)"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: stray horizontal dash or blot at the top margin"
+     },
+     {
+      "id": "M2",
+      "answer": "read as the isolated word 'ca' + 'p' (bowl): 'cap' (capitulum marker)"
+     },
+     {
+      "id": "M3",
+      "answer": "attached to 'cap' as the descender of 'p' with an abbreviation stroke"
+     },
+     {
+      "id": "M4",
+      "answer": "read as the numeral '1' beneath 'cap' (interlinear)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...2...]cuit",
+     "constrained": "[...2...]cuit",
+     "second_seat": "Recuit",
+     "why_it_differs": "The second seat commits to 'Re'; the initial letters are ambiguous (fa/fe/Re)"
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "no[...1...]",
+     "constrained": "no[...1...]",
+     "second_seat": "noī",
+     "why_it_differs": "Final letter plus mark: n versus ī with a macron"
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "p̄missi",
+     "constrained": "p̄missi",
+     "second_seat": "p̄soni",
+     "why_it_differs": "Reading of the minims and the long s: 'missi' versus 'soni'"
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "curato[...1...]",
+     "constrained": "curato[...1...]",
+     "second_seat": "curatoꝝ",
+     "why_it_differs": "The final sign is left open (ꝝ versus e); the second seat reads 'ꝝ' (-rum)"
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "[...4...]",
+     "constrained": "[...4...]",
+     "second_seat": "mest",
+     "why_it_differs": "The second seat reads 'mest'; I leave it open between 'mest' and 'inst' (minims)"
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "fina[...2...]",
+     "constrained": "fina[...2...]",
+     "second_seat": "finaly",
+     "why_it_differs": "Final flourish: 'ly' versus 'li'"
+    },
+    {
+     "id": "D7",
+     "line": "M2-M4",
+     "blind": "cap / 1 treated as marginal items",
+     "constrained": "same",
+     "second_seat": "cap / 1 as lines of the note",
+     "why_it_differs": "The second seat makes them lines of the note; the checklist makes them isolated items"
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "blind": "reference letter 'a' recorded",
+     "constrained": "same",
+     "second_seat": "omitted",
+     "why_it_differs": "The second seat does not report the large 'a'"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...]cuit",
+     "text": "[...2...]cuit",
+     "evidence": "unresolved",
+     "why": "Opening letters fit fa, fe or Re; nothing in the ink separates them.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "no[...1...]",
+     "text": "no[...1...]",
+     "evidence": "unresolved",
+     "why": "Final letter could be n or ī with a stroke; the stroke is unclear.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "p̄missi",
+     "text": "p̄missi",
+     "evidence": "G",
+     "why": "Long s ascenders come at the end of the word, not right after p; 'soni' does not fit.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄soni"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "curato[...1...]",
+     "text": "curato[...1...]",
+     "evidence": "unresolved",
+     "why": "Final sign looks like e with a stroke but ꝝ cannot be ruled out.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Ambiguous minims allow both 'mest' and 'inst'; superscript unclear.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 4
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "fina[...2...]",
+     "text": "fina[...2...]",
+     "evidence": "unresolved",
+     "why": "Final flourish could be read as ly or li.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": "M2-M4",
+     "span": "",
+     "text": "cap / 1 kept as isolated marginal items",
+     "evidence": "G",
+     "why": "The marks sit at rows 80-110, well apart from the note at rows 203-325.",
+     "authority": null,
+     "rejected_rivals": [
+      "lines of the note"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "span": "",
+     "text": "reference letter 'a' recorded",
+     "evidence": "G",
+     "why": "A large dark 'a' is clearly visible to the right of the note's lower lines.",
+     "authority": null,
+     "rejected_rivals": [
+      "omitted"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6355,
+  6688,
+  17445
+ ],
+ "usd": 0.1662,
+ "protocol": "compact-fresh-adj"
+}

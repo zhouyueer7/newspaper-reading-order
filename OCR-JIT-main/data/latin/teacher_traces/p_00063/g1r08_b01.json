@@ -1,0 +1,633 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r08",
+ "unit": "g1r08_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-7 of the 21-line region g1r08 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b01: 7 line(s), 3 item(s).\n  L1: rows 8-45 of the image; 3 small stroke(s) just off the line\n  L2: rows 45-79 of the image\n  L3: rows 79-118 of the image\n  L4: rows 118-150 of the image\n  L5: rows 150-186 of the image\n  L6: rows 186-216 of the image\n  L7: rows 216-258 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 266-270, y 2-6 (63% across, 1% down)\n  M2: large, at x 156-178, y 51-111 (37% across, 19% down)\n  M3: large, at x 116-218, y 193-261 (28% across, 73% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tatis tue.opftec.\n  te.p.cui ꝯmissa\n  est lex.accursi.\n  -f\n  Quia.ꝯtra.\n  sicut.7s.taq.l.a\n  rptores.acc.\n  -G\n  Hoc debet su\n  bire e ergo sum\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_01Dx8ypvZMpfmrWq9sfAEnYi",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01FQe6S138rjbcZyyXen8hRD",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76fmissa\"}"
+     }
+    },
+    {
+     "id": "toolu_014LsuXTZrTZWN7vtZtkirkF",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"7s\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Dx8ypvZMpfmrWq9sfAEnYi",
+   "content": "{\"query\": \"ē\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻe\", \"expansions\": [\"commune\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"E\", \"expansions\": [\"Oboli quinque\"], \"mark_layer\": null}, {\"characters\": \"E\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FQe6S138rjbcZyyXen8hRD",
+   "content": "{\"query\": \"ꝯmissa\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014LsuXTZrTZWN7vtZtkirkF",
+   "content": "{\"query\": \"7s\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01CdeincNARoQzBfSdsrKDC6",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76f\"}"
+     }
+    },
+    {
+     "id": "toolu_01CdpmCSZMqtvG4wNGpXooU2",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"acc.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CdeincNARoQzBfSdsrKDC6",
+   "content": "{\"query\": \"ꝯ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4|below:7\"}, {\"characters\": \"ͻ\", \"expansions\": [\"Cum\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \">\", \"expansions\": [\"2\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CdpmCSZMqtvG4wNGpXooU2",
+   "content": "{\"query\": \"acc.\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Acc\", \"expansions\": [\"Accipe\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"stroke above p in 'opftec' (a contraction or 'pro' sign)\",\"where\":\"over the 'p' and 'f' area of the last word\"},{\"line\":2,\"mark\":\"'p' with a stroke (p. as an abbreviation)\",\"where\":\"second word, followed by a point\"},{\"line\":2,\"mark\":\"ꝯ (con-sign) at the start of 'ꝯmissa'\",\"where\":\"on the line, before 'missa'\"},{\"line\":3,\"mark\":\"bar above 'e' (ē)\",\"where\":\"first word of the line\"},{\"line\":4,\"mark\":\"q with a mark after it (q')\",\"where\":\"first word after the marginal letter\"},{\"line\":4,\"mark\":\"ꝯ before 'tra'\",\"where\":\"last word of the line\"},{\"line\":5,\"mark\":\"7-shaped sign before 's'\",\"where\":\"second word\"},{\"line\":5,\"mark\":\"possible abbreviation stroke on 't' in 't.ii.'\",\"where\":\"third word\"},{\"line\":6,\"mark\":\"'acc.' cut short with a point\",\"where\":\"end of the line\"}],\n\"blind\":[{\"line\":1,\"text\":\"tatis tue. opftec\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"te. p. cui ꝯmissa\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ē lex. acursi.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"-f q' uiut. i. ꝯtra.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"sicut. 7s. t. ii. l.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"raptores. acc.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"-G S hoc debet su\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss column: the end of a gloss signed 'accursi.' (Accursius), then glosses introduced by marginal reference letters f and G. Line 6 ends with the siglum 'acc.'. The phrase 'cui ꝯmissa est lex' ('to whom the law was entrusted') fits the context. I did not resolve any title rubric.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"tatis tue. opftec\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"te. p. cui ꝯmissa\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ē lex. accursi.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"-f q' [...4...]. i. ꝯtra.\",\"unresolved_spans\":[\"word after q': the minims read 'uiut'/'uult', 4 glyphs, not determined\"]},{\"line\":5,\"text\":\"sicut. [...2...]. t. ii. l.\",\"unresolved_spans\":[\"'7s': a sign plus s; the inventory has no entry, 2 glyphs\"]},{\"line\":6,\"text\":\"raptores. acc.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"-G S hoc debet su\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"form\":\"ꝯmissa\",\"expanded\":\"commissa\",\"basis\":\"the inventory has ꝯ = con; the full form 'ꝯmissa' is absent from the inventory, so I expanded the sign alone\"},{\"line\":3,\"form\":\"ē\",\"expanded\":\"est\",\"basis\":\"inventory: e with one stroke above = est\"},{\"line\":4,\"form\":\"ꝯtra\",\"expanded\":\"contra\",\"basis\":\"ꝯ = con\"},{\"line\":4,\"form\":\"i.\",\"expanded\":\"id est\",\"basis\":\"common usage; not checked in the inventory\"},{\"line\":6,\"form\":\"acc.\",\"expanded\":\"left as the siglum 'acc.'\",\"basis\":\"the inventory's only entry is 'Accipe', which does not fit a signature after a gloss; I did not adopt it\"}],\n\"constrained_by_authority\":[{\"line\":3,\"item\":\"ē = est\",\"authority\":\"lookup_abbreviation (ē)\",\"rejected_rival\":\"commune (ͻe), because there is no con-sign\"},{\"line\":2,\"item\":\"ꝯ = con\",\"authority\":\"lookup_abbreviation (ꝯ)\",\"rejected_rival\":\"Cum, because the letters 'missa' follow\"}],\n\"flags\":[\"'ꝯmissa' as a whole form is not in the inventory; only the ꝯ sign was expanded\",\"'7s' (line 5) is not in the inventory, so it stays unresolved\",\"'acc.' gets only 'Accipe' from the inventory, which I rejected; the siglum is left unexpanded\",\"line 4: the word after q' (uiut/uult) is not determined\",\"line 1 'opftec' is a diplomatic reading only; I could not expand it\",\"line 7: I read a decorated initial 'S' before 'hoc'; the second seat reads 'Hoc'\"],\n\"unclassified_marks\":[\"M1: a small isolated dot at the top edge, not writing\",\"M2: a grey shadow or stain, not writing\",\"M3: a large painted initial or shading at the start of line 7 and below; I read the initial as S\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'tatis tue. opftec'; the 3 small strokes are the abbreviation strokes over 'opftec' and the points\",\"L2 read\",\"L3 read\",\"L4 read; '-f' is a marginal reference letter\",\"L5 read\",\"L6 read\",\"L7 read; '-G' is a marginal reference letter; the 2 small strokes are the decoration of the initial S\"],\"items\":[\"M1: not writing: a stray dot\",\"M2: not writing: a grey shadow or stain\",\"M3: the decorated initial 'S' at the start of line 7 plus shading; not separate text\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"opftec\",\"constrained\":\"opftec\",\"second_seat\":\"opftec.\",\"why_it_differs\":\"whether there is a final point\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"ē lex. acursi.\",\"constrained\":\"ē lex. accursi.\",\"second_seat\":\"est lex.accursi.\",\"why_it_differs\":\"the second seat expanded ē; I read one 'c' blind and two in context\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"q' uiut. i. ꝯtra.\",\"constrained\":\"q' [...4...]. i. ꝯtra.\",\"second_seat\":\"Quia.ꝯtra.\",\"why_it_differs\":\"the second seat leaves out the word read as 'uiut/uult' and the 'i.', and expands q' as Quia\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"sicut. 7s. t. ii. l.\",\"constrained\":\"sicut. [...2...]. t. ii. l.\",\"second_seat\":\"sicut.7s.taq.l.a\",\"why_it_differs\":\"'t. ii.' versus 'taq', and a final 'a' versus 'l.'; '7s' is unresolved in my context reading\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"raptores\",\"constrained\":\"raptores\",\"second_seat\":\"rptores\",\"why_it_differs\":\"whether there is an 'a' after the r, or the second seat read a contraction\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"S hoc debet su\",\"constrained\":\"S hoc debet su\",\"second_seat\":\"Hoc debet su\",\"why_it_differs\":\"whether the decorated initial is a separate S (Si/Sed) or just ornament\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"(outside lines 1-7)\",\"constrained\":\"(outside lines 1-7)\",\"second_seat\":\"bire e ergo sum\",\"why_it_differs\":\"the second seat transcribed a cut-off 8th line that is outside this 7-line block\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-7 of the 21-line region g1r08 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b01: 7 line(s), 3 item(s).\n  L1: rows 8-45 of the image; 3 small stroke(s) just off the line\n  L2: rows 45-79 of the image\n  L3: rows 79-118 of the image\n  L4: rows 118-150 of the image\n  L5: rows 150-186 of the image\n  L6: rows 186-216 of the image\n  L7: rows 216-258 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 266-270, y 2-6 (63% across, 1% down)\n  M2: large, at x 156-178, y 51-111 (37% across, 19% down)\n  M3: large, at x 116-218, y 193-261 (28% across, 73% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"opftec\", \"constrained\": \"opftec\", \"second_seat\": \"opftec.\", \"why_it_differs\": \"whether there is a final point\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"ē lex. acursi.\", \"constrained\": \"ē lex. accursi.\", \"second_seat\": \"est lex.accursi.\", \"why_it_differs\": \"the second seat expanded ē; I read one 'c' blind and two in context\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"q' uiut. i. ꝯtra.\", \"constrained\": \"q' [...4...]. i. ꝯtra.\", \"second_seat\": \"Quia.ꝯtra.\", \"why_it_differs\": \"the second seat leaves out the word read as 'uiut/uult' and the 'i.', and expands q' as Quia\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"sicut. 7s. t. ii. l.\", \"constrained\": \"sicut. [...2...]. t. ii. l.\", \"second_seat\": \"sicut.7s.taq.l.a\", \"why_it_differs\": \"'t. ii.' versus 'taq', and a final 'a' versus 'l.'; '7s' is unresolved in my context reading\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"raptores\", \"constrained\": \"raptores\", \"second_seat\": \"rptores\", \"why_it_differs\": \"whether there is an 'a' after the r, or the second seat read a contraction\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"S hoc debet su\", \"constrained\": \"S hoc debet su\", \"second_seat\": \"Hoc debet su\", \"why_it_differs\": \"whether the decorated initial is a separate S (Si/Sed) or just ornament\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"(outside lines 1-7)\", \"constrained\": \"(outside lines 1-7)\", \"second_seat\": \"bire e ergo sum\", \"why_it_differs\": \"the second seat transcribed a cut-off 8th line that is outside this 7-line block\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QFszZzex7YuX4ug55XUU3v",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01JuhNGxTmSyvyM8H1UQxgu8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01F865LQ2vQ8J4iWxTthqzub",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01VhXgzWBb8xEYj3FCrVvPuf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_015ncYUsBco6td8Xgxpn7JLd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_016M5iDs1XUaxyLXBXCBE14X",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QFszZzex7YuX4ug55XUU3v",
+   "content": "line 1: rows 0-53, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JuhNGxTmSyvyM8H1UQxgu8",
+   "content": "line 3: rows 71-126, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F865LQ2vQ8J4iWxTthqzub",
+   "content": "line 4: rows 110-158, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VhXgzWBb8xEYj3FCrVvPuf",
+   "content": "line 5: rows 142-194, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015ncYUsBco6td8Xgxpn7JLd",
+   "content": "line 6: rows 178-224, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016M5iDs1XUaxyLXBXCBE14X",
+   "content": "line 7: rows 208-266, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked all seven disputes against magnified crops of lines 1 and 3–7, keeping only what the ink shows. I didn't use the reference banks, so nothing below rests on outside evidence. Three items stay unresolved:\n- **D3:** The minims can't be told apart.\n- **D4:** The middle group can't be read.\n- **D6:** I can't tell whether the initial is a letter.\n\nFor D4 I had to choose one change: the earlier blank `[...2...]` stays in place even though the ink plainly shows `7s`.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"opftec\", \"text\": \"opftec\", \"evidence\": \"G\", \"why\": \"The zoom shows no point after the final c; the ink ends cleanly.\", \"authority\": null, \"rejected_rivals\": [\"opftec.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 3, \"span\": \"ē lex. accursi.\", \"text\": \"ē lex. acursi.\", \"evidence\": \"G\", \"why\": \"Only one c after the a. ē is written with its mark, so it is not expanded to est.\", \"authority\": null, \"rejected_rivals\": [\"ē lex. accursi.\", \"est lex.accursi.\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 4, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Minims plus a t could be uiut or uult. The word and i. are on the page, so they cannot be left out.\", \"authority\": null, \"rejected_rivals\": [\"uiut\", \"uult\", \"Quia.ꝯtra.\"], \"glyph_count\": 4}, {\"id\": \"D4\", \"line\": 5, \"span\": \"t. ii. l.\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Points and minims after 7s are unclear: t. ii. or taq. The final l versus a is also uncertain.\", \"authority\": null, \"rejected_rivals\": [\"t. ii. l.\", \"taq.l.a\"], \"glyph_count\": 4}, {\"id\": \"D5\", \"line\": 6, \"span\": \"raptores\", \"text\": \"raptores\", \"evidence\": \"G\", \"why\": \"The zoom shows a full a after the r, with no contraction mark.\", \"authority\": null, \"rejected_rivals\": [\"rptores\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 7, \"span\": \"S\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The ink doesn't show whether the large decorated initial is an S or only ornament.\", \"authority\": null, \"rejected_rivals\": [\"S\", \"(no letter)\"], \"glyph_count\": 1}, {\"id\": \"D7\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 8 is cut off and lies outside this seven-line block, so nothing is added.\", \"authority\": null, \"rejected_rivals\": [\"bire e ergo sum\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke above p in 'opftec' (a contraction or 'pro' sign)",
+     "where": "over the 'p' and 'f' area of the last word"
+    },
+    {
+     "line": 2,
+     "mark": "'p' with a stroke (p. as an abbreviation)",
+     "where": "second word, followed by a point"
+    },
+    {
+     "line": 2,
+     "mark": "ꝯ (con-sign) at the start of 'ꝯmissa'",
+     "where": "on the line, before 'missa'"
+    },
+    {
+     "line": 3,
+     "mark": "bar above 'e' (ē)",
+     "where": "first word of the line"
+    },
+    {
+     "line": 4,
+     "mark": "q with a mark after it (q')",
+     "where": "first word after the marginal letter"
+    },
+    {
+     "line": 4,
+     "mark": "ꝯ before 'tra'",
+     "where": "last word of the line"
+    },
+    {
+     "line": 5,
+     "mark": "7-shaped sign before 's'",
+     "where": "second word"
+    },
+    {
+     "line": 5,
+     "mark": "possible abbreviation stroke on 't' in 't.ii.'",
+     "where": "third word"
+    },
+    {
+     "line": 6,
+     "mark": "'acc.' cut short with a point",
+     "where": "end of the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tatis tue. opftec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "te. p. cui ꝯmissa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ē lex. acursi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "-f q' uiut. i. ꝯtra.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "sicut. 7s. t. ii. l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "raptores. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "-G S hoc debet su",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss column: the end of a gloss signed 'accursi.' (Accursius), then glosses introduced by marginal reference letters f and G. Line 6 ends with the siglum 'acc.'. The phrase 'cui ꝯmissa est lex' ('to whom the law was entrusted') fits the context. I did not resolve any title rubric.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tatis tue. opftec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "te. p. cui ꝯmissa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ē lex. accursi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "-f q' [...4...]. i. ꝯtra.",
+     "unresolved_spans": [
+      "word after q': the minims read 'uiut'/'uult', 4 glyphs, not determined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "sicut. [...2...]. t. ii. l.",
+     "unresolved_spans": [
+      "'7s': a sign plus s; the inventory has no entry, 2 glyphs"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "raptores. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "-G S hoc debet su",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "ꝯmissa",
+     "expanded": "commissa",
+     "basis": "the inventory has ꝯ = con; the full form 'ꝯmissa' is absent from the inventory, so I expanded the sign alone"
+    },
+    {
+     "line": 3,
+     "form": "ē",
+     "expanded": "est",
+     "basis": "inventory: e with one stroke above = est"
+    },
+    {
+     "line": 4,
+     "form": "ꝯtra",
+     "expanded": "contra",
+     "basis": "ꝯ = con"
+    },
+    {
+     "line": 4,
+     "form": "i.",
+     "expanded": "id est",
+     "basis": "common usage; not checked in the inventory"
+    },
+    {
+     "line": 6,
+     "form": "acc.",
+     "expanded": "left as the siglum 'acc.'",
+     "basis": "the inventory's only entry is 'Accipe', which does not fit a signature after a gloss; I did not adopt it"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 3,
+     "item": "ē = est",
+     "authority": "lookup_abbreviation (ē)",
+     "rejected_rival": "commune (ͻe), because there is no con-sign"
+    },
+    {
+     "line": 2,
+     "item": "ꝯ = con",
+     "authority": "lookup_abbreviation (ꝯ)",
+     "rejected_rival": "Cum, because the letters 'missa' follow"
+    }
+   ],
+   "flags": [
+    "'ꝯmissa' as a whole form is not in the inventory; only the ꝯ sign was expanded",
+    "'7s' (line 5) is not in the inventory, so it stays unresolved",
+    "'acc.' gets only 'Accipe' from the inventory, which I rejected; the siglum is left unexpanded",
+    "line 4: the word after q' (uiut/uult) is not determined",
+    "line 1 'opftec' is a diplomatic reading only; I could not expand it",
+    "line 7: I read a decorated initial 'S' before 'hoc'; the second seat reads 'Hoc'"
+   ],
+   "unclassified_marks": [
+    "M1: a small isolated dot at the top edge, not writing",
+    "M2: a grey shadow or stain, not writing",
+    "M3: a large painted initial or shading at the start of line 7 and below; I read the initial as S"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'tatis tue. opftec'; the 3 small strokes are the abbreviation strokes over 'opftec' and the points",
+     "L2 read",
+     "L3 read",
+     "L4 read; '-f' is a marginal reference letter",
+     "L5 read",
+     "L6 read",
+     "L7 read; '-G' is a marginal reference letter; the 2 small strokes are the decoration of the initial S"
+    ],
+    "items": [
+     "M1: not writing: a stray dot",
+     "M2: not writing: a grey shadow or stain",
+     "M3: the decorated initial 'S' at the start of line 7 plus shading; not separate text"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "opftec",
+     "constrained": "opftec",
+     "second_seat": "opftec.",
+     "why_it_differs": "whether there is a final point"
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "ē lex. acursi.",
+     "constrained": "ē lex. accursi.",
+     "second_seat": "est lex.accursi.",
+     "why_it_differs": "the second seat expanded ē; I read one 'c' blind and two in context"
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "q' uiut. i. ꝯtra.",
+     "constrained": "q' [...4...]. i. ꝯtra.",
+     "second_seat": "Quia.ꝯtra.",
+     "why_it_differs": "the second seat leaves out the word read as 'uiut/uult' and the 'i.', and expands q' as Quia"
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "sicut. 7s. t. ii. l.",
+     "constrained": "sicut. [...2...]. t. ii. l.",
+     "second_seat": "sicut.7s.taq.l.a",
+     "why_it_differs": "'t. ii.' versus 'taq', and a final 'a' versus 'l.'; '7s' is unresolved in my context reading"
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "raptores",
+     "constrained": "raptores",
+     "second_seat": "rptores",
+     "why_it_differs": "whether there is an 'a' after the r, or the second seat read a contraction"
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "S hoc debet su",
+     "constrained": "S hoc debet su",
+     "second_seat": "Hoc debet su",
+     "why_it_differs": "whether the decorated initial is a separate S (Si/Sed) or just ornament"
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "(outside lines 1-7)",
+     "constrained": "(outside lines 1-7)",
+     "second_seat": "bire e ergo sum",
+     "why_it_differs": "the second seat transcribed a cut-off 8th line that is outside this 7-line block"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "opftec",
+     "text": "opftec",
+     "evidence": "G",
+     "why": "The zoom shows no point after the final c; the ink ends cleanly.",
+     "authority": null,
+     "rejected_rivals": [
+      "opftec."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "ē lex. accursi.",
+     "text": "ē lex. acursi.",
+     "evidence": "G",
+     "why": "Only one c after the a. ē is written with its mark, so it is not expanded to est.",
+     "authority": null,
+     "rejected_rivals": [
+      "ē lex. accursi.",
+      "est lex.accursi."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Minims plus a t could be uiut or uult. The word and i. are on the page, so they cannot be left out.",
+     "authority": null,
+     "rejected_rivals": [
+      "uiut",
+      "uult",
+      "Quia.ꝯtra."
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "t. ii. l.",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Points and minims after 7s are unclear: t. ii. or taq. The final l versus a is also uncertain.",
+     "authority": null,
+     "rejected_rivals": [
+      "t. ii. l.",
+      "taq.l.a"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "raptores",
+     "text": "raptores",
+     "evidence": "G",
+     "why": "The zoom shows a full a after the r, with no contraction mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "rptores"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "S",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The ink doesn't show whether the large decorated initial is an S or only ornament.",
+     "authority": null,
+     "rejected_rivals": [
+      "S",
+      "(no letter)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 8 is cut off and lies outside this seven-line block, so nothing is added.",
+     "authority": null,
+     "rejected_rivals": [
+      "bire e ergo sum"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  8738,
+  11115,
+  24190
+ ],
+ "usd": 0.2669,
+ "protocol": "compact-fresh-adj"
+}

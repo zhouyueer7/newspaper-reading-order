@@ -1,0 +1,609 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00058 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 8 line(s), 3 item(s).\n  L1: rows 30-60 of the image; 3 small stroke(s) just off the line\n  L2: rows 60-96 of the image\n  L3: rows 96-116 of the image\n  L4: rows 116-135 of the image\n  L5: rows 135-154 of the image\n  L6: rows 154-173 of the image\n  L7: rows 173-211 of the image\n  L8: rows 211-247 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 31-64, y 33-41 (14% across, 12% down)\n  M2: isolated, at x 112-120, y 34-37 (49% across, 13% down)\n  M3: isolated, at x 102-106, y 240-245 (45% across, 90% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  alia vitem. elemo\n  nię stet eis\n  de si eis fiat\n  Wnt set alia si\n  nō sit eāt neꝑ\n  ōn neque\n  sinat\n  sit quod alia\n  1 .I. I\n  Ie .III.\n  ...\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"position\":\"over/after 'al' in the first word\",\"mark\":\"apostrophe-like stroke above, possibly the -is/-us mark\",\"expanded\":false},{\"line\":1,\"position\":\"above the first word, at x 31-64, y 33-41 (M1)\",\"mark\":\"short horizontal dashes; status unclear\",\"expanded\":false},{\"line\":1,\"position\":\"after the first word\",\"mark\":\"punctus\",\"expanded\":false},{\"line\":2,\"position\":\"after 'st' in visual row 'sie st eis'\",\"mark\":\"apostrophe-like stroke above\",\"expanded\":false},{\"line\":2,\"position\":\"after 'al' near the end of visual row 'W..set al's'\",\"mark\":\"apostrophe-like stroke above\",\"expanded\":false},{\"line\":3,\"position\":\"last word 'ue..'\",\"mark\":\"final hooked stroke, perhaps r-rotunda with a mark or a 3-shaped -us/-er sign\",\"expanded\":false},{\"line\":4,\"position\":\"end of 'neq'\",\"mark\":\"3-shaped or e-shaped ending after q, possibly the -ue mark\",\"expanded\":false},{\"line\":7,\"position\":\"around 'l.l.l'\",\"mark\":\"interpuncts\",\"expanded\":false},{\"line\":8,\"position\":\"around 'iii'\",\"mark\":\"punctus on both sides of the numeral\",\"expanded\":false}],\"blind\":[{\"line\":1,\"text\":\"al'it . elemo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"sie st' eis / de si eis fiat / W[...2...] set al's\",\"unresolved_spans\":[\"[...2...] after the large initial W, read 'nr' or 'nt'\"]},{\"line\":3,\"text\":\"no sicat ue[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph of the last word\"]},{\"line\":4,\"text\":\"on neq[...1...]\",\"unresolved_spans\":[\"[...1...] ending after q\"]},{\"line\":5,\"text\":\"sinat\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"sen a\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"l . l . l\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ie . iii . / i .\",\"unresolved_spans\":[]}],\"context_named\":\"A short note in a column beside a gloss, probably made of key words or cross-references. 'elemo' suggests elemosina (alms). 'de si eis fiat' reads as a phrase. The lower lines ('l.l.l', 'ie .iii.') look like numbers or reference sigla rather than running text. I could not establish connected sense, so the reading does not go beyond what the letters support.\",\"diplomatic\":[{\"line\":1,\"text\":\"al'it . elemo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"sie st' eis / de si eis fiat / W[...2...] set al's\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":3,\"text\":\"no sicat ue[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"on neq[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":5,\"text\":\"sinat\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"sen a\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"l . l . l\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ie . iii . / i .\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":1,\"diplomatic\":\"elemo\",\"expansion\":\"elemo[sina?]\",\"status\":\"conjectural; not confirmed by an attested mark, so left unexpanded in the reading\"},{\"line\":4,\"diplomatic\":\"neq[...1...]\",\"expansion\":\"neq(ue)?\",\"status\":\"conjectural; the ending glyph is undetermined\"}],\"constrained_by_authority\":[],\"flags\":[\"I did not consult the authority banks. No reading here is constrained by doctrine or by the titles index.\",\"The checklist's line bands do not match the visible writing rows. There are 10 visual rows (or 11 counting the M1 dashes) against 8 checklist lines. L2 (rows 60-96) holds three visual rows, and L7 and L8 share the 'ie .iii.' row. The line mapping is therefore approximate.\",\"Line 1: 'al'it' and the second seat's 'alia vitem' both need a mark I cannot confirm. Left as letters.\",\"Line 2: the large initial W is clear, but the next two letters are not.\"],\"unclassified_marks\":[\"M1 (x 31-64, y 33-41): short horizontal dashes above line 1. These may be a pointing or reference sign, or a stray pen trial. Not read as letters.\"],\"ink_checklist\":{\"lines\":[{\"line\":\"L1\",\"answer\":\"read in line 1 as 'al'it . elemo'. The 3 small strokes just off the line are the M1 dashes and the abbreviation stroke over 'al'.\"},{\"line\":\"L2\",\"answer\":\"read in line 2 as three visual rows: 'sie st' eis', 'de si eis fiat' and 'W[..] set al's'.\"},{\"line\":\"L3\",\"answer\":\"read in line 3 as 'no sicat ue[.]'.\"},{\"line\":\"L4\",\"answer\":\"read in line 4 as 'on neq[.]'.\"},{\"line\":\"L5\",\"answer\":\"read in line 5 as 'sinat'.\"},{\"line\":\"L6\",\"answer\":\"read in line 6 as 'sen a'.\"},{\"line\":\"L7\",\"answer\":\"read in line 7 as 'l . l . l', with the upper part of the 'ie . iii .' row.\"},{\"line\":\"L8\",\"answer\":\"read in line 8 as 'ie . iii .' and 'i .'. The 2 small strokes just off the line are the dots of M3 and the final punctus.\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"not writing: short dashes above line 1 (see unclassified_marks).\"},{\"item\":\"M2\",\"answer\":\"attached to the first word of line 1 as an abbreviation stroke at x 112-120, y 34-37. Its sign is undetermined and it is not expanded.\"},{\"item\":\"M3\",\"answer\":\"read in line 8 as the punctus or dots after the final 'i' (y 240-245).\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"al'it\",\"constrained\":\"al'it\",\"second_seat\":\"alia vitem\",\"why_it_differs\":\"The second seat reads two words with expansions. I see one word, with a mark over 'al' and no visible 'vi-' or '-em'.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"sie st'\",\"constrained\":\"sie st'\",\"second_seat\":\"nię stet\",\"why_it_differs\":\"The first letter is s or n. The second seat expands 'st'' as 'stet'; I leave the mark unexpanded.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"W[...2...] set al's\",\"constrained\":\"W[...2...] set al's\",\"second_seat\":\"Wnt set alia si\",\"why_it_differs\":\"The second seat resolves 'nt' and expands 'al's' as 'alia si'. I leave both undetermined or unexpanded.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"no sicat ue[...1...]\",\"constrained\":\"no sicat ue[...1...]\",\"second_seat\":\"nō sit eāt neꝑ\",\"why_it_differs\":\"We divide the words differently. The second seat reads 'sit eat' and 'neꝑ' where I see 'sicat' and 'ue-', and it reads a macron on 'no' that I cannot confirm.\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"on neq[...1...]\",\"constrained\":\"on neq[...1...]\",\"second_seat\":\"ōn neque\",\"why_it_differs\":\"The second seat expands the ending as -ue and marks 'on' with a macron. I leave the ending glyph unresolved.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"sen a\",\"constrained\":\"sen a\",\"second_seat\":\"sit quod alia\",\"why_it_differs\":\"The letters I see are 'sen a'. The second seat's 'quod' and 'alia' would need marks I do not see.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"l . l . l\",\"constrained\":\"l . l . l\",\"second_seat\":\"1 .I. I\",\"why_it_differs\":\"We agree on three vertical strokes and differ only on whether to transcribe them as l, 1 or I.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"ie . iii . / i .\",\"constrained\":\"ie . iii . / i .\",\"second_seat\":\"Ie .III. / ...\",\"why_it_differs\":\"Only case differs on 'ie . iii .'. The second seat leaves the final 'i .' as dots.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00058 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 8 line(s), 3 item(s).\n  L1: rows 30-60 of the image; 3 small stroke(s) just off the line\n  L2: rows 60-96 of the image\n  L3: rows 96-116 of the image\n  L4: rows 116-135 of the image\n  L5: rows 135-154 of the image\n  L6: rows 154-173 of the image\n  L7: rows 173-211 of the image\n  L8: rows 211-247 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 31-64, y 33-41 (14% across, 12% down)\n  M2: isolated, at x 112-120, y 34-37 (49% across, 13% down)\n  M3: isolated, at x 102-106, y 240-245 (45% across, 90% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"al'it\", \"constrained\": \"al'it\", \"second_seat\": \"alia vitem\", \"why_it_differs\": \"The second seat reads two words with expansions. I see one word, with a mark over 'al' and no visible 'vi-' or '-em'.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"sie st'\", \"constrained\": \"sie st'\", \"second_seat\": \"nię stet\", \"why_it_differs\": \"The first letter is s or n. The second seat expands 'st'' as 'stet'; I leave the mark unexpanded.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"W[...2...] set al's\", \"constrained\": \"W[...2...] set al's\", \"second_seat\": \"Wnt set alia si\", \"why_it_differs\": \"The second seat resolves 'nt' and expands 'al's' as 'alia si'. I leave both undetermined or unexpanded.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"no sicat ue[...1...]\", \"constrained\": \"no sicat ue[...1...]\", \"second_seat\": \"nō sit eāt neꝑ\", \"why_it_differs\": \"We divide the words differently. The second seat reads 'sit eat' and 'neꝑ' where I see 'sicat' and 'ue-', and it reads a macron on 'no' that I cannot confirm.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"on neq[...1...]\", \"constrained\": \"on neq[...1...]\", \"second_seat\": \"ōn neque\", \"why_it_differs\": \"The second seat expands the ending as -ue and marks 'on' with a macron. I leave the ending glyph unresolved.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"sen a\", \"constrained\": \"sen a\", \"second_seat\": \"sit quod alia\", \"why_it_differs\": \"The letters I see are 'sen a'. The second seat's 'quod' and 'alia' would need marks I do not see.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"l . l . l\", \"constrained\": \"l . l . l\", \"second_seat\": \"1 .I. I\", \"why_it_differs\": \"We agree on three vertical strokes and differ only on whether to transcribe them as l, 1 or I.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"ie . iii . / i .\", \"constrained\": \"ie . iii . / i .\", \"second_seat\": \"Ie .III. / ...\", \"why_it_differs\": \"Only case differs on 'ie . iii .'. The second seat leaves the final 'i .' as dots.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Adywv4ma61L6mqXYQ4iCLN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01MeXwRABpnEw7FQV6TQYjBT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Huqvr5Nz8LHxM54X2h2FMH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01XCy8e1JhP42642jjHgxbKo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01PcN3wL84fhRS1R8R2L81dH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01MEuz9iDU54VLapMpzA9ooi",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01SdKTFdqUqd4yH4HL527v71",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Adywv4ma61L6mqXYQ4iCLN",
+   "content": "line 1: rows 22-68, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MeXwRABpnEw7FQV6TQYjBT",
+   "content": "line 2: rows 52-104, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Huqvr5Nz8LHxM54X2h2FMH",
+   "content": "line 3: rows 88-124, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XCy8e1JhP42642jjHgxbKo",
+   "content": "line 4: rows 108-143, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PcN3wL84fhRS1R8R2L81dH",
+   "content": "line 6: rows 146-181, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MEuz9iDU54VLapMpzA9ooi",
+   "content": "line 7: rows 165-219, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SdKTFdqUqd4yH4HL527v71",
+   "content": "line 8: rows 203-255, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r09__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I ruled on all eight work items after zooming lines 1–4 and 6–8. The zoom crops are labelled one line later than the work items from line 2 on: the ink for item D2 shows in the line-3 crop, and so on. I matched each item to the crop showing its own words. Line 5 was not zoomed, since none of the items is on it. In every case the reading stays as it is: five are confirmed from the ink (D1, D2, D6, D7, D8) and three stay as declared gaps (D3, D4, D5). No authority bank was used for any decision.\n\nThe weakest call is D7. Writing the three strokes as l rather than I relies on reading them as ascender height. The ink also shows a mark after \"a\" in D6 that I did not resolve. I kept \"sen a\" but could not confirm the mark, so it is worth a second look.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"al'it\", \"text\": \"al'it\", \"evidence\": \"G\", \"why\": \"Zoom shows al, a superscript mark, then 'it'. No ink for 'vi-' or '-em'; the second seat's reading isn't supported.\", \"authority\": null, \"rejected_rivals\": [\"alia vitem\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"sie st'\", \"text\": \"sie st'\", \"evidence\": \"G\", \"why\": \"First letter has a long-s ascender, so not n. The mark on st' stays unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"nię stet\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"W[...2...] set al's\", \"text\": \"W[...2...] set al's\", \"evidence\": \"unresolved\", \"why\": \"After W there are only minims under a stroke; 'nt' isn't certain. Mark on al's left unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"Wnt set alia si\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"no sicat ue[...1...]\", \"text\": \"no sicat ue[...1...]\", \"evidence\": \"unresolved\", \"why\": \"No macron over 'no'. Letters read s-i-c-a-t. Final x-like glyph is ambiguous.\", \"authority\": null, \"rejected_rivals\": [\"nō sit eāt neꝑ\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"on neq[...1...]\", \"text\": \"on neq[...1...]\", \"evidence\": \"unresolved\", \"why\": \"No macron over 'on'. Final glyph same ambiguous shape as line 3, so not certainly -ue.\", \"authority\": null, \"rejected_rivals\": [\"ōn neque\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"sen a\", \"text\": \"sen a\", \"evidence\": \"G\", \"why\": \"Ink shows long s, e, n, a. No mark for quod or alia.\", \"authority\": null, \"rejected_rivals\": [\"sit quod alia\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"l . l . l\", \"text\": \"l . l . l\", \"evidence\": \"G\", \"why\": \"Three single strokes reaching ascender height, separated by points. In this hand that height means l.\", \"authority\": null, \"rejected_rivals\": [\"1 .I. I\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"ie . iii . / i .\", \"text\": \"ie . iii . / i .\", \"evidence\": \"G\", \"why\": \"Minuscule forms. The final stroke and point (M3) are clearly visible, so not just dots.\", \"authority\": null, \"rejected_rivals\": [\"Ie .III. / ...\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "over/after 'al' in the first word",
+     "mark": "apostrophe-like stroke above, possibly the -is/-us mark",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "position": "above the first word, at x 31-64, y 33-41 (M1)",
+     "mark": "short horizontal dashes; status unclear",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "position": "after the first word",
+     "mark": "punctus",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "after 'st' in visual row 'sie st eis'",
+     "mark": "apostrophe-like stroke above",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "after 'al' near the end of visual row 'W..set al's'",
+     "mark": "apostrophe-like stroke above",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "position": "last word 'ue..'",
+     "mark": "final hooked stroke, perhaps r-rotunda with a mark or a 3-shaped -us/-er sign",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "position": "end of 'neq'",
+     "mark": "3-shaped or e-shaped ending after q, possibly the -ue mark",
+     "expanded": false
+    },
+    {
+     "line": 7,
+     "position": "around 'l.l.l'",
+     "mark": "interpuncts",
+     "expanded": false
+    },
+    {
+     "line": 8,
+     "position": "around 'iii'",
+     "mark": "punctus on both sides of the numeral",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "al'it . elemo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sie st' eis / de si eis fiat / W[...2...] set al's",
+     "unresolved_spans": [
+      "[...2...] after the large initial W, read 'nr' or 'nt'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "no sicat ue[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph of the last word"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "on neq[...1...]",
+     "unresolved_spans": [
+      "[...1...] ending after q"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "sinat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "sen a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "l . l . l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ie . iii . / i .",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A short note in a column beside a gloss, probably made of key words or cross-references. 'elemo' suggests elemosina (alms). 'de si eis fiat' reads as a phrase. The lower lines ('l.l.l', 'ie .iii.') look like numbers or reference sigla rather than running text. I could not establish connected sense, so the reading does not go beyond what the letters support.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "al'it . elemo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sie st' eis / de si eis fiat / W[...2...] set al's",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "no sicat ue[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "on neq[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "sinat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "sen a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "l . l . l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ie . iii . / i .",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "elemo",
+     "expansion": "elemo[sina?]",
+     "status": "conjectural; not confirmed by an attested mark, so left unexpanded in the reading"
+    },
+    {
+     "line": 4,
+     "diplomatic": "neq[...1...]",
+     "expansion": "neq(ue)?",
+     "status": "conjectural; the ending glyph is undetermined"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the authority banks. No reading here is constrained by doctrine or by the titles index.",
+    "The checklist's line bands do not match the visible writing rows. There are 10 visual rows (or 11 counting the M1 dashes) against 8 checklist lines. L2 (rows 60-96) holds three visual rows, and L7 and L8 share the 'ie .iii.' row. The line mapping is therefore approximate.",
+    "Line 1: 'al'it' and the second seat's 'alia vitem' both need a mark I cannot confirm. Left as letters.",
+    "Line 2: the large initial W is clear, but the next two letters are not."
+   ],
+   "unclassified_marks": [
+    "M1 (x 31-64, y 33-41): short horizontal dashes above line 1. These may be a pointing or reference sign, or a stray pen trial. Not read as letters."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as 'al'it . elemo'. The 3 small strokes just off the line are the M1 dashes and the abbreviation stroke over 'al'."
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as three visual rows: 'sie st' eis', 'de si eis fiat' and 'W[..] set al's'."
+     },
+     {
+      "line": "L3",
+      "answer": "read in line 3 as 'no sicat ue[.]'."
+     },
+     {
+      "line": "L4",
+      "answer": "read in line 4 as 'on neq[.]'."
+     },
+     {
+      "line": "L5",
+      "answer": "read in line 5 as 'sinat'."
+     },
+     {
+      "line": "L6",
+      "answer": "read in line 6 as 'sen a'."
+     },
+     {
+      "line": "L7",
+      "answer": "read in line 7 as 'l . l . l', with the upper part of the 'ie . iii .' row."
+     },
+     {
+      "line": "L8",
+      "answer": "read in line 8 as 'ie . iii .' and 'i .'. The 2 small strokes just off the line are the dots of M3 and the final punctus."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: short dashes above line 1 (see unclassified_marks)."
+     },
+     {
+      "item": "M2",
+      "answer": "attached to the first word of line 1 as an abbreviation stroke at x 112-120, y 34-37. Its sign is undetermined and it is not expanded."
+     },
+     {
+      "item": "M3",
+      "answer": "read in line 8 as the punctus or dots after the final 'i' (y 240-245)."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "al'it",
+     "constrained": "al'it",
+     "second_seat": "alia vitem",
+     "why_it_differs": "The second seat reads two words with expansions. I see one word, with a mark over 'al' and no visible 'vi-' or '-em'."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "sie st'",
+     "constrained": "sie st'",
+     "second_seat": "nię stet",
+     "why_it_differs": "The first letter is s or n. The second seat expands 'st'' as 'stet'; I leave the mark unexpanded."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "W[...2...] set al's",
+     "constrained": "W[...2...] set al's",
+     "second_seat": "Wnt set alia si",
+     "why_it_differs": "The second seat resolves 'nt' and expands 'al's' as 'alia si'. I leave both undetermined or unexpanded."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "no sicat ue[...1...]",
+     "constrained": "no sicat ue[...1...]",
+     "second_seat": "nō sit eāt neꝑ",
+     "why_it_differs": "We divide the words differently. The second seat reads 'sit eat' and 'neꝑ' where I see 'sicat' and 'ue-', and it reads a macron on 'no' that I cannot confirm."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "on neq[...1...]",
+     "constrained": "on neq[...1...]",
+     "second_seat": "ōn neque",
+     "why_it_differs": "The second seat expands the ending as -ue and marks 'on' with a macron. I leave the ending glyph unresolved."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "sen a",
+     "constrained": "sen a",
+     "second_seat": "sit quod alia",
+     "why_it_differs": "The letters I see are 'sen a'. The second seat's 'quod' and 'alia' would need marks I do not see."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "l . l . l",
+     "constrained": "l . l . l",
+     "second_seat": "1 .I. I",
+     "why_it_differs": "We agree on three vertical strokes and differ only on whether to transcribe them as l, 1 or I."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "ie . iii . / i .",
+     "constrained": "ie . iii . / i .",
+     "second_seat": "Ie .III. / ...",
+     "why_it_differs": "Only case differs on 'ie . iii .'. The second seat leaves the final 'i .' as dots."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "al'it",
+     "text": "al'it",
+     "evidence": "G",
+     "why": "Zoom shows al, a superscript mark, then 'it'. No ink for 'vi-' or '-em'; the second seat's reading isn't supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "alia vitem"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "sie st'",
+     "text": "sie st'",
+     "evidence": "G",
+     "why": "First letter has a long-s ascender, so not n. The mark on st' stays unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "nię stet"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "W[...2...] set al's",
+     "text": "W[...2...] set al's",
+     "evidence": "unresolved",
+     "why": "After W there are only minims under a stroke; 'nt' isn't certain. Mark on al's left unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "Wnt set alia si"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "no sicat ue[...1...]",
+     "text": "no sicat ue[...1...]",
+     "evidence": "unresolved",
+     "why": "No macron over 'no'. Letters read s-i-c-a-t. Final x-like glyph is ambiguous.",
+     "authority": null,
+     "rejected_rivals": [
+      "nō sit eāt neꝑ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "on neq[...1...]",
+     "text": "on neq[...1...]",
+     "evidence": "unresolved",
+     "why": "No macron over 'on'. Final glyph same ambiguous shape as line 3, so not certainly -ue.",
+     "authority": null,
+     "rejected_rivals": [
+      "ōn neque"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "sen a",
+     "text": "sen a",
+     "evidence": "G",
+     "why": "Ink shows long s, e, n, a. No mark for quod or alia.",
+     "authority": null,
+     "rejected_rivals": [
+      "sit quod alia"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "l . l . l",
+     "text": "l . l . l",
+     "evidence": "G",
+     "why": "Three single strokes reaching ascender height, separated by points. In this hand that height means l.",
+     "authority": null,
+     "rejected_rivals": [
+      "1 .I. I"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "ie . iii . / i .",
+     "text": "ie . iii . / i .",
+     "evidence": "G",
+     "why": "Minuscule forms. The final stroke and point (M3) are clearly visible, so not just dots.",
+     "authority": null,
+     "rejected_rivals": [
+      "Ie .III. / ..."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5181,
+  7609,
+  9222
+ ],
+ "usd": 0.1766,
+ "protocol": "compact-fresh-adj"
+}

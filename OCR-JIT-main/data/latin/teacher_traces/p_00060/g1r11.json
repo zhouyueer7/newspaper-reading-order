@@ -1,0 +1,345 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r11",
+ "unit": "g1r11",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 0-39 of the image\n  L2: rows 177-329 of the image; 3 small stroke(s) just off the line\n  M1: isolated, at x 25-30, y 123-161 (7% across, 31% down)\n  M2: interlinear, at x 47-78, y 187-199 (13% across, 47% down)\n  M3: isolated, at x 78-111, y 291-317 (21% across, 73% down)\n  M4: isolated, at x 47-68, y 298-307 (13% across, 75% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  to\n  u. d. idẽ. tam̃liere ut ei\n  possit opoĩ. ex post nũp̃s nõ iiii\n  iũate dotiñ iiii. s. d. do. ca\n  nõ. iiii s. fi. p̃ aũt̃. ibi posi\n  ta. Hio.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01SdkFix2WyK8kxcXWTkANtc",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de do. ca. no. nu.\"}"
+     }
+    },
+    {
+     "id": "toolu_01KWtTs4nvueL1APo4Rfv3ya",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"excepto no nu[..]mata dotis\"}"
+     }
+    },
+    {
+     "id": "toolu_013a6HnKM99avJwdwVrHSbus",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"l. fi.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SdkFix2WyK8kxcXWTkANtc",
+   "content": "{\"query\": \"de do. ca. no. nu.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE A.CCEPTILATIONE\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"running-head\", \"citations\": [\"D 46.4\"]}, {\"rubric\": \"NE VENDITA\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"running-head\", \"citations\": [\"D 18.4\"]}, {\"rubric\": \"NE VENDITA\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"running-head\", \"citations\": [\"C 4.39\"]}, {\"rubric\": \"NE DISCEDERE\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"running-head\", \"citations\": [\"C 4.45\"]}, {\"rubric\": \"NE PROSTITUATUR\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"running-head\", \"citations\": [\"C 4.56\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KWtTs4nvueL1APo4Rfv3ya",
+   "content": "{\"query\": \"excepto no nu[..]mata dotis\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"inofficiosis dotibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Inofficiosis dotibus\"]}, {\"form\": \"constantinopolitanae\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE STUDIIS LIBERALIBUS URBIS ROMAE ET CONSTANTINOPOLITANAE\", \"Studiis liberalibus urbis Romae et Constantinopolitanae\"]}, {\"form\": \"constantinopolitana\", \"source\": \"title rubric\", \"in_rubrics\": [\"professoribus qui in urbe Constantinopolitana docentes ex lege\"]}, {\"form\": \"constantinopolirum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Excoctione et translatione militarium annonaA. 10. [34]. Vid. Edictum ad constantinopolirum\"]}, {\"form\": \"exceptionibus s i\", \"source\": \"title rubric\", \"in_rubrics\": [\"exceptionibus s i v e praescriptionibus\"]}, {\"form\": \"praefectianorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"castrensi peculio militum et praefectianorum\", \"praefectianorum\"]}, {\"form\": \"exceptionibus s\", \"source\": \"title rubric\", \"in_rubrics\": [\"exceptionibus s i v e praescriptionibus\"]}, {\"form\": \"orphanotrophis\", \"source\": \"title rubric\", \"in_rubrics\": [\"et orphanotrophis\", \"orphanotrophis\", \"vel ex certo (v=vel certo) tempore confide Episcopis et clericis et orphanotrophis et breciuntur\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"tıs\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"ex\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013a6HnKM99avJwdwVrHSbus",
+   "content": "{\"query\": \"l. fi.\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":2,\"sub\":1,\"mark\":\"apostrophe-like stroke above d in 'd''\",\"where\":\"second word\"},{\"line\":2,\"sub\":1,\"mark\":\"macron over final e of 'ide'\",\"where\":\"third word\"},{\"line\":2,\"sub\":1,\"mark\":\"T-shaped letter or i with a crossbar before 'muliere'\",\"where\":\"fourth word\"},{\"line\":2,\"sub\":2,\"mark\":\"possible stroke over final i of 'oppoi'\",\"where\":\"second word\"},{\"line\":2,\"sub\":2,\"mark\":\"stroke over o of 'no'\",\"where\":\"fourth word\"},{\"line\":2,\"sub\":3,\"mark\":\"crossbars on ff (sign for the Digest)\",\"where\":\"after 'ut.'\"},{\"line\":2,\"sub\":3,\"mark\":\"suspension points after 'd.', 'do.', 'ca'\",\"where\":\"end of line\"},{\"line\":2,\"sub\":4,\"mark\":\"suspension points after 'no.' and 'nu'\",\"where\":\"start of line\"},{\"line\":2,\"sub\":4,\"mark\":\"stroke on l (lex)\",\"where\":\"before 'fi.'\"},{\"line\":2,\"sub\":4,\"mark\":\"tironian et (⁊)\",\"where\":\"after 'fi.'\"},{\"line\":2,\"sub\":4,\"mark\":\"stroke over the end of 'aut'\",\"where\":\"after ⁊\"},{\"line\":2,\"sub\":5,\"mark\":\"underline under 'Hio'\",\"where\":\"last word (M3)\"}],\n\"blind\":[{\"line\":1,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"to | [...1...]. d'. idē. ī muliere ut ei | possit oppoī. excepto nō nu | mata dotis. ut. ff. d. do. ca | nō. nu. l. fi. ⁊ aut̄. ibi posi | ta. Hio.\",\"unresolved_spans\":[\"sub1 first glyph: §-like or ß-like letter, 1 glyph\"]}],\n\"context_named\":\"A gloss on the exceptio non numeratae dotis (the defence that a dowry was never actually paid over), which can be raised against a woman. It is followed by an allegation that seems to point to the title 'de dote cauta non numerata' (on a dowry promised in writing but not paid), the last lex (l. fi.), and the Authentica placed there. It is signed 'Hio' (a jurist's siglum).\",\n\"diplomatic\":[{\"line\":1,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"to | [...1...]. d'. idē. ī muliere ut ei | possit oppoī. excepto nō nu | mata dotis. ut. ff. d. do. ca | nō. nu. l. fi. ⁊ aut̄. ibi posi | ta. Hio.\",\"unresolved_spans\":[\"sub1 first glyph, 1 glyph\"]}],\n\"expansion\":[\"[...1...] d(icitur?) idem i(n) muliere ut ei possit opponi exceptio non numeratae dotis, ut ff.(?) de do(te) ca(uta) non nu(merata) l(ege) fi(nali) et aut(hentica) ibi posita. Hio.\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"lookup_titulus REFUSED 'de do. ca. no. nu.' (margin 0.000), so the citation is left unresolved and no title number is given.\",\"lookup_abbreviation does not attest 'l. fi.'. The letters are clear as written, but I have not given it an authority-backed expansion; 'lege finali' is my unverified reading.\",\"The 'ff.' (Digest) sign does not fit a Codex-type title. It is transcribed as seen and not corrected.\",\"'excepto' is transcribed as written; the context expects 'exceptio'.\",\"lookup_term_of_art was consulted and gave no admissible match; nothing was selected from it.\"],\n\"unclassified_marks\":[\"L1 (rows 0-39): a single ink dot or blot at about x 248, y 30. Not writing.\",\"'to' above the text block (y~125-135): written letters, read at the head of line 2. It may be a cue or reference mark.\"],\n\"ink_checklist\":{\"lines\":[\"L1: not writing: an isolated blot or dot; reading left empty\",\"L2: read as the six sub-lines above, from 'to' to 'Hio.'\"],\"items\":[\"M1 (x25-30, y123-161): not writing: the vertical ruling or binding line at the left edge\",\"M2 (x47-78, y187-199): attached to the first word of sub-line 1 as the top of the §/ß-like glyph and the suprascript stroke over d\",\"M3 (x78-111, y291-317): attached to 'Hio' as its letters and the underline\",\"M4 (x47-68, y298-307): attached to 'ta' at the start of the last sub-line\"]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":2,\"blind\":\"[...1...]. d'.\",\"constrained\":\"[...1...]. d'.\",\"second_seat\":\"u. d.\",\"why_it_differs\":\"The first glyph is read as 'u' by the second seat; I see a §/ß-like form and leave it unresolved.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"ī muliere\",\"constrained\":\"ī muliere\",\"second_seat\":\"tam̃liere\",\"why_it_differs\":\"The second seat takes the T-form as 'ta' with a nasal mark; I read 'i(n)' plus 'muliere', with the u and the minims as I count them.\"},\n{\"id\":\"D3\",\"line\":2,\"blind\":\"oppoī\",\"constrained\":\"oppoī\",\"second_seat\":\"opoĩ\",\"why_it_differs\":\"Single or double p, and whether the mark over the final i is a macron or a tilde.\"},\n{\"id\":\"D4\",\"line\":2,\"blind\":\"excepto nō nu\",\"constrained\":\"excepto nō nu\",\"second_seat\":\"ex post nũp̃s nõ iiii\",\"why_it_differs\":\"The second seat splits the word as 'ex post'. I read one word, 'excepto', then 'nō nu'.\"},\n{\"id\":\"D5\",\"line\":2,\"blind\":\"mata dotis. ut. ff. d. do. ca\",\"constrained\":\"same\",\"second_seat\":\"iũate dotiñ iiii. s. d. do. ca\",\"why_it_differs\":\"Minim counting at the start of the line ('ma' vs 'iũa'); 'dotis' vs 'dotiñ'; 'ut. ff.' vs 'iiii. s.'\"},\n{\"id\":\"D6\",\"line\":2,\"blind\":\"nō. nu. l. fi. ⁊ aut̄.\",\"constrained\":\"same\",\"second_seat\":\"nõ. iiii s. fi. p̃ aũt̃.\",\"why_it_differs\":\"'nu' vs 'iiii' (minims); 'l.' vs 's.'; tironian ⁊ vs p̃.\"},\n{\"id\":\"D7\",\"line\":2,\"blind\":\"ta. Hio.\",\"constrained\":\"ta. Hio.\",\"second_seat\":\"ta. Hio.\",\"why_it_differs\":\"Both readers agree. Listed only because 'to' and the empty L1 are absent from the second seat's alignment.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 0-39 of the image\n  L2: rows 177-329 of the image; 3 small stroke(s) just off the line\n  M1: isolated, at x 25-30, y 123-161 (7% across, 31% down)\n  M2: interlinear, at x 47-78, y 187-199 (13% across, 47% down)\n  M3: isolated, at x 78-111, y 291-317 (21% across, 73% down)\n  M4: isolated, at x 47-68, y 298-307 (13% across, 75% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"[...1...]. d'.\", \"constrained\": \"[...1...]. d'.\", \"second_seat\": \"u. d.\", \"why_it_differs\": \"The first glyph is read as 'u' by the second seat; I see a §/ß-like form and leave it unresolved.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ī muliere\", \"constrained\": \"ī muliere\", \"second_seat\": \"tam̃liere\", \"why_it_differs\": \"The second seat takes the T-form as 'ta' with a nasal mark; I read 'i(n)' plus 'muliere', with the u and the minims as I count them.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"oppoī\", \"constrained\": \"oppoī\", \"second_seat\": \"opoĩ\", \"why_it_differs\": \"Single or double p, and whether the mark over the final i is a macron or a tilde.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"excepto nō nu\", \"constrained\": \"excepto nō nu\", \"second_seat\": \"ex post nũp̃s nõ iiii\", \"why_it_differs\": \"The second seat splits the word as 'ex post'. I read one word, 'excepto', then 'nō nu'.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"mata dotis. ut. ff. d. do. ca\", \"constrained\": \"same\", \"second_seat\": \"iũate dotiñ iiii. s. d. do. ca\", \"why_it_differs\": \"Minim counting at the start of the line ('ma' vs 'iũa'); 'dotis' vs 'dotiñ'; 'ut. ff.' vs 'iiii. s.'\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"nō. nu. l. fi. ⁊ aut̄.\", \"constrained\": \"same\", \"second_seat\": \"nõ. iiii s. fi. p̃ aũt̃.\", \"why_it_differs\": \"'nu' vs 'iiii' (minims); 'l.' vs 's.'; tironian ⁊ vs p̃.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"ta. Hio.\", \"constrained\": \"ta. Hio.\", \"second_seat\": \"ta. Hio.\", \"why_it_differs\": \"Both readers agree. Listed only because 'to' and the empty L1 are absent from the second seat's alignment.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01M6QodLbfRiL5SQFvPBg56b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M6QodLbfRiL5SQFvPBg56b",
+   "content": "line 2: rows 169-337, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r11__adj__zoom101.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "sub": 1,
+     "mark": "apostrophe-like stroke above d in 'd''",
+     "where": "second word"
+    },
+    {
+     "line": 2,
+     "sub": 1,
+     "mark": "macron over final e of 'ide'",
+     "where": "third word"
+    },
+    {
+     "line": 2,
+     "sub": 1,
+     "mark": "T-shaped letter or i with a crossbar before 'muliere'",
+     "where": "fourth word"
+    },
+    {
+     "line": 2,
+     "sub": 2,
+     "mark": "possible stroke over final i of 'oppoi'",
+     "where": "second word"
+    },
+    {
+     "line": 2,
+     "sub": 2,
+     "mark": "stroke over o of 'no'",
+     "where": "fourth word"
+    },
+    {
+     "line": 2,
+     "sub": 3,
+     "mark": "crossbars on ff (sign for the Digest)",
+     "where": "after 'ut.'"
+    },
+    {
+     "line": 2,
+     "sub": 3,
+     "mark": "suspension points after 'd.', 'do.', 'ca'",
+     "where": "end of line"
+    },
+    {
+     "line": 2,
+     "sub": 4,
+     "mark": "suspension points after 'no.' and 'nu'",
+     "where": "start of line"
+    },
+    {
+     "line": 2,
+     "sub": 4,
+     "mark": "stroke on l (lex)",
+     "where": "before 'fi.'"
+    },
+    {
+     "line": 2,
+     "sub": 4,
+     "mark": "tironian et (⁊)",
+     "where": "after 'fi.'"
+    },
+    {
+     "line": 2,
+     "sub": 4,
+     "mark": "stroke over the end of 'aut'",
+     "where": "after ⁊"
+    },
+    {
+     "line": 2,
+     "sub": 5,
+     "mark": "underline under 'Hio'",
+     "where": "last word (M3)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "to | [...1...]. d'. idē. ī muliere ut ei | possit oppoī. excepto nō nu | mata dotis. ut. ff. d. do. ca | nō. nu. l. fi. ⁊ aut̄. ibi posi | ta. Hio.",
+     "unresolved_spans": [
+      "sub1 first glyph: §-like or ß-like letter, 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "A gloss on the exceptio non numeratae dotis (the defence that a dowry was never actually paid over), which can be raised against a woman. It is followed by an allegation that seems to point to the title 'de dote cauta non numerata' (on a dowry promised in writing but not paid), the last lex (l. fi.), and the Authentica placed there. It is signed 'Hio' (a jurist's siglum).",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "to | [...1...]. d'. idē. ī muliere ut ei | possit oppoī. excepto nō nu | mata dotis. ut. ff. d. do. ca | nō. nu. l. fi. ⁊ aut̄. ibi posi | ta. Hio.",
+     "unresolved_spans": [
+      "sub1 first glyph, 1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    "[...1...] d(icitur?) idem i(n) muliere ut ei possit opponi exceptio non numeratae dotis, ut ff.(?) de do(te) ca(uta) non nu(merata) l(ege) fi(nali) et aut(hentica) ibi posita. Hio."
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_titulus REFUSED 'de do. ca. no. nu.' (margin 0.000), so the citation is left unresolved and no title number is given.",
+    "lookup_abbreviation does not attest 'l. fi.'. The letters are clear as written, but I have not given it an authority-backed expansion; 'lege finali' is my unverified reading.",
+    "The 'ff.' (Digest) sign does not fit a Codex-type title. It is transcribed as seen and not corrected.",
+    "'excepto' is transcribed as written; the context expects 'exceptio'.",
+    "lookup_term_of_art was consulted and gave no admissible match; nothing was selected from it."
+   ],
+   "unclassified_marks": [
+    "L1 (rows 0-39): a single ink dot or blot at about x 248, y 30. Not writing.",
+    "'to' above the text block (y~125-135): written letters, read at the head of line 2. It may be a cue or reference mark."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: not writing: an isolated blot or dot; reading left empty",
+     "L2: read as the six sub-lines above, from 'to' to 'Hio.'"
+    ],
+    "items": [
+     "M1 (x25-30, y123-161): not writing: the vertical ruling or binding line at the left edge",
+     "M2 (x47-78, y187-199): attached to the first word of sub-line 1 as the top of the §/ß-like glyph and the suprascript stroke over d",
+     "M3 (x78-111, y291-317): attached to 'Hio' as its letters and the underline",
+     "M4 (x47-68, y298-307): attached to 'ta' at the start of the last sub-line"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "[...1...]. d'.",
+     "constrained": "[...1...]. d'.",
+     "second_seat": "u. d.",
+     "why_it_differs": "The first glyph is read as 'u' by the second seat; I see a §/ß-like form and leave it unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ī muliere",
+     "constrained": "ī muliere",
+     "second_seat": "tam̃liere",
+     "why_it_differs": "The second seat takes the T-form as 'ta' with a nasal mark; I read 'i(n)' plus 'muliere', with the u and the minims as I count them."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "oppoī",
+     "constrained": "oppoī",
+     "second_seat": "opoĩ",
+     "why_it_differs": "Single or double p, and whether the mark over the final i is a macron or a tilde."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "excepto nō nu",
+     "constrained": "excepto nō nu",
+     "second_seat": "ex post nũp̃s nõ iiii",
+     "why_it_differs": "The second seat splits the word as 'ex post'. I read one word, 'excepto', then 'nō nu'."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "mata dotis. ut. ff. d. do. ca",
+     "constrained": "same",
+     "second_seat": "iũate dotiñ iiii. s. d. do. ca",
+     "why_it_differs": "Minim counting at the start of the line ('ma' vs 'iũa'); 'dotis' vs 'dotiñ'; 'ut. ff.' vs 'iiii. s.'"
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "nō. nu. l. fi. ⁊ aut̄.",
+     "constrained": "same",
+     "second_seat": "nõ. iiii s. fi. p̃ aũt̃.",
+     "why_it_differs": "'nu' vs 'iiii' (minims); 'l.' vs 's.'; tironian ⁊ vs p̃."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "ta. Hio.",
+     "constrained": "ta. Hio.",
+     "second_seat": "ta. Hio.",
+     "why_it_differs": "Both readers agree. Listed only because 'to' and the empty L1 are absent from the second seat's alignment."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  11717,
+  8580,
+  30052
+ ],
+ "usd": 0.4237,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,466 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r02",
+ "unit": "g1r02_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r02 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r02_b03: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-116 of the image\n  L4: rows 116-145 of the image; 3 small stroke(s) just off the line\n  L5: rows 145-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-215 of the image\n  L7: rows 215-250 of the image; 1 small stroke(s) just off the line\n  L8: rows 250-286 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 126-214, y 10-142 (49% across, 3% down)\n  M6: large, at x 154-184, y 189-247 (60% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tiqꝫ qr et\n  cacitano\n  hitas pꝫe\n  ut.C.detr\n  ſtibꝰ ſiqꝫ\n  ſt̄an ortho\n  dox.ō bꝛti\n  cū pot tef\n  tificamR:\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\". (point) after 'ut' and after 'C'\",\"position\":\"in the line, as punctuation or a siglum point\"},{\"line\":2,\"mark\":\"ꝰ (us-hook)\",\"position\":\"superscript, after 'stib'\"},{\"line\":2,\"mark\":\"ꝫ (q-ꝫ / -ue sign)\",\"position\":\"after 'siq'\"},{\"line\":3,\"mark\":\"open curved stroke before 'ſtan'\",\"position\":\"at the start of the line; it may be a con- sign (ꝯ) or part of a letter. Not expanded\"},{\"line\":4,\"mark\":\"stroke after 'dox'\",\"position\":\"in the line\"},{\"line\":4,\"mark\":\"macron over o\",\"position\":\"above the free-standing 'o'\"},{\"line\":4,\"mark\":\"ꝛ (r rotunda) in 'bꝛti'\",\"position\":\"in the line; it may be a letter or an abbreviating r\"},{\"line\":5,\"mark\":\"macron over u\",\"position\":\"above 'cu'\"},{\"line\":6,\"mark\":\"'R:' with a colon-like mark\",\"position\":\"at the end of the line, after 'tificam'\"},{\"line\":7,\"mark\":\"macron over i\",\"position\":\"above the free-standing 'i'\"},{\"line\":8,\"mark\":\"points around 'c' and 'ii'\",\"position\":\"in the line, as siglum points\"}],\n\"blind\":[{\"line\":1,\"text\":\"ut.C.detr\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſtibꝰ ſiqꝫ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]ſtan ortho\",\"unresolved_spans\":[\"[...1...] the open curved first glyph\"]},{\"line\":4,\"text\":\"dox.ō bꝛti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"cū pot tes\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"tificam R:\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ſic.ut ī no\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"nell.c.ii.\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss reference to the Codex title on witnesses (C. de testibus), lex 'Si quis', in a passage about orthodox witnesses and testifying. It ends with a cross-reference to a Novel, chapter 2.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ut.C.de t[...1...]\",\"unresolved_spans\":[\"[...1...] the last glyph of line 1 looks like r; context expects e (te-|stibus)\"]},{\"line\":2,\"text\":\"ſtibꝰ ſiqꝫ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]ſtan ortho\",\"unresolved_spans\":[\"[...1...] the initial curved glyph, possibly ꝯ\"]},{\"line\":4,\"text\":\"dox.ō bꝛti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"cū pot tes\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"tificam R:\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ſic.ut ī no\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"nell.c.ii.\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":\"1-2\",\"diplomatic\":\"ut.C.de t[..]|ſtibꝰ\",\"expanded\":\"ut C. de te|stibus\",\"basis\":\"the ꝰ = -us; the te- depends on the unresolved glyph\"},{\"line\":2,\"diplomatic\":\"ſiqꝫ\",\"expanded\":\"si quis (?)\",\"basis\":\"siq + ꝫ; the ꝫ is not normally used for -uis, so this stays tentative\"},{\"line\":\"3-4\",\"diplomatic\":\"ortho|dox.\",\"expanded\":\"orthodox[...]\",\"basis\":\"the ending stays unexpanded\"},{\"line\":5,\"diplomatic\":\"cū\",\"expanded\":\"cum\",\"basis\":\"the macron stands for m\"},{\"line\":7,\"diplomatic\":\"ī\",\"expanded\":\"in\",\"basis\":\"the macron stands for n\"},{\"line\":\"7-8\",\"diplomatic\":\"no|nell.\",\"expanded\":\"no|vell(a)\",\"basis\":\"I read the letter as n, but in this hand u/n/v are often confused; this is flagged\"},{\"line\":8,\"diplomatic\":\"c.ii.\",\"expanded\":\"c(apitulo) ii\",\"basis\":\"the usual chapter siglum\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: 'detr' versus the expected 'dete'. The final glyph is kept as a gap.\",\"L2: the expansion of 'ſiqꝫ' as 'si quis' is not attested by the letters alone.\",\"L3: the first glyph might be ꝯ (con-) or part of x/xp. Not resolved.\",\"L4: 'ō bꝛti' is not expanded.\",\"L6: the expansion of 'tificam R:' is uncertain (maybe testificari?). Not expanded.\",\"L7-8: the third letter of 'nonell' is read as n, but context expects u/v (novell). This is a reading against the ink and is flagged.\",\"No authority bank was consulted, so nothing is constrained by doctrine.\"],\n\"unclassified_marks\":[\"Above row 8, the cut-off lower parts of a preceding line (it looks like '…as pꝫe'). This falls outside the checklist lines and is not transcribed as part of this block.\",\"Below row 286, the tops of a following line, cut off and unreadable. Not transcribed.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ut.C.de t[...1...]'\",\"L2 read as 'ſtibꝰ ſiqꝫ'; the stroke just off the line is attached to 'stib' as the ꝰ\",\"L3 read as '[...1...]ſtan ortho'\",\"L4 read as 'dox.ō bꝛti'; the strokes just off the line are the macron over o, the point and the shoulder of ꝛ\",\"L5 read as 'cū pot tes'; the stroke just off the line is attached to 'cu' as the macron\",\"L6 read as 'tificam R:'\",\"L7 read as 'ſic.ut ī no'; the stroke just off the line is attached to 'i' as the macron\",\"L8 read as 'nell.c.ii.'; the stroke just off the line is a siglum point\"],\"items\":[\"M5: not separate writing. It covers the right halves of L1-L4 (detr, siqꝫ, ortho, bꝛti), so it is the letter strokes already read in those lines.\",\"M6: not writing I can read. It is a long curved vertical stroke between 'tificam' and 'R:' that reaches down into L7. It may be a bracket or reference mark, or a long descender. Not transcribed as text.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"tiqꝫ qr et / cacitano / hitas pꝫe\",\"why_it_differs\":\"The second seat gives 3 lines above this block. The first two are not in the image. The third is the cut-off line above row 8, which I list as out of scope.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ut.C.detr\",\"constrained\":\"ut.C.de t[...1...]\",\"second_seat\":\"ut.C.detr\",\"why_it_differs\":\"The final glyph's shape looks like r; context expects e.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"[...1...]ſtan ortho\",\"constrained\":\"[...1...]ſtan ortho\",\"second_seat\":\"ſt̄an ortho\",\"why_it_differs\":\"The second seat leaves out the initial curved glyph and puts a mark over the t.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"tificam R:\",\"constrained\":\"tificam R:\",\"second_seat\":\"tificamR:\",\"why_it_differs\":\"Only the word spacing differs; the M6 stroke sits in the gap.\"},{\"id\":\"D5\",\"line\":\"7-8\",\"blind\":\"ſic.ut ī no / nell.c.ii.\",\"constrained\":\"same\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat stops after L6 and leaves out L7-L8.\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"cū pot tes\",\"constrained\":\"cū pot tes\",\"second_seat\":\"cū pot tef\",\"why_it_differs\":\"The last letter could be long-s or f; it is the crossbar question.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": ". (point) after 'ut' and after 'C'",
+     "position": "in the line, as punctuation or a siglum point"
+    },
+    {
+     "line": 2,
+     "mark": "ꝰ (us-hook)",
+     "position": "superscript, after 'stib'"
+    },
+    {
+     "line": 2,
+     "mark": "ꝫ (q-ꝫ / -ue sign)",
+     "position": "after 'siq'"
+    },
+    {
+     "line": 3,
+     "mark": "open curved stroke before 'ſtan'",
+     "position": "at the start of the line; it may be a con- sign (ꝯ) or part of a letter. Not expanded"
+    },
+    {
+     "line": 4,
+     "mark": "stroke after 'dox'",
+     "position": "in the line"
+    },
+    {
+     "line": 4,
+     "mark": "macron over o",
+     "position": "above the free-standing 'o'"
+    },
+    {
+     "line": 4,
+     "mark": "ꝛ (r rotunda) in 'bꝛti'",
+     "position": "in the line; it may be a letter or an abbreviating r"
+    },
+    {
+     "line": 5,
+     "mark": "macron over u",
+     "position": "above 'cu'"
+    },
+    {
+     "line": 6,
+     "mark": "'R:' with a colon-like mark",
+     "position": "at the end of the line, after 'tificam'"
+    },
+    {
+     "line": 7,
+     "mark": "macron over i",
+     "position": "above the free-standing 'i'"
+    },
+    {
+     "line": 8,
+     "mark": "points around 'c' and 'ii'",
+     "position": "in the line, as siglum points"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ut.C.detr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſtibꝰ ſiqꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]ſtan ortho",
+     "unresolved_spans": [
+      "[...1...] the open curved first glyph"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "dox.ō bꝛti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cū pot tes",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tificam R:",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ſic.ut ī no",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "nell.c.ii.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss reference to the Codex title on witnesses (C. de testibus), lex 'Si quis', in a passage about orthodox witnesses and testifying. It ends with a cross-reference to a Novel, chapter 2.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ut.C.de t[...1...]",
+     "unresolved_spans": [
+      "[...1...] the last glyph of line 1 looks like r; context expects e (te-|stibus)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ſtibꝰ ſiqꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]ſtan ortho",
+     "unresolved_spans": [
+      "[...1...] the initial curved glyph, possibly ꝯ"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "dox.ō bꝛti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cū pot tes",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tificam R:",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ſic.ut ī no",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "nell.c.ii.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": "1-2",
+     "diplomatic": "ut.C.de t[..]|ſtibꝰ",
+     "expanded": "ut C. de te|stibus",
+     "basis": "the ꝰ = -us; the te- depends on the unresolved glyph"
+    },
+    {
+     "line": 2,
+     "diplomatic": "ſiqꝫ",
+     "expanded": "si quis (?)",
+     "basis": "siq + ꝫ; the ꝫ is not normally used for -uis, so this stays tentative"
+    },
+    {
+     "line": "3-4",
+     "diplomatic": "ortho|dox.",
+     "expanded": "orthodox[...]",
+     "basis": "the ending stays unexpanded"
+    },
+    {
+     "line": 5,
+     "diplomatic": "cū",
+     "expanded": "cum",
+     "basis": "the macron stands for m"
+    },
+    {
+     "line": 7,
+     "diplomatic": "ī",
+     "expanded": "in",
+     "basis": "the macron stands for n"
+    },
+    {
+     "line": "7-8",
+     "diplomatic": "no|nell.",
+     "expanded": "no|vell(a)",
+     "basis": "I read the letter as n, but in this hand u/n/v are often confused; this is flagged"
+    },
+    {
+     "line": 8,
+     "diplomatic": "c.ii.",
+     "expanded": "c(apitulo) ii",
+     "basis": "the usual chapter siglum"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: 'detr' versus the expected 'dete'. The final glyph is kept as a gap.",
+    "L2: the expansion of 'ſiqꝫ' as 'si quis' is not attested by the letters alone.",
+    "L3: the first glyph might be ꝯ (con-) or part of x/xp. Not resolved.",
+    "L4: 'ō bꝛti' is not expanded.",
+    "L6: the expansion of 'tificam R:' is uncertain (maybe testificari?). Not expanded.",
+    "L7-8: the third letter of 'nonell' is read as n, but context expects u/v (novell). This is a reading against the ink and is flagged.",
+    "No authority bank was consulted, so nothing is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    "Above row 8, the cut-off lower parts of a preceding line (it looks like '…as pꝫe'). This falls outside the checklist lines and is not transcribed as part of this block.",
+    "Below row 286, the tops of a following line, cut off and unreadable. Not transcribed."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ut.C.de t[...1...]'",
+     "L2 read as 'ſtibꝰ ſiqꝫ'; the stroke just off the line is attached to 'stib' as the ꝰ",
+     "L3 read as '[...1...]ſtan ortho'",
+     "L4 read as 'dox.ō bꝛti'; the strokes just off the line are the macron over o, the point and the shoulder of ꝛ",
+     "L5 read as 'cū pot tes'; the stroke just off the line is attached to 'cu' as the macron",
+     "L6 read as 'tificam R:'",
+     "L7 read as 'ſic.ut ī no'; the stroke just off the line is attached to 'i' as the macron",
+     "L8 read as 'nell.c.ii.'; the stroke just off the line is a siglum point"
+    ],
+    "items": [
+     "M5: not separate writing. It covers the right halves of L1-L4 (detr, siqꝫ, ortho, bꝛti), so it is the letter strokes already read in those lines.",
+     "M6: not writing I can read. It is a long curved vertical stroke between 'tificam' and 'R:' that reaches down into L7. It may be a bracket or reference mark, or a long descender. Not transcribed as text."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "tiqꝫ qr et / cacitano / hitas pꝫe",
+     "why_it_differs": "The second seat gives 3 lines above this block. The first two are not in the image. The third is the cut-off line above row 8, which I list as out of scope."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ut.C.detr",
+     "constrained": "ut.C.de t[...1...]",
+     "second_seat": "ut.C.detr",
+     "why_it_differs": "The final glyph's shape looks like r; context expects e."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "[...1...]ſtan ortho",
+     "constrained": "[...1...]ſtan ortho",
+     "second_seat": "ſt̄an ortho",
+     "why_it_differs": "The second seat leaves out the initial curved glyph and puts a mark over the t."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "tificam R:",
+     "constrained": "tificam R:",
+     "second_seat": "tificamR:",
+     "why_it_differs": "Only the word spacing differs; the M6 stroke sits in the gap."
+    },
+    {
+     "id": "D5",
+     "line": "7-8",
+     "blind": "ſic.ut ī no / nell.c.ii.",
+     "constrained": "same",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat stops after L6 and leaves out L7-L8."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "cū pot tes",
+     "constrained": "cū pot tes",
+     "second_seat": "cū pot tef",
+     "why_it_differs": "The last letter could be long-s or f; it is the crossbar question."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  41140,
+  13381,
+  34995
+ ],
+ "usd": 0.6853,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r02 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r02_b03: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-116 of the image\n  L4: rows 116-145 of the image; 3 small stroke(s) just off the line\n  L5: rows 145-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-215 of the image\n  L7: rows 215-250 of the image; 1 small stroke(s) just off the line\n  L8: rows 250-286 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 126-214, y 10-142 (49% across, 3% down)\n  M6: large, at x 154-184, y 189-247 (60% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"tiqꝫ qr et / cacitano / hitas pꝫe\", \"why_it_differs\": \"The second seat gives 3 lines above this block. The first two are not in the image. The third is the cut-off line above row 8, which I list as out of scope.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ut.C.detr\", \"constrained\": \"ut.C.de t[...1...]\", \"second_seat\": \"ut.C.detr\", \"why_it_differs\": \"The final glyph's shape looks like r; context expects e.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"[...1...]ſtan ortho\", \"constrained\": \"[...1...]ſtan ortho\", \"second_seat\": \"ſt̄an ortho\", \"why_it_differs\": \"The second seat leaves out the initial curved glyph and puts a mark over the t.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"tificam R:\", \"constrained\": \"tificam R:\", \"second_seat\": \"tificamR:\", \"why_it_differs\": \"Only the word spacing differs; the M6 stroke sits in the gap.\"}, {\"id\": \"D5\", \"line\": \"7-8\", \"blind\": \"ſic.ut ī no / nell.c.ii.\", \"constrained\": \"same\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat stops after L6 and leaves out L7-L8.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"cū pot tes\", \"constrained\": \"cū pot tes\", \"second_seat\": \"cū pot tef\", \"why_it_differs\": \"The last letter could be long-s or f; it is the crossbar question.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01U279ZyUCBRQYrWqFMuzW1G",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01F2zQ84yajgSe68Gw4d9cAZ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01D5PvPUQ4iVjRBdsqvvi5sb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01TcarE2X4rqwX2D7kLzebGF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01BX145MdP9kHYryFxNzs8bF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0194FbGSrBKeEXLNx62rmM7c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U279ZyUCBRQYrWqFMuzW1G",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F2zQ84yajgSe68Gw4d9cAZ",
+   "content": "line 3: rows 69-124, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01D5PvPUQ4iVjRBdsqvvi5sb",
+   "content": "line 5: rows 137-189, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TcarE2X4rqwX2D7kLzebGF",
+   "content": "line 6: rows 173-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BX145MdP9kHYryFxNzs8bF",
+   "content": "line 7: rows 207-258, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0194FbGSrBKeEXLNx62rmM7c",
+   "content": "line 8: rows 242-294, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b03__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

@@ -1,0 +1,481 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 7 line(s), 1 item(s).\n  L1: rows 15-63 of the image; 1 small stroke(s) just off the line\n  L2: rows 63-98 of the image; 2 small stroke(s) just off the line\n  L3: rows 98-133 of the image; 4 small stroke(s) just off the line\n  L4: rows 133-170 of the image\n  L5: rows 170-196 of the image; 1 small stroke(s) just off the line\n  L6: rows 211-241 of the image; 1 small stroke(s) just off the line\n  L7: rows 241-265 of the image\n  M1: large, at x 176-201, y 71-128 (52% across, 24% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  unꝫalios\n  racceꝫ . poſin\n  idat . tu . u\n  anij . ⁊ . u\n  de notet ꝙ . hoc\n  Tib eãt faciis\n  Par-gix . dy .\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\":[{\"line\":1,\"word\":2,\"mark\":\"ꝫ-shaped sign after 'un', with a small stroke above it (the off-line stroke)\",\"position\":\"end of word 1 / superscript\"},{\"line\":2,\"word\":1,\"mark\":\"ꝫ (z-shaped final sign) after 'racce'/'ratte'\",\"position\":\"end of word\"},{\"line\":2,\"mark\":\"punctus between words 1 and 2\",\"position\":\"mid-line\"},{\"line\":2,\"word\":2,\"mark\":\"possible stroke over 'in' of 'poſin'\",\"position\":\"superscript, uncertain\"},{\"line\":3,\"word\":1,\"mark\":\"stroke over or through final 't' of 'idat'\",\"position\":\"superscript\"},{\"line\":3,\"mark\":\"two punctus between word groups\",\"position\":\"mid-line\"},{\"line\":4,\"mark\":\"two punctus around a single-glyph sign (⁊ or a)\",\"position\":\"mid-line\"},{\"line\":5,\"word\":3,\"mark\":\"q with a stroke (ꝙ / ꝗ type)\",\"position\":\"through descender\"},{\"line\":5,\"mark\":\"punctus after the q-sign\",\"position\":\"mid-line\"},{\"line\":6,\"word\":2,\"mark\":\"tilde over 'ea' of 'eat'\",\"position\":\"superscript\"},{\"line\":7,\"mark\":\"hyphen-like stroke after 'Par'; punctus after 'gix' and after 'dy'; 'dy' underlined\",\"position\":\"in line / sublinear\"}],\"blind\":[{\"line\":1,\"text\":\"unꝫ alios\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ra[...2...]eꝫ . poſin\",\"unresolved_spans\":[\"glyphs 3-4: cc or tt, undetermined\"]},{\"line\":3,\"text\":\"idat . tu . u\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ianij . [...1...] . lu\",\"unresolved_spans\":[\"single sign between the puncti: ⁊ or a\"]},{\"line\":5,\"text\":\"de notet ꝙ . hoc\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"Tib eãt fac[...3...]\",\"unresolved_spans\":[\"end of word 3: iis / iūt / ient, undetermined\"]},{\"line\":7,\"text\":\"Par-g[...2...] . dy .\",\"unresolved_spans\":[\"glyphs after g: ix / ia, undetermined\"]}],\"context_named\":\"These are the last lines of a marginal gloss in the gloss column (lines 1-4 in textualis; line 5 in a smaller gloss hand), followed by a later cursive note (lines 6-7). The letters do not settle a particular lemma or titulus, so I made no title resolution and called no bank. Readings rest on the letter shapes alone.\",\"diplomatic\":[{\"line\":1,\"text\":\"unꝫ alios\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ra[...2...]eꝫ . poſin\",\"unresolved_spans\":[\"cc/tt\"]},{\"line\":3,\"text\":\"idat . tu . u\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ianij . [...1...] . lu\",\"unresolved_spans\":[\"⁊/a\"]},{\"line\":5,\"text\":\"de notet ꝙ . hoc\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"Tib eãt fac[...3...]\",\"unresolved_spans\":[\"iis/iūt/ient\"]},{\"line\":7,\"text\":\"Par-g[...2...] . dy .\",\"unresolved_spans\":[\"ix/ia\"]}],\"expansion\":[{\"line\":5,\"form\":\"ꝙ\",\"expansion\":\"left unexpanded: the stroke type (quod / quia / quam) is not determined from the ink\"},{\"line\":1,\"form\":\"unꝫ\",\"expansion\":\"left unexpanded (unde? / -et?): not determined\"},{\"line\":6,\"form\":\"eãt\",\"expansion\":\"left unexpanded\"}],\"constrained_by_authority\":[],\"flags\":[\"No reading was constrained by any bank. Every unresolved span is left as a gap with its glyph count.\",\"Lines 6-7 are in a different, later cursive hand and may not belong to the gloss proper.\",\"Line 2, glyphs 3-4: the c and t forms are not distinguished in this hand.\"],\"unclassified_marks\":[\"Off-line strokes in L1-L3 and L5-L6 that are not covered under mark_layer are read as parts of abbreviation signs or descenders of the letters next to them. None is a separate item of writing.\"],\"ink_checklist\":{\"lines\":[\"L1: read in line 1 as 'unꝫ alios'. The small stroke is attached to ꝫ as a superscript abbreviation stroke.\",\"L2: read in line 2 as 'ra[..2..]eꝫ . poſin'. The two small strokes are the punctus and a possible stroke over 'in'.\",\"L3: read in line 3 as 'idat . tu . u'. The four small strokes are the stroke on t, two puncti, and the lower end of M1.\",\"L4: read in line 4 as 'ianij . [..1..] . lu'.\",\"L5: read in line 5 as 'de notet ꝙ . hoc'. The small stroke is attached to the q as its stroke.\",\"L6: read in line 6 as 'Tib eãt fac[..3..]'. The small stroke is attached to 'eat' as a tilde.\",\"L7: read in line 7 as 'Par-g[..2..] . dy .', with an underline under 'dy'.\"],\"items\":[\"M1 (x176-201, y71-128): attached to 'poſin' in line 2 as the long descender of p/ſ, reaching down into line 3. Not a separate mark.\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"ra[...2...]eꝫ\",\"constrained\":\"ra[...2...]eꝫ\",\"second_seat\":\"racceꝫ\",\"why_it_differs\":\"The second seat chose cc. My reading leaves the c/t choice open.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"ianij . [...1...] . lu\",\"constrained\":\"ianij . [...1...] . lu\",\"second_seat\":\"anij . ⁊ . u\",\"why_it_differs\":\"The second seat leaves out the first minim (i) and the l before the final u. It also chooses ⁊ where I leave ⁊/a open.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\"fac[...3...]\",\"constrained\":\"fac[...3...]\",\"second_seat\":\"faciis\",\"why_it_differs\":\"The second seat settled the ending as 'iis'. I read the cursive ending as undetermined.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"Par-g[...2...]\",\"constrained\":\"Par-g[...2...]\",\"second_seat\":\"Par-gix\",\"why_it_differs\":\"The second seat chose 'ix'. My reading keeps ix/ia open.\"},{\"id\":\"D5\",\"line\":1,\"blind\":\"unꝫ (with stroke above)\",\"constrained\":\"unꝫ\",\"second_seat\":\"unꝫalios\",\"why_it_differs\":\"Word division only. I also record the superscript stroke, which the second seat does not show.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 7 line(s), 1 item(s).\n  L1: rows 15-63 of the image; 1 small stroke(s) just off the line\n  L2: rows 63-98 of the image; 2 small stroke(s) just off the line\n  L3: rows 98-133 of the image; 4 small stroke(s) just off the line\n  L4: rows 133-170 of the image\n  L5: rows 170-196 of the image; 1 small stroke(s) just off the line\n  L6: rows 211-241 of the image; 1 small stroke(s) just off the line\n  L7: rows 241-265 of the image\n  M1: large, at x 176-201, y 71-128 (52% across, 24% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"ra[...2...]eꝫ\", \"constrained\": \"ra[...2...]eꝫ\", \"second_seat\": \"racceꝫ\", \"why_it_differs\": \"The second seat chose cc. My reading leaves the c/t choice open.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"ianij . [...1...] . lu\", \"constrained\": \"ianij . [...1...] . lu\", \"second_seat\": \"anij . ⁊ . u\", \"why_it_differs\": \"The second seat leaves out the first minim (i) and the l before the final u. It also chooses ⁊ where I leave ⁊/a open.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"fac[...3...]\", \"constrained\": \"fac[...3...]\", \"second_seat\": \"faciis\", \"why_it_differs\": \"The second seat settled the ending as 'iis'. I read the cursive ending as undetermined.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"Par-g[...2...]\", \"constrained\": \"Par-g[...2...]\", \"second_seat\": \"Par-gix\", \"why_it_differs\": \"The second seat chose 'ix'. My reading keeps ix/ia open.\"}, {\"id\": \"D5\", \"line\": 1, \"blind\": \"unꝫ (with stroke above)\", \"constrained\": \"unꝫ\", \"second_seat\": \"unꝫalios\", \"why_it_differs\": \"Word division only. I also record the superscript stroke, which the second seat does not show.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01UAC8SyHGVsMNqM1EMRYYZM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_018g58LcrwsBJ7EpgKdjFre8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01KZ6HaiLNhBTJkFVpVQ9v4u",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01UGnovty5iMPMCz9Ruhmnmu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Gs4jWqHzf1a5DgnzmArG6u",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UAC8SyHGVsMNqM1EMRYYZM",
+   "content": "line 2: rows 55-106, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018g58LcrwsBJ7EpgKdjFre8",
+   "content": "line 4: rows 125-178, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KZ6HaiLNhBTJkFVpVQ9v4u",
+   "content": "line 6: rows 203-249, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UGnovty5iMPMCz9Ruhmnmu",
+   "content": "line 7: rows 233-273, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Gs4jWqHzf1a5DgnzmArG6u",
+   "content": "line 1: rows 7-71, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r08__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the magnified crop for each work item. Four of the five stay unresolved, because the ink does not settle the disputed letters and no reference bank was used to choose. I did not take the second seat's readings just because they disagree with mine; agreement or disagreement between readers isn't evidence.\n\n- **D1 (line 2):** Letters 3–4 look like two round letters. In this crop I can't tell c from t, so \"racceꝫ\" isn't proven.\n- **D2 (line 4):** The ink does show the opening minim (i) and the l before the final u, against the second seat. The mark between the dots could still be ⁊ or a.\n- **D3 (line 6):** The cursive ending after \"fac\" is three letters I can't make out.\n- **D4 (line 7):** The last two letters could be read as ix or ia, and the ink doesn't choose between them.\n- **D5 (line 1):** The ink settles this one. There is a gap before \"alios\", so I keep \"unꝫ\" as a separate word, and the stroke above it is clearly there.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"ra[...2...]eꝫ\", \"text\": \"ra[...2...]eꝫ\", \"evidence\": \"unresolved\", \"why\": \"Two round letters after 'ra'; can't tell c from t at this zoom.\", \"authority\": null, \"rejected_rivals\": [\"racceꝫ\", \"ratceꝫ\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 4, \"span\": \"ianij . [...1...] . lu\", \"text\": \"ianij . [...1...] . lu\", \"evidence\": \"unresolved\", \"why\": \"Opening minim and l are visible, against the second seat; the mark between the dots is still ⁊ or a.\", \"authority\": null, \"rejected_rivals\": [\"anij . ⁊ . u\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 6, \"span\": \"fac[...3...]\", \"text\": \"fac[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Cursive ending of three letters; the strokes don't settle 'iis'.\", \"authority\": null, \"rejected_rivals\": [\"faciis\"], \"glyph_count\": 3},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"Par-g[...2...]\", \"text\": \"Par-g[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The last two letters can be read as ix or ia.\", \"authority\": null, \"rejected_rivals\": [\"Par-gix\", \"Par-gia\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 1, \"span\": \"unꝫ\", \"text\": \"unꝫ\", \"evidence\": \"G\", \"why\": \"Clear gap before 'alios'; the stroke above is clearly there.\", \"authority\": null, \"rejected_rivals\": [\"unꝫalios\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "ꝫ-shaped sign after 'un', with a small stroke above it (the off-line stroke)",
+     "position": "end of word 1 / superscript"
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "ꝫ (z-shaped final sign) after 'racce'/'ratte'",
+     "position": "end of word"
+    },
+    {
+     "line": 2,
+     "mark": "punctus between words 1 and 2",
+     "position": "mid-line"
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "possible stroke over 'in' of 'poſin'",
+     "position": "superscript, uncertain"
+    },
+    {
+     "line": 3,
+     "word": 1,
+     "mark": "stroke over or through final 't' of 'idat'",
+     "position": "superscript"
+    },
+    {
+     "line": 3,
+     "mark": "two punctus between word groups",
+     "position": "mid-line"
+    },
+    {
+     "line": 4,
+     "mark": "two punctus around a single-glyph sign (⁊ or a)",
+     "position": "mid-line"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "q with a stroke (ꝙ / ꝗ type)",
+     "position": "through descender"
+    },
+    {
+     "line": 5,
+     "mark": "punctus after the q-sign",
+     "position": "mid-line"
+    },
+    {
+     "line": 6,
+     "word": 2,
+     "mark": "tilde over 'ea' of 'eat'",
+     "position": "superscript"
+    },
+    {
+     "line": 7,
+     "mark": "hyphen-like stroke after 'Par'; punctus after 'gix' and after 'dy'; 'dy' underlined",
+     "position": "in line / sublinear"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "unꝫ alios",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ra[...2...]eꝫ . poſin",
+     "unresolved_spans": [
+      "glyphs 3-4: cc or tt, undetermined"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "idat . tu . u",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ianij . [...1...] . lu",
+     "unresolved_spans": [
+      "single sign between the puncti: ⁊ or a"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "de notet ꝙ . hoc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "Tib eãt fac[...3...]",
+     "unresolved_spans": [
+      "end of word 3: iis / iūt / ient, undetermined"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "Par-g[...2...] . dy .",
+     "unresolved_spans": [
+      "glyphs after g: ix / ia, undetermined"
+     ]
+    }
+   ],
+   "context_named": "These are the last lines of a marginal gloss in the gloss column (lines 1-4 in textualis; line 5 in a smaller gloss hand), followed by a later cursive note (lines 6-7). The letters do not settle a particular lemma or titulus, so I made no title resolution and called no bank. Readings rest on the letter shapes alone.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "unꝫ alios",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ra[...2...]eꝫ . poſin",
+     "unresolved_spans": [
+      "cc/tt"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "idat . tu . u",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ianij . [...1...] . lu",
+     "unresolved_spans": [
+      "⁊/a"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "de notet ꝙ . hoc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "Tib eãt fac[...3...]",
+     "unresolved_spans": [
+      "iis/iūt/ient"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "Par-g[...2...] . dy .",
+     "unresolved_spans": [
+      "ix/ia"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "form": "ꝙ",
+     "expansion": "left unexpanded: the stroke type (quod / quia / quam) is not determined from the ink"
+    },
+    {
+     "line": 1,
+     "form": "unꝫ",
+     "expansion": "left unexpanded (unde? / -et?): not determined"
+    },
+    {
+     "line": 6,
+     "form": "eãt",
+     "expansion": "left unexpanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No reading was constrained by any bank. Every unresolved span is left as a gap with its glyph count.",
+    "Lines 6-7 are in a different, later cursive hand and may not belong to the gloss proper.",
+    "Line 2, glyphs 3-4: the c and t forms are not distinguished in this hand."
+   ],
+   "unclassified_marks": [
+    "Off-line strokes in L1-L3 and L5-L6 that are not covered under mark_layer are read as parts of abbreviation signs or descenders of the letters next to them. None is a separate item of writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as 'unꝫ alios'. The small stroke is attached to ꝫ as a superscript abbreviation stroke.",
+     "L2: read in line 2 as 'ra[..2..]eꝫ . poſin'. The two small strokes are the punctus and a possible stroke over 'in'.",
+     "L3: read in line 3 as 'idat . tu . u'. The four small strokes are the stroke on t, two puncti, and the lower end of M1.",
+     "L4: read in line 4 as 'ianij . [..1..] . lu'.",
+     "L5: read in line 5 as 'de notet ꝙ . hoc'. The small stroke is attached to the q as its stroke.",
+     "L6: read in line 6 as 'Tib eãt fac[..3..]'. The small stroke is attached to 'eat' as a tilde.",
+     "L7: read in line 7 as 'Par-g[..2..] . dy .', with an underline under 'dy'."
+    ],
+    "items": [
+     "M1 (x176-201, y71-128): attached to 'poſin' in line 2 as the long descender of p/ſ, reaching down into line 3. Not a separate mark."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "ra[...2...]eꝫ",
+     "constrained": "ra[...2...]eꝫ",
+     "second_seat": "racceꝫ",
+     "why_it_differs": "The second seat chose cc. My reading leaves the c/t choice open."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "ianij . [...1...] . lu",
+     "constrained": "ianij . [...1...] . lu",
+     "second_seat": "anij . ⁊ . u",
+     "why_it_differs": "The second seat leaves out the first minim (i) and the l before the final u. It also chooses ⁊ where I leave ⁊/a open."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "fac[...3...]",
+     "constrained": "fac[...3...]",
+     "second_seat": "faciis",
+     "why_it_differs": "The second seat settled the ending as 'iis'. I read the cursive ending as undetermined."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "Par-g[...2...]",
+     "constrained": "Par-g[...2...]",
+     "second_seat": "Par-gix",
+     "why_it_differs": "The second seat chose 'ix'. My reading keeps ix/ia open."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "unꝫ (with stroke above)",
+     "constrained": "unꝫ",
+     "second_seat": "unꝫalios",
+     "why_it_differs": "Word division only. I also record the superscript stroke, which the second seat does not show."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "ra[...2...]eꝫ",
+     "text": "ra[...2...]eꝫ",
+     "evidence": "unresolved",
+     "why": "Two round letters after 'ra'; can't tell c from t at this zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "racceꝫ",
+      "ratceꝫ"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "ianij . [...1...] . lu",
+     "text": "ianij . [...1...] . lu",
+     "evidence": "unresolved",
+     "why": "Opening minim and l are visible, against the second seat; the mark between the dots is still ⁊ or a.",
+     "authority": null,
+     "rejected_rivals": [
+      "anij . ⁊ . u"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "fac[...3...]",
+     "text": "fac[...3...]",
+     "evidence": "unresolved",
+     "why": "Cursive ending of three letters; the strokes don't settle 'iis'.",
+     "authority": null,
+     "rejected_rivals": [
+      "faciis"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "Par-g[...2...]",
+     "text": "Par-g[...2...]",
+     "evidence": "unresolved",
+     "why": "The last two letters can be read as ix or ia.",
+     "authority": null,
+     "rejected_rivals": [
+      "Par-gix",
+      "Par-gia"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": "unꝫ",
+     "text": "unꝫ",
+     "evidence": "G",
+     "why": "Clear gap before 'alios'; the stroke above is clearly there.",
+     "authority": null,
+     "rejected_rivals": [
+      "unꝫalios"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3513,
+  4930,
+  5695
+ ],
+ "usd": 0.1149,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,205 @@
+{
+ "leaf": "p_00064",
+ "region": "i01",
+ "unit": "i01",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/i01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i01 of leaf p_00064 (role recorded: display).\nINK CHECKLIST for i01: 1 line(s), 1 item(s).\n  L1: rows 54-118 of the image\n  M1: large, at x 57-182, y 32-114 (29% across, 22% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Laid\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"position\":\"left edge, upper tier (about x 57-75, y 55-75)\",\"mark\":\"a small 9-shaped sign (looks like con-/com- 'ꝯ') with a short stroke above it\",\"expanded\":false},{\"line\":1,\"position\":\"lower tier, under the cursive word (about x 45-100, y 90-95)\",\"mark\":\"a horizontal stroke under the word: an underline or deletion line, not a suspension mark\",\"expanded\":false}],\"blind\":[{\"line\":1,\"text\":\"ꝯ̄ [...8...]\",\"unresolved_spans\":[{\"span\":\"[...8...]\",\"where\":\"lower tier, small cursive word under the 9-shaped sign, about x 45-100\",\"reason\":\"faint, small cursive. Possible shapes are e/c, o, a stem, then something like 'lleg' and a final letter, but I can't tell them apart well enough to give letters; the count is about 8 glyphs\"}]}],\"context_named\":\"This is a marginal or display spot next to a framed block. On the left is a short note: a 9-shaped sign with a stroke above it, and an underlined cursive word below it. One possibility is a cross-reference like 'contra ... allegat(ur)', but the letters don't establish that, so I didn't put it in the reading. The large mark M1 is a ruled frame with one heavy vertical stroke; it is not letters.\",\"diplomatic\":[{\"line\":1,\"text\":\"ꝯ̄ [...8...]\",\"unresolved_spans\":[{\"span\":\"[...8...]\",\"where\":\"lower-tier cursive word\",\"reason\":\"the shapes don't determine the letters; I didn't consult the banks to fill this gap\"}]}],\"expansion\":[{\"line\":1,\"diplomatic\":\"ꝯ̄\",\"expanded\":\"[con-/com-, not expanded: the following word is unread]\",\"basis\":\"the shape alone; no bank check made\"}],\"constrained_by_authority\":[],\"flags\":[\"The 9-shaped sign is read from its shape only, as the con-/com- sign 'ꝯ'. It might instead be a small 'g' or 'q' with a stroke; I didn't check it against the abbreviation bank.\",\"I noted but did not adopt a possible reading of the lower word as 'allegat(ur)'. The letters don't establish it, so it stays as a gap.\",\"Within the line the text sits on two levels, as two small stacked tiers, though the checklist lists only one line.\"],\"unclassified_marks\":[\"M1 (x 57-182, y 32-114) is not writing. It is two horizontal ruling or frame lines and a right-angled frame. A heavy dark vertical stroke at about x 100-115 is probably the stem of a rubricated or painted display initial, or what is left of the frame; a thin vertical stroke at about x 150 runs through the lower rule. No letter can be identified in it.\"],\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"Read in line 1 as 'ꝯ̄ [...8...]': two stacked tiers of small marginal script at the left (about x 45-100, y 55-95).\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"Not writing: ruling and frame lines with a heavy vertical stroke, probably the stem of a display initial or a frame bar. The small script at its left edge is read separately in line 1.\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ꝯ̄ [...8...]\",\"constrained\":\"ꝯ̄ [...8...]\",\"second_seat\":\"Laid\",\"why_it_differs\":\"The second reader gives one word, 'Laid'. That is not Latin and is probably modern-looking letters taken from the heavy stroke plus the frame, or from the cursive word. My reading has a 9-shaped sign over an unread 8-glyph cursive word, and treats M1 as not writing. To settle it: zoom on x 40-120, y 50-100 and check whether the heavy vertical is ink of a letter 'L/I' or a frame or initial stem.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/i01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i01 of leaf p_00064 (role recorded: display).\nINK CHECKLIST for i01: 1 line(s), 1 item(s).\n  L1: rows 54-118 of the image\n  M1: large, at x 57-182, y 32-114 (29% across, 22% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ꝯ̄ [...8...]\", \"constrained\": \"ꝯ̄ [...8...]\", \"second_seat\": \"Laid\", \"why_it_differs\": \"The second reader gives one word, 'Laid'. That is not Latin and is probably modern-looking letters taken from the heavy stroke plus the frame, or from the cursive word. My reading has a 9-shaped sign over an unread 8-glyph cursive word, and treats M1 as not writing. To settle it: zoom on x 40-120, y 50-100 and check whether the heavy vertical is ink of a letter 'L/I' or a frame or initial stem.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TLqCubMbFZVKDHzY2GQXxz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TLqCubMbFZVKDHzY2GQXxz",
+   "content": "line 1: rows 46-126, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/i01__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Line 1 stays unresolved. The ink doesn't settle the word, and the second reader's \"Laid\" is ruled out.\n\n- **The heavy vertical:** in the magnified crop it's a broad, shaded stem joined to the ruled frame lines. It sits above and to the right of the small cursive word and isn't part of it. That's the stem of a decorated initial or frame (M1), not a letter \"L\" or \"I\". \"Laid\" depends on reading that stem as a letter, so the ink doesn't support it.\n- **The small word:** it sits under the 9-shaped sign and is badly abraded. I can make out shapes like \"co\" and \"lat\", but the letters aren't certain, so I haven't used the reference banks to choose a word.\n- **Glyph count:** I've kept the earlier count of 8, but it's uncertain. In the crop I can roughly pick out about 7 glyphs, so the true count may be one lower.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ꝯ̄ [...8...]\", \"text\": \"ꝯ̄ [...8...]\", \"evidence\": \"unresolved\", \"why\": \"Heavy vertical is an initial/frame stem, not a letter; the abraded cursive word's letters stay uncertain.\", \"authority\": null, \"rejected_rivals\": [\"Laid\"], \"glyph_count\": 8}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "left edge, upper tier (about x 57-75, y 55-75)",
+     "mark": "a small 9-shaped sign (looks like con-/com- 'ꝯ') with a short stroke above it",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "position": "lower tier, under the cursive word (about x 45-100, y 90-95)",
+     "mark": "a horizontal stroke under the word: an underline or deletion line, not a suspension mark",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ꝯ̄ [...8...]",
+     "unresolved_spans": [
+      {
+       "span": "[...8...]",
+       "where": "lower tier, small cursive word under the 9-shaped sign, about x 45-100",
+       "reason": "faint, small cursive. Possible shapes are e/c, o, a stem, then something like 'lleg' and a final letter, but I can't tell them apart well enough to give letters; the count is about 8 glyphs"
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a marginal or display spot next to a framed block. On the left is a short note: a 9-shaped sign with a stroke above it, and an underlined cursive word below it. One possibility is a cross-reference like 'contra ... allegat(ur)', but the letters don't establish that, so I didn't put it in the reading. The large mark M1 is a ruled frame with one heavy vertical stroke; it is not letters.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ꝯ̄ [...8...]",
+     "unresolved_spans": [
+      {
+       "span": "[...8...]",
+       "where": "lower-tier cursive word",
+       "reason": "the shapes don't determine the letters; I didn't consult the banks to fill this gap"
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "ꝯ̄",
+     "expanded": "[con-/com-, not expanded: the following word is unread]",
+     "basis": "the shape alone; no bank check made"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The 9-shaped sign is read from its shape only, as the con-/com- sign 'ꝯ'. It might instead be a small 'g' or 'q' with a stroke; I didn't check it against the abbreviation bank.",
+    "I noted but did not adopt a possible reading of the lower word as 'allegat(ur)'. The letters don't establish it, so it stays as a gap.",
+    "Within the line the text sits on two levels, as two small stacked tiers, though the checklist lists only one line."
+   ],
+   "unclassified_marks": [
+    "M1 (x 57-182, y 32-114) is not writing. It is two horizontal ruling or frame lines and a right-angled frame. A heavy dark vertical stroke at about x 100-115 is probably the stem of a rubricated or painted display initial, or what is left of the frame; a thin vertical stroke at about x 150 runs through the lower rule. No letter can be identified in it."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "Read in line 1 as 'ꝯ̄ [...8...]': two stacked tiers of small marginal script at the left (about x 45-100, y 55-95)."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "Not writing: ruling and frame lines with a heavy vertical stroke, probably the stem of a display initial or a frame bar. The small script at its left edge is read separately in line 1."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ꝯ̄ [...8...]",
+     "constrained": "ꝯ̄ [...8...]",
+     "second_seat": "Laid",
+     "why_it_differs": "The second reader gives one word, 'Laid'. That is not Latin and is probably modern-looking letters taken from the heavy stroke plus the frame, or from the cursive word. My reading has a 9-shaped sign over an unread 8-glyph cursive word, and treats M1 as not writing. To settle it: zoom on x 40-120, y 50-100 and check whether the heavy vertical is ink of a letter 'L/I' or a frame or initial stem."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ꝯ̄ [...8...]",
+     "text": "ꝯ̄ [...8...]",
+     "evidence": "unresolved",
+     "why": "Heavy vertical is an initial/frame stem, not a letter; the abraded cursive word's letters stay uncertain.",
+     "authority": null,
+     "rejected_rivals": [
+      "Laid"
+     ],
+     "glyph_count": 8
+    }
+   ]
+  }
+ },
+ "usage": [
+  1788,
+  3861,
+  11457
+ ],
+ "usd": 0.089,
+ "protocol": "compact-fresh-adj"
+}

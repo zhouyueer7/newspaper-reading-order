@@ -1,0 +1,462 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b07",
+ "first_line": 49,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-54 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b07: 6 line(s), 1 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-75 of the image\n  L3: rows 75-107 of the image\n  L4: rows 107-138 of the image\n  L5: rows 138-177 of the image\n  L6: rows 177-220 of the image\n  M8: large, at x 138-169, y 113-174 (40% across, 50% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  -a Cnesle\n  xennt pri\n  mitu ne\n  gligentia.\n  ut. j. deof\n  pre. prel.\n  ſi quos et\n  ꝯj. depig.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01LpSznUq3t8PrpLsDeeMa5y",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de off. pre. pre.\"}"
+     }
+    },
+    {
+     "id": "toolu_01KW3WNHLqE5rFqBqLFw8rGk",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de pig.\"}"
+     }
+    },
+    {
+     "id": "toolu_01PVHj4QmrtbKAC7MUiiPVAh",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76fj.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LpSznUq3t8PrpLsDeeMa5y",
+   "content": "{\"query\": \"de off. pre. pre.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Re iudicata\", \"particle\": \"de\", \"jaccard\": 0.4, \"quality\": \"ok\", \"citations\": [\"C 7.52\"]}, {\"rubric\": \"re iudicata\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 42.1\"]}, {\"rubric\": \"re iudicata\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 42.1\"]}, {\"rubric\": \"re iudicata\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 42.1\"]}, {\"rubric\": \"re militari\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 12.35\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KW3WNHLqE5rFqBqLFw8rGk",
+   "content": "{\"query\": \"de pig.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PVHj4QmrtbKAC7MUiiPVAh",
+   "content": "{\"query\": \"ꝯj.\", \"n_hits\": 6, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"J\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"J\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"J\", \"expansions\": [\"unius\"], \"mark_layer\": null}, {\"characters\": \"J÷\", \"expansions\": [\"1 1/2\"], \"mark_layer\": null}, {\"characters\": \"J÷\", \"expansions\": [\"1 1/2\"], \"mark_layer\": null}, {\"characters\": \"J÷\", \"expansions\": [\"1 1/2\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"mark\": \"none seen\", \"position\": \"mitu ne: there is no suspension or overline that I can make out\"}, {\"line\": 2, \"mark\": \"final point\", \"position\": \"after gligentia\"}, {\"line\": 3, \"mark\": \"points\", \"position\": \"after the first word (nt/ut), on both sides of j, and after of\"}, {\"line\": 3, \"mark\": \"f with a tag or point\", \"position\": \"on the f of 'of', which ends with a point\"}, {\"line\": 4, \"mark\": \"points\", \"position\": \"after pre and after prel\"}, {\"line\": 4, \"mark\": \"possible stroke on the r of prel / l\", \"position\": \"letter body only: I am not counting it as a firm mark\"}, {\"line\": 6, \"mark\": \"7-shaped sign (et/con)\", \"position\": \"first letter of the line, before j\"}, {\"line\": 6, \"mark\": \"points\", \"position\": \"after j and after pig\"}], \"blind\": [{\"line\": 1, \"text\": \"mitu ne\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"gligentia.\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"nt.j.deof.\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"pre.prel.\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"siquoset\", \"unresolved_spans\": []}, {\"line\": 6, \"text\": \"7j.depig.\", \"unresolved_spans\": []}], \"context_named\": \"This is the end of a marginal gloss: '...mitu(?) negligentia', followed by cross-references: 'ut infra de off(icio) pre(fecti) pre(torio)(?) l(ege) si quos, et infra de pig(noribus)(?)'. The ink admits the letters of these words. The title lookup refused to decide both rubrics (margin 0.000), so neither citation is resolved.\", \"diplomatic\": [{\"line\": 1, \"text\": \"mitu ne\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"gligentia.\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"ut. j. de of.\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"pre. pre. l.\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"si quos et\", \"unresolved_spans\": []}, {\"line\": 6, \"text\": \"7 j. de pig.\", \"unresolved_spans\": []}], \"expansion\": [{\"line\": 1, \"text\": \"mitu ne-\"}, {\"line\": 2, \"text\": \"gligentia.\"}, {\"line\": 3, \"text\": \"ut infra de of[ficio]\"}, {\"line\": 4, \"text\": \"pre[fecti] pre[torio](?) l[ege]\"}, {\"line\": 5, \"text\": \"si quos et\"}, {\"line\": 6, \"text\": \"et(?) infra de pig[noribus](?)\"}], \"constrained_by_authority\": [], \"flags\": [\"Line 3: I read the first word as 'ut' (ut infra) from context. The blind reading had 'nt' because n and u look alike in this minim script. Rival rejected: nt.\", \"Line 4: 'prel.' is split as 'pre. l.' (lege) from context. The ink alone reads one run of letters.\", \"Line 6: the 7-shaped first sign could be et or con. The lookup returned only numeral or 'unius' entries for it, so it is not settled.\", \"Both rubrics, 'de off. pre. pre.' and 'de pig.', were REFUSED by the title lookup (margin 0.000). Citations unresolved.\", \"Line 1: 'mitu' is not a full word. Part of it probably sits on the cut-off line above, which belongs to another line and is not part of this region's reading.\"], \"unclassified_marks\": [\"Above row 8 there are the bottoms of letters from a line that has been cut off (the second reader read them as '-a Cnesle / xennt pri'). They are outside L1-L6 and I have not read them.\"], \"ink_checklist\": {\"lines\": [\"L1: read as 'mitu ne'\", \"L2: read as 'gligentia.'\", \"L3: read as 'ut. j. de of.'\", \"L4: read as 'pre. pre. l.'\", \"L5: read as 'si quos et'\", \"L6: read as '7 j. de pig.'\"], \"items\": [\"M8 (x 138-169, y 113-174): attached to the left edge of L4-L5, as the descender of the p of 'pre' (L4) running into the tall s of 'si' (L5). This is letter body, not a separate mark.\"]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read: cut-off line above region)\", \"constrained\": \"(not read)\", \"second_seat\": \"-a Cnesle / xennt pri\", \"why_it_differs\": \"The second reader transcribed two lines above row 8, which only show as cut-off fragments here. Line numbering is shifted by 2 between us.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"mitu ne\", \"constrained\": \"mitu ne\", \"second_seat\": \"mitu ne\", \"why_it_differs\": \"We agree. The only open question is whether 'pri-' at the end of the cut-off line joins on to make 'primitu'.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"nt.j.deof.\", \"constrained\": \"ut. j. de of.\", \"second_seat\": \"ut. j. deof\", \"why_it_differs\": \"The n/u minim shape is ambiguous. Whether there is a point after 'of' and whether de and of are split are only spacing questions.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"pre.prel.\", \"constrained\": \"pre. pre. l.\", \"second_seat\": \"pre. prel.\", \"why_it_differs\": \"My context reading splits 'l.' (lege) off 'prel'. The blind reading and the second reader keep the letters as written.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"7j.depig.\", \"constrained\": \"7 j. de pig.\", \"second_seat\": \"ꝯj. depig.\", \"why_it_differs\": \"The first sign is read as the 7-shaped et sign by me and as the con-sign ꝯ by the second reader. This needs a close look at the line.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Q3GYXBfKRd8FitRDTQRS9Z",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01RLJaz8vG6acPEAy3S2HgUg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_017oxFVcU2La3p4aZ1WxrWFm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01DCGX7nHa9CyS2ZoB8tqMA2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Q3GYXBfKRd8FitRDTQRS9Z",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RLJaz8vG6acPEAy3S2HgUg",
+   "content": "line 3: rows 67-115, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017oxFVcU2La3p4aZ1WxrWFm",
+   "content": "line 4: rows 99-146, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DCGX7nHa9CyS2ZoB8tqMA2",
+   "content": "line 6: rows 169-228, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b07__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b07__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b07__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b07__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked each of the five disagreements against the magnified line crops. Three were settled from the ink, one is left unresolved, and one (D1) is outside this region. In `diplomatic` this changes line 4 back to the run the ink shows, `pre. prel.`, and line 3 now begins with an unresolved two-letter word.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The two lines the second reader added above row 8 are cut-off bottoms of another line, not this region's ink.\", \"authority\": null, \"rejected_rivals\": [\"-a Cnesle / xennt pri\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"mitu ne\", \"text\": \"mitu ne\", \"evidence\": \"G\", \"why\": \"The zoom shows four minims plus t forming 'mitu', a space, then 'ne'. Only one reading fits.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"ut\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The first letter is two minims that could be n or u. No bank decided it; 'ut' came only from context.\", \"authority\": null, \"rejected_rivals\": [\"ut\", \"nt\"], \"glyph_count\": 2}, {\"id\": \"D4\", \"line\": 4, \"span\": \"pre. pre. l.\", \"text\": \"pre. prel.\", \"evidence\": \"G\", \"why\": \"There is no point between e and l in the second word. The ink shows 'prel' as one run.\", \"authority\": null, \"rejected_rivals\": [\"pre. pre. l.\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 6, \"span\": \"7\", \"text\": \"7\", \"evidence\": \"G\", \"why\": \"The zoom shows a straight 7-shaped et sign. It is not the curled, 9-like con-sign ꝯ.\", \"authority\": null, \"rejected_rivals\": [\"ꝯ\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "none seen",
+     "position": "mitu ne: there is no suspension or overline that I can make out"
+    },
+    {
+     "line": 2,
+     "mark": "final point",
+     "position": "after gligentia"
+    },
+    {
+     "line": 3,
+     "mark": "points",
+     "position": "after the first word (nt/ut), on both sides of j, and after of"
+    },
+    {
+     "line": 3,
+     "mark": "f with a tag or point",
+     "position": "on the f of 'of', which ends with a point"
+    },
+    {
+     "line": 4,
+     "mark": "points",
+     "position": "after pre and after prel"
+    },
+    {
+     "line": 4,
+     "mark": "possible stroke on the r of prel / l",
+     "position": "letter body only: I am not counting it as a firm mark"
+    },
+    {
+     "line": 6,
+     "mark": "7-shaped sign (et/con)",
+     "position": "first letter of the line, before j"
+    },
+    {
+     "line": 6,
+     "mark": "points",
+     "position": "after j and after pig"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "mitu ne",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "gligentia.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nt.j.deof.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "pre.prel.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "siquoset",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "7j.depig.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is the end of a marginal gloss: '...mitu(?) negligentia', followed by cross-references: 'ut infra de off(icio) pre(fecti) pre(torio)(?) l(ege) si quos, et infra de pig(noribus)(?)'. The ink admits the letters of these words. The title lookup refused to decide both rubrics (margin 0.000), so neither citation is resolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "mitu ne",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "gligentia.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ut. j. de of.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "pre. pre. l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "si quos et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "7 j. de pig.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "mitu ne-"
+    },
+    {
+     "line": 2,
+     "text": "gligentia."
+    },
+    {
+     "line": 3,
+     "text": "ut infra de of[ficio]"
+    },
+    {
+     "line": 4,
+     "text": "pre[fecti] pre[torio](?) l[ege]"
+    },
+    {
+     "line": 5,
+     "text": "si quos et"
+    },
+    {
+     "line": 6,
+     "text": "et(?) infra de pig[noribus](?)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 3: I read the first word as 'ut' (ut infra) from context. The blind reading had 'nt' because n and u look alike in this minim script. Rival rejected: nt.",
+    "Line 4: 'prel.' is split as 'pre. l.' (lege) from context. The ink alone reads one run of letters.",
+    "Line 6: the 7-shaped first sign could be et or con. The lookup returned only numeral or 'unius' entries for it, so it is not settled.",
+    "Both rubrics, 'de off. pre. pre.' and 'de pig.', were REFUSED by the title lookup (margin 0.000). Citations unresolved.",
+    "Line 1: 'mitu' is not a full word. Part of it probably sits on the cut-off line above, which belongs to another line and is not part of this region's reading."
+   ],
+   "unclassified_marks": [
+    "Above row 8 there are the bottoms of letters from a line that has been cut off (the second reader read them as '-a Cnesle / xennt pri'). They are outside L1-L6 and I have not read them."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'mitu ne'",
+     "L2: read as 'gligentia.'",
+     "L3: read as 'ut. j. de of.'",
+     "L4: read as 'pre. pre. l.'",
+     "L5: read as 'si quos et'",
+     "L6: read as '7 j. de pig.'"
+    ],
+    "items": [
+     "M8 (x 138-169, y 113-174): attached to the left edge of L4-L5, as the descender of the p of 'pre' (L4) running into the tall s of 'si' (L5). This is letter body, not a separate mark."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read: cut-off line above region)",
+     "constrained": "(not read)",
+     "second_seat": "-a Cnesle / xennt pri",
+     "why_it_differs": "The second reader transcribed two lines above row 8, which only show as cut-off fragments here. Line numbering is shifted by 2 between us."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "mitu ne",
+     "constrained": "mitu ne",
+     "second_seat": "mitu ne",
+     "why_it_differs": "We agree. The only open question is whether 'pri-' at the end of the cut-off line joins on to make 'primitu'."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "nt.j.deof.",
+     "constrained": "ut. j. de of.",
+     "second_seat": "ut. j. deof",
+     "why_it_differs": "The n/u minim shape is ambiguous. Whether there is a point after 'of' and whether de and of are split are only spacing questions."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "pre.prel.",
+     "constrained": "pre. pre. l.",
+     "second_seat": "pre. prel.",
+     "why_it_differs": "My context reading splits 'l.' (lege) off 'prel'. The blind reading and the second reader keep the letters as written."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "7j.depig.",
+     "constrained": "7 j. de pig.",
+     "second_seat": "ꝯj. depig.",
+     "why_it_differs": "The first sign is read as the 7-shaped et sign by me and as the con-sign ꝯ by the second reader. This needs a close look at the line."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The two lines the second reader added above row 8 are cut-off bottoms of another line, not this region's ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "-a Cnesle / xennt pri"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "mitu ne",
+     "text": "mitu ne",
+     "evidence": "G",
+     "why": "The zoom shows four minims plus t forming 'mitu', a space, then 'ne'. Only one reading fits.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "ut",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The first letter is two minims that could be n or u. No bank decided it; 'ut' came only from context.",
+     "authority": null,
+     "rejected_rivals": [
+      "ut",
+      "nt"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "pre. pre. l.",
+     "text": "pre. prel.",
+     "evidence": "G",
+     "why": "There is no point between e and l in the second word. The ink shows 'prel' as one run.",
+     "authority": null,
+     "rejected_rivals": [
+      "pre. pre. l."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "7",
+     "text": "7",
+     "evidence": "G",
+     "why": "The zoom shows a straight 7-shaped et sign. It is not the curled, 9-like con-sign ꝯ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝯ"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  12440,
+  6407,
+  9974
+ ],
+ "usd": 0.1819,
+ "protocol": "compact"
+}

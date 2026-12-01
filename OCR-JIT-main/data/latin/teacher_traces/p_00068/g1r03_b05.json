@@ -1,0 +1,649 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r03",
+ "unit": "g1r03_b05",
+ "first_line": 33,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b05: 8 line(s), 4 item(s).\n  L1: rows 8-43 of the image; 3 small stroke(s) just off the line\n  L2: rows 43-78 of the image; 3 small stroke(s) just off the line\n  L3: rows 78-110 of the image\n  L4: rows 110-144 of the image; 3 small stroke(s) just off the line\n  L5: rows 144-176 of the image; 4 small stroke(s) just off the line\n  L6: rows 176-212 of the image; 1 small stroke(s) just off the line\n  L7: rows 212-244 of the image; 2 small stroke(s) just off the line\n  L8: rows 244-276 of the image\n  M6: large, at x 249-334, y 12-172 (42% across, 4% down)\n  M7: large, at x 97-154, y 84-141 (16% across, 30% down)\n  M8: large, at x 106-347, y 183-305 (18% across, 64% down)\n  M9: large, at x 295-334, y 183-238 (49% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  a\n  lib̾ia.fili. acc.\n  b\n  quotransacto\n  s.anno sic ergo p̃\n  scubitur eccastica\n  pannũ sicꝰi.aut̃.\n  descis e.s.plit̃s\n  an aprelatob por\n  repete eccã dãpn̾\n  q̃ htñr.sic asinõ\n  ẽ soluroo petet re\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"tilde or macron over final p\",\"position\":\"last glyph, 'p̃'\"},{\"line\":1,\"mark\":\"point after s\",\"position\":\"'s.' at the start of the line\"},{\"line\":2,\"mark\":\"possible suspension stroke at the end of 'eccastica'\",\"position\":\"over the final letters; faint\"},{\"line\":3,\"mark\":\"macron/tilde over u\",\"position\":\"in 'pannu-'\"},{\"line\":3,\"mark\":\"ꝫ/ꝰ-shaped sign after 'sic'\",\"position\":\"middle of the line\"},{\"line\":3,\"mark\":\"tilde over the final t\",\"position\":\"'aut̃.'\"},{\"line\":4,\"mark\":\"points as abbreviation markers\",\"position\":\"after 'scis', after 'c', after 's'\"},{\"line\":4,\"mark\":\"stroke over or through 'pli-'\",\"position\":\"'pli[.]s' second word from the end\"},{\"line\":4,\"mark\":\"ꝫ-shaped final sign\",\"position\":\"end of the line\"},{\"line\":5,\"mark\":\"ꝛ-shaped final sign\",\"position\":\"end of the line, after 'pot'\"},{\"line\":6,\"mark\":\"macron over a\",\"position\":\"'eccã'\"},{\"line\":6,\"mark\":\"macron over a\",\"position\":\"'dã-'\"},{\"line\":6,\"mark\":\"stroke over the final n/u\",\"position\":\"end of 'dãpn-'\"},{\"line\":7,\"mark\":\"tilde over q\",\"position\":\"first glyph\"},{\"line\":7,\"mark\":\"stroke over h / over the final r\",\"position\":\"'h[.]n[.]r.'\"},{\"line\":7,\"mark\":\"stroke over the final o\",\"position\":\"'asinõ'\"},{\"line\":8,\"mark\":\"tilde over e\",\"position\":\"first glyph 'ẽ'\"}],\n\"blind\":[{\"line\":1,\"text\":\"s.annosicergop̃\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"sc[...1...]bitureccastica\",\"unresolved_spans\":[\"[...1...] after 'sc': i or u, the minims are ambiguous\"]},{\"line\":3,\"text\":\"pannũisicꝫ i.aut̃.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"descis.c.s.pli[...1...]s ꝫ\",\"unresolved_spans\":[\"[...1...] in 'pli_s': t or abbreviation stroke\"]},{\"line\":5,\"text\":\"anaprelatopot ꝛ\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"repeteeccãdãpn[...1...]\",\"unresolved_spans\":[\"[...1...] final: u or i under a stroke\"]},{\"line\":7,\"text\":\"q̃h[...1...]n[...1...]r.sicasinõ\",\"unresolved_spans\":[\"[...1...] after h: t or r\",\"[...1...] after n: superscript or y-like\"]},{\"line\":8,\"text\":\"ẽsolutoopetetre\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss on recovering goods from or on behalf of a church (eccl(esi)astica, repetere, damnum, appellatio). Line 4 seems to cite a Code title with 'de s(acrosan)c(t)is [ecclesiis]', but I am not resolving that title here: I can only read the letters 'scis'.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"s. anno sic ergo p̃\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"sc[...1...]bitur eccastica\",\"unresolved_spans\":[\"[...1...] i or u\"]},{\"line\":3,\"text\":\"pannũi sic ꝫ i. aut̃.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"de scis. c. s. pli[...1...]s ꝫ\",\"unresolved_spans\":[\"[...1...] t or stroke\"]},{\"line\":5,\"text\":\"an aprelato pot ꝛ\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"repete eccã dãpn[...1...]\",\"unresolved_spans\":[\"[...1...] u or i\"]},{\"line\":7,\"text\":\"q̃ h[...1...]n[...1...]r. sic asinõ\",\"unresolved_spans\":[\"[...1...] t or r\",\"[...1...]\"]},{\"line\":8,\"text\":\"ẽ soluto o petet re\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"s(upra) anno sic ergo p(er)\"},{\"line\":2,\"text\":\"sc[...1...]bitur ecc(lesi)astica (likely 'scribitur'; the letters do not settle it)\"},{\"line\":3,\"text\":\"pannũi sic [sign] i(nfra) aut(hentica)\"},{\"line\":4,\"text\":\"de s(an)c(t)is [...] c. s. [...4...]\"},{\"line\":5,\"text\":\"an a prelato pot[...1...]\"},{\"line\":6,\"text\":\"repete(re) ecc(lesi)a dampn[...1...]\"},{\"line\":7,\"text\":\"q(uod) h[...3...]. sic a sino (or 'asino'?)\"},{\"line\":8,\"text\":\"[...1...] soluto o petet re[...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 2: the second letter after 'sc' could be i or u. I did not choose 'scribitur' from context.\",\"Line 4: 'de scis.' may be a title rubric, but I did not call lookup_titulus and nothing is resolved.\",\"Line 5: the 'p' in 'aprelato' may be a p with a stroke (pre-/per-). It is not expanded.\",\"Line 7: the abbreviation group 'h..r.' is undetermined.\",\"Line 8: the two o's in 'solutoo' are kept as written.\"],\n\"unclassified_marks\":[\"A partial line cut off at the very top of the image (rows 0-8), something like '...quo transacto'. It is outside the line bands and not read as part of this region.\",\"Right margin, next to lines 1-2: a note in a smaller hand, something like 's. ecce' / 'i. ecce'. It is outside the column. I did not read it as main text.\",\"Right margin, next to lines 2-3: 'mro'(?) in a smaller hand.\",\"Right margin, next to line 4: 'ma'(?) followed by a stroke.\",\"Right margin, next to lines 4-7: vertical bracket strokes and a 'c'-like hook. These are not writing; they mark a passage.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read in line 1 as 's. anno sic ergo p̃'. Strokes off the line: the cut-off line above and the marginal 's. ecce' at the right.\",\"L2: read in line 2. Strokes off the line: the marginal 'mro' and a hook at the right.\",\"L3: read in line 3.\",\"L4: read in line 4. Strokes off the line: the marginal 'ma' and a bracket.\",\"L5: read in line 5. Strokes off the line: bracket strokes in the right margin.\",\"L6: read in line 6. Stroke off the line: the end of the bracket.\",\"L7: read in line 7. Strokes off the line: the descenders of q/h and the bracket hook.\",\"L8: read in line 8.\"],\"items\":[\"M6: attached to the line ends of L1-L5 (x 249-334) and their tall letters/abbreviation strokes ('p̃', 'eccastica', 'aut̃', 'pli_s ꝫ', 'pot ꝛ'). Nothing separate.\",\"M7: attached to 'pannũi'/'descis' at the start of L3-L4. This includes a horizontal stroke running through the 'de' of L4, which I read as a ruling or cancellation stroke, not a letter.\",\"M8: attached to the body of lines 6-8 ('repete eccã dãpn_', 'q̃ h..r. sic asinõ', 'ẽ soluto o petet re').\",\"M9: attached to the ends of L6-L7 as 'dãpn_' and 'asinõ', with their abbreviation strokes.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(not in region)\",\"constrained\":\"(not in region)\",\"second_seat\":\"a / lib̾ia.fili. acc. / b / quotransacto\",\"why_it_differs\":\"The second seat transcribes four lines above the L1 band. Only a cut-off fragment is visible there, and it belongs to another region.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"sc[...1...]bitur\",\"constrained\":\"sc[...1...]bitur\",\"second_seat\":\"scubitur\",\"why_it_differs\":\"The minim after 'sc' is ambiguous between i and u, and possibly r. The second seat committed to u.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"sicꝫ i.\",\"constrained\":\"sic ꝫ i.\",\"second_seat\":\"sicꝰi.\",\"why_it_differs\":\"The sign after 'sic' is read as ꝫ by me and as ꝰ by the second seat.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"descis.c.s.pli[...1...]s ꝫ\",\"constrained\":\"de scis. c. s. pli[...1...]s ꝫ\",\"second_seat\":\"descis e.s.plit̃s\",\"why_it_differs\":\"I read 'c.' and the second seat reads 'e.'. The letter after 'pli' is undetermined for me; the second seat has t̃. The second seat omits the final ꝫ.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"anaprelatopot ꝛ\",\"constrained\":\"an aprelato pot ꝛ\",\"second_seat\":\"an aprelatob por\",\"why_it_differs\":\"The second seat adds 'b' after 'aprelato' and reads 'por' where I read 'pot' plus a final ꝛ sign.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"dãpn[...1...]\",\"constrained\":\"dãpn[...1...]\",\"second_seat\":\"dãpn̾\",\"why_it_differs\":\"The final glyph under the stroke is undetermined for me; the second seat gives n̾.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"q̃h[...1...]n[...1...]r.\",\"constrained\":\"q̃ h[...1...]n[...1...]r.\",\"second_seat\":\"q̃ htñr.\",\"why_it_differs\":\"The second seat resolves the 'h..r' abbreviation group as 'htñr'; I leave it as two gaps.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"ẽsolutoo\",\"constrained\":\"ẽ soluto o\",\"second_seat\":\"ẽ soluroo\",\"why_it_differs\":\"t versus r in 'solut-'. The word division also differs.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "tilde or macron over final p",
+     "position": "last glyph, 'p̃'"
+    },
+    {
+     "line": 1,
+     "mark": "point after s",
+     "position": "'s.' at the start of the line"
+    },
+    {
+     "line": 2,
+     "mark": "possible suspension stroke at the end of 'eccastica'",
+     "position": "over the final letters; faint"
+    },
+    {
+     "line": 3,
+     "mark": "macron/tilde over u",
+     "position": "in 'pannu-'"
+    },
+    {
+     "line": 3,
+     "mark": "ꝫ/ꝰ-shaped sign after 'sic'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 3,
+     "mark": "tilde over the final t",
+     "position": "'aut̃.'"
+    },
+    {
+     "line": 4,
+     "mark": "points as abbreviation markers",
+     "position": "after 'scis', after 'c', after 's'"
+    },
+    {
+     "line": 4,
+     "mark": "stroke over or through 'pli-'",
+     "position": "'pli[.]s' second word from the end"
+    },
+    {
+     "line": 4,
+     "mark": "ꝫ-shaped final sign",
+     "position": "end of the line"
+    },
+    {
+     "line": 5,
+     "mark": "ꝛ-shaped final sign",
+     "position": "end of the line, after 'pot'"
+    },
+    {
+     "line": 6,
+     "mark": "macron over a",
+     "position": "'eccã'"
+    },
+    {
+     "line": 6,
+     "mark": "macron over a",
+     "position": "'dã-'"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over the final n/u",
+     "position": "end of 'dãpn-'"
+    },
+    {
+     "line": 7,
+     "mark": "tilde over q",
+     "position": "first glyph"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over h / over the final r",
+     "position": "'h[.]n[.]r.'"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over the final o",
+     "position": "'asinõ'"
+    },
+    {
+     "line": 8,
+     "mark": "tilde over e",
+     "position": "first glyph 'ẽ'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "s.annosicergop̃",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sc[...1...]bitureccastica",
+     "unresolved_spans": [
+      "[...1...] after 'sc': i or u, the minims are ambiguous"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "pannũisicꝫ i.aut̃.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "descis.c.s.pli[...1...]s ꝫ",
+     "unresolved_spans": [
+      "[...1...] in 'pli_s': t or abbreviation stroke"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "anaprelatopot ꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "repeteeccãdãpn[...1...]",
+     "unresolved_spans": [
+      "[...1...] final: u or i under a stroke"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "q̃h[...1...]n[...1...]r.sicasinõ",
+     "unresolved_spans": [
+      "[...1...] after h: t or r",
+      "[...1...] after n: superscript or y-like"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ẽsolutoopetetre",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss on recovering goods from or on behalf of a church (eccl(esi)astica, repetere, damnum, appellatio). Line 4 seems to cite a Code title with 'de s(acrosan)c(t)is [ecclesiis]', but I am not resolving that title here: I can only read the letters 'scis'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "s. anno sic ergo p̃",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sc[...1...]bitur eccastica",
+     "unresolved_spans": [
+      "[...1...] i or u"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "pannũi sic ꝫ i. aut̃.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "de scis. c. s. pli[...1...]s ꝫ",
+     "unresolved_spans": [
+      "[...1...] t or stroke"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "an aprelato pot ꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "repete eccã dãpn[...1...]",
+     "unresolved_spans": [
+      "[...1...] u or i"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "q̃ h[...1...]n[...1...]r. sic asinõ",
+     "unresolved_spans": [
+      "[...1...] t or r",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ẽ soluto o petet re",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "s(upra) anno sic ergo p(er)"
+    },
+    {
+     "line": 2,
+     "text": "sc[...1...]bitur ecc(lesi)astica (likely 'scribitur'; the letters do not settle it)"
+    },
+    {
+     "line": 3,
+     "text": "pannũi sic [sign] i(nfra) aut(hentica)"
+    },
+    {
+     "line": 4,
+     "text": "de s(an)c(t)is [...] c. s. [...4...]"
+    },
+    {
+     "line": 5,
+     "text": "an a prelato pot[...1...]"
+    },
+    {
+     "line": 6,
+     "text": "repete(re) ecc(lesi)a dampn[...1...]"
+    },
+    {
+     "line": 7,
+     "text": "q(uod) h[...3...]. sic a sino (or 'asino'?)"
+    },
+    {
+     "line": 8,
+     "text": "[...1...] soluto o petet re[...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 2: the second letter after 'sc' could be i or u. I did not choose 'scribitur' from context.",
+    "Line 4: 'de scis.' may be a title rubric, but I did not call lookup_titulus and nothing is resolved.",
+    "Line 5: the 'p' in 'aprelato' may be a p with a stroke (pre-/per-). It is not expanded.",
+    "Line 7: the abbreviation group 'h..r.' is undetermined.",
+    "Line 8: the two o's in 'solutoo' are kept as written."
+   ],
+   "unclassified_marks": [
+    "A partial line cut off at the very top of the image (rows 0-8), something like '...quo transacto'. It is outside the line bands and not read as part of this region.",
+    "Right margin, next to lines 1-2: a note in a smaller hand, something like 's. ecce' / 'i. ecce'. It is outside the column. I did not read it as main text.",
+    "Right margin, next to lines 2-3: 'mro'(?) in a smaller hand.",
+    "Right margin, next to line 4: 'ma'(?) followed by a stroke.",
+    "Right margin, next to lines 4-7: vertical bracket strokes and a 'c'-like hook. These are not writing; they mark a passage."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as 's. anno sic ergo p̃'. Strokes off the line: the cut-off line above and the marginal 's. ecce' at the right.",
+     "L2: read in line 2. Strokes off the line: the marginal 'mro' and a hook at the right.",
+     "L3: read in line 3.",
+     "L4: read in line 4. Strokes off the line: the marginal 'ma' and a bracket.",
+     "L5: read in line 5. Strokes off the line: bracket strokes in the right margin.",
+     "L6: read in line 6. Stroke off the line: the end of the bracket.",
+     "L7: read in line 7. Strokes off the line: the descenders of q/h and the bracket hook.",
+     "L8: read in line 8."
+    ],
+    "items": [
+     "M6: attached to the line ends of L1-L5 (x 249-334) and their tall letters/abbreviation strokes ('p̃', 'eccastica', 'aut̃', 'pli_s ꝫ', 'pot ꝛ'). Nothing separate.",
+     "M7: attached to 'pannũi'/'descis' at the start of L3-L4. This includes a horizontal stroke running through the 'de' of L4, which I read as a ruling or cancellation stroke, not a letter.",
+     "M8: attached to the body of lines 6-8 ('repete eccã dãpn_', 'q̃ h..r. sic asinõ', 'ẽ soluto o petet re').",
+     "M9: attached to the ends of L6-L7 as 'dãpn_' and 'asinõ', with their abbreviation strokes."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not in region)",
+     "constrained": "(not in region)",
+     "second_seat": "a / lib̾ia.fili. acc. / b / quotransacto",
+     "why_it_differs": "The second seat transcribes four lines above the L1 band. Only a cut-off fragment is visible there, and it belongs to another region."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "sc[...1...]bitur",
+     "constrained": "sc[...1...]bitur",
+     "second_seat": "scubitur",
+     "why_it_differs": "The minim after 'sc' is ambiguous between i and u, and possibly r. The second seat committed to u."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "sicꝫ i.",
+     "constrained": "sic ꝫ i.",
+     "second_seat": "sicꝰi.",
+     "why_it_differs": "The sign after 'sic' is read as ꝫ by me and as ꝰ by the second seat."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "descis.c.s.pli[...1...]s ꝫ",
+     "constrained": "de scis. c. s. pli[...1...]s ꝫ",
+     "second_seat": "descis e.s.plit̃s",
+     "why_it_differs": "I read 'c.' and the second seat reads 'e.'. The letter after 'pli' is undetermined for me; the second seat has t̃. The second seat omits the final ꝫ."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "anaprelatopot ꝛ",
+     "constrained": "an aprelato pot ꝛ",
+     "second_seat": "an aprelatob por",
+     "why_it_differs": "The second seat adds 'b' after 'aprelato' and reads 'por' where I read 'pot' plus a final ꝛ sign."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "dãpn[...1...]",
+     "constrained": "dãpn[...1...]",
+     "second_seat": "dãpn̾",
+     "why_it_differs": "The final glyph under the stroke is undetermined for me; the second seat gives n̾."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "q̃h[...1...]n[...1...]r.",
+     "constrained": "q̃ h[...1...]n[...1...]r.",
+     "second_seat": "q̃ htñr.",
+     "why_it_differs": "The second seat resolves the 'h..r' abbreviation group as 'htñr'; I leave it as two gaps."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "ẽsolutoo",
+     "constrained": "ẽ soluto o",
+     "second_seat": "ẽ soluroo",
+     "why_it_differs": "t versus r in 'solut-'. The word division also differs."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only a clipped fragment of another region's line lies above L1; nothing in this region to transcribe.",
+     "authority": null,
+     "rejected_rivals": [
+      "a / lib̾ia.fili. acc. / b / quotransacto"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "sc[...1...]bitur",
+     "text": "sc[...1...]bitur",
+     "evidence": "unresolved",
+     "why": "Minims after sc could be ri, u or n; the ink alone cannot choose.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "ꝫ",
+     "text": "⁊",
+     "evidence": "G",
+     "why": "Zoom shows a 7-shaped et sign, unlike the 3-shaped ꝫ in L4 and unlike ꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝫ",
+      "ꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "c. s. pli[...1...]s ꝫ",
+     "text": "c. s. pli[...1...]s ꝫ",
+     "evidence": "unresolved",
+     "why": "Open c with no eye, so c not e. The 3-shaped final ꝫ is present. The letter after pli could be c or t.",
+     "authority": null,
+     "rejected_rivals": [
+      "e."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "aprelato pot ꝛ",
+     "text": "aprelato pot ꝛ",
+     "evidence": "G",
+     "why": "No separate b after aprelato. The t is crossed, and a ꝛ-shaped sign follows pot.",
+     "authority": null,
+     "rejected_rivals": [
+      "aprelatob por"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "dãpn[...1...]",
+     "text": "dãpn[...1...]",
+     "evidence": "unresolved",
+     "why": "The final glyph's minims and ending mark are unclear; n̾ is not determined.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "q̃ h[...1...]n[...1...]r.",
+     "text": "q̃ h[...1...]n[...1...]r.",
+     "evidence": "unresolved",
+     "why": "The letters inside the abbreviated group cannot be told apart; 'htñr' is not shown by the ink.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "soluto o",
+     "text": "solu[...1...]o o",
+     "evidence": "unresolved",
+     "why": "The letter after solu looks like t or r; its crossbar is unclear.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  57225,
+  10484,
+  29742
+ ],
+ "usd": 0.5413,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b05: 8 line(s), 4 item(s).\n  L1: rows 8-43 of the image; 3 small stroke(s) just off the line\n  L2: rows 43-78 of the image; 3 small stroke(s) just off the line\n  L3: rows 78-110 of the image\n  L4: rows 110-144 of the image; 3 small stroke(s) just off the line\n  L5: rows 144-176 of the image; 4 small stroke(s) just off the line\n  L6: rows 176-212 of the image; 1 small stroke(s) just off the line\n  L7: rows 212-244 of the image; 2 small stroke(s) just off the line\n  L8: rows 244-276 of the image\n  M6: large, at x 249-334, y 12-172 (42% across, 4% down)\n  M7: large, at x 97-154, y 84-141 (16% across, 30% down)\n  M8: large, at x 106-347, y 183-305 (18% across, 64% down)\n  M9: large, at x 295-334, y 183-238 (49% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"a / lib̾ia.fili. acc. / b / quotransacto\", \"why_it_differs\": \"The second seat transcribes four lines above the L1 band. Only a cut-off fragment is visible there, and it belongs to another region.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"sc[...1...]bitur\", \"constrained\": \"sc[...1...]bitur\", \"second_seat\": \"scubitur\", \"why_it_differs\": \"The minim after 'sc' is ambiguous between i and u, and possibly r. The second seat committed to u.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"sicꝫ i.\", \"constrained\": \"sic ꝫ i.\", \"second_seat\": \"sicꝰi.\", \"why_it_differs\": \"The sign after 'sic' is read as ꝫ by me and as ꝰ by the second seat.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"descis.c.s.pli[...1...]s ꝫ\", \"constrained\": \"de scis. c. s. pli[...1...]s ꝫ\", \"second_seat\": \"descis e.s.plit̃s\", \"why_it_differs\": \"I read 'c.' and the second seat reads 'e.'. The letter after 'pli' is undetermined for me; the second seat has t̃. The second seat omits the final ꝫ.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"anaprelatopot ꝛ\", \"constrained\": \"an aprelato pot ꝛ\", \"second_seat\": \"an aprelatob por\", \"why_it_differs\": \"The second seat adds 'b' after 'aprelato' and reads 'por' where I read 'pot' plus a final ꝛ sign.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"dãpn[...1...]\", \"constrained\": \"dãpn[...1...]\", \"second_seat\": \"dãpn̾\", \"why_it_differs\": \"The final glyph under the stroke is undetermined for me; the second seat gives n̾.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"q̃h[...1...]n[...1...]r.\", \"constrained\": \"q̃ h[...1...]n[...1...]r.\", \"second_seat\": \"q̃ htñr.\", \"why_it_differs\": \"The second seat resolves the 'h..r' abbreviation group as 'htñr'; I leave it as two gaps.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"ẽsolutoo\", \"constrained\": \"ẽ soluto o\", \"second_seat\": \"ẽ soluroo\", \"why_it_differs\": \"t versus r in 'solut-'. The word division also differs.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_012ridRqiwQZDLecu7zehzDx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01MPVejrTvRrMoee8iEsVDA2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_014ihXkK4CotRVejMYMDWL7d",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01XnqZpHuRpGKrvFy91BTvXF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01ASps6zibWzXYDVJw2catcp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01L6aKaRcfKkxkGTkdpQr9FW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01YYwjrn9uQGHNTL6HXfWx2m",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01GAYgNKvv1YheJu7BNUcpSv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012ridRqiwQZDLecu7zehzDx",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MPVejrTvRrMoee8iEsVDA2",
+   "content": "line 2: rows 35-86, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014ihXkK4CotRVejMYMDWL7d",
+   "content": "line 3: rows 70-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XnqZpHuRpGKrvFy91BTvXF",
+   "content": "line 4: rows 102-152, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ASps6zibWzXYDVJw2catcp",
+   "content": "line 5: rows 136-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L6aKaRcfKkxkGTkdpQr9FW",
+   "content": "line 6: rows 168-220, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YYwjrn9uQGHNTL6HXfWx2m",
+   "content": "line 7: rows 204-252, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GAYgNKvv1YheJu7BNUcpSv",
+   "content": "line 8: rows 236-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b05__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made a decision on all 8 work items after zooming in on lines 1–8. Three items are settled by the ink. Five are left unresolved, and no reference bank was used because none can choose between letters the ink can't tell apart.\n\n- **Settled by the ink (D1, D3, D5):**\n  - **D3:** I'm replacing my own reading. The sign after \"sic\" is shaped like a 7. That is the \"et\" sign (⁊), not the 3-shaped ꝫ at the end of line 4 and not ꝰ.\n  - **D5:** I'm keeping \"pot ꝛ\" and not adding the second seat's \"b\".\n- **Unresolved (D2, D4, D6, D7, D8):**\n  - **D2:** I'm not using \"scribitur\" because a word guess isn't evidence.\n  - **D8:** I'm withdrawing \"soluto\" because the ink fits r as well as t.\n- **Checklist items:** These decisions don't account for the checklist items (M6–M9) or the small strokes beside each line. The marginal marks visible in the crops still need to be listed as \"attached to …\" or \"not writing\".\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only a clipped fragment of another region's line lies above L1; nothing in this region to transcribe.\", \"authority\": null, \"rejected_rivals\": [\"a / lib̾ia.fili. acc. / b / quotransacto\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"sc[...1...]bitur\", \"text\": \"sc[...1...]bitur\", \"evidence\": \"unresolved\", \"why\": \"Minims after sc could be ri, u or n; the ink alone cannot choose.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"ꝫ\", \"text\": \"⁊\", \"evidence\": \"G\", \"why\": \"Zoom shows a 7-shaped et sign, unlike the 3-shaped ꝫ in L4 and unlike ꝰ.\", \"authority\": null, \"rejected_rivals\": [\"ꝫ\", \"ꝰ\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"c. s. pli[...1...]s ꝫ\", \"text\": \"c. s. pli[...1...]s ꝫ\", \"evidence\": \"unresolved\", \"why\": \"Open c with no eye, so c not e. The 3-shaped final ꝫ is present. The letter after pli could be c or t.\", \"authority\": null, \"rejected_rivals\": [\"e.\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"aprelato pot ꝛ\", \"text\": \"aprelato pot ꝛ\", \"evidence\": \"G\", \"why\": \"No separate b after aprelato. The t is crossed, and a ꝛ-shaped sign follows pot.\", \"authority\": null, \"rejected_rivals\": [\"aprelatob por\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"dãpn[...1...]\", \"text\": \"dãpn[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The final glyph's minims and ending mark are unclear; n̾ is not determined.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"q̃ h[...1...]n[...1...]r.\", \"text\": \"q̃ h[...1...]n[...1...]r.\", \"evidence\": \"unresolved\", \"why\": \"The letters inside the abbreviated group cannot be told apart; 'htñr' is not shown by the ink.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"soluto o\", \"text\": \"solu[...1...]o o\", \"evidence\": \"unresolved\", \"why\": \"The letter after solu looks like t or r; its crossbar is unclear.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

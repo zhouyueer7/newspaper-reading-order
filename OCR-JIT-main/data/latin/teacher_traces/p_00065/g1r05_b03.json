@@ -1,0 +1,540 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r05",
+ "unit": "g1r05_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-22 of the 22-line region g1r05 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b03: 6 line(s), 3 item(s).\n  L1: rows 8-46 of the image\n  L2: rows 46-78 of the image\n  L3: rows 78-114 of the image\n  L4: rows 114-149 of the image\n  L5: rows 183-221 of the image\n  L6: rows 221-260 of the image\n  M4: large, at x 65-263, y -122-216 (20% across, -46% down)\n  M7: isolated, at x 178-189, y 150-155 (54% across, 56% down)\n  M8: isolated, at x 216-255, y 159-185 (65% across, 59% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  coit. uij. ꝯdi\n  liorū ſtatuta.\n  s. Vicena ꝯſta\n  tinopolitam\n  epheſim. car\n  thedonēſis.\n  ut s. deſiūma.\n  tri.l.nemo.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QVY7mUJnXLNBnXa93sNzs8",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de summa trinitate\"}"
+     }
+    },
+    {
+     "id": "toolu_01MC5UhpSsuWcTweYqsjs5Af",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"[...4...]onensis\"}"
+     }
+    },
+    {
+     "id": "toolu_01HcptyxUERye5prXaKVyz2S",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76f\\u017fta\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QVY7mUJnXLNBnXa93sNzs8",
+   "content": "{\"query\": \"de summa trinitate\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Summa Trinitate\", \"particle\": null, \"jaccard\": 0.667, \"quality\": \"ok\", \"citations\": [\"C 1.1\"]}, {\"rubric\": \"Summa Trinitate et fide catholica\", \"particle\": \"de\", \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"X 1.1\", \"VI 1.1\", \"Clem 1.1\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}], \"decision_rule\": \"margin between best and second best is 0.333. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MC5UhpSsuWcTweYqsjs5Af",
+   "content": "{\"query\": \"[...4...]onensis\", \"n_hits\": 9, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"si is\", \"source\": \"title rubric\", \"in_rubrics\": [\"si is qui testam. liber\"]}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ne\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"Sı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HcptyxUERye5prXaKVyz2S",
+   "content": "{\"query\": \"ꝯſta\", \"n_hits\": 7, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"sta †\", \"expansions\": [\"santa croce\"], \"mark_layer\": \"above:2,3|groundline:6\"}, {\"characters\": \"STA\", \"expansions\": [\"sine tutoris auctoritate\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"sta\", \"expansions\": [\"serta\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"Sta\", \"expansions\": [\"suprascripta, -sancta\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"Sta\", \"expansions\": [\"Suprascripta\"], \"mark_layer\": \"above:2|groundline:5|below:8\"}, {\"characters\": \"S[ta]\", \"expansions\": [\"Santità\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"S[ta]\", \"expansions\": [\"Signata\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"word\": 2, \"mark\": \"macron over the final u\", \"form\": \"liorū\"},\n {\"line\": 1, \"word\": 3, \"mark\": \"punctus after the word\", \"form\": \"ſtatuta.\"},\n {\"line\": 2, \"word\": 1, \"mark\": \"punctus after s (suspension)\", \"form\": \"s.\"},\n {\"line\": 2, \"word\": 2, \"mark\": \"macron over the final a\", \"form\": \"Vıcenā\"},\n {\"line\": 2, \"word\": 3, \"mark\": \"con-sign (ꝯ) at the start of the word\", \"form\": \"ꝯſta\"},\n {\"line\": 4, \"word\": 1, \"mark\": \"punctus after the word\", \"form\": \"epheſim.\"},\n {\"line\": \"4a (unlisted line at rows ~149-183)\", \"word\": 1, \"mark\": \"macron over e (M7)\", \"form\": \"thedonēſis\"},\n {\"line\": \"4a\", \"word\": 1, \"mark\": \"punctus, then a small a-like mark at the end of the line\", \"form\": \".a\"},\n {\"line\": 5, \"word\": 2, \"mark\": \"punctus after s (suspension)\", \"form\": \"s.\"},\n {\"line\": 5, \"word\": 3, \"mark\": \"macron over u\", \"form\": \"deſūma.\"},\n {\"line\": 6, \"word\": 1, \"mark\": \"punctus after the word\", \"form\": \"tri.\"},\n {\"line\": 6, \"word\": 2, \"mark\": \"l with puncti on both sides (siglum)\", \"form\": \".l.\"},\n {\"line\": 6, \"word\": 3, \"mark\": \"punctus, then a final a/ꝛ-like stroke\", \"form\": \"nemo.ꝛ\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"liorū ſtatuta.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"s. Vıcenā ꝯſta\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"tınopolıtam\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"epheſim. car\", \"unresolved_spans\": []},\n {\"line\": \"4a\", \"text\": \"thedonēſis.[...1...]\", \"unresolved_spans\": [\"final mark after the punctus, 1 glyph\"]},\n {\"line\": 5, \"text\": \"ut s. deſūma.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"trı.l.nemo.[...1...]\", \"unresolved_spans\": [\"final mark after the punctus, 1 glyph\"]}\n],\n\"context_named\": \"A gloss listing church councils (Nicene, Constantinopolitan, Ephesine, 'carthedonensis' – most likely meant for Chalcedonensis), then a cross-reference: ut s(upra) de summa trinitate, l. nemo (C 1.1).\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"liorū ſtatuta.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"s. Vıcenā ꝯſta\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"tınopolıtam\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"epheſim. car\", \"unresolved_spans\": []},\n {\"line\": \"4a\", \"text\": \"thedonēſis.[...1...]\", \"unresolved_spans\": [\"1 glyph\"]},\n {\"line\": 5, \"text\": \"ut s. deſūma.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"trı.l.nemo.[...1...]\", \"unresolved_spans\": [\"1 glyph\"]}\n],\n\"expansion\": [\n \"[conci]liorum statuta\",\n \"s(cilicet) Vicenam(?) constantinopolitam\",\n \"ephesim(?), carthedonensis (as written; Chalcedonensis is meant but not supplied)\",\n \"ut s(upra) de summa trinitate\",\n \"l(ex) nemo\"\n],\n\"constrained_by_authority\": [\n {\"span\": \"deſūma. tri.\", \"authority\": \"lookup_titulus\", \"result\": \"Summa Trinitate, C 1.1 (jaccard 0.667)\", \"rejected_rival\": \"Summa Trinitate et fide catholica (X/VI/Clem 1.1, jaccard 0.333)\", \"note\": \"The letters already give de summa tri-. The bank only picks the title. 'ut s.' points to the Codex.\"}\n],\n\"flags\": [\n \"Line 'carthedonēſis' is written as 'car|thedonēſis'. I did not normalise it to Chalcedonensis; the term-of-art bank returned no relevant form.\",\n \"'Vıcenā' is read as written. The expected Nicenam is not supplied. The first letter looks like a V.\",\n \"lookup_abbreviation for 'ꝯſta' returned no entry with the con-sign. The reading 'constantinopolitam' comes from the letters running across the line break, not from the bank.\",\n \"The line at rows ~149-183 ('thedonēſis') has ink but no checklist row. I numbered it 4a.\"\n],\n\"unclassified_marks\": [\n \"Fragments of the cut-off line above L1, rows 0-8: not readable in this image, so not transcribed.\",\n \"A small mark after 'nemo.' and another after 'thedonēſis.': each could be an a, ꝛ or a line-filler, so each is left as [...1...].\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'liorū ſtatuta.'\",\n  \"L2: read as 's. Vıcenā ꝯſta'\",\n  \"L3: read as 'tınopolıtam'\",\n  \"L4: read as 'epheſim. car'\",\n  \"L5: read as 'ut s. deſūma.'\",\n  \"L6: read as 'trı.l.nemo.[...1...]'\"\n ],\n \"items\": [\n  \"M4: not a single writing item. It is a large box reaching above the image (y -122 to 216); the ink inside it is all accounted for in L1-L4 and line 4a.\",\n  \"M7: attached to 'thedonēſis' (line 4a) as the macron over the e.\",\n  \"M8: attached to 'thedonēſis' (line 4a) as the letters -ſis at the end of the word, with the punctus and final mark.\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line; only cut-off fragments)\", \"constrained\": \"(none)\", \"second_seat\": \"coit. uij. ꝯdi\", \"why_it_differs\": \"The second seat reads a line that is not in this region's image, probably from the previous block. Only its bottom fragments show here.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"Vıcenā\", \"constrained\": \"Vıcenā\", \"second_seat\": \"Vicena\", \"why_it_differs\": \"The second seat has no macron over the final a. Needs a zoom on L2.\"},\n {\"id\": \"D3\", \"line\": \"4a\", \"blind\": \"thedonēſis.[...1...]\", \"constrained\": \"thedonēſis.[...1...]\", \"second_seat\": \"thedonēſis.\", \"why_it_differs\": \"The second seat leaves out the final mark after the punctus.\"},\n {\"id\": \"D4\", \"line\": 5, \"blind\": \"deſūma.\", \"constrained\": \"deſūma.\", \"second_seat\": \"deſiūma.\", \"why_it_differs\": \"The second seat sees an extra i minim before ū. It is a question of how many minims there are; needs a zoom.\"},\n {\"id\": \"D5\", \"line\": 6, \"blind\": \"trı.l.nemo.[...1...]\", \"constrained\": \"trı.l.nemo.[...1...]\", \"second_seat\": \"tri.l.nemo.\", \"why_it_differs\": \"The second seat leaves out the final mark after nemo.\"},\n {\"id\": \"D6\", \"line\": \"4a\", \"blind\": \"line present\", \"constrained\": \"line present\", \"second_seat\": \"line present\", \"why_it_differs\": \"This is a checklist problem, not a reading difference: the line has no L-row. Its ink falls under M7/M8.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-22 of the 22-line region g1r05 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b03: 6 line(s), 3 item(s).\n  L1: rows 8-46 of the image\n  L2: rows 46-78 of the image\n  L3: rows 78-114 of the image\n  L4: rows 114-149 of the image\n  L5: rows 183-221 of the image\n  L6: rows 221-260 of the image\n  M4: large, at x 65-263, y -122-216 (20% across, -46% down)\n  M7: isolated, at x 178-189, y 150-155 (54% across, 56% down)\n  M8: isolated, at x 216-255, y 159-185 (65% across, 59% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line; only cut-off fragments)\", \"constrained\": \"(none)\", \"second_seat\": \"coit. uij. ꝯdi\", \"why_it_differs\": \"The second seat reads a line that is not in this region's image, probably from the previous block. Only its bottom fragments show here.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"Vıcenā\", \"constrained\": \"Vıcenā\", \"second_seat\": \"Vicena\", \"why_it_differs\": \"The second seat has no macron over the final a. Needs a zoom on L2.\"}, {\"id\": \"D3\", \"line\": \"4a\", \"blind\": \"thedonēſis.[...1...]\", \"constrained\": \"thedonēſis.[...1...]\", \"second_seat\": \"thedonēſis.\", \"why_it_differs\": \"The second seat leaves out the final mark after the punctus.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"deſūma.\", \"constrained\": \"deſūma.\", \"second_seat\": \"deſiūma.\", \"why_it_differs\": \"The second seat sees an extra i minim before ū. It is a question of how many minims there are; needs a zoom.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"trı.l.nemo.[...1...]\", \"constrained\": \"trı.l.nemo.[...1...]\", \"second_seat\": \"tri.l.nemo.\", \"why_it_differs\": \"The second seat leaves out the final mark after nemo.\"}, {\"id\": \"D6\", \"line\": \"4a\", \"blind\": \"line present\", \"constrained\": \"line present\", \"second_seat\": \"line present\", \"why_it_differs\": \"This is a checklist problem, not a reading difference: the line has no L-row. Its ink falls under M7/M8.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GBMp1rc2kLFQK4LjW8f3Yk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01YQRBJjwrzoctDhakG8Vrw8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01TLZzvnVLvDqNDvoABr4geX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_012vjjBZMyZF2TxaAtd9tYqX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GBMp1rc2kLFQK4LjW8f3Yk",
+   "content": "line 2: rows 38-86, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YQRBJjwrzoctDhakG8Vrw8",
+   "content": "line 4: rows 106-157, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TLZzvnVLvDqNDvoABr4geX",
+   "content": "line 5: rows 175-229, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012vjjBZMyZF2TxaAtd9tYqX",
+   "content": "line 6: rows 213-268, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b03__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've given a decision on all six work items. Only one, D4, is settled by reading the ink alone. Two keep the mark as an unresolved one-glyph gap, one turns an uncertain macron into a gap, and two are about the structure of the region rather than readings.\n\n- **D1:** No line 0 exists here. The ink at the top edge is only the cut-off bottoms of letters from the line above.\n- **D2:** I'm not confident of the macron over the last a of \"Vıcenā\". The bar over \"ꝯſtā\" is clear but this one isn't, so that mark is now a one-glyph gap.\n- **D3 and D5:** There is a small mark after the punctus in both lines, so leaving it out (as the second seat did) is wrong. It could be an r or an x, so it stays a one-glyph gap.\n  - For D3 I couldn't zoom line 4a because it has no line number on the checklist. That decision rests on the full-region image and the edge of the line 5 crop.\n- **D4:** The zoom shows \"ūm\" with no extra i minim, so \"deſūma.\" stands.\n- **D6:** The unnumbered line sits at about rows 149–183, between L4 and L5.\n  - M8 is the end of that line (\"is.\" plus the final mark).\n  - M7 is a small mark above the line. I think it's probably the macron over ē, but I couldn't zoom it.\n\nNo reference banks were used, so no decision relies on outside evidence.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only cut-off ink bottoms at the top edge; the previous block's line isn't in this image. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"coit. uij. ꝯdi\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"Vıcenā\", \"text\": \"Vıcen[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The bar over ꝯſtā is clear; the mark over cena's final a isn't certain in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"Vıcenā\", \"Vicena\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": \"4a\", \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"A small final mark (M8) follows the punctus. Not zoomable; shape could be a or r.\", \"authority\": null, \"rejected_rivals\": [\"thedonēſis. (mark omitted)\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"deſūma.\", \"text\": \"deſūma.\", \"evidence\": \"G\", \"why\": \"Zoom: ſ, then ū (two minims, macron), then m (three minims). No extra i minim.\", \"authority\": null, \"rejected_rivals\": [\"deſiūma.\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows a small mark after nemo's punctus; r-like or x-like, so it can't be identified.\", \"authority\": null, \"rejected_rivals\": [\"tri.l.nemo. (mark omitted)\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": \"4a\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Unnumbered line at rows ~149-183. M8 is its end; M7 is a small mark above it.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "macron over the final u",
+     "form": "liorū"
+    },
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "punctus after the word",
+     "form": "ſtatuta."
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "punctus after s (suspension)",
+     "form": "s."
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "macron over the final a",
+     "form": "Vıcenā"
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "con-sign (ꝯ) at the start of the word",
+     "form": "ꝯſta"
+    },
+    {
+     "line": 4,
+     "word": 1,
+     "mark": "punctus after the word",
+     "form": "epheſim."
+    },
+    {
+     "line": "4a (unlisted line at rows ~149-183)",
+     "word": 1,
+     "mark": "macron over e (M7)",
+     "form": "thedonēſis"
+    },
+    {
+     "line": "4a",
+     "word": 1,
+     "mark": "punctus, then a small a-like mark at the end of the line",
+     "form": ".a"
+    },
+    {
+     "line": 5,
+     "word": 2,
+     "mark": "punctus after s (suspension)",
+     "form": "s."
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "macron over u",
+     "form": "deſūma."
+    },
+    {
+     "line": 6,
+     "word": 1,
+     "mark": "punctus after the word",
+     "form": "tri."
+    },
+    {
+     "line": 6,
+     "word": 2,
+     "mark": "l with puncti on both sides (siglum)",
+     "form": ".l."
+    },
+    {
+     "line": 6,
+     "word": 3,
+     "mark": "punctus, then a final a/ꝛ-like stroke",
+     "form": "nemo.ꝛ"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "liorū ſtatuta.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "s. Vıcenā ꝯſta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tınopolıtam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "epheſim. car",
+     "unresolved_spans": []
+    },
+    {
+     "line": "4a",
+     "text": "thedonēſis.[...1...]",
+     "unresolved_spans": [
+      "final mark after the punctus, 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "ut s. deſūma.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "trı.l.nemo.[...1...]",
+     "unresolved_spans": [
+      "final mark after the punctus, 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "A gloss listing church councils (Nicene, Constantinopolitan, Ephesine, 'carthedonensis' – most likely meant for Chalcedonensis), then a cross-reference: ut s(upra) de summa trinitate, l. nemo (C 1.1).",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "liorū ſtatuta.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "s. Vıcenā ꝯſta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tınopolıtam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "epheſim. car",
+     "unresolved_spans": []
+    },
+    {
+     "line": "4a",
+     "text": "thedonēſis.[...1...]",
+     "unresolved_spans": [
+      "1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "ut s. deſūma.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "trı.l.nemo.[...1...]",
+     "unresolved_spans": [
+      "1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    "[conci]liorum statuta",
+    "s(cilicet) Vicenam(?) constantinopolitam",
+    "ephesim(?), carthedonensis (as written; Chalcedonensis is meant but not supplied)",
+    "ut s(upra) de summa trinitate",
+    "l(ex) nemo"
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "deſūma. tri.",
+     "authority": "lookup_titulus",
+     "result": "Summa Trinitate, C 1.1 (jaccard 0.667)",
+     "rejected_rival": "Summa Trinitate et fide catholica (X/VI/Clem 1.1, jaccard 0.333)",
+     "note": "The letters already give de summa tri-. The bank only picks the title. 'ut s.' points to the Codex."
+    }
+   ],
+   "flags": [
+    "Line 'carthedonēſis' is written as 'car|thedonēſis'. I did not normalise it to Chalcedonensis; the term-of-art bank returned no relevant form.",
+    "'Vıcenā' is read as written. The expected Nicenam is not supplied. The first letter looks like a V.",
+    "lookup_abbreviation for 'ꝯſta' returned no entry with the con-sign. The reading 'constantinopolitam' comes from the letters running across the line break, not from the bank.",
+    "The line at rows ~149-183 ('thedonēſis') has ink but no checklist row. I numbered it 4a."
+   ],
+   "unclassified_marks": [
+    "Fragments of the cut-off line above L1, rows 0-8: not readable in this image, so not transcribed.",
+    "A small mark after 'nemo.' and another after 'thedonēſis.': each could be an a, ꝛ or a line-filler, so each is left as [...1...]."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'liorū ſtatuta.'",
+     "L2: read as 's. Vıcenā ꝯſta'",
+     "L3: read as 'tınopolıtam'",
+     "L4: read as 'epheſim. car'",
+     "L5: read as 'ut s. deſūma.'",
+     "L6: read as 'trı.l.nemo.[...1...]'"
+    ],
+    "items": [
+     "M4: not a single writing item. It is a large box reaching above the image (y -122 to 216); the ink inside it is all accounted for in L1-L4 and line 4a.",
+     "M7: attached to 'thedonēſis' (line 4a) as the macron over the e.",
+     "M8: attached to 'thedonēſis' (line 4a) as the letters -ſis at the end of the word, with the punctus and final mark."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no line; only cut-off fragments)",
+     "constrained": "(none)",
+     "second_seat": "coit. uij. ꝯdi",
+     "why_it_differs": "The second seat reads a line that is not in this region's image, probably from the previous block. Only its bottom fragments show here."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "Vıcenā",
+     "constrained": "Vıcenā",
+     "second_seat": "Vicena",
+     "why_it_differs": "The second seat has no macron over the final a. Needs a zoom on L2."
+    },
+    {
+     "id": "D3",
+     "line": "4a",
+     "blind": "thedonēſis.[...1...]",
+     "constrained": "thedonēſis.[...1...]",
+     "second_seat": "thedonēſis.",
+     "why_it_differs": "The second seat leaves out the final mark after the punctus."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "deſūma.",
+     "constrained": "deſūma.",
+     "second_seat": "deſiūma.",
+     "why_it_differs": "The second seat sees an extra i minim before ū. It is a question of how many minims there are; needs a zoom."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "trı.l.nemo.[...1...]",
+     "constrained": "trı.l.nemo.[...1...]",
+     "second_seat": "tri.l.nemo.",
+     "why_it_differs": "The second seat leaves out the final mark after nemo."
+    },
+    {
+     "id": "D6",
+     "line": "4a",
+     "blind": "line present",
+     "constrained": "line present",
+     "second_seat": "line present",
+     "why_it_differs": "This is a checklist problem, not a reading difference: the line has no L-row. Its ink falls under M7/M8."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only cut-off ink bottoms at the top edge; the previous block's line isn't in this image. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "coit. uij. ꝯdi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "Vıcenā",
+     "text": "Vıcen[...1...]",
+     "evidence": "unresolved",
+     "why": "The bar over ꝯſtā is clear; the mark over cena's final a isn't certain in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "Vıcenā",
+      "Vicena"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": "4a",
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "A small final mark (M8) follows the punctus. Not zoomable; shape could be a or r.",
+     "authority": null,
+     "rejected_rivals": [
+      "thedonēſis. (mark omitted)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "deſūma.",
+     "text": "deſūma.",
+     "evidence": "G",
+     "why": "Zoom: ſ, then ū (two minims, macron), then m (three minims). No extra i minim.",
+     "authority": null,
+     "rejected_rivals": [
+      "deſiūma."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows a small mark after nemo's punctus; r-like or x-like, so it can't be identified.",
+     "authority": null,
+     "rejected_rivals": [
+      "tri.l.nemo. (mark omitted)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": "4a",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Unnumbered line at rows ~149-183. M8 is its end; M7 is a small mark above it.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  7682,
+  11718,
+  16859
+ ],
+ "usd": 0.2718,
+ "protocol": "compact-fresh-adj"
+}

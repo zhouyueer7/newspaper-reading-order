@@ -1,0 +1,434 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r06",
+ "unit": "g1r06_b03",
+ "first_line": 15,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 15-20 of the 20-line region g1r06 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b03: 6 line(s), 1 item(s).\n  L1: rows 8-43 of the image; 2 small stroke(s) just off the line\n  L2: rows 43-75 of the image\n  L3: rows 75-111 of the image; 1 small stroke(s) just off the line\n  L4: rows 111-145 of the image\n  L5: rows 145-178 of the image; 1 small stroke(s) just off the line\n  L6: rows 178-212 of the image\n  M5: large, at x 86-189, y 110-175 (37% across, 50% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  oſū hītū\n  inco ha\n  bebanta.\n  appetēbr̄\n  īmunita\n  tem. acc.\n  e.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HfQwwkkuj4UFnXq2eHNAxr",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"appet\\u0113br\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01FGTdGexzZ6Jxw45fbDdVHc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"h\\u012bt\\u016b\"}"
+     }
+    },
+    {
+     "id": "toolu_01LdSaiCzp7mvu49HtAmGjmu",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u012bmunita\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HfQwwkkuj4UFnXq2eHNAxr",
+   "content": "{\"query\": \"appetēbr̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FGTdGexzZ6Jxw45fbDdVHc",
+   "content": "{\"query\": \"hītū\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"hitu\", \"expansions\": [\"habitum\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LdSaiCzp7mvu49HtAmGjmu",
+   "content": "{\"query\": \"īmunita\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"macron-like stroke over the final u of 'osu'\", \"position\": \"above, end of word 1\"},\n {\"line\": 1, \"mark\": \"stroke over the i of 'hitu'\", \"position\": \"above, letter 2 of word 2\"},\n {\"line\": 1, \"mark\": \"stroke over the final u of 'hitu'\", \"position\": \"above, end of word 2\"},\n {\"line\": 3, \"mark\": \"point after 'bebanta'\", \"position\": \"on the line, end of the line\"},\n {\"line\": 4, \"mark\": \"stroke over the e after 't' in 'appetebr'\", \"position\": \"above, middle of the word\"},\n {\"line\": 4, \"mark\": \"stroke through or over the final r\", \"position\": \"above or through, end of the word\"},\n {\"line\": 5, \"mark\": \"possible stroke over the first i\", \"position\": \"just above the line, start of the word\"},\n {\"line\": 6, \"mark\": \"point after 'tem'\", \"position\": \"on the line\"},\n {\"line\": 6, \"mark\": \"point after 'acc'\", \"position\": \"on the line, end of the line\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"osū hītū\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"inco ha\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"bebanta.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"appetēbr̄\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"[...1...]munita\", \"unresolved_spans\": [\"the first letter group is i, possibly with a macron; the minim count before 'unita' allows 'im' or 'imm'\"]},\n {\"line\": 6, \"text\": \"tem. acc.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss on privileges or immunity. A phrase like 'in eo habebant ... appetebatur immunitatem' fits, but context is only used to test what the letters allow.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"osū hītū\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"inco ha\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"bebanta.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"appetēbr̄\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"īmunita\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"tem. acc.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 1, \"form\": \"hītū\", \"expansion\": \"habitum\", \"basis\": \"lookup_abbreviation: one hit, 'hitu' = habitum\"},\n {\"line\": 1, \"form\": \"osū\", \"expansion\": \"[...3...]\", \"basis\": \"no expansion tested; left unresolved\"},\n {\"lines\": \"2-3\", \"form\": \"ha|bebant\", \"expansion\": \"habebant\", \"basis\": \"plain letters across the line break, no abbreviation\"},\n {\"line\": 4, \"form\": \"appetēbr̄\", \"expansion\": \"[...9...]\", \"basis\": \"not in the inventory (0 hits). 'appetebatur' fits the context but the inventory does not attest it, so it is not adopted\"},\n {\"lines\": \"5-6\", \"form\": \"īmunita|tem\", \"expansion\": \"[...12...]\", \"basis\": \"not in the inventory (0 hits). 'immunitatem' is likely but is not adopted\"},\n {\"line\": 6, \"form\": \"acc.\", \"expansion\": \"[...3...]\", \"basis\": \"suspension at the end of the line, not expanded\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"L2 'inco': the letter read as c could be e, which would give 'in eo'. Diplomatic keeps 'inco'.\",\n \"L4 'appetēbr̄' is not in the inventory: either a misreading or an unattested abbreviation. Left unexpanded.\",\n \"L5 'īmunita' is not in the inventory. The minim count (m or mm) is uncertain.\",\n \"The second seat's line 7 'e.' has no ink in this image. No writing appears below row 212.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n \"lines\": [\n  {\"line\": 1, \"status\": \"read in line 1 as 'osū hītū'; the 2 small strokes just off the line are not writing of this block: they are the feet of letters from the line above, cut by the crop\"},\n  {\"line\": 2, \"status\": \"read in line 2 as 'inco ha'\"},\n  {\"line\": 3, \"status\": \"read in line 3 as 'bebanta.'; the small stroke just off the line is the final point or a letter foot attached to 'bebanta'\"},\n  {\"line\": 4, \"status\": \"read in line 4 as 'appetēbr̄'\"},\n  {\"line\": 5, \"status\": \"read in line 5 as 'īmunita'; the small stroke just off the line is attached to the first i as a possible macron\"},\n  {\"line\": 6, \"status\": \"read in line 6 as 'tem. acc.'\"}\n ],\n \"items\": [\n  {\"item\": \"M5\", \"status\": \"read in lines 4-5 as the letters 'appetēbr̄' and 'īmunita' themselves (the box covers those two lines); it is not a separate mark\"}\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 7, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"e.\", \"why_it_differs\": \"The second seat reports a seventh line. The image has only six lines of ink and the checklist lists six lines.\"},\n {\"id\": \"D2\", \"line\": 5, \"blind\": \"[...1...]munita\", \"constrained\": \"īmunita\", \"second_seat\": \"īmunita\", \"why_it_differs\": \"In the blind pass the first letter group and its macron were left undetermined. Zoom on the line to confirm the stroke over the i and count the minims.\"},\n {\"id\": \"D3\", \"line\": 2, \"blind\": \"inco\", \"constrained\": \"inco (flag: possibly 'in eo')\", \"second_seat\": \"inco\", \"why_it_differs\": \"The texts are the same, but c and e are ambiguous here. Zoom on the line to decide.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 15-20 of the 20-line region g1r06 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b03: 6 line(s), 1 item(s).\n  L1: rows 8-43 of the image; 2 small stroke(s) just off the line\n  L2: rows 43-75 of the image\n  L3: rows 75-111 of the image; 1 small stroke(s) just off the line\n  L4: rows 111-145 of the image\n  L5: rows 145-178 of the image; 1 small stroke(s) just off the line\n  L6: rows 178-212 of the image\n  M5: large, at x 86-189, y 110-175 (37% across, 50% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 7, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"e.\", \"why_it_differs\": \"The second seat reports a seventh line. The image has only six lines of ink and the checklist lists six lines.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"[...1...]munita\", \"constrained\": \"īmunita\", \"second_seat\": \"īmunita\", \"why_it_differs\": \"In the blind pass the first letter group and its macron were left undetermined. Zoom on the line to confirm the stroke over the i and count the minims.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"inco\", \"constrained\": \"inco (flag: possibly 'in eo')\", \"second_seat\": \"inco\", \"why_it_differs\": \"The texts are the same, but c and e are ambiguous here. Zoom on the line to decide.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TByFXLJJyfQBM1FMXrwtUg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01UU5HAhDzirxmCzNpknEs57",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TByFXLJJyfQBM1FMXrwtUg",
+   "content": "line 5: rows 137-186, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UU5HAhDzirxmCzNpknEs57",
+   "content": "line 2: rows 35-83, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b03__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I judged all three work items against the zoomed ink. D1 and D2 rest on the ink alone. For D3 the ink shows the letter **c**, but \"in eo\" still makes better sense and stays open.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 6, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No seventh line exists: the checklist and image end at L6 'tem. acc.'; 'e.' has no ink to read.\", \"authority\": null, \"rejected_rivals\": [\"e.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 5, \"span\": \"īmunita\", \"text\": \"īmunita\", \"evidence\": \"G\", \"why\": \"Zoom shows initial i with off-line stroke above (macron), then m, u, n, i, t, a.\", \"authority\": null, \"rejected_rivals\": [\"immunita\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 2, \"span\": \"inco\", \"text\": \"inco\", \"evidence\": \"G\", \"why\": \"Zoom shows an open c with no eye or tongue; e's crossstroke is absent before o.\", \"authority\": null, \"rejected_rivals\": [\"in eo\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "macron-like stroke over the final u of 'osu'",
+     "position": "above, end of word 1"
+    },
+    {
+     "line": 1,
+     "mark": "stroke over the i of 'hitu'",
+     "position": "above, letter 2 of word 2"
+    },
+    {
+     "line": 1,
+     "mark": "stroke over the final u of 'hitu'",
+     "position": "above, end of word 2"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'bebanta'",
+     "position": "on the line, end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "stroke over the e after 't' in 'appetebr'",
+     "position": "above, middle of the word"
+    },
+    {
+     "line": 4,
+     "mark": "stroke through or over the final r",
+     "position": "above or through, end of the word"
+    },
+    {
+     "line": 5,
+     "mark": "possible stroke over the first i",
+     "position": "just above the line, start of the word"
+    },
+    {
+     "line": 6,
+     "mark": "point after 'tem'",
+     "position": "on the line"
+    },
+    {
+     "line": 6,
+     "mark": "point after 'acc'",
+     "position": "on the line, end of the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "osū hītū",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "inco ha",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "bebanta.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "appetēbr̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...1...]munita",
+     "unresolved_spans": [
+      "the first letter group is i, possibly with a macron; the minim count before 'unita' allows 'im' or 'imm'"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "tem. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss on privileges or immunity. A phrase like 'in eo habebant ... appetebatur immunitatem' fits, but context is only used to test what the letters allow.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "osū hītū",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "inco ha",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "bebanta.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "appetēbr̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "īmunita",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tem. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "form": "hītū",
+     "expansion": "habitum",
+     "basis": "lookup_abbreviation: one hit, 'hitu' = habitum"
+    },
+    {
+     "line": 1,
+     "form": "osū",
+     "expansion": "[...3...]",
+     "basis": "no expansion tested; left unresolved"
+    },
+    {
+     "lines": "2-3",
+     "form": "ha|bebant",
+     "expansion": "habebant",
+     "basis": "plain letters across the line break, no abbreviation"
+    },
+    {
+     "line": 4,
+     "form": "appetēbr̄",
+     "expansion": "[...9...]",
+     "basis": "not in the inventory (0 hits). 'appetebatur' fits the context but the inventory does not attest it, so it is not adopted"
+    },
+    {
+     "lines": "5-6",
+     "form": "īmunita|tem",
+     "expansion": "[...12...]",
+     "basis": "not in the inventory (0 hits). 'immunitatem' is likely but is not adopted"
+    },
+    {
+     "line": 6,
+     "form": "acc.",
+     "expansion": "[...3...]",
+     "basis": "suspension at the end of the line, not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2 'inco': the letter read as c could be e, which would give 'in eo'. Diplomatic keeps 'inco'.",
+    "L4 'appetēbr̄' is not in the inventory: either a misreading or an unattested abbreviation. Left unexpanded.",
+    "L5 'īmunita' is not in the inventory. The minim count (m or mm) is uncertain.",
+    "The second seat's line 7 'e.' has no ink in this image. No writing appears below row 212."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "status": "read in line 1 as 'osū hītū'; the 2 small strokes just off the line are not writing of this block: they are the feet of letters from the line above, cut by the crop"
+     },
+     {
+      "line": 2,
+      "status": "read in line 2 as 'inco ha'"
+     },
+     {
+      "line": 3,
+      "status": "read in line 3 as 'bebanta.'; the small stroke just off the line is the final point or a letter foot attached to 'bebanta'"
+     },
+     {
+      "line": 4,
+      "status": "read in line 4 as 'appetēbr̄'"
+     },
+     {
+      "line": 5,
+      "status": "read in line 5 as 'īmunita'; the small stroke just off the line is attached to the first i as a possible macron"
+     },
+     {
+      "line": 6,
+      "status": "read in line 6 as 'tem. acc.'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M5",
+      "status": "read in lines 4-5 as the letters 'appetēbr̄' and 'īmunita' themselves (the box covers those two lines); it is not a separate mark"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 7,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "e.",
+     "why_it_differs": "The second seat reports a seventh line. The image has only six lines of ink and the checklist lists six lines."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "[...1...]munita",
+     "constrained": "īmunita",
+     "second_seat": "īmunita",
+     "why_it_differs": "In the blind pass the first letter group and its macron were left undetermined. Zoom on the line to confirm the stroke over the i and count the minims."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "inco",
+     "constrained": "inco (flag: possibly 'in eo')",
+     "second_seat": "inco",
+     "why_it_differs": "The texts are the same, but c and e are ambiguous here. Zoom on the line to decide."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 6,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No seventh line exists: the checklist and image end at L6 'tem. acc.'; 'e.' has no ink to read.",
+     "authority": null,
+     "rejected_rivals": [
+      "e."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "īmunita",
+     "text": "īmunita",
+     "evidence": "G",
+     "why": "Zoom shows initial i with off-line stroke above (macron), then m, u, n, i, t, a.",
+     "authority": null,
+     "rejected_rivals": [
+      "immunita"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "inco",
+     "text": "inco",
+     "evidence": "G",
+     "why": "Zoom shows an open c with no eye or tongue; e's crossstroke is absent before o.",
+     "authority": null,
+     "rejected_rivals": [
+      "in eo"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3708,
+  5846,
+  10250
+ ],
+ "usd": 0.1359,
+ "protocol": "compact-fresh-adj"
+}

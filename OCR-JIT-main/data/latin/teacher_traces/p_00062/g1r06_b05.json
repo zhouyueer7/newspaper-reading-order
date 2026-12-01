@@ -1,0 +1,543 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b05",
+ "first_line": 33,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b05: 8 line(s), 4 item(s).\n  L1: rows 8-44 of the image; 2 small stroke(s) just off the line\n  L2: rows 44-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-110 of the image; 1 small stroke(s) just off the line\n  L4: rows 110-144 of the image; 1 small stroke(s) just off the line\n  L5: rows 144-177 of the image; 1 small stroke(s) just off the line\n  L6: rows 177-213 of the image\n  L7: rows 213-249 of the image; 2 small stroke(s) just off the line\n  L8: rows 249-281 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 224-279, y 15-74 (32% across, 5% down)\n  M8: large, at x 363-392, y 84-140 (52% across, 29% down)\n  M9: large, at x 228-357, y 115-380 (33% across, 40% down)\n  M10: large, at x 350-381, y 253-311 (50% across, 88% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  que em manit\n  de prundo.\n  tis herticias,\n  mu. ⁊c̃ .s. qui\n  igitur coiſ\n  viii. accur.\n  .d\n  Item aut\n  ponitur.\n  urbes .i. quei\n  po. inpyha l\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible suspension stroke over 'pr' of 'teprunit'; I can't confirm it\",\"position\":\"after 'te', inside the word\"},{\"line\":1,\"mark\":\"point after 'teprunit'\",\"position\":\"before 'do'\"},{\"line\":2,\"mark\":\"probable abbreviation over 'h' of 'h[r]eticis'\",\"position\":\"start of the second word\"},{\"line\":2,\"mark\":\"comma-shaped stroke or et-sign after 'hereticis'\",\"position\":\"end of line\"},{\"line\":3,\"mark\":\"points around 'mu' and 'ac'\",\"position\":\"after 'mu', after 'ac'\"},{\"line\":3,\"mark\":\"small superscript hook above and to the right of 'qui' (small stroke just off the line)\",\"position\":\"end of line, above the writing line\"},{\"line\":3,\"mark\":\"point after 's'\",\"position\":\"before 'qui'\"},{\"line\":4,\"mark\":\"comma-shaped stroke after 'coll'\",\"position\":\"end of line\"},{\"line\":5,\"mark\":\"points around 'viij'; final point after 'accur'\",\"position\":\"after 'viij', end of line\"},{\"line\":5,\"mark\":\"possible suspension over 'accur'\",\"position\":\"end of word\"},{\"line\":7,\"mark\":\"point after 'ponitur'\",\"position\":\"end of line\"},{\"line\":8,\"mark\":\"points around 'i' (id est)\",\"position\":\"between 'bes' and 'quei'\"}],\n\"blind\":[{\"line\":1,\"text\":\"teprunit. do\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ns hereticis ,\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"mu. ac. s. qui\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"igitur coll ,\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"viij. accur.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"-d  Item aut\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ponitur.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"urbes .i. quei\",\"unresolved_spans\":[]}],\n\"context_named\":\"Gloss column. The text appears to cite a title on heretics ('...nis hereticis'), with an allegation in lines 3-5 ('ac. s.', 'coll', 'viij', 'accur.'). Line 6 opens a new gloss: a large initial I plus 'tem aut', with a marginal paragraph letter 'd'. I did not consult the banks, so no reading here is constrained by authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"teprunit. do\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ns hereticis ,\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"mu. ac. s. qui\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"igitur coll ,\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"viij. accur.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"·d  Item aut\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ponitur.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"urbes .i. quei\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"text\":\"[..2..] hereticis\"},{\"line\":4,\"text\":\"igitur coll(atione)? — expansion not secured\"},{\"line\":5,\"text\":\"viij. accur(sius)? — expansion not secured\"},{\"line\":8,\"text\":\"urbes id est quei\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 1, 'teprunit': the first letter could be t or d. It is left as read, with no lexical reading.\",\"Line 2, opening 'ns': the second seat reads 'tis'. A letter may be lost before n.\",\"Line 3, 'ac.': the second seat reads '⁊c̃'.\",\"Line 4, 'coll': the second seat reads 'coiſ'. The expansion 'coll(atione)' is a context guess and has not been verified.\",\"Line 5, 'accur.': the expansion has not been verified.\",\"The item coordinates (y up to 380) do not match the image height (289). Matching items to strokes is approximate.\"],\n\"unclassified_marks\":[\"Partial descenders and minims at the top edge (rows 0-8) belong to the line above this block and are not read here.\",\"Bottom edge (below row 281): partial tops of the next line are not read.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'teprunit. do'; small strokes = points/suspension\",\"L2 read as 'ns hereticis ,'; small stroke = final comma/et-sign\",\"L3 read as 'mu. ac. s. qui'; small stroke = superscript hook at line end\",\"L4 read as 'igitur coll ,'; small stroke = final comma\",\"L5 read as 'viij. accur.'; small stroke = final point\",\"L6 read as '·d Item aut'\",\"L7 read as 'ponitur.'; small strokes = initial's tail + final point\",\"L8 read as 'urbes .i. quei'; small stroke = point of '.i.'\"],\"items\":[\"M7: attached to line 1-2 opening ('te'/'ns') as letter strokes (approximate match)\",\"M8: attached to line 3 end 'qui' as the superscript hook (approximate match)\",\"M9: the large decorated initial I of 'Item' (lines 6-7)\",\"M10: attached to line 8 'quei' as letter strokes (approximate match)\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(not read: line above this block)\",\"constrained\":\"(not read)\",\"second_seat\":\"que em manit\",\"why_it_differs\":\"The second seat read the cut-off line at the top edge, which belongs to the previous block.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"teprunit. do\",\"constrained\":\"teprunit. do\",\"second_seat\":\"de prundo.\",\"why_it_differs\":\"The first letter could be t or d. There is also a difference in word division and in how the minims are counted.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"ns hereticis ,\",\"constrained\":\"ns hereticis ,\",\"second_seat\":\"tis herticias,\",\"why_it_differs\":\"Opening ns vs tis. The second seat also drops the e and reads -ias for -is.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"mu. ac. s. qui\",\"constrained\":\"mu. ac. s. qui\",\"second_seat\":\"mu. ⁊c̃ .s. qui\",\"why_it_differs\":\"'ac' vs the et-sign with a mark over c.\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"igitur coll ,\",\"constrained\":\"igitur coll ,\",\"second_seat\":\"igitur coiſ\",\"why_it_differs\":\"ll vs iſ in the final word. The second seat also omits the final comma.\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"viij. accur.\",\"constrained\":\"viij. accur.\",\"second_seat\":\"viii. accur.\",\"why_it_differs\":\"Final i vs j: a convention difference only.\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"-d  Item aut\",\"constrained\":\"·d  Item aut\",\"second_seat\":\".d / Item aut\",\"why_it_differs\":\"The second seat splits the marginal d onto its own line. The difference is layout, not letters.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b05: 8 line(s), 4 item(s).\n  L1: rows 8-44 of the image; 2 small stroke(s) just off the line\n  L2: rows 44-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-110 of the image; 1 small stroke(s) just off the line\n  L4: rows 110-144 of the image; 1 small stroke(s) just off the line\n  L5: rows 144-177 of the image; 1 small stroke(s) just off the line\n  L6: rows 177-213 of the image\n  L7: rows 213-249 of the image; 2 small stroke(s) just off the line\n  L8: rows 249-281 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 224-279, y 15-74 (32% across, 5% down)\n  M8: large, at x 363-392, y 84-140 (52% across, 29% down)\n  M9: large, at x 228-357, y 115-380 (33% across, 40% down)\n  M10: large, at x 350-381, y 253-311 (50% across, 88% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read: line above this block)\", \"constrained\": \"(not read)\", \"second_seat\": \"que em manit\", \"why_it_differs\": \"The second seat read the cut-off line at the top edge, which belongs to the previous block.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"teprunit. do\", \"constrained\": \"teprunit. do\", \"second_seat\": \"de prundo.\", \"why_it_differs\": \"The first letter could be t or d. There is also a difference in word division and in how the minims are counted.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"ns hereticis ,\", \"constrained\": \"ns hereticis ,\", \"second_seat\": \"tis herticias,\", \"why_it_differs\": \"Opening ns vs tis. The second seat also drops the e and reads -ias for -is.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"mu. ac. s. qui\", \"constrained\": \"mu. ac. s. qui\", \"second_seat\": \"mu. ⁊c̃ .s. qui\", \"why_it_differs\": \"'ac' vs the et-sign with a mark over c.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"igitur coll ,\", \"constrained\": \"igitur coll ,\", \"second_seat\": \"igitur coiſ\", \"why_it_differs\": \"ll vs iſ in the final word. The second seat also omits the final comma.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"viij. accur.\", \"constrained\": \"viij. accur.\", \"second_seat\": \"viii. accur.\", \"why_it_differs\": \"Final i vs j: a convention difference only.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"-d  Item aut\", \"constrained\": \"·d  Item aut\", \"second_seat\": \".d / Item aut\", \"why_it_differs\": \"The second seat splits the marginal d onto its own line. The difference is layout, not letters.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019RjfToKSwijLYdLgyLkD6X",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01D1qbDmLX38RrsG2L56ozh6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01HgC7uY17LkzgjJhHVS8GFD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_017Uzgptaoq7BfPjMmQ2cRcu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_015iw3udnKtZ6KdG8erRztxm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01NzgZMZbrzrxsHuWoSCVMjf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019RjfToKSwijLYdLgyLkD6X",
+   "content": "line 1: rows 0-52, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01D1qbDmLX38RrsG2L56ozh6",
+   "content": "line 2: rows 36-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HgC7uY17LkzgjJhHVS8GFD",
+   "content": "line 3: rows 68-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017Uzgptaoq7BfPjMmQ2cRcu",
+   "content": "line 4: rows 102-152, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015iw3udnKtZ6KdG8erRztxm",
+   "content": "line 5: rows 136-185, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NzgZMZbrzrxsHuWoSCVMjf",
+   "content": "line 6: rows 169-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b05__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've decided all 7 work items. Four are taken from the ink (D2, D4, D6, D7) and two are left as declared gaps (D3, D5). D1 has nothing to decide because that line isn't in this block. These decisions don't cover the 8 checklist lines or the four large marks (M7–M10), so those items still need answers.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Cut-off top line is the previous block's ink; nothing is read or inserted here.\", \"authority\": null, \"rejected_rivals\": [\"que em manit\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"teprunit. do\", \"text\": \"teprunit. do\", \"evidence\": \"G\", \"why\": \"First letter has a flat crossbar, so t; the minims after pr are u-n-i; a point separates do.\", \"authority\": null, \"rejected_rivals\": [\"de prundo.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"ns hereticis ,\", \"text\": \"ns h[...5...] ,\", \"evidence\": \"unresolved\", \"why\": \"Opening ns is clear, but after the abbreviated h the ink allows either -cis or -as; no bank consulted.\", \"authority\": null, \"rejected_rivals\": [\"tis herticias,\", \"ns hereticis ,\"], \"glyph_count\": 5},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"ac.\", \"text\": \"⁊c̃.\", \"evidence\": \"G\", \"why\": \"Glyph is the 7-shaped et-sign, not a closed a; the mark over c is visible.\", \"authority\": null, \"rejected_rivals\": [\"ac.\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"coll ,\", \"text\": \"co[...2...] ,\", \"evidence\": \"unresolved\", \"why\": \"After co, a short minim then a tall marked stroke; ll and iſ both fit; comma-stroke is present.\", \"authority\": null, \"rejected_rivals\": [\"coll\", \"coiſ\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 5, \"span\": \"viij.\", \"text\": \"viij.\", \"evidence\": \"G\", \"why\": \"Last minim visibly descends below the line, so it is j.\", \"authority\": null, \"rejected_rivals\": [\"viii.\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"·d  Item aut\", \"text\": \"-d  Item aut\", \"evidence\": \"G\", \"why\": \"Mark before marginal d is a short horizontal dash on this same line; no line break.\", \"authority\": null, \"rejected_rivals\": [\".d / Item aut\", \"·d  Item aut\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible suspension stroke over 'pr' of 'teprunit'; I can't confirm it",
+     "position": "after 'te', inside the word"
+    },
+    {
+     "line": 1,
+     "mark": "point after 'teprunit'",
+     "position": "before 'do'"
+    },
+    {
+     "line": 2,
+     "mark": "probable abbreviation over 'h' of 'h[r]eticis'",
+     "position": "start of the second word"
+    },
+    {
+     "line": 2,
+     "mark": "comma-shaped stroke or et-sign after 'hereticis'",
+     "position": "end of line"
+    },
+    {
+     "line": 3,
+     "mark": "points around 'mu' and 'ac'",
+     "position": "after 'mu', after 'ac'"
+    },
+    {
+     "line": 3,
+     "mark": "small superscript hook above and to the right of 'qui' (small stroke just off the line)",
+     "position": "end of line, above the writing line"
+    },
+    {
+     "line": 3,
+     "mark": "point after 's'",
+     "position": "before 'qui'"
+    },
+    {
+     "line": 4,
+     "mark": "comma-shaped stroke after 'coll'",
+     "position": "end of line"
+    },
+    {
+     "line": 5,
+     "mark": "points around 'viij'; final point after 'accur'",
+     "position": "after 'viij', end of line"
+    },
+    {
+     "line": 5,
+     "mark": "possible suspension over 'accur'",
+     "position": "end of word"
+    },
+    {
+     "line": 7,
+     "mark": "point after 'ponitur'",
+     "position": "end of line"
+    },
+    {
+     "line": 8,
+     "mark": "points around 'i' (id est)",
+     "position": "between 'bes' and 'quei'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "teprunit. do",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ns hereticis ,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "mu. ac. s. qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "igitur coll ,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "viij. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "-d  Item aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ponitur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "urbes .i. quei",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss column. The text appears to cite a title on heretics ('...nis hereticis'), with an allegation in lines 3-5 ('ac. s.', 'coll', 'viij', 'accur.'). Line 6 opens a new gloss: a large initial I plus 'tem aut', with a marginal paragraph letter 'd'. I did not consult the banks, so no reading here is constrained by authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "teprunit. do",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ns hereticis ,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "mu. ac. s. qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "igitur coll ,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "viij. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "·d  Item aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ponitur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "urbes .i. quei",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "[..2..] hereticis"
+    },
+    {
+     "line": 4,
+     "text": "igitur coll(atione)? — expansion not secured"
+    },
+    {
+     "line": 5,
+     "text": "viij. accur(sius)? — expansion not secured"
+    },
+    {
+     "line": 8,
+     "text": "urbes id est quei"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 1, 'teprunit': the first letter could be t or d. It is left as read, with no lexical reading.",
+    "Line 2, opening 'ns': the second seat reads 'tis'. A letter may be lost before n.",
+    "Line 3, 'ac.': the second seat reads '⁊c̃'.",
+    "Line 4, 'coll': the second seat reads 'coiſ'. The expansion 'coll(atione)' is a context guess and has not been verified.",
+    "Line 5, 'accur.': the expansion has not been verified.",
+    "The item coordinates (y up to 380) do not match the image height (289). Matching items to strokes is approximate."
+   ],
+   "unclassified_marks": [
+    "Partial descenders and minims at the top edge (rows 0-8) belong to the line above this block and are not read here.",
+    "Bottom edge (below row 281): partial tops of the next line are not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'teprunit. do'; small strokes = points/suspension",
+     "L2 read as 'ns hereticis ,'; small stroke = final comma/et-sign",
+     "L3 read as 'mu. ac. s. qui'; small stroke = superscript hook at line end",
+     "L4 read as 'igitur coll ,'; small stroke = final comma",
+     "L5 read as 'viij. accur.'; small stroke = final point",
+     "L6 read as '·d Item aut'",
+     "L7 read as 'ponitur.'; small strokes = initial's tail + final point",
+     "L8 read as 'urbes .i. quei'; small stroke = point of '.i.'"
+    ],
+    "items": [
+     "M7: attached to line 1-2 opening ('te'/'ns') as letter strokes (approximate match)",
+     "M8: attached to line 3 end 'qui' as the superscript hook (approximate match)",
+     "M9: the large decorated initial I of 'Item' (lines 6-7)",
+     "M10: attached to line 8 'quei' as letter strokes (approximate match)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read: line above this block)",
+     "constrained": "(not read)",
+     "second_seat": "que em manit",
+     "why_it_differs": "The second seat read the cut-off line at the top edge, which belongs to the previous block."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "teprunit. do",
+     "constrained": "teprunit. do",
+     "second_seat": "de prundo.",
+     "why_it_differs": "The first letter could be t or d. There is also a difference in word division and in how the minims are counted."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "ns hereticis ,",
+     "constrained": "ns hereticis ,",
+     "second_seat": "tis herticias,",
+     "why_it_differs": "Opening ns vs tis. The second seat also drops the e and reads -ias for -is."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "mu. ac. s. qui",
+     "constrained": "mu. ac. s. qui",
+     "second_seat": "mu. ⁊c̃ .s. qui",
+     "why_it_differs": "'ac' vs the et-sign with a mark over c."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "igitur coll ,",
+     "constrained": "igitur coll ,",
+     "second_seat": "igitur coiſ",
+     "why_it_differs": "ll vs iſ in the final word. The second seat also omits the final comma."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "viij. accur.",
+     "constrained": "viij. accur.",
+     "second_seat": "viii. accur.",
+     "why_it_differs": "Final i vs j: a convention difference only."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "-d  Item aut",
+     "constrained": "·d  Item aut",
+     "second_seat": ".d / Item aut",
+     "why_it_differs": "The second seat splits the marginal d onto its own line. The difference is layout, not letters."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Cut-off top line is the previous block's ink; nothing is read or inserted here.",
+     "authority": null,
+     "rejected_rivals": [
+      "que em manit"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "teprunit. do",
+     "text": "teprunit. do",
+     "evidence": "G",
+     "why": "First letter has a flat crossbar, so t; the minims after pr are u-n-i; a point separates do.",
+     "authority": null,
+     "rejected_rivals": [
+      "de prundo."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "ns hereticis ,",
+     "text": "ns h[...5...] ,",
+     "evidence": "unresolved",
+     "why": "Opening ns is clear, but after the abbreviated h the ink allows either -cis or -as; no bank consulted.",
+     "authority": null,
+     "rejected_rivals": [
+      "tis herticias,",
+      "ns hereticis ,"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "ac.",
+     "text": "⁊c̃.",
+     "evidence": "G",
+     "why": "Glyph is the 7-shaped et-sign, not a closed a; the mark over c is visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "ac."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "coll ,",
+     "text": "co[...2...] ,",
+     "evidence": "unresolved",
+     "why": "After co, a short minim then a tall marked stroke; ll and iſ both fit; comma-stroke is present.",
+     "authority": null,
+     "rejected_rivals": [
+      "coll",
+      "coiſ"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "viij.",
+     "text": "viij.",
+     "evidence": "G",
+     "why": "Last minim visibly descends below the line, so it is j.",
+     "authority": null,
+     "rejected_rivals": [
+      "viii."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "·d  Item aut",
+     "text": "-d  Item aut",
+     "evidence": "G",
+     "why": "Mark before marginal d is a short horizontal dash on this same line; no line break.",
+     "authority": null,
+     "rejected_rivals": [
+      ".d / Item aut",
+      "·d  Item aut"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  19930,
+  7947,
+  27245
+ ],
+ "usd": 0.347,
+ "protocol": "compact-fresh-adj"
+}

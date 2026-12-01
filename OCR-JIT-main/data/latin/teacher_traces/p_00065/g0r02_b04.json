@@ -1,0 +1,580 @@
+{
+ "leaf": "p_00065",
+ "region": "g0r02",
+ "unit": "g0r02_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r02 of leaf p_00065 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 2 item(s).\n  L1: rows 8-53 of the image; 5 small stroke(s) just off the line\n  L2: rows 53-99 of the image\n  L3: rows 99-143 of the image; 1 small stroke(s) just off the line\n  L4: rows 143-190 of the image; 4 small stroke(s) just off the line\n  L5: rows 190-233 of the image; 1 small stroke(s) just off the line\n  L6: rows 233-277 of the image; 2 small stroke(s) just off the line\n  L7: rows 277-319 of the image; 1 small stroke(s) just off the line\n  L8: rows 319-365 of the image; 2 small stroke(s) just off the line\n  M5: large, at x 569-599, y 154-225 (53% across, 41% down)\n  M6: large, at x 238-243, y 270-347 (22% across, 72% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tu īmunicatis bn̄ficium p̄\n  ſtitiſſe quos nolumus hui̓\n  conſtitucionis auctoritate\n  dampnari. Impr.\n  Vicuniq̄ in hac ſacra urbe\n  lalexandria cunctate uel\n  mon̄s escripta er̄dioceſi. di\n  u̓ſiſq̄ alijs p̄uncijs curiche\n  tis p̄fanam puſicatem ſe\n  cunture ita no credunt ut\n  eee.x.⁊viii. ſc̄t patres crator̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"horizontal bar over 'bn'\",\"at\":\"bnficium\"},{\"line\":1,\"mark\":\"bar or hook over the final 'p'\",\"at\":\"line end, p̄\"},{\"line\":2,\"mark\":\"superscript hook (us-sign) after 'hui'\",\"at\":\"hui̓\"},{\"line\":3,\"mark\":\"small flourish written above the line over 'o'/'r'\",\"at\":\"auctoritate; what it means is not determined\"},{\"line\":4,\"mark\":\"stroke above or after 'p' of 'Imp'\",\"at\":\"Imp(r)\"},{\"line\":5,\"mark\":\"bar over 'm'\",\"at\":\"icum̄q\"},{\"line\":5,\"mark\":\"3-shaped sign after 'q'\",\"at\":\"q3\"},{\"line\":7,\"mark\":\"bar over 'm'\",\"at\":\"om̄is\"},{\"line\":8,\"mark\":\"superscript hook over 'u' (er-sign)\",\"at\":\"u̓sisq3\"},{\"line\":8,\"mark\":\"3-shaped sign after 'q'\",\"at\":\"u̓sisq3\"},{\"line\":8,\"mark\":\"stroke through the descender of 'p'\",\"at\":\"ꝑuincijs / ꝓuincijs\"}],\n\"blind\":[{\"line\":1,\"text\":\"tu imunitatis bn̄ficium p̄\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"stitisse quos nolumus hui̓\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"constitutionis auctoritate\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"dampnari. I mpr.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"[...1...]icum̄q3 in hac sacra urbe\",\"unresolved_spans\":[\"[...1...] first glyph: one stroke, the rest of the letter is not in this region's ink\"]},{\"line\":6,\"text\":\"l alexandrina ciuitate uel\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"in om̄is egiptiaca dioecesi. di\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"u̓sisq3 alijs ꝑuincijs cunct[...2...]\",\"unresolved_spans\":[\"[...2...] end of the last word: the letters are cramped and not determined\"]}],\n\"context_named\":\"Text column of the Codex: the end of a constitution ('…immunitatis beneficium praestitisse quos nolumus huius constitutionis auctoritate damnari'), then a new inscription 'Imp.' with a coloured initial I. After that comes the start of a law beginning with an initial missing from this region ('[Q]uicumque in hac sacra urbe [ue]l Alexandrina civitate…'). On line 5 the opening Q and on line 6 the opening 'ue' sit in the initial area, which this region does not hold.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"tu imunitatis bn̄ficium p̄\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"stitisse quos nolumus hui̓\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"constitutionis auctoritate\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"dampnari. Impr.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"[...1...]icum̄q3 in hac sacra urbe\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\"l alexandrina ciuitate uel\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"in om̄is egiptiaca dioecesi. di\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"u̓sisq3 alijs ꝓuincijs cunct[...2...]\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"tu immunitatis beneficium prae-\"},{\"line\":2,\"text\":\"stitisse quos nolumus huius\"},{\"line\":3,\"text\":\"constitutionis auctoritate\"},{\"line\":4,\"text\":\"dampnari. Imp(erato)r.\"},{\"line\":5,\"text\":\"[...1...]icumque in hac sacra urbe\"},{\"line\":6,\"text\":\"l alexandrina ciuitate uel\"},{\"line\":7,\"text\":\"in omnis egiptiaca dioecesi. di-\"},{\"line\":8,\"text\":\"uersisque aliis prouinciis cunct[...2...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was consulted. Every expansion rests on the letter shapes and the abbreviation marks alone.\",\"L4: 'Impr.' could be expanded as Imperator or Imperatores. The suspension is ambiguous, so I give it only as Imp(erato)r.\",\"L5: one glyph of '[Q]u-' is mostly outside this region's ink and is left as a gap.\",\"L6: the 'ue' of 'uel' is not in the region, so the line starts with a bare 'l'.\",\"L7: 'in om̄is' is read from the letter shapes. Whether it is 'in omnis' or some other word division is unconfirmed.\",\"L8: in 'ꝓuincijs' the stroke through the p could be pro or per; I follow the context and read pro.\",\"L8: the end of the last word is unresolved (2 glyphs).\"],\n\"unclassified_marks\":[\"L3: a small flourish above 'auctoritate'. It could be an insertion or a pen trial; not determined.\",\"Left margin around L4–L5 (x≈240): small vertical tick marks; not writing.\",\"M6: a thin vertical stroke in the left margin; not writing, probably a ruling or bracket line.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'tu imunitatis bn̄ficium p̄'. The 5 off-line strokes are the bars over bn and p and descender tips from the line above.\",\"L2: read as 'stitisse quos nolumus hui̓'.\",\"L3: read as 'constitutionis auctoritate'. The 1 off-line stroke is the flourish above the word (see unclassified_marks).\",\"L4: read as 'dampnari. Impr.'. The 4 off-line strokes are the mark after 'Imp' and the marginal ticks.\",\"L5: read as '[...1...]icum̄q3 in hac sacra urbe'. The 1 off-line stroke is the bar over m.\",\"L6: read as 'l alexandrina ciuitate uel'. The 2 off-line strokes are the dot after the opening 'l' and a marginal tick.\",\"L7: read as 'in om̄is egiptiaca dioecesi. di'. The 1 off-line stroke is the bar over m.\",\"L8: read as 'u̓sisq3 alijs ꝓuincijs cunct[...2...]'. The 2 off-line strokes are the er-hook over u and a small mark above the last word.\"],\"items\":[\"M5: read in L4 as the large coloured initial I of 'Impr.'.\",\"M6: not writing; a vertical marginal rule beside L7–L8.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":4,\"blind\":\"I mpr.\",\"constrained\":\"Impr.\",\"second_seat\":\"Impr.\",\"why_it_differs\":\"Word division only: the blind reading keeps the coloured initial apart from 'mpr'.\"},{\"id\":\"D2\",\"line\":5,\"blind\":\"[...1...]icum̄q3\",\"constrained\":\"[...1...]icum̄q3\",\"second_seat\":\"Vicuniq̄\",\"why_it_differs\":\"The second seat supplies a 'V' that is not in this region's ink and reads 'ni' where I see 'm' with a bar.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\"l alexandrina ciuitate\",\"constrained\":\"l alexandrina ciuitate\",\"second_seat\":\"lalexandria cunctate\",\"why_it_differs\":\"The second seat leaves out the 'n' of 'alexandrina' and reads 'ciui-' as 'cunc-'.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"in om̄is egiptiaca dioecesi\",\"constrained\":\"in om̄is egiptiaca dioecesi\",\"second_seat\":\"mon̄s escripta er̄dioceſi\",\"why_it_differs\":\"The second seat leaves out the opening 'in', reads 'egiptiaca' as 'escripta er̄', and puts the bar over a different letter.\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"ꝑuincijs\",\"constrained\":\"ꝓuincijs\",\"second_seat\":\"p̄uncijs\",\"why_it_differs\":\"The two readings place the mark on p differently, and the second seat leaves out the 'i' of '-uin-'.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"cunct[...2...]\",\"constrained\":\"cunct[...2...]\",\"second_seat\":\"curiche\",\"why_it_differs\":\"The ending is cramped. I leave it as an unresolved gap; the second seat reads it as 'curiche'.\"},{\"id\":\"D7\",\"line\":\"9-11\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"tis p̄fanam puſicatem ſe / cunture ita no credunt ut / eee.x.⁊viii. ſc̄t patres crator̄\",\"why_it_differs\":\"The second seat gives three lines that are outside this 8-line region; they cannot be checked against this image.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r02 of leaf p_00065 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 2 item(s).\n  L1: rows 8-53 of the image; 5 small stroke(s) just off the line\n  L2: rows 53-99 of the image\n  L3: rows 99-143 of the image; 1 small stroke(s) just off the line\n  L4: rows 143-190 of the image; 4 small stroke(s) just off the line\n  L5: rows 190-233 of the image; 1 small stroke(s) just off the line\n  L6: rows 233-277 of the image; 2 small stroke(s) just off the line\n  L7: rows 277-319 of the image; 1 small stroke(s) just off the line\n  L8: rows 319-365 of the image; 2 small stroke(s) just off the line\n  M5: large, at x 569-599, y 154-225 (53% across, 41% down)\n  M6: large, at x 238-243, y 270-347 (22% across, 72% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 4, \"blind\": \"I mpr.\", \"constrained\": \"Impr.\", \"second_seat\": \"Impr.\", \"why_it_differs\": \"Word division only: the blind reading keeps the coloured initial apart from 'mpr'.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"[...1...]icum̄q3\", \"constrained\": \"[...1...]icum̄q3\", \"second_seat\": \"Vicuniq̄\", \"why_it_differs\": \"The second seat supplies a 'V' that is not in this region's ink and reads 'ni' where I see 'm' with a bar.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"l alexandrina ciuitate\", \"constrained\": \"l alexandrina ciuitate\", \"second_seat\": \"lalexandria cunctate\", \"why_it_differs\": \"The second seat leaves out the 'n' of 'alexandrina' and reads 'ciui-' as 'cunc-'.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"in om̄is egiptiaca dioecesi\", \"constrained\": \"in om̄is egiptiaca dioecesi\", \"second_seat\": \"mon̄s escripta er̄dioceſi\", \"why_it_differs\": \"The second seat leaves out the opening 'in', reads 'egiptiaca' as 'escripta er̄', and puts the bar over a different letter.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"ꝑuincijs\", \"constrained\": \"ꝓuincijs\", \"second_seat\": \"p̄uncijs\", \"why_it_differs\": \"The two readings place the mark on p differently, and the second seat leaves out the 'i' of '-uin-'.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"cunct[...2...]\", \"constrained\": \"cunct[...2...]\", \"second_seat\": \"curiche\", \"why_it_differs\": \"The ending is cramped. I leave it as an unresolved gap; the second seat reads it as 'curiche'.\"}, {\"id\": \"D7\", \"line\": \"9-11\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"tis p̄fanam puſicatem ſe / cunture ita no credunt ut / eee.x.⁊viii. ſc̄t patres crator̄\", \"why_it_differs\": \"The second seat gives three lines that are outside this 8-line region; they cannot be checked against this image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NqRBT8nCbfHSvMjcDnCYB4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01UeV5XZYs8FE2CoR6mD1eLB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01GoGRV77ZLVsNxw1t1SA3tA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_0192d3tEk5kgtx7PYbvPuybo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01PPzNgiL5fMbGnnqMBXRfC4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NqRBT8nCbfHSvMjcDnCYB4",
+   "content": "line 4: rows 135-198, magnified x1.50; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UeV5XZYs8FE2CoR6mD1eLB",
+   "content": "line 5: rows 182-241, magnified x1.50; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GoGRV77ZLVsNxw1t1SA3tA",
+   "content": "line 6: rows 225-285, magnified x1.50; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0192d3tEk5kgtx7PYbvPuybo",
+   "content": "line 7: rows 269-327, magnified x1.50; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PPzNgiL5fMbGnnqMBXRfC4",
+   "content": "line 8: rows 311-373, magnified x1.50; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r02_b04__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_01JGMPhqEy6NfZmjbXRJ1mHk",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua753uincijs\"}"
+     }
+    },
+    {
+     "id": "toolu_015W7iqRhBxQBj8b48n4GXsg",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751uincijs\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JGMPhqEy6NfZmjbXRJ1mHk",
+   "content": "{\"query\": \"ꝓuincijs\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015W7iqRhBxQBj8b48n4GXsg",
+   "content": "{\"query\": \"ꝑuincijs\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I've decided all seven work items against the zoomed lines: three readings are confirmed, three are corrected, and one is left out because it's outside this region.\n\n- **Confirmed:** D1 \"Impr.\", D4 \"in om̄is egiptiaca dioecesi\", and the \"ciuitate\" half of D3.\n- **Corrected:**\n  - **D2:** Narrowed to an explicit `[...1...]icum̄q3`, with the first glyph still unresolved.\n  - **D3:** \"alexandrina\" becomes \"alexandria\". There is no \"n\" between \"r\" and \"a\"; on this point the second seat was right.\n  - **D5:** Becomes `[...1...]uincijs`, because I couldn't place the mark on the p. Neither expansion is in the abbreviation inventory.\n- **D6:** The ending stays unresolved at two glyphs.\n- **D7:** These three lines are not in this region, so nothing is added.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 4, \"span\": \"I mpr.\", \"text\": \"Impr.\", \"evidence\": \"G\", \"why\": \"The gap is the space left for the coloured initial I; the ink continues one word, 'mpr.' with a closing point.\", \"authority\": null, \"rejected_rivals\": [\"I mpr.\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 5, \"span\": \"[...1...]icum̄q3\", \"text\": \"[...1...]icum̄q3\", \"evidence\": \"unresolved\", \"why\": \"No V in this ink: only a short lead stroke. Barred minims read as m̄; first glyph undetermined.\", \"authority\": null, \"rejected_rivals\": [\"Vicuniq̄\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 6, \"span\": \"l alexandrina ciuitate\", \"text\": \"l alexandria ciuitate\", \"evidence\": \"G\", \"why\": \"Zoom shows n-d-r-i-a with no second n; the letter after the minims is t, not c.\", \"authority\": null, \"rejected_rivals\": [\"alexandrina\", \"cunctate\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"in om̄is egiptiaca dioecesi\", \"text\": \"in om̄is egiptiaca dioecesi\", \"evidence\": \"G\", \"why\": \"An initial minim and n come before 'o'; g and t are clear, not 'escripta'; the bar sits over m.\", \"authority\": null, \"rejected_rivals\": [\"mon̄s escripta er̄dioceſi\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"ꝑuincijs\", \"text\": \"[...1...]uincijs\", \"evidence\": \"unresolved\", \"why\": \"The i after u is visible. The mark on p is not legible, and neither ꝑ nor ꝓ is attested in the inventory.\", \"authority\": null, \"rejected_rivals\": [\"ꝑuincijs\", \"ꝓuincijs\", \"p̄uncijs\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"cunct[...2...]\", \"text\": \"cunct[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The last two glyphs are cramped and ambiguous; the ink does not settle on 'curiche'.\", \"authority\": null, \"rejected_rivals\": [\"curiche\"], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": \"9-11\", \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"These lines are outside this 8-line region; there is no ink here to check them against.\", \"authority\": null, \"rejected_rivals\": [\"tis p̄fanam puſicatem ſe / cunture ita no credunt ut / eee.x.⁊viii. ſc̄t patres crator̄\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "horizontal bar over 'bn'",
+     "at": "bnficium"
+    },
+    {
+     "line": 1,
+     "mark": "bar or hook over the final 'p'",
+     "at": "line end, p̄"
+    },
+    {
+     "line": 2,
+     "mark": "superscript hook (us-sign) after 'hui'",
+     "at": "hui̓"
+    },
+    {
+     "line": 3,
+     "mark": "small flourish written above the line over 'o'/'r'",
+     "at": "auctoritate; what it means is not determined"
+    },
+    {
+     "line": 4,
+     "mark": "stroke above or after 'p' of 'Imp'",
+     "at": "Imp(r)"
+    },
+    {
+     "line": 5,
+     "mark": "bar over 'm'",
+     "at": "icum̄q"
+    },
+    {
+     "line": 5,
+     "mark": "3-shaped sign after 'q'",
+     "at": "q3"
+    },
+    {
+     "line": 7,
+     "mark": "bar over 'm'",
+     "at": "om̄is"
+    },
+    {
+     "line": 8,
+     "mark": "superscript hook over 'u' (er-sign)",
+     "at": "u̓sisq3"
+    },
+    {
+     "line": 8,
+     "mark": "3-shaped sign after 'q'",
+     "at": "u̓sisq3"
+    },
+    {
+     "line": 8,
+     "mark": "stroke through the descender of 'p'",
+     "at": "ꝑuincijs / ꝓuincijs"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tu imunitatis bn̄ficium p̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "stitisse quos nolumus hui̓",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "constitutionis auctoritate",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "dampnari. I mpr.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...1...]icum̄q3 in hac sacra urbe",
+     "unresolved_spans": [
+      "[...1...] first glyph: one stroke, the rest of the letter is not in this region's ink"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "l alexandrina ciuitate uel",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "in om̄is egiptiaca dioecesi. di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "u̓sisq3 alijs ꝑuincijs cunct[...2...]",
+     "unresolved_spans": [
+      "[...2...] end of the last word: the letters are cramped and not determined"
+     ]
+    }
+   ],
+   "context_named": "Text column of the Codex: the end of a constitution ('…immunitatis beneficium praestitisse quos nolumus huius constitutionis auctoritate damnari'), then a new inscription 'Imp.' with a coloured initial I. After that comes the start of a law beginning with an initial missing from this region ('[Q]uicumque in hac sacra urbe [ue]l Alexandrina civitate…'). On line 5 the opening Q and on line 6 the opening 'ue' sit in the initial area, which this region does not hold.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tu imunitatis bn̄ficium p̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "stitisse quos nolumus hui̓",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "constitutionis auctoritate",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "dampnari. Impr.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...1...]icum̄q3 in hac sacra urbe",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "l alexandrina ciuitate uel",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "in om̄is egiptiaca dioecesi. di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "u̓sisq3 alijs ꝓuincijs cunct[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "tu immunitatis beneficium prae-"
+    },
+    {
+     "line": 2,
+     "text": "stitisse quos nolumus huius"
+    },
+    {
+     "line": 3,
+     "text": "constitutionis auctoritate"
+    },
+    {
+     "line": 4,
+     "text": "dampnari. Imp(erato)r."
+    },
+    {
+     "line": 5,
+     "text": "[...1...]icumque in hac sacra urbe"
+    },
+    {
+     "line": 6,
+     "text": "l alexandrina ciuitate uel"
+    },
+    {
+     "line": 7,
+     "text": "in omnis egiptiaca dioecesi. di-"
+    },
+    {
+     "line": 8,
+     "text": "uersisque aliis prouinciis cunct[...2...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted. Every expansion rests on the letter shapes and the abbreviation marks alone.",
+    "L4: 'Impr.' could be expanded as Imperator or Imperatores. The suspension is ambiguous, so I give it only as Imp(erato)r.",
+    "L5: one glyph of '[Q]u-' is mostly outside this region's ink and is left as a gap.",
+    "L6: the 'ue' of 'uel' is not in the region, so the line starts with a bare 'l'.",
+    "L7: 'in om̄is' is read from the letter shapes. Whether it is 'in omnis' or some other word division is unconfirmed.",
+    "L8: in 'ꝓuincijs' the stroke through the p could be pro or per; I follow the context and read pro.",
+    "L8: the end of the last word is unresolved (2 glyphs)."
+   ],
+   "unclassified_marks": [
+    "L3: a small flourish above 'auctoritate'. It could be an insertion or a pen trial; not determined.",
+    "Left margin around L4–L5 (x≈240): small vertical tick marks; not writing.",
+    "M6: a thin vertical stroke in the left margin; not writing, probably a ruling or bracket line."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'tu imunitatis bn̄ficium p̄'. The 5 off-line strokes are the bars over bn and p and descender tips from the line above.",
+     "L2: read as 'stitisse quos nolumus hui̓'.",
+     "L3: read as 'constitutionis auctoritate'. The 1 off-line stroke is the flourish above the word (see unclassified_marks).",
+     "L4: read as 'dampnari. Impr.'. The 4 off-line strokes are the mark after 'Imp' and the marginal ticks.",
+     "L5: read as '[...1...]icum̄q3 in hac sacra urbe'. The 1 off-line stroke is the bar over m.",
+     "L6: read as 'l alexandrina ciuitate uel'. The 2 off-line strokes are the dot after the opening 'l' and a marginal tick.",
+     "L7: read as 'in om̄is egiptiaca dioecesi. di'. The 1 off-line stroke is the bar over m.",
+     "L8: read as 'u̓sisq3 alijs ꝓuincijs cunct[...2...]'. The 2 off-line strokes are the er-hook over u and a small mark above the last word."
+    ],
+    "items": [
+     "M5: read in L4 as the large coloured initial I of 'Impr.'.",
+     "M6: not writing; a vertical marginal rule beside L7–L8."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 4,
+     "blind": "I mpr.",
+     "constrained": "Impr.",
+     "second_seat": "Impr.",
+     "why_it_differs": "Word division only: the blind reading keeps the coloured initial apart from 'mpr'."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "[...1...]icum̄q3",
+     "constrained": "[...1...]icum̄q3",
+     "second_seat": "Vicuniq̄",
+     "why_it_differs": "The second seat supplies a 'V' that is not in this region's ink and reads 'ni' where I see 'm' with a bar."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "l alexandrina ciuitate",
+     "constrained": "l alexandrina ciuitate",
+     "second_seat": "lalexandria cunctate",
+     "why_it_differs": "The second seat leaves out the 'n' of 'alexandrina' and reads 'ciui-' as 'cunc-'."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "in om̄is egiptiaca dioecesi",
+     "constrained": "in om̄is egiptiaca dioecesi",
+     "second_seat": "mon̄s escripta er̄dioceſi",
+     "why_it_differs": "The second seat leaves out the opening 'in', reads 'egiptiaca' as 'escripta er̄', and puts the bar over a different letter."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "ꝑuincijs",
+     "constrained": "ꝓuincijs",
+     "second_seat": "p̄uncijs",
+     "why_it_differs": "The two readings place the mark on p differently, and the second seat leaves out the 'i' of '-uin-'."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "cunct[...2...]",
+     "constrained": "cunct[...2...]",
+     "second_seat": "curiche",
+     "why_it_differs": "The ending is cramped. I leave it as an unresolved gap; the second seat reads it as 'curiche'."
+    },
+    {
+     "id": "D7",
+     "line": "9-11",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "tis p̄fanam puſicatem ſe / cunture ita no credunt ut / eee.x.⁊viii. ſc̄t patres crator̄",
+     "why_it_differs": "The second seat gives three lines that are outside this 8-line region; they cannot be checked against this image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 4,
+     "span": "I mpr.",
+     "text": "Impr.",
+     "evidence": "G",
+     "why": "The gap is the space left for the coloured initial I; the ink continues one word, 'mpr.' with a closing point.",
+     "authority": null,
+     "rejected_rivals": [
+      "I mpr."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "[...1...]icum̄q3",
+     "text": "[...1...]icum̄q3",
+     "evidence": "unresolved",
+     "why": "No V in this ink: only a short lead stroke. Barred minims read as m̄; first glyph undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "Vicuniq̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "l alexandrina ciuitate",
+     "text": "l alexandria ciuitate",
+     "evidence": "G",
+     "why": "Zoom shows n-d-r-i-a with no second n; the letter after the minims is t, not c.",
+     "authority": null,
+     "rejected_rivals": [
+      "alexandrina",
+      "cunctate"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "in om̄is egiptiaca dioecesi",
+     "text": "in om̄is egiptiaca dioecesi",
+     "evidence": "G",
+     "why": "An initial minim and n come before 'o'; g and t are clear, not 'escripta'; the bar sits over m.",
+     "authority": null,
+     "rejected_rivals": [
+      "mon̄s escripta er̄dioceſi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "ꝑuincijs",
+     "text": "[...1...]uincijs",
+     "evidence": "unresolved",
+     "why": "The i after u is visible. The mark on p is not legible, and neither ꝑ nor ꝓ is attested in the inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑuincijs",
+      "ꝓuincijs",
+      "p̄uncijs"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "cunct[...2...]",
+     "text": "cunct[...2...]",
+     "evidence": "unresolved",
+     "why": "The last two glyphs are cramped and ambiguous; the ink does not settle on 'curiche'.",
+     "authority": null,
+     "rejected_rivals": [
+      "curiche"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": "9-11",
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "These lines are outside this 8-line region; there is no ink here to check them against.",
+     "authority": null,
+     "rejected_rivals": [
+      "tis p̄fanam puſicatem ſe / cunture ita no credunt ut / eee.x.⁊viii. ſc̄t patres crator̄"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14879,
+  12919,
+  27799
+ ],
+ "usd": 0.329,
+ "protocol": "compact-fresh-adj"
+}

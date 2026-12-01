@@ -1,0 +1,658 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r07",
+ "unit": "g1r07",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r07: 7 line(s), 7 item(s).\n  L1: rows 65-95 of the image\n  L2: rows 95-119 of the image\n  L3: rows 119-146 of the image\n  L4: rows 146-171 of the image\n  L5: rows 171-194 of the image\n  L6: rows 194-219 of the image; 3 small stroke(s) just off the line\n  L7: rows 219-243 of the image\n  M1: interlinear, at x 117-124, y 99-106 (47% across, 35% down)\n  M2: interlinear, at x 106-117, y 121-130 (42% across, 43% down)\n  M3: interlinear, at x 85-92, y 124-128 (34% across, 44% down)\n  M4: interlinear, at x 134-139, y 151-155 (53% across, 54% down)\n  M5: interlinear, at x 116-122, y 173-180 (46% across, 61% down)\n  M6: interlinear, at x 88-94, y 199-203 (35% across, 71% down)\n  M7: interlinear, at x 103-110, y 226-230 (41% across, 80% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .ꝙt .\n  uiꝰ .e. c. +\n  uii f. ex .co\n  ore .s. .ſti\n  nini e tꝰ ſi\n  uͦ lib .c. b\n  ſtati\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TujtWoutdMmTpu5N7NUVrT",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ui\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_01PfX7JkQdTZfMpLbX25NcMk",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua759t\"}"
+     }
+    },
+    {
+     "id": "toolu_01CqfuoS95dK115zhv1vaE3u",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"t\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TujtWoutdMmTpu5N7NUVrT",
+   "content": "{\"query\": \"uiꝫ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PfX7JkQdTZfMpLbX25NcMk",
+   "content": "{\"query\": \"ꝙt\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"T\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"T\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"T.\", \"expansions\": [\"Testatur\", \"testis\", \"tomus\", \"templum\", \"titulus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"T\", \"expansions\": [\"Oboli tres\"], \"mark_layer\": null}, {\"characters\": \"T\", \"expansions\": [\"Superstes\"], \"mark_layer\": null}, {\"characters\": \"t\", \"expansions\": [\"testis\", \"titulo\", \"taliter\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"t\", \"expansions\": [\"tunc\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"t\", \"expansions\": [\"tum, -ter, -talis\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CqfuoS95dK115zhv1vaE3u",
+   "content": "{\"query\": \"tꝰ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"T\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"T\", \"expansions\": [\"2\"], \"mark_layer\": null}, {\"characters\": \"T.\", \"expansions\": [\"Testatur\", \"testis\", \"tomus\", \"templum\", \"titulus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"T\", \"expansions\": [\"Oboli tres\"], \"mark_layer\": null}, {\"characters\": \"T\", \"expansions\": [\"Superstes\"], \"mark_layer\": null}, {\"characters\": \"t\", \"expansions\": [\"testis\", \"titulo\", \"taliter\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"t\", \"expansions\": [\"tunc\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"t\", \"expansions\": [\"tum, -ter, -talis\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"stroke crossing or above the first letters of the centre group (form like ꝗ or A with a bar)\",\"position\":\"x≈88-110, y≈70-85\",\"certainty\":\"low\"},{\"line\":1,\"mark\":\"punctus on each side of the group\",\"position\":\"before and after the group\",\"certainty\":\"medium\"},{\"line\":2,\"mark\":\"sign after the first letters, like ꝫ or ꝰ\",\"position\":\"x≈95-105, at the baseline or slightly above\",\"certainty\":\"low\"},{\"line\":2,\"mark\":\"puncti around single letters e and c\",\"position\":\"middle of the line\",\"certainty\":\"medium\"},{\"line\":2,\"mark\":\"cross-shaped sign (+) at the end of the line\",\"position\":\"x≈135-142\",\"certainty\":\"medium\"},{\"line\":2,\"mark\":\"M1: small stroke between the lines\",\"position\":\"x 117-124, y 99-106, above the c\",\"certainty\":\"low\"},{\"line\":3,\"mark\":\"M3: short bar above the minims\",\"position\":\"x 85-92, y 124-128\",\"certainty\":\"low\"},{\"line\":3,\"mark\":\"M2: stroke above the ascender after the minims\",\"position\":\"x 106-117, y 121-130\",\"certainty\":\"low\"},{\"line\":3,\"mark\":\"puncti around ex\",\"position\":\"middle of the line\",\"certainty\":\"medium\"},{\"line\":4,\"mark\":\"puncti around the single letter s\",\"position\":\"middle of the line\",\"certainty\":\"medium\"},{\"line\":4,\"mark\":\"M4: suspension stroke above the last group (ſti/ſtn)\",\"position\":\"x 134-139, y 151-155\",\"certainty\":\"low\"},{\"line\":5,\"mark\":\"M5: stroke above the sign in the middle of the line (&/e)\",\"position\":\"x 116-122, y 173-180\",\"certainty\":\"low\"},{\"line\":6,\"mark\":\"M6: superscript above the first letter (ͦ or ꝰ)\",\"position\":\"x 88-94, y 199-203\",\"certainty\":\"low\"},{\"line\":6,\"mark\":\"3 small strokes just off the line; one is probably the punctus after c\",\"position\":\"near 'c' and the last letter\",\"certainty\":\"low\"},{\"line\":7,\"mark\":\"M7: stroke above ſt\",\"position\":\"x 103-110, y 226-230\",\"certainty\":\"low\"}],\n\"blind\":[{\"line\":1,\"text\":\". [...2...] .\",\"unresolved_spans\":[\"[...2...]: the first form could be ꝗ, A or Ar; the second is t or r\"]},{\"line\":2,\"text\":\"u[...2...] .e. c. +\",\"unresolved_spans\":[\"[...2...]: i plus ꝫ, or g\"]},{\"line\":3,\"text\":\"uii[...1...] .ex. co\",\"unresolved_spans\":[\"[...1...]: f, ſ or long i\"]},{\"line\":4,\"text\":\"ore .s. ſti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nini [...1...] tosi\",\"unresolved_spans\":[\"[...1...]: & or e\"]},{\"line\":6,\"text\":\"[...1...] lib. c. [...1...]\",\"unresolved_spans\":[\"[...1...] first: u, o or a with a superscript\",\"[...1...] last: b, ſ or h\"]},{\"line\":7,\"text\":\"ſtati[...2...]\",\"unresolved_spans\":[\"[...2...]: faint ink after 'ſtati', probably 2 letters\"]}],\n\"context_named\":\"A short marginal note in a gloss on the Code. It is probably an allegation: '.c.' and 'lib.' point to a citation of a law in a Code title. The letters of 'co / ore', 's.' and 'ſti/nini' are not enough to identify a title, so I did not call lookup_titulus. The abbreviation bank returned only generic t-entries for ꝙt and tꝰ, and had nothing for uiꝫ. None of those results filter the letters to a single reading.\",\n\"diplomatic\":[{\"line\":1,\"text\":\". [...2...] .\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":2,\"text\":\"u[...2...] .e. c. +\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":3,\"text\":\"uii[...1...] .ex. co\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"ore .s. ſti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nini [...1...] tosi\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\"[...1...] lib. c. [...1...]\",\"unresolved_spans\":[\"[...1...]\",\"[...1...]\"]},{\"line\":7,\"text\":\"ſtati[...2...]\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[{\"line\":6,\"form\":\"lib.\",\"expansion\":\"lib(ro) or lib(rum), case not determined\",\"certainty\":\"medium\"},{\"line\":6,\"form\":\"c.\",\"expansion\":\"c(apitulo) or C(odice), not determined\",\"certainty\":\"low\"},{\"line\":2,\"form\":\"c.\",\"expansion\":\"not expanded: a single letter between puncti\",\"certainty\":\"low\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"uiꝫ is absent from the abbreviation inventory; L2 is left unresolved\",\"ꝙt in L1 is not supported by the letters; the bank returned only generic t-entries\",\"No title or term of art was resolved; no reading in this note is constrained by doctrine\"],\n\"unclassified_marks\":[\"L6: of the 3 small strokes off the line, at least 2 cannot be classified (they may be puncti or offset ink)\",\"Faint ink after 'ſtati' at the far right of L7\"],\n\"ink_checklist\":{\"lines\":[\"L1: read in line 1 as '. [...2...] .'\",\"L2: read in line 2 as 'u[...2...] .e. c. +'\",\"L3: read in line 3 as 'uii[...1...] .ex. co'\",\"L4: read in line 4 as 'ore .s. ſti'\",\"L5: read in line 5 as 'nini [...1...] tosi'\",\"L6: read in line 6 as '[...1...] lib. c. [...1...]'; 3 small strokes: one read as the punctus after c, the others unclassified\",\"L7: read in line 7 as 'ſtati[...2...]'\"],\"items\":[\"M1: attached to 'c' in L2 as a stroke or suspension, not expanded\",\"M2: attached to the letter after 'uii' in L3 as the top of an ascender or a mark\",\"M3: attached to 'uii' in L3 as a bar above the minims\",\"M4: attached to 'ſti' in L4 as a suspension stroke\",\"M5: attached to the middle sign in L5 (&/e)\",\"M6: attached to the first letter of L6 as a superscript (ͦ or ꝰ)\",\"M7: attached to 'ſt' in L7 as a stroke, not expanded\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\". [...2...] .\",\"constrained\":\". [...2...] .\",\"second_seat\":\".ꝙt .\",\"why_it_differs\":\"The second seat chooses ꝙ; the first form could also be A or Ar, so I left it unresolved.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"u[...2...] .e. c. +\",\"constrained\":\"u[...2...] .e. c. +\",\"second_seat\":\"uiꝰ .e. c. +\",\"why_it_differs\":\"The second seat reads the sign as ꝰ; I read ꝫ or g. The form is not in the inventory.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"uii[...1...] .ex. co\",\"constrained\":\"uii[...1...] .ex. co\",\"second_seat\":\"uii f. ex .co\",\"why_it_differs\":\"The second seat reads f; I read f, ſ or i. The punctuation also differs: the second seat puts the dot after f and before co.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"ore .s. ſti\",\"constrained\":\"ore .s. ſti\",\"second_seat\":\"ore .s. .ſti\",\"why_it_differs\":\"The second seat has an extra punctus before ſti; I need to check whether that ink is a punctus or M4.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"nini [...1...] tosi\",\"constrained\":\"nini [...1...] tosi\",\"second_seat\":\"nini e tꝰ ſi\",\"why_it_differs\":\"The second seat reads e and tꝰ ſi; I read an undetermined &/e and 'tosi' as one word, with o rather than ꝰ.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"[...1...] lib. c. [...1...]\",\"constrained\":\"[...1...] lib. c. [...1...]\",\"second_seat\":\"uͦ lib .c. b\",\"why_it_differs\":\"The second seat reads the first letter as uͦ and the last as b; I left both letters unresolved. The punctus placement also differs.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ſtati[...2...]\",\"constrained\":\"ſtati[...2...]\",\"second_seat\":\"ſtati\",\"why_it_differs\":\"The second seat leaves out the faint trailing ink, which I count as about 2 glyphs.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r07: 7 line(s), 7 item(s).\n  L1: rows 65-95 of the image\n  L2: rows 95-119 of the image\n  L3: rows 119-146 of the image\n  L4: rows 146-171 of the image\n  L5: rows 171-194 of the image\n  L6: rows 194-219 of the image; 3 small stroke(s) just off the line\n  L7: rows 219-243 of the image\n  M1: interlinear, at x 117-124, y 99-106 (47% across, 35% down)\n  M2: interlinear, at x 106-117, y 121-130 (42% across, 43% down)\n  M3: interlinear, at x 85-92, y 124-128 (34% across, 44% down)\n  M4: interlinear, at x 134-139, y 151-155 (53% across, 54% down)\n  M5: interlinear, at x 116-122, y 173-180 (46% across, 61% down)\n  M6: interlinear, at x 88-94, y 199-203 (35% across, 71% down)\n  M7: interlinear, at x 103-110, y 226-230 (41% across, 80% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \". [...2...] .\", \"constrained\": \". [...2...] .\", \"second_seat\": \".ꝙt .\", \"why_it_differs\": \"The second seat chooses ꝙ; the first form could also be A or Ar, so I left it unresolved.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"u[...2...] .e. c. +\", \"constrained\": \"u[...2...] .e. c. +\", \"second_seat\": \"uiꝰ .e. c. +\", \"why_it_differs\": \"The second seat reads the sign as ꝰ; I read ꝫ or g. The form is not in the inventory.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"uii[...1...] .ex. co\", \"constrained\": \"uii[...1...] .ex. co\", \"second_seat\": \"uii f. ex .co\", \"why_it_differs\": \"The second seat reads f; I read f, ſ or i. The punctuation also differs: the second seat puts the dot after f and before co.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ore .s. ſti\", \"constrained\": \"ore .s. ſti\", \"second_seat\": \"ore .s. .ſti\", \"why_it_differs\": \"The second seat has an extra punctus before ſti; I need to check whether that ink is a punctus or M4.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"nini [...1...] tosi\", \"constrained\": \"nini [...1...] tosi\", \"second_seat\": \"nini e tꝰ ſi\", \"why_it_differs\": \"The second seat reads e and tꝰ ſi; I read an undetermined &/e and 'tosi' as one word, with o rather than ꝰ.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...1...] lib. c. [...1...]\", \"constrained\": \"[...1...] lib. c. [...1...]\", \"second_seat\": \"uͦ lib .c. b\", \"why_it_differs\": \"The second seat reads the first letter as uͦ and the last as b; I left both letters unresolved. The punctus placement also differs.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ſtati[...2...]\", \"constrained\": \"ſtati[...2...]\", \"second_seat\": \"ſtati\", \"why_it_differs\": \"The second seat leaves out the faint trailing ink, which I count as about 2 glyphs.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014bvwMaru37PpKsPtBxF9HW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0194amB27NZgACnGzkFQU4sf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01VpswUX4mweAk6L84H7KX4t",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Wz9rAmuACdoqVUs3gPcNx4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_0118SRguYUbJFcTSRhLFJukp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01X8MDhogH5bVTN2GSMDuL2W",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_013WJfM383v4aQQt65VH2vno",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014bvwMaru37PpKsPtBxF9HW",
+   "content": "line 1: rows 57-103, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0194amB27NZgACnGzkFQU4sf",
+   "content": "line 2: rows 87-127, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VpswUX4mweAk6L84H7KX4t",
+   "content": "line 3: rows 111-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wz9rAmuACdoqVUs3gPcNx4",
+   "content": "line 4: rows 138-179, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0118SRguYUbJFcTSRhLFJukp",
+   "content": "line 5: rows 163-202, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X8MDhogH5bVTN2GSMDuL2W",
+   "content": "line 6: rows 186-227, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013WJfM383v4aQQt65VH2vno",
+   "content": "line 7: rows 211-251, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r07__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've decided all 7 work items against the zoomed lines and changed one reading. D4 is decided from the ink: there is no second punctus before ſti. D5 now leaves its second letter undetermined. D1, D2, D3, D6 and D7 stay unresolved with their glyph counts. I made no bank lookups, so nothing rests on external evidence. The second seat's agreement was not counted as evidence.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Looped form with a barred stroke; no clear q-with-stroke shape, so A, Ar and ꝙ all remain possible.\", \"authority\": null, \"rejected_rivals\": [\"ꝙt\", \"Ar\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The sign after u sits on the baseline with a descender: it could be ꝫ, ꝯ or g. Raised ꝰ is unlikely, and nothing in the ink picks one.\", \"authority\": null, \"rejected_rivals\": [\"iꝰ\", \"ig\"], \"glyph_count\": 2},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Tall letter under M2 could be f, ſ or t; the dots on either side of ex agree in both readings.\", \"authority\": null, \"rejected_rivals\": [\"f\", \"ſ\", \"i\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 4, \"span\": \".s. ſti\", \"text\": \".s. ſti\", \"evidence\": \"G\", \"why\": \"Only one punctus between S and ſti; the ink above ſti is the raised mark M4, not a punctus.\", \"authority\": null, \"rejected_rivals\": [\".s. .ſti\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"[...1...] tosi\", \"text\": \"[...1...] t[...1...]ſi\", \"evidence\": \"unresolved\", \"why\": \"&/e stays undetermined; the letter after t sits low and round, so it could be o, ɔ or ꝰ.\", \"authority\": null, \"rejected_rivals\": [\"e tꝰ ſi\", \"tosi\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"[...1...] lib. c. [...1...]\", \"text\": \"[...1...] lib. c. [...1...]\", \"evidence\": \"unresolved\", \"why\": \"Faint ink: the first letter could be ꝯ or uͦ, the last b, h or ſ; the punctus positions cannot be confirmed.\", \"authority\": null, \"rejected_rivals\": [\"uͦ\", \"b\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"ſtati[...2...]\", \"text\": \"ſtati[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Faint strokes do follow ſtati, and only this region's ink is visible, so they cannot be dropped; the letters are undetermined.\", \"authority\": null, \"rejected_rivals\": [\"ſtati\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke crossing or above the first letters of the centre group (form like ꝗ or A with a bar)",
+     "position": "x≈88-110, y≈70-85",
+     "certainty": "low"
+    },
+    {
+     "line": 1,
+     "mark": "punctus on each side of the group",
+     "position": "before and after the group",
+     "certainty": "medium"
+    },
+    {
+     "line": 2,
+     "mark": "sign after the first letters, like ꝫ or ꝰ",
+     "position": "x≈95-105, at the baseline or slightly above",
+     "certainty": "low"
+    },
+    {
+     "line": 2,
+     "mark": "puncti around single letters e and c",
+     "position": "middle of the line",
+     "certainty": "medium"
+    },
+    {
+     "line": 2,
+     "mark": "cross-shaped sign (+) at the end of the line",
+     "position": "x≈135-142",
+     "certainty": "medium"
+    },
+    {
+     "line": 2,
+     "mark": "M1: small stroke between the lines",
+     "position": "x 117-124, y 99-106, above the c",
+     "certainty": "low"
+    },
+    {
+     "line": 3,
+     "mark": "M3: short bar above the minims",
+     "position": "x 85-92, y 124-128",
+     "certainty": "low"
+    },
+    {
+     "line": 3,
+     "mark": "M2: stroke above the ascender after the minims",
+     "position": "x 106-117, y 121-130",
+     "certainty": "low"
+    },
+    {
+     "line": 3,
+     "mark": "puncti around ex",
+     "position": "middle of the line",
+     "certainty": "medium"
+    },
+    {
+     "line": 4,
+     "mark": "puncti around the single letter s",
+     "position": "middle of the line",
+     "certainty": "medium"
+    },
+    {
+     "line": 4,
+     "mark": "M4: suspension stroke above the last group (ſti/ſtn)",
+     "position": "x 134-139, y 151-155",
+     "certainty": "low"
+    },
+    {
+     "line": 5,
+     "mark": "M5: stroke above the sign in the middle of the line (&/e)",
+     "position": "x 116-122, y 173-180",
+     "certainty": "low"
+    },
+    {
+     "line": 6,
+     "mark": "M6: superscript above the first letter (ͦ or ꝰ)",
+     "position": "x 88-94, y 199-203",
+     "certainty": "low"
+    },
+    {
+     "line": 6,
+     "mark": "3 small strokes just off the line; one is probably the punctus after c",
+     "position": "near 'c' and the last letter",
+     "certainty": "low"
+    },
+    {
+     "line": 7,
+     "mark": "M7: stroke above ſt",
+     "position": "x 103-110, y 226-230",
+     "certainty": "low"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ". [...2...] .",
+     "unresolved_spans": [
+      "[...2...]: the first form could be ꝗ, A or Ar; the second is t or r"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "u[...2...] .e. c. +",
+     "unresolved_spans": [
+      "[...2...]: i plus ꝫ, or g"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "uii[...1...] .ex. co",
+     "unresolved_spans": [
+      "[...1...]: f, ſ or long i"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ore .s. ſti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nini [...1...] tosi",
+     "unresolved_spans": [
+      "[...1...]: & or e"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...1...] lib. c. [...1...]",
+     "unresolved_spans": [
+      "[...1...] first: u, o or a with a superscript",
+      "[...1...] last: b, ſ or h"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſtati[...2...]",
+     "unresolved_spans": [
+      "[...2...]: faint ink after 'ſtati', probably 2 letters"
+     ]
+    }
+   ],
+   "context_named": "A short marginal note in a gloss on the Code. It is probably an allegation: '.c.' and 'lib.' point to a citation of a law in a Code title. The letters of 'co / ore', 's.' and 'ſti/nini' are not enough to identify a title, so I did not call lookup_titulus. The abbreviation bank returned only generic t-entries for ꝙt and tꝰ, and had nothing for uiꝫ. None of those results filter the letters to a single reading.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ". [...2...] .",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "u[...2...] .e. c. +",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "uii[...1...] .ex. co",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ore .s. ſti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nini [...1...] tosi",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...1...] lib. c. [...1...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſtati[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 6,
+     "form": "lib.",
+     "expansion": "lib(ro) or lib(rum), case not determined",
+     "certainty": "medium"
+    },
+    {
+     "line": 6,
+     "form": "c.",
+     "expansion": "c(apitulo) or C(odice), not determined",
+     "certainty": "low"
+    },
+    {
+     "line": 2,
+     "form": "c.",
+     "expansion": "not expanded: a single letter between puncti",
+     "certainty": "low"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "uiꝫ is absent from the abbreviation inventory; L2 is left unresolved",
+    "ꝙt in L1 is not supported by the letters; the bank returned only generic t-entries",
+    "No title or term of art was resolved; no reading in this note is constrained by doctrine"
+   ],
+   "unclassified_marks": [
+    "L6: of the 3 small strokes off the line, at least 2 cannot be classified (they may be puncti or offset ink)",
+    "Faint ink after 'ſtati' at the far right of L7"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as '. [...2...] .'",
+     "L2: read in line 2 as 'u[...2...] .e. c. +'",
+     "L3: read in line 3 as 'uii[...1...] .ex. co'",
+     "L4: read in line 4 as 'ore .s. ſti'",
+     "L5: read in line 5 as 'nini [...1...] tosi'",
+     "L6: read in line 6 as '[...1...] lib. c. [...1...]'; 3 small strokes: one read as the punctus after c, the others unclassified",
+     "L7: read in line 7 as 'ſtati[...2...]'"
+    ],
+    "items": [
+     "M1: attached to 'c' in L2 as a stroke or suspension, not expanded",
+     "M2: attached to the letter after 'uii' in L3 as the top of an ascender or a mark",
+     "M3: attached to 'uii' in L3 as a bar above the minims",
+     "M4: attached to 'ſti' in L4 as a suspension stroke",
+     "M5: attached to the middle sign in L5 (&/e)",
+     "M6: attached to the first letter of L6 as a superscript (ͦ or ꝰ)",
+     "M7: attached to 'ſt' in L7 as a stroke, not expanded"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": ". [...2...] .",
+     "constrained": ". [...2...] .",
+     "second_seat": ".ꝙt .",
+     "why_it_differs": "The second seat chooses ꝙ; the first form could also be A or Ar, so I left it unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "u[...2...] .e. c. +",
+     "constrained": "u[...2...] .e. c. +",
+     "second_seat": "uiꝰ .e. c. +",
+     "why_it_differs": "The second seat reads the sign as ꝰ; I read ꝫ or g. The form is not in the inventory."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "uii[...1...] .ex. co",
+     "constrained": "uii[...1...] .ex. co",
+     "second_seat": "uii f. ex .co",
+     "why_it_differs": "The second seat reads f; I read f, ſ or i. The punctuation also differs: the second seat puts the dot after f and before co."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ore .s. ſti",
+     "constrained": "ore .s. ſti",
+     "second_seat": "ore .s. .ſti",
+     "why_it_differs": "The second seat has an extra punctus before ſti; I need to check whether that ink is a punctus or M4."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "nini [...1...] tosi",
+     "constrained": "nini [...1...] tosi",
+     "second_seat": "nini e tꝰ ſi",
+     "why_it_differs": "The second seat reads e and tꝰ ſi; I read an undetermined &/e and 'tosi' as one word, with o rather than ꝰ."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "[...1...] lib. c. [...1...]",
+     "constrained": "[...1...] lib. c. [...1...]",
+     "second_seat": "uͦ lib .c. b",
+     "why_it_differs": "The second seat reads the first letter as uͦ and the last as b; I left both letters unresolved. The punctus placement also differs."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ſtati[...2...]",
+     "constrained": "ſtati[...2...]",
+     "second_seat": "ſtati",
+     "why_it_differs": "The second seat leaves out the faint trailing ink, which I count as about 2 glyphs."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Looped form with a barred stroke; no clear q-with-stroke shape, so A, Ar and ꝙ all remain possible.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝙt",
+      "Ar"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The sign after u sits on the baseline with a descender: it could be ꝫ, ꝯ or g. Raised ꝰ is unlikely, and nothing in the ink picks one.",
+     "authority": null,
+     "rejected_rivals": [
+      "iꝰ",
+      "ig"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Tall letter under M2 could be f, ſ or t; the dots on either side of ex agree in both readings.",
+     "authority": null,
+     "rejected_rivals": [
+      "f",
+      "ſ",
+      "i"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": ".s. ſti",
+     "text": ".s. ſti",
+     "evidence": "G",
+     "why": "Only one punctus between S and ſti; the ink above ſti is the raised mark M4, not a punctus.",
+     "authority": null,
+     "rejected_rivals": [
+      ".s. .ſti"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "[...1...] tosi",
+     "text": "[...1...] t[...1...]ſi",
+     "evidence": "unresolved",
+     "why": "&/e stays undetermined; the letter after t sits low and round, so it could be o, ɔ or ꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "e tꝰ ſi",
+      "tosi"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "[...1...] lib. c. [...1...]",
+     "text": "[...1...] lib. c. [...1...]",
+     "evidence": "unresolved",
+     "why": "Faint ink: the first letter could be ꝯ or uͦ, the last b, h or ſ; the punctus positions cannot be confirmed.",
+     "authority": null,
+     "rejected_rivals": [
+      "uͦ",
+      "b"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "ſtati[...2...]",
+     "text": "ſtati[...2...]",
+     "evidence": "unresolved",
+     "why": "Faint strokes do follow ſtati, and only this region's ink is visible, so they cannot be dropped; the letters are undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſtati"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  15531,
+  7056,
+  29489
+ ],
+ "usd": 0.292,
+ "protocol": "compact-fresh-adj"
+}

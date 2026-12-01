@@ -1,0 +1,507 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r08",
+ "unit": "g1r08_b06",
+ "first_line": 41,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b06: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image; 3 small stroke(s) just off the line\n  L4: rows 111-148 of the image; 3 small stroke(s) just off the line\n  L5: rows 148-185 of the image; 1 small stroke(s) just off the line\n  L6: rows 185-221 of the image\n  L7: rows 221-253 of the image; 1 small stroke(s) just off the line\n  L8: rows 253-284 of the image\n  M21: large, at x 855-886, y -20-39 (76% across, -7% down)\n  M22: large, at x 848-961, y 85-218 (75% across, 29% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſi q̄ epi\n  ebent in\n  uenē inde\n  piu eſt ſu\n  ut inſ\n  cidant ſe\n  rat p̄dia\n  ctu ſue\n  -m\n  Fluunt ſ.\n  ſm̄ie epi.\n  -n\n  Appliari\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_013EUtLxiPnzjZgw4xr3a7tJ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fm\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01VuEoXacz1mokChGLEHh1WM",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"appl..ari\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013EUtLxiPnzjZgw4xr3a7tJ",
+   "content": "{\"query\": \"ſm̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"SM\", \"expansions\": [\"Sacra Maiestas\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SM\", \"expansions\": [\"Signore Messer ...\"], \"mark_layer\": \"above:3|groundline:5,6|below:8\"}, {\"characters\": \"sm\", \"expansions\": [\"secundum\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"sm\", \"expansions\": [\"secundum\"], \"mark_layer\": \"groundline:4|below:7\"}, {\"characters\": \"sm\", \"expansions\": [\"significamus\"], \"mark_layer\": \"above:3|groundline:4,6|below:7\"}, {\"characters\": \"sm\", \"expansions\": [\"summum\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"SM\", \"expansions\": [\"Sancta Maria\", \"Santa Memoria\", \"Stato Maggiore\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"s[m]\", \"expansions\": [\"subiectum\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VuEoXacz1mokChGLEHh1WM",
+   "content": "{\"query\": \"appl..ari\", \"n_hits\": 12, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"apparitoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Apparitoribus comitis Orientis\", \"Apparitoribus magistrorum militum et privilegiis eorum\", \"Apparitoribus praefecti annonae\"]}, {\"form\": \"apparitorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Lucris advocatorum et concussionibus officiorum sive (v=seu) apparitorum\"]}, {\"form\": \"appellari\", \"source\": \"title rubric\", \"in_rubrics\": [\"a quibus appellari\"]}, {\"form\": \"appel\", \"source\": \"title rubric\", \"in_rubrics\": [\"quae sententiae sine appel\"]}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"l.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"l\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"a.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"p\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"l̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"tilde/macron over the first letter 'n' (ñ)\",\"position\":\"above letter 1\"},{\"line\":1,\"mark\":\"punctus after 't', after 'ne' and after 'li'\",\"position\":\"groundline\"},{\"line\":3,\"mark\":\"'ꝗ'-type stroke through the descender of the q-form\",\"position\":\"below/through letter 3\"},{\"line\":3,\"mark\":\"'ꝫ' (3-shaped) sign after the q-form\",\"position\":\"groundline after letter 3\"},{\"line\":3,\"mark\":\"macron over 'a' in 'ca'\",\"position\":\"above\"},{\"line\":3,\"mark\":\"puncti around 'l' and 'j'\",\"position\":\"groundline\"},{\"line\":4,\"mark\":\"punctus before 'm' (paragraph letter)\",\"position\":\"left margin, groundline\"},{\"line\":4,\"mark\":\"punctus after 't' and after final 'ſ'\",\"position\":\"groundline\"},{\"line\":5,\"mark\":\"punctus after 'epi'\",\"position\":\"groundline\"},{\"line\":6,\"mark\":\"punctus before 'n' (paragraph letter) and after 'n'\",\"position\":\"left margin\"},{\"line\":6,\"mark\":\"a possible stroke over the 'll' and the final 'r' (an acute-like hairline)\",\"position\":\"above\"},{\"line\":7,\"mark\":\"puncti around 'i'\",\"position\":\"groundline\"},{\"line\":8,\"mark\":\"a possible macron over the 'e' of 'ordine'\",\"position\":\"above\"}],\n\"blind\":[{\"line\":1,\"text\":\"ñt.Cne.li.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uiuma ca\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"teꝗꝫ cā.l.j.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\".m C fluunt.ſ.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſnie iepi.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\".n. C appllarr\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"tur.i.ſm\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ordine le\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss column with paragraph letters (.m, .n) and painted initial C-shaped paraphs. Line 6 looks like a form of 'appellari', but the letters as written are 'appllarr'. In line 7, 'ſm' fits the abbreviation for 'secundum' in the inventory, and 'ſm ordine[m]' makes sense in context. The other lines are fragments with no rubric I can resolve.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ñt.Cne.li.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uiuma ca\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"teꝗꝫ cā.l.j.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\".m C fluunt.ſ.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſ[...1...]ie iepi.\",\"unresolved_spans\":[\"letter 2: n or u, minims not separable\"]},{\"line\":6,\"text\":\".n. C appl[...2...]r\",\"unresolved_spans\":[\"letters 5-6 after appl: 'la' or 'ia', not determined\"]},{\"line\":7,\"text\":\"tur.i.ſm\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ordine le\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":3,\"form\":\"teꝗꝫ\",\"expansion\":\"left unexpanded: the q-form with ꝫ is not determined\"},{\"line\":3,\"form\":\"cā\",\"expansion\":\"left unexpanded\"},{\"line\":7,\"form\":\"ſm\",\"expansion\":\"s(ecundu)m\",\"basis\":\"letters s+m; the inventory entry 'sm = secundum' filters but does not generate\"},{\"line\":7,\"form\":\"i.\",\"expansion\":\"i(d est)\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L6: the term-of-art bank offers 'appellari' (rubric 'a quibus appellari'). I did not adopt it, because the ink shows 'appl..r' with a doubled final r-form. Rival candidates rejected: 'apparitorum' and 'appel'.\",\"L5: 'ſm̄ie' (second seat) against 'ſnie'. I saw no macron, so letter 2 is left unresolved.\",\"L1: this line is at the top edge of the image and partly cut. The cut ascenders above row 8 are not counted.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ñt.Cne.li.'\",\"L2 read as 'uiuma ca'; the stroke just off the line is the descender of the L1 't'/'C' running into it, not writing\",\"L3 read as 'teꝗꝫ cā.l.j.'; the 3 strokes off the line are the macron over 'a' and the puncti, attached to 'cā' and 'l.j.'\",\"L4 read as '.m C fluunt.ſ.'; the 3 strokes off the line are the margin punctus before 'm', the long-s descender and the final punctus\",\"L5 read as 'ſ[...1...]ie iepi.'; the stroke off the line is the descender of the ſ\",\"L6 read as '.n. C appl[...2...]r'\",\"L7 read as 'tur.i.ſm'; the stroke off the line is the descender of the ſ\",\"L8 read as 'ordine le'\"],\"items\":[\"M21: attached to L1 as the abbreviation stroke over 'ñ' and ascenders cut at the top edge of the image\",\"M22: not writing in the letter sense: these are the painted initial C-paraphs at L4 (before 'fluunt') and L6 (before 'appl…')\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"ſi q̄ epi / ebent in / uenē inde / piu eſt ſu / ut inſ / cidant ſe / rat p̄dia / ctu ſue\",\"why_it_differs\":\"The second seat gives eight lines that are not present in this region's ink. They probably come from another region or column. They are not adopted.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\".m C fluunt.ſ.\",\"constrained\":\".m C fluunt.ſ.\",\"second_seat\":\"-m Fluunt ſ.\",\"why_it_differs\":\"Only differs in how the painted initial is treated: the second seat reads it as the letter 'F' of 'Fluunt', while I read it as a C-paraph followed by 'fluunt'.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"ſnie iepi.\",\"constrained\":\"ſ[...1...]ie iepi.\",\"second_seat\":\"ſm̄ie epi.\",\"why_it_differs\":\"The minim letter is either n or m with a macron, and there is a question whether the 'i' before 'epi' exists.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\".n. C appllarr\",\"constrained\":\".n. C appl[...2...]r\",\"second_seat\":\"-n Appliari\",\"why_it_differs\":\"The letters after 'appl' are 'la' or 'li', and the ending is either 'rr' or 'ri'. The bank's 'appellari' was not adopted.\"},{\"id\":\"D5\",\"line\":1,\"blind\":\"ñt.Cne.li.\",\"constrained\":\"ñt.Cne.li.\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat leaves out L1-L3 and L7-L8 of this region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b06: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image; 3 small stroke(s) just off the line\n  L4: rows 111-148 of the image; 3 small stroke(s) just off the line\n  L5: rows 148-185 of the image; 1 small stroke(s) just off the line\n  L6: rows 185-221 of the image\n  L7: rows 221-253 of the image; 1 small stroke(s) just off the line\n  L8: rows 253-284 of the image\n  M21: large, at x 855-886, y -20-39 (76% across, -7% down)\n  M22: large, at x 848-961, y 85-218 (75% across, 29% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ſi q̄ epi / ebent in / uenē inde / piu eſt ſu / ut inſ / cidant ſe / rat p̄dia / ctu ſue\", \"why_it_differs\": \"The second seat gives eight lines that are not present in this region's ink. They probably come from another region or column. They are not adopted.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \".m C fluunt.ſ.\", \"constrained\": \".m C fluunt.ſ.\", \"second_seat\": \"-m Fluunt ſ.\", \"why_it_differs\": \"Only differs in how the painted initial is treated: the second seat reads it as the letter 'F' of 'Fluunt', while I read it as a C-paraph followed by 'fluunt'.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"ſnie iepi.\", \"constrained\": \"ſ[...1...]ie iepi.\", \"second_seat\": \"ſm̄ie epi.\", \"why_it_differs\": \"The minim letter is either n or m with a macron, and there is a question whether the 'i' before 'epi' exists.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \".n. C appllarr\", \"constrained\": \".n. C appl[...2...]r\", \"second_seat\": \"-n Appliari\", \"why_it_differs\": \"The letters after 'appl' are 'la' or 'li', and the ending is either 'rr' or 'ri'. The bank's 'appellari' was not adopted.\"}, {\"id\": \"D5\", \"line\": 1, \"blind\": \"ñt.Cne.li.\", \"constrained\": \"ñt.Cne.li.\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat leaves out L1-L3 and L7-L8 of this region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011ZuEzu8QJvBCP3YgAPzLWu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_0128fhWB293wezp28kzoRm5Q",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01GewcVdAfhauYSHmdW16ivg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01AQ3eacZ5C8HizRmwqBLoP4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011ZuEzu8QJvBCP3YgAPzLWu",
+   "content": "line 4: rows 103-156, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0128fhWB293wezp28kzoRm5Q",
+   "content": "line 5: rows 140-193, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GewcVdAfhauYSHmdW16ivg",
+   "content": "line 6: rows 177-229, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AQ3eacZ5C8HizRmwqBLoP4",
+   "content": "line 1: rows 0-51, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b06__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Five decisions. The second seat's eight extra lines (D1) aren't in this region's ink, so they aren't adopted. Of the four on this region's own lines, three are decided from the ink and one stays unresolved.\n\n- **D1:** The ink in this region doesn't match any of the second seat's lines, so nothing is inserted.\n- **D2:** The painted initial has a C-paraph shape and is separate from the \"f\" that follows, so the line stays \"C fluunt.ſ.\"\n- **D3:** Only two minims follow the long s, so the letter is \"n\", not m with a macron. The stroke above belongs to the next letter. I decided only the n/m question. The \"i\" before \"epi\" is visible as a separate minim and stays. I didn't re-examine whether the following letter is e or c, so the blind \"e\" stands untested.\n- **D4:** The two glyphs after \"appl\" could be l, t or i, and the ending could be r or c. No bank settles it, and the bank's \"appellari\" has an \"e\" that isn't in the ink, so this stays unresolved.\n- **D5:** The second seat left out lines 1–3 and 7–8, but this region's ink has them. Line 1 reads \"ñt.Cne.li.\" as transcribed.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's eight lines are absent from this region's ink; nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"ſi q̄ epi / ebent in / uenē inde / piu eſt ſu / ut inſ / cidant ſe / rat p̄dia / ctu ſue\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 4, \"span\": \"C fluunt.ſ.\", \"text\": \"C fluunt.ſ.\", \"evidence\": \"G\", \"why\": \"Painted initial has C-paraph form, separate from following f-stroke; fluunt follows.\", \"authority\": null, \"rejected_rivals\": [\"Fluunt ſ.\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 5, \"span\": \"[...1...]\", \"text\": \"n\", \"evidence\": \"G\", \"why\": \"Two minims only after ſ; overhead stroke sits on following i, not a macron.\", \"authority\": null, \"rejected_rivals\": [\"m̄\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 6, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Tall stroke l/t/i and final r/c both ambiguous; no e for bank's appellari.\", \"authority\": null, \"rejected_rivals\": [\"la\", \"li\", \"appellari\"], \"glyph_count\": 2}, {\"id\": \"D5\", \"line\": 1, \"span\": \"ñt.Cne.li.\", \"text\": \"ñt.Cne.li.\", \"evidence\": \"G\", \"why\": \"Line clearly present in ink; second seat's omission not evidence.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "tilde/macron over the first letter 'n' (ñ)",
+     "position": "above letter 1"
+    },
+    {
+     "line": 1,
+     "mark": "punctus after 't', after 'ne' and after 'li'",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "mark": "'ꝗ'-type stroke through the descender of the q-form",
+     "position": "below/through letter 3"
+    },
+    {
+     "line": 3,
+     "mark": "'ꝫ' (3-shaped) sign after the q-form",
+     "position": "groundline after letter 3"
+    },
+    {
+     "line": 3,
+     "mark": "macron over 'a' in 'ca'",
+     "position": "above"
+    },
+    {
+     "line": 3,
+     "mark": "puncti around 'l' and 'j'",
+     "position": "groundline"
+    },
+    {
+     "line": 4,
+     "mark": "punctus before 'm' (paragraph letter)",
+     "position": "left margin, groundline"
+    },
+    {
+     "line": 4,
+     "mark": "punctus after 't' and after final 'ſ'",
+     "position": "groundline"
+    },
+    {
+     "line": 5,
+     "mark": "punctus after 'epi'",
+     "position": "groundline"
+    },
+    {
+     "line": 6,
+     "mark": "punctus before 'n' (paragraph letter) and after 'n'",
+     "position": "left margin"
+    },
+    {
+     "line": 6,
+     "mark": "a possible stroke over the 'll' and the final 'r' (an acute-like hairline)",
+     "position": "above"
+    },
+    {
+     "line": 7,
+     "mark": "puncti around 'i'",
+     "position": "groundline"
+    },
+    {
+     "line": 8,
+     "mark": "a possible macron over the 'e' of 'ordine'",
+     "position": "above"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ñt.Cne.li.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uiuma ca",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "teꝗꝫ cā.l.j.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": ".m C fluunt.ſ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſnie iepi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": ".n. C appllarr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tur.i.ſm",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ordine le",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss column with paragraph letters (.m, .n) and painted initial C-shaped paraphs. Line 6 looks like a form of 'appellari', but the letters as written are 'appllarr'. In line 7, 'ſm' fits the abbreviation for 'secundum' in the inventory, and 'ſm ordine[m]' makes sense in context. The other lines are fragments with no rubric I can resolve.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ñt.Cne.li.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uiuma ca",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "teꝗꝫ cā.l.j.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": ".m C fluunt.ſ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſ[...1...]ie iepi.",
+     "unresolved_spans": [
+      "letter 2: n or u, minims not separable"
+     ]
+    },
+    {
+     "line": 6,
+     "text": ".n. C appl[...2...]r",
+     "unresolved_spans": [
+      "letters 5-6 after appl: 'la' or 'ia', not determined"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "tur.i.ſm",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ordine le",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "teꝗꝫ",
+     "expansion": "left unexpanded: the q-form with ꝫ is not determined"
+    },
+    {
+     "line": 3,
+     "form": "cā",
+     "expansion": "left unexpanded"
+    },
+    {
+     "line": 7,
+     "form": "ſm",
+     "expansion": "s(ecundu)m",
+     "basis": "letters s+m; the inventory entry 'sm = secundum' filters but does not generate"
+    },
+    {
+     "line": 7,
+     "form": "i.",
+     "expansion": "i(d est)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L6: the term-of-art bank offers 'appellari' (rubric 'a quibus appellari'). I did not adopt it, because the ink shows 'appl..r' with a doubled final r-form. Rival candidates rejected: 'apparitorum' and 'appel'.",
+    "L5: 'ſm̄ie' (second seat) against 'ſnie'. I saw no macron, so letter 2 is left unresolved.",
+    "L1: this line is at the top edge of the image and partly cut. The cut ascenders above row 8 are not counted."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ñt.Cne.li.'",
+     "L2 read as 'uiuma ca'; the stroke just off the line is the descender of the L1 't'/'C' running into it, not writing",
+     "L3 read as 'teꝗꝫ cā.l.j.'; the 3 strokes off the line are the macron over 'a' and the puncti, attached to 'cā' and 'l.j.'",
+     "L4 read as '.m C fluunt.ſ.'; the 3 strokes off the line are the margin punctus before 'm', the long-s descender and the final punctus",
+     "L5 read as 'ſ[...1...]ie iepi.'; the stroke off the line is the descender of the ſ",
+     "L6 read as '.n. C appl[...2...]r'",
+     "L7 read as 'tur.i.ſm'; the stroke off the line is the descender of the ſ",
+     "L8 read as 'ordine le'"
+    ],
+    "items": [
+     "M21: attached to L1 as the abbreviation stroke over 'ñ' and ascenders cut at the top edge of the image",
+     "M22: not writing in the letter sense: these are the painted initial C-paraphs at L4 (before 'fluunt') and L6 (before 'appl…')"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "ſi q̄ epi / ebent in / uenē inde / piu eſt ſu / ut inſ / cidant ſe / rat p̄dia / ctu ſue",
+     "why_it_differs": "The second seat gives eight lines that are not present in this region's ink. They probably come from another region or column. They are not adopted."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": ".m C fluunt.ſ.",
+     "constrained": ".m C fluunt.ſ.",
+     "second_seat": "-m Fluunt ſ.",
+     "why_it_differs": "Only differs in how the painted initial is treated: the second seat reads it as the letter 'F' of 'Fluunt', while I read it as a C-paraph followed by 'fluunt'."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "ſnie iepi.",
+     "constrained": "ſ[...1...]ie iepi.",
+     "second_seat": "ſm̄ie epi.",
+     "why_it_differs": "The minim letter is either n or m with a macron, and there is a question whether the 'i' before 'epi' exists."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": ".n. C appllarr",
+     "constrained": ".n. C appl[...2...]r",
+     "second_seat": "-n Appliari",
+     "why_it_differs": "The letters after 'appl' are 'la' or 'li', and the ending is either 'rr' or 'ri'. The bank's 'appellari' was not adopted."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "ñt.Cne.li.",
+     "constrained": "ñt.Cne.li.",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat leaves out L1-L3 and L7-L8 of this region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's eight lines are absent from this region's ink; nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi q̄ epi / ebent in / uenē inde / piu eſt ſu / ut inſ / cidant ſe / rat p̄dia / ctu ſue"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "C fluunt.ſ.",
+     "text": "C fluunt.ſ.",
+     "evidence": "G",
+     "why": "Painted initial has C-paraph form, separate from following f-stroke; fluunt follows.",
+     "authority": null,
+     "rejected_rivals": [
+      "Fluunt ſ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "[...1...]",
+     "text": "n",
+     "evidence": "G",
+     "why": "Two minims only after ſ; overhead stroke sits on following i, not a macron.",
+     "authority": null,
+     "rejected_rivals": [
+      "m̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Tall stroke l/t/i and final r/c both ambiguous; no e for bank's appellari.",
+     "authority": null,
+     "rejected_rivals": [
+      "la",
+      "li",
+      "appellari"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": "ñt.Cne.li.",
+     "text": "ñt.Cne.li.",
+     "evidence": "G",
+     "why": "Line clearly present in ink; second seat's omission not evidence.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5967,
+  8892,
+  11882
+ ],
+ "usd": 0.2065,
+ "protocol": "compact-fresh-adj"
+}

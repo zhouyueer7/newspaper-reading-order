@@ -1,0 +1,354 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r03",
+ "unit": "g0r03",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r03 of leaf p_00066 (role recorded: marginal-note).\nINK CHECKLIST for g0r03: 2 line(s), 3 item(s).\n  L1: rows 102-170 of the image\n  L2: rows 170-212 of the image\n  M1: isolated, at x 166-186, y 71-99 (62% across, 25% down)\n  M2: isolated, at x 187-195, y 77-100 (70% across, 27% down)\n  M3: large, at x 77-196, y 105-169 (29% across, 37% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Di\n  en lac.\n  Infanſ\n  ti. &amp; par\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01HVia4wW4NwBgqjZHfCACoB",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"lac.\"}"
+     }
+    },
+    {
+     "id": "toolu_01SvoCJaBjorQ9rooRRmeTCH",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \".i.\"}"
+     }
+    },
+    {
+     "id": "toolu_0186ntofSviK5hQtkZjFjUfD",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"infans\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HVia4wW4NwBgqjZHfCACoB",
+   "content": "{\"query\": \"lac.\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SvoCJaBjorQ9rooRRmeTCH",
+   "content": "{\"query\": \".i.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻ[i]\", \"expansions\": [\"communi\"], \"mark_layer\": \"above:1|groundline:4\"}, {\"characters\": \"i\", \"expansions\": [\"in\", \"intra\", \"inter\"], \"mark_layer\": null}, {\"characters\": \"I\", \"expansions\": [\"Iacobus\", \"Iesus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"I\", \"expansions\": [\"Istituzioni\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"I\", \"expansions\": [\"Iurisperitus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"I\", \"expansions\": [\"Item\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"i\", \"expansions\": [\"in\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"i\", \"expansions\": [\"in\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0186ntofSviK5hQtkZjFjUfD",
+   "content": "{\"query\": \"infans\", \"n_hits\": 10, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"infantibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Infantibus et languidis expositis\", \"infantibus expos\", \"infantibus expositis\"]}, {\"form\": \"infanti\", \"source\": \"title rubric\", \"in_rubrics\": [\"Bonorum possessione furioso infanti rnuto surdo (v=surdo et) caeco cornpetente\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"a.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 0, \"where\": \"M1+M2 (above line 1, x 166-195)\", \"mark\": \"none seen; 'Di' has no visible suspension stroke\"},\n  {\"line\": 1, \"where\": \"after 'en', before 'ac'\", \"mark\": \"a tall stroke set off by points. It is either l or i marked by points (.i.), and the ink does not settle which\"},\n  {\"line\": 1, \"where\": \"end of 'ac'\", \"mark\": \"a closing point, which may be a suspension point\"},\n  {\"line\": 1, \"where\": \"M3: a vertical stroke and a long horizontal bar that wrap around the left side and top of 'Infanſ'\", \"mark\": \"a bracket or paragraph stroke, not an abbreviation mark\"},\n  {\"line\": 1, \"where\": \"end of 'Infanſ'\", \"mark\": \"a long s that drops below the line, with no mark above it\"},\n  {\"line\": 2, \"where\": \"between 'ti' and 'par'\", \"mark\": \"points around a short minim: .i.\"},\n  {\"line\": 2, \"where\": \"end of 'par'\", \"mark\": \"the word stops at the edge of the region, apparently suspended, with no visible stroke\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"en [...1...]ac. / Infanſ\", \"unresolved_spans\": [\"[...1...] tall stroke after 'en': l or .i.\"]},\n  {\"line\": 2, \"text\": \"ti.i.par\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A marginal cross-reference beside a bracketed catchword 'Infans', above an isolated 'Di' (probably the start of a citation or a gloss siglum). I cannot securely identify the rubric, so I did not call lookup_titulus. The abbreviation bank has no entry for 'lac.', so that span stays unresolved. The term bank does not attest 'Infans' as a closed form, so the word rests only on the letters, and they are clear.\",\n\"diplomatic\": [\n  {\"line\": 0, \"text\": \"Di\", \"unresolved_spans\": []},\n  {\"line\": 1, \"text\": \"en [...1...]ac. / Infanſ\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 2, \"text\": \"ti.i.par\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 0, \"text\": \"Di\", \"note\": \"left unexpanded; there is no mark to expand\"},\n  {\"line\": 1, \"text\": \"en [...1...]ac. / Infans\", \"note\": \"ſ normalised to s; 'ac.' not expanded\"},\n  {\"line\": 2, \"text\": \"ti .i. par\", \"note\": \".i. could be id est, but the abbreviation bank's entries for 'i' give in/intra/inter. I am not expanding it; 'par' is a suspension whose ending is not determined\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"lookup_abbreviation('lac.') returned 0 hits, so that reading is not attested. The span after 'en' stays as [...1...]ac.\",\n  \"The checklist's L1 (rows 102-170) holds two lines as you see them on the page: 'en …ac.' and 'Infanſ'. I kept them as one checklist line, separated by ' / '.\",\n  \"M1 and M2 ('Di') sit above checklist line L1 and belong to no checklist line. I report them as line 0.\",\n  \"The term bank (lookup_term_of_art('infans')) was consulted but not used to choose a reading. 'Infanſ' is a reading from the letters alone.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'en [...1...]ac.' (upper part) and 'Infanſ' (lower part, inside the M3 bracket)\",\n    \"L2: read as 'ti.i.par'\"\n  ],\n  \"items\": [\n    \"M1: read as 'D' of 'Di' (line 0)\",\n    \"M2: read as 'i' of 'Di' (line 0)\",\n    \"M3: attached to 'Infanſ' as a bracket or paragraph stroke (vertical stroke plus horizontal bar); its extent also takes in the 'en …ac.' writing of L1\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"en [...1...]ac.\", \"constrained\": \"en [...1...]ac.\", \"second_seat\": \"en lac.\", \"why_it_differs\": \"The second reader takes the tall stroke as l. I cannot tell l from .i. marked by points, and the abbreviation bank does not attest 'lac.', so I leave it unresolved.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"ti.i.par\", \"constrained\": \"ti.i.par\", \"second_seat\": \"ti. & par\", \"why_it_differs\": \"I read the middle sign as a minim between points (.i.); the second reader reads it as the et-sign (&). This is a question of letter shape to settle by zooming in on line 2.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"en …ac. / Infanſ kept as one checklist line\", \"constrained\": \"same\", \"second_seat\": \"set as separate lines\", \"why_it_differs\": \"This is only about how the lines are divided (the checklist puts two visible lines in L1), not about the letters.\"},\n  {\"id\": \"D4\", \"line\": 0, \"blind\": \"Di\", \"constrained\": \"Di\", \"second_seat\": \"Di\", \"why_it_differs\": \"No difference in letters. Recorded only because it sits outside the checklist's lines.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SbLjRekAJgkhPzTBCheVD2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01PBSiaks9vdyG4S13ZKcLnL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SbLjRekAJgkhPzTBCheVD2",
+   "content": "line 1: rows 94-178, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PBSiaks9vdyG4S13ZKcLnL",
+   "content": "line 2: rows 162-220, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r03__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r03__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]ac.\", \"text\": \"lac.\", \"evidence\": \"G\", \"why\": \"Magnified, the stroke rises well above minim height and has a looped top: l, not dotted i.\", \"authority\": null, \"rejected_rivals\": [\".i.\"], \"glyph_count\": null},\n  {\"id\": \"D2\", \"line\": 2, \"span\": \"ti.i.par\", \"text\": \"ti.i.par\", \"evidence\": \"G\", \"why\": \"Magnified, the middle sign is one short minim between points, without the loop of an et-sign.\", \"authority\": null, \"rejected_rivals\": [\"ti. & par\"], \"glyph_count\": null},\n  {\"id\": \"D3\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only a line-division question; checklist L1 holds both visible lines, so the letters are unchanged.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n  {\"id\": \"D4\", \"line\": 0, \"span\": \"Di\", \"text\": \"Di\", \"evidence\": \"G\", \"why\": \"Neither crop shows Di clearly, but the region image reads Di; no letter conflict.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 0,
+     "where": "M1+M2 (above line 1, x 166-195)",
+     "mark": "none seen; 'Di' has no visible suspension stroke"
+    },
+    {
+     "line": 1,
+     "where": "after 'en', before 'ac'",
+     "mark": "a tall stroke set off by points. It is either l or i marked by points (.i.), and the ink does not settle which"
+    },
+    {
+     "line": 1,
+     "where": "end of 'ac'",
+     "mark": "a closing point, which may be a suspension point"
+    },
+    {
+     "line": 1,
+     "where": "M3: a vertical stroke and a long horizontal bar that wrap around the left side and top of 'Infanſ'",
+     "mark": "a bracket or paragraph stroke, not an abbreviation mark"
+    },
+    {
+     "line": 1,
+     "where": "end of 'Infanſ'",
+     "mark": "a long s that drops below the line, with no mark above it"
+    },
+    {
+     "line": 2,
+     "where": "between 'ti' and 'par'",
+     "mark": "points around a short minim: .i."
+    },
+    {
+     "line": 2,
+     "where": "end of 'par'",
+     "mark": "the word stops at the edge of the region, apparently suspended, with no visible stroke"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "en [...1...]ac. / Infanſ",
+     "unresolved_spans": [
+      "[...1...] tall stroke after 'en': l or .i."
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ti.i.par",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal cross-reference beside a bracketed catchword 'Infans', above an isolated 'Di' (probably the start of a citation or a gloss siglum). I cannot securely identify the rubric, so I did not call lookup_titulus. The abbreviation bank has no entry for 'lac.', so that span stays unresolved. The term bank does not attest 'Infans' as a closed form, so the word rests only on the letters, and they are clear.",
+   "diplomatic": [
+    {
+     "line": 0,
+     "text": "Di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 1,
+     "text": "en [...1...]ac. / Infanſ",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ti.i.par",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 0,
+     "text": "Di",
+     "note": "left unexpanded; there is no mark to expand"
+    },
+    {
+     "line": 1,
+     "text": "en [...1...]ac. / Infans",
+     "note": "ſ normalised to s; 'ac.' not expanded"
+    },
+    {
+     "line": 2,
+     "text": "ti .i. par",
+     "note": ".i. could be id est, but the abbreviation bank's entries for 'i' give in/intra/inter. I am not expanding it; 'par' is a suspension whose ending is not determined"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation('lac.') returned 0 hits, so that reading is not attested. The span after 'en' stays as [...1...]ac.",
+    "The checklist's L1 (rows 102-170) holds two lines as you see them on the page: 'en …ac.' and 'Infanſ'. I kept them as one checklist line, separated by ' / '.",
+    "M1 and M2 ('Di') sit above checklist line L1 and belong to no checklist line. I report them as line 0.",
+    "The term bank (lookup_term_of_art('infans')) was consulted but not used to choose a reading. 'Infanſ' is a reading from the letters alone."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'en [...1...]ac.' (upper part) and 'Infanſ' (lower part, inside the M3 bracket)",
+     "L2: read as 'ti.i.par'"
+    ],
+    "items": [
+     "M1: read as 'D' of 'Di' (line 0)",
+     "M2: read as 'i' of 'Di' (line 0)",
+     "M3: attached to 'Infanſ' as a bracket or paragraph stroke (vertical stroke plus horizontal bar); its extent also takes in the 'en …ac.' writing of L1"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "en [...1...]ac.",
+     "constrained": "en [...1...]ac.",
+     "second_seat": "en lac.",
+     "why_it_differs": "The second reader takes the tall stroke as l. I cannot tell l from .i. marked by points, and the abbreviation bank does not attest 'lac.', so I leave it unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ti.i.par",
+     "constrained": "ti.i.par",
+     "second_seat": "ti. & par",
+     "why_it_differs": "I read the middle sign as a minim between points (.i.); the second reader reads it as the et-sign (&). This is a question of letter shape to settle by zooming in on line 2."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "en …ac. / Infanſ kept as one checklist line",
+     "constrained": "same",
+     "second_seat": "set as separate lines",
+     "why_it_differs": "This is only about how the lines are divided (the checklist puts two visible lines in L1), not about the letters."
+    },
+    {
+     "id": "D4",
+     "line": 0,
+     "blind": "Di",
+     "constrained": "Di",
+     "second_seat": "Di",
+     "why_it_differs": "No difference in letters. Recorded only because it sits outside the checklist's lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]ac.",
+     "text": "lac.",
+     "evidence": "G",
+     "why": "Magnified, the stroke rises well above minim height and has a looped top: l, not dotted i.",
+     "authority": null,
+     "rejected_rivals": [
+      ".i."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ti.i.par",
+     "text": "ti.i.par",
+     "evidence": "G",
+     "why": "Magnified, the middle sign is one short minim between points, without the loop of an et-sign.",
+     "authority": null,
+     "rejected_rivals": [
+      "ti. & par"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only a line-division question; checklist L1 holds both visible lines, so the letters are unchanged.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 0,
+     "span": "Di",
+     "text": "Di",
+     "evidence": "G",
+     "why": "Neither crop shows Di clearly, but the region image reads Di; no letter conflict.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  11446,
+  5900,
+  9776
+ ],
+ "usd": 0.1677,
+ "protocol": "compact"
+}

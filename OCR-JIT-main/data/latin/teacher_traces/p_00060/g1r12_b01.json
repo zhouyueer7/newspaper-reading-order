@@ -1,0 +1,527 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r12",
+ "unit": "g1r12_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r12 of leaf p_00060 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r12_b01: 8 line(s), 1 item(s).\n  L1: rows 8-60 of the image\n  L2: rows 60-101 of the image\n  L3: rows 101-134 of the image\n  L4: rows 134-170 of the image\n  L5: rows 170-207 of the image; 1 small stroke(s) just off the line\n  L6: rows 207-245 of the image\n  L7: rows 245-284 of the image; 3 small stroke(s) just off the line\n  L8: rows 284-318 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 62-169, y 44-143 (6% across, 13% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  nitur .j. de testis .l.\n  Patefecint. hoc\n  de hac electōe\n  plene dicit .j\n  aūt. de defen\n  ti. E intīm. q̄\n  quidā hūt h\n  p̄sires ⁊ c̄seq\n  tu aut̄ s̄tatin\n  nus q̄c nōna\n  c\n  Sip̄sēs .i. p̄\n  antī alitē\n  adē quro ar\n  sia b̄sens tān\n  sa alicuius po\n  testanciam in\n  tim possū cur\n  hic ꝯuenire\n  si uthic inu\n  it. nā loquitū\n  qñ corā cōteꝫ\n  debēt agil hes\n  ff exqui. ca. j\n  mal. j. st̄ aut. p̄\n  Efi. A. ergo. ⁊\n  ar. j. c. l. fi. acc.\n  vid. s. ant\n  stimum.\n  q̄. ī alo.\n  lio e\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\":[{\"line\":1,\"mark\":\"punctus and abbreviation stroke\",\"position\":\"'.j.' set off by points; a possible stroke above 'testis'; '.l.' set off by points\"},{\"line\":2,\"mark\":\"possible suspension\",\"position\":\"'patefecint' – the 'er' that seems to be missing has no clearly visible mark; the line ends in a final punctus\"},{\"line\":3,\"mark\":\"macron\",\"position\":\"over the 'o' of 'electoe'\"},{\"line\":4,\"mark\":\"punctus\",\"position\":\"after 'dicit'; a small 'j'-shaped sign follows\"},{\"line\":5,\"mark\":\"macron (stroke just off the line)\",\"position\":\"over the 'u' of 'aut'; punctus after 'aut' and after 'defen'\"},{\"line\":6,\"mark\":\"sign like § or a capital E\",\"position\":\"after 'ti.'\"},{\"line\":6,\"mark\":\"macron\",\"position\":\"over 'intim'\"},{\"line\":6,\"mark\":\"q with a stroke or colon-like sign\",\"position\":\"at the end of the line\"},{\"line\":7,\"mark\":\"macron\",\"position\":\"over the final 'a' of 'quida'\"},{\"line\":7,\"mark\":\"macron (one of the 3 off-line strokes)\",\"position\":\"over 'h_t'\"},{\"line\":8,\"mark\":\"p with a mark (pre/prae)\",\"position\":\"at the start of the line\"},{\"line\":8,\"mark\":\"tironian et ⁊\",\"position\":\"middle of the line\"},{\"line\":8,\"mark\":\"c with a macron (con-)\",\"position\":\"before 'seq'\"}],\"blind\":[{\"line\":1,\"text\":\"nitur .j. de testis .l.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[P]atefecint. ho[...1...]\",\"unresolved_spans\":[\"final letter: c or d\"]},{\"line\":3,\"text\":\"de hac electōe\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"plene dicit. j\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"aūt. de defen.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ti. § intīm. q̄\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"quidā h[...2...]h\",\"unresolved_spans\":[\"2 glyphs after h: ūt or n̄t\"]},{\"line\":8,\"text\":\"p̄sides ⁊ c̄seq\",\"unresolved_spans\":[]}],\"context_named\":\"A civil-law gloss giving cross-references: 'below, de testibus, l.', 'patefecerint', 'de hac electione plene dicit', 'Authenticum de defensoribus civitatum', 'praesides et consequenter'. I made no bank lookups, so no reading here is constrained by an authority bank.\",\"diplomatic\":[{\"line\":1,\"text\":\"nitur .j. de testis .l.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[P]atefecint. ho[...1...]\",\"unresolved_spans\":[\"c or d; context would favour hoc, but the ink does not settle it\"]},{\"line\":3,\"text\":\"de hac electōe\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"plene dicit. j\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"aūt. de defen.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ti. § intīm. q̄\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"quidā h[...2...]h\",\"unresolved_spans\":[\"ūt or n̄t\"]},{\"line\":8,\"text\":\"p̄sides ⁊ c̄seq\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":1,\"text\":\"[...]nitur infra de testi(bus) l(ege)\"},{\"line\":2,\"text\":\"Patefec(er)int. ho[...1...]\"},{\"line\":3,\"text\":\"de hac electi(on)e\"},{\"line\":4,\"text\":\"plene dicit. j\"},{\"line\":5,\"text\":\"Aut(henticum) de defen(soribus civita-)\"},{\"line\":6,\"text\":\"-ti(um) § int(er)im(?) q(uod/uae)\"},{\"line\":7,\"text\":\"quida(m) h[...2...] h\"},{\"line\":8,\"text\":\"p(rae)sides et (con)seq(uenter)\"}],\"constrained_by_authority\":[],\"flags\":[\"L2 'patefecint': the letters show no 'er', and a 'patefecerint' expansion assumes a suspension that is not clearly visible.\",\"L2 final glyph: c or d is unresolved.\",\"L6 the sign after 'ti.' could be § or a capital E.\",\"L7 the middle of 'h__t' is unresolved.\",\"L8 I read 'p̄sides' and the second seat reads 'p̄sires'; my reading of d is by letter shape only.\",\"No bank was consulted, so none of the expansions has been checked against the inventories.\"],\"unclassified_marks\":[\"M1: a large painted or grey initial P at the start of line 2, running down beside lines 1-3. It is decoration, not text.\"],\"ink_checklist\":{\"lines\":[\"L1: read as 'nitur .j. de testis .l.'\",\"L2: read as '[P]atefecint. ho[...1...]'\",\"L3: read as 'de hac electōe'\",\"L4: read as 'plene dicit. j'\",\"L5: read as 'aūt. de defen.'; the off-line stroke is attached to 'aut' as a macron\",\"L6: read as 'ti. § intīm. q̄'\",\"L7: read as 'quidā h[...2...]h'; the 3 off-line strokes are the macrons over 'quida' and 'h_t' and the stroke of the q̄ in line 6 above\",\"L8: read as 'p̄sides ⁊ c̄seq'; the off-line stroke is attached to 'p' as the pre/prae mark\"],\"items\":[\"M1: not writing, a decorated initial P attached to line 2\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"ho[...1...]\",\"constrained\":\"ho[...1...]\",\"second_seat\":\"hoc\",\"why_it_differs\":\"I cannot tell c from d in the final letter; the second seat reads c.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"plene dicit. j\",\"constrained\":\"plene dicit. j\",\"second_seat\":\"plene dicit .j\",\"why_it_differs\":\"The two readings differ only in where the punctus sits.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\"ti. § intīm. q̄\",\"constrained\":\"ti. § intīm. q̄\",\"second_seat\":\"ti. E intīm. q̄\",\"why_it_differs\":\"We read the sign after 'ti.' differently: § or a capital E.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"quidā h[...2...]h\",\"constrained\":\"quidā h[...2...]h\",\"second_seat\":\"quidā hūt h\",\"why_it_differs\":\"The second seat commits to 'ūt'; I leave the span open.\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"p̄sides\",\"constrained\":\"p̄sides\",\"second_seat\":\"p̄sires\",\"why_it_differs\":\"I read the fifth letter as d; the second seat reads r.\"},{\"id\":\"D6\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"lines 9-31 ('tu aut̄ s̄tatin' ... 'lio e')\",\"why_it_differs\":\"The second seat covers the whole 69-line region. This item covers only lines 1-8, so its lines 9 onward fall outside this chunk.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r12 of leaf p_00060 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r12_b01: 8 line(s), 1 item(s).\n  L1: rows 8-60 of the image\n  L2: rows 60-101 of the image\n  L3: rows 101-134 of the image\n  L4: rows 134-170 of the image\n  L5: rows 170-207 of the image; 1 small stroke(s) just off the line\n  L6: rows 207-245 of the image\n  L7: rows 245-284 of the image; 3 small stroke(s) just off the line\n  L8: rows 284-318 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 62-169, y 44-143 (6% across, 13% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"ho[...1...]\", \"constrained\": \"ho[...1...]\", \"second_seat\": \"hoc\", \"why_it_differs\": \"I cannot tell c from d in the final letter; the second seat reads c.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"plene dicit. j\", \"constrained\": \"plene dicit. j\", \"second_seat\": \"plene dicit .j\", \"why_it_differs\": \"The two readings differ only in where the punctus sits.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"ti. § intīm. q̄\", \"constrained\": \"ti. § intīm. q̄\", \"second_seat\": \"ti. E intīm. q̄\", \"why_it_differs\": \"We read the sign after 'ti.' differently: § or a capital E.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"quidā h[...2...]h\", \"constrained\": \"quidā h[...2...]h\", \"second_seat\": \"quidā hūt h\", \"why_it_differs\": \"The second seat commits to 'ūt'; I leave the span open.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"p̄sides\", \"constrained\": \"p̄sides\", \"second_seat\": \"p̄sires\", \"why_it_differs\": \"I read the fifth letter as d; the second seat reads r.\"}, {\"id\": \"D6\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"lines 9-31 ('tu aut̄ s̄tatin' ... 'lio e')\", \"why_it_differs\": \"The second seat covers the whole 69-line region. This item covers only lines 1-8, so its lines 9 onward fall outside this chunk.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011iXsGSfY6Ug1o7GNM9M1pn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01DXLCESsQga8nbpd4UwJnNS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01XbLdrxAqoTMQ2zXJEVBu3n",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_018fz8WumH5VyLmqs1J6gEeH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01BtTRXw5J9a7RTXxJzHWgh4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011iXsGSfY6Ug1o7GNM9M1pn",
+   "content": "line 2: rows 52-109, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DXLCESsQga8nbpd4UwJnNS",
+   "content": "line 4: rows 126-178, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XbLdrxAqoTMQ2zXJEVBu3n",
+   "content": "line 6: rows 199-253, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018fz8WumH5VyLmqs1J6gEeH",
+   "content": "line 7: rows 237-292, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BtTRXw5J9a7RTXxJzHWgh4",
+   "content": "line 8: rows 276-326, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r12_b01__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled four of the six items from the ink and left one open. D6 needs no change because it covers lines outside this chunk.\n\n- **D1 (line 2): settled as \"hod\".** The final letter has a rising stem curving back over its bowl, which a c never has, so it is d. \"hod\" may well be the start of \"hodie\" running on to line 3, but I did not use that guess as evidence.\n- **D2 (line 4): kept \"dicit. j\".** The dot sits right after the t, with a space before j.\n- **D3 (line 6): settled as §.** The sign after \"ti.\" is the section mark with its crossbar, used in the citation. It is not a capital E.\n- **D4 (line 7): left open as two unread letters.** The two marks between the two h's could be u with a stroke and c, or u and t. I didn't look this up in the reference lists, so nothing chose between them.\n- **D5 (line 8): settled as \"p̄sides\".** The fifth letter has a closed round bowl with its stem leaning left, which is a d, not an r.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 2, \"span\": \"ho[...1...]\", \"text\": \"hod\", \"evidence\": \"G\", \"why\": \"Final letter has rising, back-curved stem over closed bowl: round d; plain c has no stem.\", \"authority\": null, \"rejected_rivals\": [\"hoc\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 4, \"span\": \"dicit. j\", \"text\": \"dicit. j\", \"evidence\": \"G\", \"why\": \"Punctus sits immediately after the t of dicit, with a space before j.\", \"authority\": null, \"rejected_rivals\": [\"dicit .j\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 6, \"span\": \"§\", \"text\": \"§\", \"evidence\": \"G\", \"why\": \"Sign is the crossed paragraphus used before a citation; not shaped as capital E.\", \"authority\": null, \"rejected_rivals\": [\"E\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 7, \"span\": \"h[...2...]h\", \"text\": \"h[...2...]h\", \"evidence\": \"unresolved\", \"why\": \"Two glyphs between the h's could be u-with-stroke plus c or t; ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"hūt h\"], \"glyph_count\": 2}, {\"id\": \"D5\", \"line\": 8, \"span\": \"p̄sides\", \"text\": \"p̄sides\", \"evidence\": \"G\", \"why\": \"Fifth letter has closed round bowl with left-leaning stem: d, not r.\", \"authority\": null, \"rejected_rivals\": [\"p̄sires\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's lines 9 onward are outside this chunk; nothing to insert here.\", \"authority\": null, \"rejected_rivals\": [\"lines 9-31 of second seat\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus and abbreviation stroke",
+     "position": "'.j.' set off by points; a possible stroke above 'testis'; '.l.' set off by points"
+    },
+    {
+     "line": 2,
+     "mark": "possible suspension",
+     "position": "'patefecint' – the 'er' that seems to be missing has no clearly visible mark; the line ends in a final punctus"
+    },
+    {
+     "line": 3,
+     "mark": "macron",
+     "position": "over the 'o' of 'electoe'"
+    },
+    {
+     "line": 4,
+     "mark": "punctus",
+     "position": "after 'dicit'; a small 'j'-shaped sign follows"
+    },
+    {
+     "line": 5,
+     "mark": "macron (stroke just off the line)",
+     "position": "over the 'u' of 'aut'; punctus after 'aut' and after 'defen'"
+    },
+    {
+     "line": 6,
+     "mark": "sign like § or a capital E",
+     "position": "after 'ti.'"
+    },
+    {
+     "line": 6,
+     "mark": "macron",
+     "position": "over 'intim'"
+    },
+    {
+     "line": 6,
+     "mark": "q with a stroke or colon-like sign",
+     "position": "at the end of the line"
+    },
+    {
+     "line": 7,
+     "mark": "macron",
+     "position": "over the final 'a' of 'quida'"
+    },
+    {
+     "line": 7,
+     "mark": "macron (one of the 3 off-line strokes)",
+     "position": "over 'h_t'"
+    },
+    {
+     "line": 8,
+     "mark": "p with a mark (pre/prae)",
+     "position": "at the start of the line"
+    },
+    {
+     "line": 8,
+     "mark": "tironian et ⁊",
+     "position": "middle of the line"
+    },
+    {
+     "line": 8,
+     "mark": "c with a macron (con-)",
+     "position": "before 'seq'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "nitur .j. de testis .l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[P]atefecint. ho[...1...]",
+     "unresolved_spans": [
+      "final letter: c or d"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "de hac electōe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "plene dicit. j",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "aūt. de defen.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ti. § intīm. q̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "quidā h[...2...]h",
+     "unresolved_spans": [
+      "2 glyphs after h: ūt or n̄t"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "p̄sides ⁊ c̄seq",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A civil-law gloss giving cross-references: 'below, de testibus, l.', 'patefecerint', 'de hac electione plene dicit', 'Authenticum de defensoribus civitatum', 'praesides et consequenter'. I made no bank lookups, so no reading here is constrained by an authority bank.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "nitur .j. de testis .l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[P]atefecint. ho[...1...]",
+     "unresolved_spans": [
+      "c or d; context would favour hoc, but the ink does not settle it"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "de hac electōe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "plene dicit. j",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "aūt. de defen.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ti. § intīm. q̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "quidā h[...2...]h",
+     "unresolved_spans": [
+      "ūt or n̄t"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "p̄sides ⁊ c̄seq",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...]nitur infra de testi(bus) l(ege)"
+    },
+    {
+     "line": 2,
+     "text": "Patefec(er)int. ho[...1...]"
+    },
+    {
+     "line": 3,
+     "text": "de hac electi(on)e"
+    },
+    {
+     "line": 4,
+     "text": "plene dicit. j"
+    },
+    {
+     "line": 5,
+     "text": "Aut(henticum) de defen(soribus civita-)"
+    },
+    {
+     "line": 6,
+     "text": "-ti(um) § int(er)im(?) q(uod/uae)"
+    },
+    {
+     "line": 7,
+     "text": "quida(m) h[...2...] h"
+    },
+    {
+     "line": 8,
+     "text": "p(rae)sides et (con)seq(uenter)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2 'patefecint': the letters show no 'er', and a 'patefecerint' expansion assumes a suspension that is not clearly visible.",
+    "L2 final glyph: c or d is unresolved.",
+    "L6 the sign after 'ti.' could be § or a capital E.",
+    "L7 the middle of 'h__t' is unresolved.",
+    "L8 I read 'p̄sides' and the second seat reads 'p̄sires'; my reading of d is by letter shape only.",
+    "No bank was consulted, so none of the expansions has been checked against the inventories."
+   ],
+   "unclassified_marks": [
+    "M1: a large painted or grey initial P at the start of line 2, running down beside lines 1-3. It is decoration, not text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'nitur .j. de testis .l.'",
+     "L2: read as '[P]atefecint. ho[...1...]'",
+     "L3: read as 'de hac electōe'",
+     "L4: read as 'plene dicit. j'",
+     "L5: read as 'aūt. de defen.'; the off-line stroke is attached to 'aut' as a macron",
+     "L6: read as 'ti. § intīm. q̄'",
+     "L7: read as 'quidā h[...2...]h'; the 3 off-line strokes are the macrons over 'quida' and 'h_t' and the stroke of the q̄ in line 6 above",
+     "L8: read as 'p̄sides ⁊ c̄seq'; the off-line stroke is attached to 'p' as the pre/prae mark"
+    ],
+    "items": [
+     "M1: not writing, a decorated initial P attached to line 2"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "ho[...1...]",
+     "constrained": "ho[...1...]",
+     "second_seat": "hoc",
+     "why_it_differs": "I cannot tell c from d in the final letter; the second seat reads c."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "plene dicit. j",
+     "constrained": "plene dicit. j",
+     "second_seat": "plene dicit .j",
+     "why_it_differs": "The two readings differ only in where the punctus sits."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "ti. § intīm. q̄",
+     "constrained": "ti. § intīm. q̄",
+     "second_seat": "ti. E intīm. q̄",
+     "why_it_differs": "We read the sign after 'ti.' differently: § or a capital E."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "quidā h[...2...]h",
+     "constrained": "quidā h[...2...]h",
+     "second_seat": "quidā hūt h",
+     "why_it_differs": "The second seat commits to 'ūt'; I leave the span open."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "p̄sides",
+     "constrained": "p̄sides",
+     "second_seat": "p̄sires",
+     "why_it_differs": "I read the fifth letter as d; the second seat reads r."
+    },
+    {
+     "id": "D6",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "lines 9-31 ('tu aut̄ s̄tatin' ... 'lio e')",
+     "why_it_differs": "The second seat covers the whole 69-line region. This item covers only lines 1-8, so its lines 9 onward fall outside this chunk."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "ho[...1...]",
+     "text": "hod",
+     "evidence": "G",
+     "why": "Final letter has rising, back-curved stem over closed bowl: round d; plain c has no stem.",
+     "authority": null,
+     "rejected_rivals": [
+      "hoc"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "dicit. j",
+     "text": "dicit. j",
+     "evidence": "G",
+     "why": "Punctus sits immediately after the t of dicit, with a space before j.",
+     "authority": null,
+     "rejected_rivals": [
+      "dicit .j"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "§",
+     "text": "§",
+     "evidence": "G",
+     "why": "Sign is the crossed paragraphus used before a citation; not shaped as capital E.",
+     "authority": null,
+     "rejected_rivals": [
+      "E"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "h[...2...]h",
+     "text": "h[...2...]h",
+     "evidence": "unresolved",
+     "why": "Two glyphs between the h's could be u-with-stroke plus c or t; ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "hūt h"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "p̄sides",
+     "text": "p̄sides",
+     "evidence": "G",
+     "why": "Fifth letter has closed round bowl with left-leaning stem: d, not r.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄sires"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's lines 9 onward are outside this chunk; nothing to insert here.",
+     "authority": null,
+     "rejected_rivals": [
+      "lines 9-31 of second seat"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4905,
+  5312,
+  6084
+ ],
+ "usd": 0.1283,
+ "protocol": "compact-fresh-adj"
+}

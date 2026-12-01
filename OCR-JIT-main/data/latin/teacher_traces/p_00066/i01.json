@@ -1,0 +1,252 @@
+{
+ "leaf": "p_00066",
+ "region": "i01",
+ "unit": "i01",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/i01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i01 of leaf p_00066 (role recorded: display).\nINK CHECKLIST for i01: 1 line(s), 0 item(s).\n  L1: rows 0-63 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .115.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_017sUdSfEcuSrM1ZjCYHxNYZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"fac (f with superscript ac)\"}"
+     }
+    },
+    {
+     "id": "toolu_01GYSdTCrFKaSGovHLsP1PPf",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017sUdSfEcuSrM1ZjCYHxNYZ",
+   "content": "{\"query\": \"fac (f with superscript ac)\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GYSdTCrFKaSGovHLsP1PPf",
+   "content": "{\"query\": \"ff\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"after the dot and two minims, above the tall looped stroke\", \"mark\": \"two small superscript letter-forms (perhaps a-c or a-e; not determined), sitting above the ascender's loop\"},\n  {\"line\": 1, \"position\": \"start of line\", \"mark\": \"a dot at mid-height before the two minims. It could be a punctus framing a numeral or a stray mark; not determined\"}\n],\n\"blind\": [{\"line\": 1, \"text\": \"·ıı[...1...][...2...]\", \"unresolved_spans\": [\"[...1...] tall looped glyph with a descender, shaped like a long s or an f; neither letter is settled\", \"[...2...] superscript pair above that glyph\"]}],\n\"context_named\": \"This region is marked 'display' and holds one short cluster of ink with no running text. It looks like a dot, two minims (maybe a Roman numeral ii), then one tall looped letter with superscript letters. It could be a numeral, a signature or a short heading, but the ink does not show which. The abbreviation bank has no entry for an f with superscript ac. The f-type entries it does hold (ff = Digestum/Pandectae and so on) need a doubled f, and the ink shows only one looped stroke. None of them was accepted.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"·ii[...1...][...2...]\", \"unresolved_spans\": [\"[...1...] tall looped glyph (long s or f, not settled)\", \"[...2...] superscript pair\"]}],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"lookup_abbreviation('fac' with superscript ac) is not in the inventory. Following the standing order, the span is left unresolved and nothing is invented.\",\n  \"'ff' (Digestum/Pandectae and others) was considered and rejected because the letters don't support it: only one looped stroke is visible, not a doubled f.\",\n  \"The reading of the two minims as the numeral ii is uncertain. They could also be a minim-letter such as u or n.\"\n],\n\"unclassified_marks\": [\n  \"Faint ruling or offset trace running diagonally across the lower part of the image: not writing (ruling or show-through).\",\n  \"Small specks to the left of the cluster: not writing (stains or dirt on the page).\"\n],\n\"ink_checklist\": {\"lines\": [\"L1 (rows 0-63): read in line 1 as '·ii[...1...][...2...]'\"], \"items\": []},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"·ıı[...1...][...2...]\", \"constrained\": \"·ii[...1...][...2...]\", \"second_seat\": \".115.\", \"why_it_differs\": \"The second reader took the whole cluster as an Arabic numeral 115, read between dots. In my reading the two strokes after the dot are minims, not 1 and 1. The next glyph is a tall loop with a descender plus superscript letters, not a 5. I see no closing dot. Arabic 115 is unlikely in a 13th-14th century Italian hand next to minim forms, but I can't rule it out without zooming in. This goes to pass 5.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...2...] superscript\", \"constrained\": \"[...2...] superscript\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second reader gives no reading of the superscript letters above the tall glyph. They may have treated them as part of the 5 or ignored them. Whether they are writing needs checking in pass 5.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"(no final dot)\", \"constrained\": \"(no final dot)\", \"second_seat\": \"final '.'\", \"why_it_differs\": \"The second reader puts a closing punctus after the cluster. I don't see one where the ink ends; it may be a speck. Check by zooming in.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01JZQ1i9DtuVoBjwDoXg3e8S",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JZQ1i9DtuVoBjwDoXg3e8S",
+   "content": "line 1: rows 0-71, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/i01__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"ii[...1...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Unserifed minims fit both ii and 11. The looped tall glyph fits f or long s, not clearly 5.\", \"authority\": null, \"rejected_rivals\": [\"115\", \"ii f\"], \"glyph_count\": 3},\n  {\"id\": \"D2\", \"line\": 1, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two superscript letters are clearly ink, roughly 'ac' or 'rc'. The bank has no entry for 'fac'.\", \"authority\": null, \"rejected_rivals\": [\"fac\", \"ff (Digestum)\"], \"glyph_count\": 2},\n  {\"id\": \"D3\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No dot after the superscript. Only a small mark under the glyph, which isn't a closing punctus.\", \"authority\": null, \"rejected_rivals\": [\"final '.'\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "after the dot and two minims, above the tall looped stroke",
+     "mark": "two small superscript letter-forms (perhaps a-c or a-e; not determined), sitting above the ascender's loop"
+    },
+    {
+     "line": 1,
+     "position": "start of line",
+     "mark": "a dot at mid-height before the two minims. It could be a punctus framing a numeral or a stray mark; not determined"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "·ıı[...1...][...2...]",
+     "unresolved_spans": [
+      "[...1...] tall looped glyph with a descender, shaped like a long s or an f; neither letter is settled",
+      "[...2...] superscript pair above that glyph"
+     ]
+    }
+   ],
+   "context_named": "This region is marked 'display' and holds one short cluster of ink with no running text. It looks like a dot, two minims (maybe a Roman numeral ii), then one tall looped letter with superscript letters. It could be a numeral, a signature or a short heading, but the ink does not show which. The abbreviation bank has no entry for an f with superscript ac. The f-type entries it does hold (ff = Digestum/Pandectae and so on) need a doubled f, and the ink shows only one looped stroke. None of them was accepted.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "·ii[...1...][...2...]",
+     "unresolved_spans": [
+      "[...1...] tall looped glyph (long s or f, not settled)",
+      "[...2...] superscript pair"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation('fac' with superscript ac) is not in the inventory. Following the standing order, the span is left unresolved and nothing is invented.",
+    "'ff' (Digestum/Pandectae and others) was considered and rejected because the letters don't support it: only one looped stroke is visible, not a doubled f.",
+    "The reading of the two minims as the numeral ii is uncertain. They could also be a minim-letter such as u or n."
+   ],
+   "unclassified_marks": [
+    "Faint ruling or offset trace running diagonally across the lower part of the image: not writing (ruling or show-through).",
+    "Small specks to the left of the cluster: not writing (stains or dirt on the page)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 0-63): read in line 1 as '·ii[...1...][...2...]'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "·ıı[...1...][...2...]",
+     "constrained": "·ii[...1...][...2...]",
+     "second_seat": ".115.",
+     "why_it_differs": "The second reader took the whole cluster as an Arabic numeral 115, read between dots. In my reading the two strokes after the dot are minims, not 1 and 1. The next glyph is a tall loop with a descender plus superscript letters, not a 5. I see no closing dot. Arabic 115 is unlikely in a 13th-14th century Italian hand next to minim forms, but I can't rule it out without zooming in. This goes to pass 5."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...2...] superscript",
+     "constrained": "[...2...] superscript",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second reader gives no reading of the superscript letters above the tall glyph. They may have treated them as part of the 5 or ignored them. Whether they are writing needs checking in pass 5."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "(no final dot)",
+     "constrained": "(no final dot)",
+     "second_seat": "final '.'",
+     "why_it_differs": "The second reader puts a closing punctus after the cluster. I don't see one where the ink ends; it may be a speck. Check by zooming in."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ii[...1...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Unserifed minims fit both ii and 11. The looped tall glyph fits f or long s, not clearly 5.",
+     "authority": null,
+     "rejected_rivals": [
+      "115",
+      "ii f"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Two superscript letters are clearly ink, roughly 'ac' or 'rc'. The bank has no entry for 'fac'.",
+     "authority": null,
+     "rejected_rivals": [
+      "fac",
+      "ff (Digestum)"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No dot after the superscript. Only a small mark under the glyph, which isn't a closing punctus.",
+     "authority": null,
+     "rejected_rivals": [
+      "final '.'"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  7553,
+  3050,
+  7074
+ ],
+ "usd": 0.094,
+ "protocol": "compact"
+}

@@ -1,0 +1,681 @@
+{
+ "leaf": "p_00061",
+ "region": "g0r02",
+ "unit": "g0r02_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r02 of leaf p_00061 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 1 item(s).\n  L1: rows 8-55 of the image\n  L2: rows 55-99 of the image\n  L3: rows 99-139 of the image\n  L4: rows 139-182 of the image\n  L5: rows 182-224 of the image\n  L6: rows 224-265 of the image\n  L7: rows 265-312 of the image\n  L8: rows 312-358 of the image\n  M9: large, at x 194-359, y 29-238 (18% across, 8% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tibꝰ ſic impōnda. ſiqueꝫ de\n  liberis īfurore conſtitutuꝫ\n  curare ne lex int. Idem.\n  ſi ſit bona eis\n  quid mēdo.\n  SAnecimus ſiqn̄ ab fuerit\n  is qui res alienas uel c̓di\n  tori obnoxias detinet. et de\n  ſiderat dominus rei ul̓ creq\n  tor ſuam intenticēm p̄poē\n  re et n̄ei lūia ſit ab ſente ſro\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible suspension over or within 'neglexint' (the letters show no 'er'; the mark cannot be confirmed at this resolution)\",\"position\":\"word 2\"},{\"line\":1,\"mark\":\"point after 'neglexint'\",\"position\":\"punctuation\"},{\"line\":1,\"mark\":\"point after 'Item'\",\"position\":\"punctuation; the I is a coloured or grey capital\"},{\"line\":2,\"mark\":\"macron over n in 'qn̄'\",\"position\":\"word 2\"},{\"line\":3,\"mark\":\"superscript stroke over c in 'c̓di'\",\"position\":\"last word\"},{\"line\":3,\"mark\":\"point after 'alienas'\",\"position\":\"punctuation\"},{\"line\":4,\"mark\":\"point after 'detinet'\",\"position\":\"punctuation\"},{\"line\":5,\"mark\":\"apostrophe-like stroke after 'ul'\",\"position\":\"word 4\"},{\"line\":6,\"mark\":\"macron over the e or o of 'intenti?ẽm'\",\"position\":\"word 3\"},{\"line\":6,\"mark\":\"crossed-p 'ꝓ' plus a tilde over the second p ('ꝓp̃')\",\"position\":\"last word\"},{\"line\":7,\"mark\":\"macron over n ('n̄')\",\"position\":\"word 3\"},{\"line\":7,\"mark\":\"macron over the middle of 'l..ia'\",\"position\":\"word 5\"},{\"line\":8,\"mark\":\"stroke after ſ in 'aduiſ'rio'\",\"position\":\"word 1\"},{\"line\":8,\"mark\":\"tilde over e in 'rẽ'\",\"position\":\"word 2\"},{\"line\":8,\"mark\":\"point after 'detinet'\",\"position\":\"punctuation\"},{\"line\":8,\"mark\":\"l with an apostrophe at the line end ('l'')\",\"position\":\"last word\"}],\n\"blind\":[{\"line\":1,\"text\":\"curare neglexint. Item.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[S]ancimus ſiqn̄ ab fuerit\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"is qui res alienas. uel c̓di\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tori obnoxias detinet. et de\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſiderat dominus rei ul' c[...3...]\",\"unresolved_spans\":[\"[...3...] at the line end after 'c'\"]},{\"line\":6,\"text\":\"tor ſuam intenti[...1...]ẽm ꝓp̃e\",\"unresolved_spans\":[\"[...1...] after 'intenti' (c or o)\"]},{\"line\":7,\"text\":\"re et n̄ ei l[...2...]a ſit abſente ſ[...1...]o\",\"unresolved_spans\":[\"[...2...] inside 'l..a'\",\"[...1...] in the last word (r or u)\"]},{\"line\":8,\"text\":\"aduiſ'rio qui rẽ detinet. l'\",\"unresolved_spans\":[]}],\n\"context_named\":\"Codex rubric on actions against someone who holds another's property or pledged property while absent. The line reads: 'Sancimus si quis absens fuerit is qui res alienas vel creditori obnoxias detinet, et desiderat dominus rei vel creditor suam intentionem proponere, et non ei licentia sit absente adversario...'. Line 1 ends the previous constitution ('...in furore constitutum curare neglexerint').\",\n\"diplomatic\":[{\"line\":1,\"text\":\"curare neglexint. Item.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"Sancimus ſiqn̄ ab fuerit\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"is qui res alienas. uel c̓di\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tori obnoxias detinet. et de\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſiderat dominus rei ul' c[...3...]\",\"unresolved_spans\":[\"[...3...] the ink does not show the letters 'redi' clearly\"]},{\"line\":6,\"text\":\"tor ſuam intenti[...1...]ẽm ꝓp̃e\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":7,\"text\":\"re et n̄ ei l[...2...]a ſit abſente ſ[...1...]o\",\"unresolved_spans\":[\"[...2...]\",\"[...1...]\"]},{\"line\":8,\"text\":\"aduiſ'rio qui rẽ detinet. l'\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"from\":\"neglexint\",\"to\":\"neglex(er)int\",\"note\":\"no mark confirmed\"},{\"line\":2,\"from\":\"ſiqn̄\",\"to\":\"si quis (?)\",\"note\":\"'qn̄' for 'quis' is irregular; not confirmed in the bank\"},{\"line\":3,\"from\":\"c̓di\",\"to\":\"c(re)di|tori\"},{\"line\":5,\"from\":\"ul'\",\"to\":\"u(e)l\"},{\"line\":6,\"from\":\"ꝓp̃e|re\",\"to\":\"pro(po)ne|re\"},{\"line\":7,\"from\":\"n̄\",\"to\":\"n(on)\"},{\"line\":8,\"from\":\"aduiſ'rio\",\"to\":\"adu(er)sario\"},{\"line\":8,\"from\":\"rẽ\",\"to\":\"re(m)\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: 'neglexint' is written without 'er' and no suspension mark is confirmed.\",\"L2: the letters read 'ab fuerit'. The context expects 'absens fuerit', but there is no ink for 'sens', so it is not supplied.\",\"L5: the line end could be 'credi' from context alone; the letters are not confirmed, so the gap stays declared.\",\"L7: 'l..a' looks like 'licentia' in contracted form, but the reading is not determined.\",\"L7: the last word 'ſ?o' does not fit the context ('adversario' is on L8); left unresolved.\",\"L8: the final 'l'' is not expanded.\",\"No bank was consulted; nothing is constrained by authority.\"],\n\"unclassified_marks\":[\"The cropped bottoms of the line above at rows 0-10 ('...in furore constitut...'): these belong to the previous line, outside L1, and are not read.\",\"Small marginal gloss letters at x 215-330, y 190-358 (for example 'ſ hn̄', 'onu', 'ad', 'ꝑſona'): leftover ink from the marginal gloss region, not part of this text block.\",\"'cc' at the left margin, x≈195-220, y≈120-135: a marginal sign or note, not writing in the text.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'curare neglexint. Item.'\",\"L2 read as 'Sancimus ſiqn̄ ab fuerit'\",\"L3 read as 'is qui res alienas. uel c̓di'\",\"L4 read as 'tori obnoxias detinet. et de'\",\"L5 read with a 3-glyph gap at the end\",\"L6 read with a 1-glyph gap\",\"L7 read with gaps of 2 and 1 glyphs\",\"L8 read as 'aduiſ'rio qui rẽ detinet. l''\"],\"items\":[\"M9: attached to 'ancimus' in line 2 as the decorated initial S. Its descending pen-flourish to y≈200 is not writing. The 'cc' at its left edge is a marginal sign, not text.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"tibꝰ ſic impōnda. ſiqueꝫ de\",\"why_it_differs\":\"The second seat reads a line that is not in this image's ink.\"},{\"id\":\"D2\",\"line\":0,\"blind\":\"(only cropped bottoms of a line, not read)\",\"constrained\":\"(none)\",\"second_seat\":\"liberis īfurore conſtitutuꝫ\",\"why_it_differs\":\"This line is cut off above L1 and lies outside the checklist rows.\"},{\"id\":\"D3\",\"line\":1,\"blind\":\"curare neglexint. Item.\",\"constrained\":\"curare neglexint. Item.\",\"second_seat\":\"curare ne lex int. Idem.\",\"why_it_differs\":\"Word division ('ne lex int') and 'Idem' against 'Item'. The first letter is a coloured capital I followed by 'tem'.\"},{\"id\":\"D4\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"ſi ſit bona eis / quid mēdo.\",\"why_it_differs\":\"The second seat has two lines with no counterpart in the ink; they are possibly the marginal gloss leftovers misread as text.\"},{\"id\":\"D5\",\"line\":2,\"blind\":\"Sancimus ſiqn̄ ab fuerit\",\"constrained\":\"same\",\"second_seat\":\"SAnecimus ſiqn̄ ab fuerit\",\"why_it_differs\":\"'Sanecimus' against 'Sancimus': the second seat has an extra e and counts the initial's flourish as A.\"},{\"id\":\"D6\",\"line\":3,\"blind\":\"is qui res alienas. uel c̓di\",\"constrained\":\"same\",\"second_seat\":\"is qui res alienas uel c̓di\",\"why_it_differs\":\"Point after 'alienas', which the second seat omits.\"},{\"id\":\"D7\",\"line\":5,\"blind\":\"ul' c[...3...]\",\"constrained\":\"ul' c[...3...]\",\"second_seat\":\"ul̓ creq\",\"why_it_differs\":\"The second seat commits to 'creq'; I declare a gap.\"},{\"id\":\"D8\",\"line\":6,\"blind\":\"intenti[...1...]ẽm ꝓp̃e\",\"constrained\":\"same\",\"second_seat\":\"intenticēm p̄poē\",\"why_it_differs\":\"c or o ambiguity, and a different reading of the 'pro-' abbreviation.\"},{\"id\":\"D9\",\"line\":7,\"blind\":\"et n̄ ei l[...2...]a ſit abſente ſ[...1...]o\",\"constrained\":\"same\",\"second_seat\":\"et n̄ei lūia ſit ab ſente ſro\",\"why_it_differs\":\"The second seat commits to 'lūia' and 'ſro'; it also differs on word division ('n̄ei', 'ab ſente').\"},{\"id\":\"D10\",\"line\":8,\"blind\":\"aduiſ'rio qui rẽ detinet. l'\",\"constrained\":\"same\",\"second_seat\":\"(missing)\",\"why_it_differs\":\"The second seat leaves out L8 entirely.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r02 of leaf p_00061 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 1 item(s).\n  L1: rows 8-55 of the image\n  L2: rows 55-99 of the image\n  L3: rows 99-139 of the image\n  L4: rows 139-182 of the image\n  L5: rows 182-224 of the image\n  L6: rows 224-265 of the image\n  L7: rows 265-312 of the image\n  L8: rows 312-358 of the image\n  M9: large, at x 194-359, y 29-238 (18% across, 8% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"tibꝰ ſic impōnda. ſiqueꝫ de\", \"why_it_differs\": \"The second seat reads a line that is not in this image's ink.\"}, {\"id\": \"D2\", \"line\": 0, \"blind\": \"(only cropped bottoms of a line, not read)\", \"constrained\": \"(none)\", \"second_seat\": \"liberis īfurore conſtitutuꝫ\", \"why_it_differs\": \"This line is cut off above L1 and lies outside the checklist rows.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"curare neglexint. Item.\", \"constrained\": \"curare neglexint. Item.\", \"second_seat\": \"curare ne lex int. Idem.\", \"why_it_differs\": \"Word division ('ne lex int') and 'Idem' against 'Item'. The first letter is a coloured capital I followed by 'tem'.\"}, {\"id\": \"D4\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ſi ſit bona eis / quid mēdo.\", \"why_it_differs\": \"The second seat has two lines with no counterpart in the ink; they are possibly the marginal gloss leftovers misread as text.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"Sancimus ſiqn̄ ab fuerit\", \"constrained\": \"same\", \"second_seat\": \"SAnecimus ſiqn̄ ab fuerit\", \"why_it_differs\": \"'Sanecimus' against 'Sancimus': the second seat has an extra e and counts the initial's flourish as A.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"is qui res alienas. uel c̓di\", \"constrained\": \"same\", \"second_seat\": \"is qui res alienas uel c̓di\", \"why_it_differs\": \"Point after 'alienas', which the second seat omits.\"}, {\"id\": \"D7\", \"line\": 5, \"blind\": \"ul' c[...3...]\", \"constrained\": \"ul' c[...3...]\", \"second_seat\": \"ul̓ creq\", \"why_it_differs\": \"The second seat commits to 'creq'; I declare a gap.\"}, {\"id\": \"D8\", \"line\": 6, \"blind\": \"intenti[...1...]ẽm ꝓp̃e\", \"constrained\": \"same\", \"second_seat\": \"intenticēm p̄poē\", \"why_it_differs\": \"c or o ambiguity, and a different reading of the 'pro-' abbreviation.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"et n̄ ei l[...2...]a ſit abſente ſ[...1...]o\", \"constrained\": \"same\", \"second_seat\": \"et n̄ei lūia ſit ab ſente ſro\", \"why_it_differs\": \"The second seat commits to 'lūia' and 'ſro'; it also differs on word division ('n̄ei', 'ab ſente').\"}, {\"id\": \"D10\", \"line\": 8, \"blind\": \"aduiſ'rio qui rẽ detinet. l'\", \"constrained\": \"same\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out L8 entirely.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HzFERYMKwdYCqFc9o3yynV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01FYZqNFqvYejWsbbwK9JCVy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_019UJPm1hEB7QcyQQ8mU8NkR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Q37wH5snqJrU8mJpiZDMKM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01AnVY1rVWBHAb3ShUxEDvrK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01B89tmsxuH5rXUqoQjNVXZN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01FLfDzcunWrQAqihPaBmK5D",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HzFERYMKwdYCqFc9o3yynV",
+   "content": "line 1: rows 0-63, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FYZqNFqvYejWsbbwK9JCVy",
+   "content": "line 2: rows 47-107, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019UJPm1hEB7QcyQQ8mU8NkR",
+   "content": "line 3: rows 91-147, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Q37wH5snqJrU8mJpiZDMKM",
+   "content": "line 5: rows 174-232, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AnVY1rVWBHAb3ShUxEDvrK",
+   "content": "line 6: rows 216-273, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B89tmsxuH5rXUqoQjNVXZN",
+   "content": "line 7: rows 257-320, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FLfDzcunWrQAqihPaBmK5D",
+   "content": "line 8: rows 304-366, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b04__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked closely at lines 1, 2, 3, 5, 6, 7 and 8. Three of the ten disputed spans stay as gaps because the ink doesn't settle them: line 5 after `c` (3 glyphs), the vowel in line 6 (1 glyph), and two spans in line 7 (2 glyphs and 1 glyph). I didn't use the reference banks, so every decision rests on the ink alone. In D8 only the c/o letter is decided here. The `ꝓp̃e` reading after it is kept as it stands and isn't re-adjudicated.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink for this line anywhere in the region; nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"tibꝰ ſic impōnda. ſiqueꝫ de\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only cropped bottoms of letters above L1, outside the checklist rows; not read.\", \"authority\": null, \"rejected_rivals\": [\"liberis īfurore conſtitutuꝫ\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"curare neglexint. Item.\", \"text\": \"curare neglexint. Item.\", \"evidence\": \"G\", \"why\": \"'neglexint' is one continuous word with a clear g; coloured capital I followed by 'tem'.\", \"authority\": null, \"rejected_rivals\": [\"curare ne lex int. Idem.\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No text-column ink for these lines; probably misread marginal gloss.\", \"authority\": null, \"rejected_rivals\": [\"ſi ſit bona eis / quid mēdo.\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"Sancimus\", \"text\": \"Sancimus\", \"evidence\": \"G\", \"why\": \"Initial S then 'ancimus'; no e between n and c in the ink.\", \"authority\": null, \"rejected_rivals\": [\"SAnecimus\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 3, \"span\": \"alienas. uel\", \"text\": \"alienas. uel\", \"evidence\": \"G\", \"why\": \"A point is visible in the ink before 'uel'.\", \"authority\": null, \"rejected_rivals\": [\"alienas uel\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 5, \"span\": \"c[...3...]\", \"text\": \"c[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Last glyph could be q or d (line continues 'tor'); the ink doesn't decide.\", \"authority\": null, \"rejected_rivals\": [\"creq\"], \"glyph_count\": 3},\n{\"id\": \"D8\", \"line\": 6, \"span\": \"intenti[...1...]ẽm\", \"text\": \"intenti[...1...]ẽm\", \"evidence\": \"unresolved\", \"why\": \"The bowl after 'intenti' could be c or o; nothing in the ink decides it.\", \"authority\": null, \"rejected_rivals\": [\"intenticēm\"], \"glyph_count\": 1},\n{\"id\": \"D9\", \"line\": 7, \"span\": \"l[...2...]a ſit abſente ſ[...1...]o\", \"text\": \"l[...2...]a ſit abſente ſ[...1...]o\", \"evidence\": \"unresolved\", \"why\": \"Minim strokes after l can't be counted; faint glyph after ſ unclear. 'abſente' is one word.\", \"authority\": null, \"rejected_rivals\": [\"lūia\", \"ab ſente\", \"ſro\"], \"glyph_count\": 2},\n{\"id\": \"D10\", \"line\": 8, \"span\": \"aduiſ'rio qui rẽ detinet. l'\", \"text\": \"aduiſ'rio qui rẽ detinet. l'\", \"evidence\": \"G\", \"why\": \"L8 ink is present and readable; the second seat wrongly left it out.\", \"authority\": null, \"rejected_rivals\": [\"(missing)\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible suspension over or within 'neglexint' (the letters show no 'er'; the mark cannot be confirmed at this resolution)",
+     "position": "word 2"
+    },
+    {
+     "line": 1,
+     "mark": "point after 'neglexint'",
+     "position": "punctuation"
+    },
+    {
+     "line": 1,
+     "mark": "point after 'Item'",
+     "position": "punctuation; the I is a coloured or grey capital"
+    },
+    {
+     "line": 2,
+     "mark": "macron over n in 'qn̄'",
+     "position": "word 2"
+    },
+    {
+     "line": 3,
+     "mark": "superscript stroke over c in 'c̓di'",
+     "position": "last word"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'alienas'",
+     "position": "punctuation"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'detinet'",
+     "position": "punctuation"
+    },
+    {
+     "line": 5,
+     "mark": "apostrophe-like stroke after 'ul'",
+     "position": "word 4"
+    },
+    {
+     "line": 6,
+     "mark": "macron over the e or o of 'intenti?ẽm'",
+     "position": "word 3"
+    },
+    {
+     "line": 6,
+     "mark": "crossed-p 'ꝓ' plus a tilde over the second p ('ꝓp̃')",
+     "position": "last word"
+    },
+    {
+     "line": 7,
+     "mark": "macron over n ('n̄')",
+     "position": "word 3"
+    },
+    {
+     "line": 7,
+     "mark": "macron over the middle of 'l..ia'",
+     "position": "word 5"
+    },
+    {
+     "line": 8,
+     "mark": "stroke after ſ in 'aduiſ'rio'",
+     "position": "word 1"
+    },
+    {
+     "line": 8,
+     "mark": "tilde over e in 'rẽ'",
+     "position": "word 2"
+    },
+    {
+     "line": 8,
+     "mark": "point after 'detinet'",
+     "position": "punctuation"
+    },
+    {
+     "line": 8,
+     "mark": "l with an apostrophe at the line end ('l'')",
+     "position": "last word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "curare neglexint. Item.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[S]ancimus ſiqn̄ ab fuerit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "is qui res alienas. uel c̓di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tori obnoxias detinet. et de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſiderat dominus rei ul' c[...3...]",
+     "unresolved_spans": [
+      "[...3...] at the line end after 'c'"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "tor ſuam intenti[...1...]ẽm ꝓp̃e",
+     "unresolved_spans": [
+      "[...1...] after 'intenti' (c or o)"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "re et n̄ ei l[...2...]a ſit abſente ſ[...1...]o",
+     "unresolved_spans": [
+      "[...2...] inside 'l..a'",
+      "[...1...] in the last word (r or u)"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "aduiſ'rio qui rẽ detinet. l'",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Codex rubric on actions against someone who holds another's property or pledged property while absent. The line reads: 'Sancimus si quis absens fuerit is qui res alienas vel creditori obnoxias detinet, et desiderat dominus rei vel creditor suam intentionem proponere, et non ei licentia sit absente adversario...'. Line 1 ends the previous constitution ('...in furore constitutum curare neglexerint').",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "curare neglexint. Item.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "Sancimus ſiqn̄ ab fuerit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "is qui res alienas. uel c̓di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tori obnoxias detinet. et de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſiderat dominus rei ul' c[...3...]",
+     "unresolved_spans": [
+      "[...3...] the ink does not show the letters 'redi' clearly"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "tor ſuam intenti[...1...]ẽm ꝓp̃e",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "re et n̄ ei l[...2...]a ſit abſente ſ[...1...]o",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "aduiſ'rio qui rẽ detinet. l'",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "from": "neglexint",
+     "to": "neglex(er)int",
+     "note": "no mark confirmed"
+    },
+    {
+     "line": 2,
+     "from": "ſiqn̄",
+     "to": "si quis (?)",
+     "note": "'qn̄' for 'quis' is irregular; not confirmed in the bank"
+    },
+    {
+     "line": 3,
+     "from": "c̓di",
+     "to": "c(re)di|tori"
+    },
+    {
+     "line": 5,
+     "from": "ul'",
+     "to": "u(e)l"
+    },
+    {
+     "line": 6,
+     "from": "ꝓp̃e|re",
+     "to": "pro(po)ne|re"
+    },
+    {
+     "line": 7,
+     "from": "n̄",
+     "to": "n(on)"
+    },
+    {
+     "line": 8,
+     "from": "aduiſ'rio",
+     "to": "adu(er)sario"
+    },
+    {
+     "line": 8,
+     "from": "rẽ",
+     "to": "re(m)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: 'neglexint' is written without 'er' and no suspension mark is confirmed.",
+    "L2: the letters read 'ab fuerit'. The context expects 'absens fuerit', but there is no ink for 'sens', so it is not supplied.",
+    "L5: the line end could be 'credi' from context alone; the letters are not confirmed, so the gap stays declared.",
+    "L7: 'l..a' looks like 'licentia' in contracted form, but the reading is not determined.",
+    "L7: the last word 'ſ?o' does not fit the context ('adversario' is on L8); left unresolved.",
+    "L8: the final 'l'' is not expanded.",
+    "No bank was consulted; nothing is constrained by authority."
+   ],
+   "unclassified_marks": [
+    "The cropped bottoms of the line above at rows 0-10 ('...in furore constitut...'): these belong to the previous line, outside L1, and are not read.",
+    "Small marginal gloss letters at x 215-330, y 190-358 (for example 'ſ hn̄', 'onu', 'ad', 'ꝑſona'): leftover ink from the marginal gloss region, not part of this text block.",
+    "'cc' at the left margin, x≈195-220, y≈120-135: a marginal sign or note, not writing in the text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'curare neglexint. Item.'",
+     "L2 read as 'Sancimus ſiqn̄ ab fuerit'",
+     "L3 read as 'is qui res alienas. uel c̓di'",
+     "L4 read as 'tori obnoxias detinet. et de'",
+     "L5 read with a 3-glyph gap at the end",
+     "L6 read with a 1-glyph gap",
+     "L7 read with gaps of 2 and 1 glyphs",
+     "L8 read as 'aduiſ'rio qui rẽ detinet. l''"
+    ],
+    "items": [
+     "M9: attached to 'ancimus' in line 2 as the decorated initial S. Its descending pen-flourish to y≈200 is not writing. The 'cc' at its left edge is a marginal sign, not text."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "tibꝰ ſic impōnda. ſiqueꝫ de",
+     "why_it_differs": "The second seat reads a line that is not in this image's ink."
+    },
+    {
+     "id": "D2",
+     "line": 0,
+     "blind": "(only cropped bottoms of a line, not read)",
+     "constrained": "(none)",
+     "second_seat": "liberis īfurore conſtitutuꝫ",
+     "why_it_differs": "This line is cut off above L1 and lies outside the checklist rows."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "curare neglexint. Item.",
+     "constrained": "curare neglexint. Item.",
+     "second_seat": "curare ne lex int. Idem.",
+     "why_it_differs": "Word division ('ne lex int') and 'Idem' against 'Item'. The first letter is a coloured capital I followed by 'tem'."
+    },
+    {
+     "id": "D4",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "ſi ſit bona eis / quid mēdo.",
+     "why_it_differs": "The second seat has two lines with no counterpart in the ink; they are possibly the marginal gloss leftovers misread as text."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "Sancimus ſiqn̄ ab fuerit",
+     "constrained": "same",
+     "second_seat": "SAnecimus ſiqn̄ ab fuerit",
+     "why_it_differs": "'Sanecimus' against 'Sancimus': the second seat has an extra e and counts the initial's flourish as A."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "is qui res alienas. uel c̓di",
+     "constrained": "same",
+     "second_seat": "is qui res alienas uel c̓di",
+     "why_it_differs": "Point after 'alienas', which the second seat omits."
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "blind": "ul' c[...3...]",
+     "constrained": "ul' c[...3...]",
+     "second_seat": "ul̓ creq",
+     "why_it_differs": "The second seat commits to 'creq'; I declare a gap."
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "blind": "intenti[...1...]ẽm ꝓp̃e",
+     "constrained": "same",
+     "second_seat": "intenticēm p̄poē",
+     "why_it_differs": "c or o ambiguity, and a different reading of the 'pro-' abbreviation."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "et n̄ ei l[...2...]a ſit abſente ſ[...1...]o",
+     "constrained": "same",
+     "second_seat": "et n̄ei lūia ſit ab ſente ſro",
+     "why_it_differs": "The second seat commits to 'lūia' and 'ſro'; it also differs on word division ('n̄ei', 'ab ſente')."
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "blind": "aduiſ'rio qui rẽ detinet. l'",
+     "constrained": "same",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat leaves out L8 entirely."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink for this line anywhere in the region; nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "tibꝰ ſic impōnda. ſiqueꝫ de"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only cropped bottoms of letters above L1, outside the checklist rows; not read.",
+     "authority": null,
+     "rejected_rivals": [
+      "liberis īfurore conſtitutuꝫ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "curare neglexint. Item.",
+     "text": "curare neglexint. Item.",
+     "evidence": "G",
+     "why": "'neglexint' is one continuous word with a clear g; coloured capital I followed by 'tem'.",
+     "authority": null,
+     "rejected_rivals": [
+      "curare ne lex int. Idem."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No text-column ink for these lines; probably misread marginal gloss.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſi ſit bona eis / quid mēdo."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "Sancimus",
+     "text": "Sancimus",
+     "evidence": "G",
+     "why": "Initial S then 'ancimus'; no e between n and c in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "SAnecimus"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "alienas. uel",
+     "text": "alienas. uel",
+     "evidence": "G",
+     "why": "A point is visible in the ink before 'uel'.",
+     "authority": null,
+     "rejected_rivals": [
+      "alienas uel"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "span": "c[...3...]",
+     "text": "c[...3...]",
+     "evidence": "unresolved",
+     "why": "Last glyph could be q or d (line continues 'tor'); the ink doesn't decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "creq"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "span": "intenti[...1...]ẽm",
+     "text": "intenti[...1...]ẽm",
+     "evidence": "unresolved",
+     "why": "The bowl after 'intenti' could be c or o; nothing in the ink decides it.",
+     "authority": null,
+     "rejected_rivals": [
+      "intenticēm"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "span": "l[...2...]a ſit abſente ſ[...1...]o",
+     "text": "l[...2...]a ſit abſente ſ[...1...]o",
+     "evidence": "unresolved",
+     "why": "Minim strokes after l can't be counted; faint glyph after ſ unclear. 'abſente' is one word.",
+     "authority": null,
+     "rejected_rivals": [
+      "lūia",
+      "ab ſente",
+      "ſro"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "span": "aduiſ'rio qui rẽ detinet. l'",
+     "text": "aduiſ'rio qui rẽ detinet. l'",
+     "evidence": "G",
+     "why": "L8 ink is present and readable; the second seat wrongly left it out.",
+     "authority": null,
+     "rejected_rivals": [
+      "(missing)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6108,
+  8729,
+  6640
+ ],
+ "usd": 0.2017,
+ "protocol": "compact-fresh-adj"
+}

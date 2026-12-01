@@ -1,0 +1,271 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r03",
+ "unit": "g1r03",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r03 of leaf p_00065 (role recorded: marginal-note).\nINK CHECKLIST for g1r03: 2 line(s), 0 item(s).\n  L1: rows 19-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-114 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  (no reading)\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"position\":\"start of line 1, left of the main letters\",\"mark\":\"long horizontal wavy stroke (tilde-like). It leads into a round-backed glyph like a d or a reversed c (ꝺ / ɔ). It may be an abbreviation stroke or only a lead-in stroke.\",\"expanded\":false},{\"line\":1,\"position\":\"just above the x of 'ex'\",\"mark\":\"short stroke off the line (counted as the 1 small stroke for L1). I cannot tell whether it is a suspension mark or a stray pen-touch.\",\"expanded\":false},{\"line\":2,\"position\":\"under 'ex', minims 'iii'\",\"mark\":\"a short stroke above or across the minims (counted for L2). Possibly a numeral bar.\",\"expanded\":false}],\"blind\":[{\"line\":1,\"text\":\"[...1...] ex\",\"unresolved_spans\":[\"[...1...] at the start: a round-backed glyph, either ꝺ or ɔ, with a long lead-in stroke. The letter shapes admit d, de, or con-/cum (ɔ), and I cannot choose.\"]},{\"line\":2,\"text\":\"iii\",\"unresolved_spans\":[]}],\"context_named\":\"This is a marginal note made of a few strokes in the upper right of the region. It looks like an allegation or cross-reference: a leading sign, 'ex', and a numeral 'iii' written beneath. The context fits a reference such as '... ex. iii' (a book, title or chapter number). But nothing on the page names a rubric, so I did not query the titulus bank: there is nothing I have read that could be resolved. I did not consult the abbreviation bank for the first glyph, because the shape itself is undetermined. A bank hit would be generating a reading rather than filtering one.\",\"diplomatic\":[{\"line\":1,\"text\":\"[...1...] ex\",\"unresolved_spans\":[\"[...1...]: initial round-backed glyph with a lead-in stroke (ꝺ or ɔ)\"]},{\"line\":2,\"text\":\"iii\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":1,\"text\":\"[...1...] ex\",\"note\":\"No expansion offered. 'ex' may itself be suspended (ex[tra]?), but the ink does not show a clear suspension mark, so it is left as written.\"},{\"line\":2,\"text\":\"iii\",\"note\":\"Roman numeral 3, written as it stands.\"}],\"constrained_by_authority\":[],\"flags\":[\"L1 initial glyph unresolved: the letters admit ꝺ (d/de) and ɔ (con/cum) equally.\",\"L1 short stroke above 'ex': I cannot tell whether it is a suspension mark (which would make 'ex' an abbreviation such as ex[tra]) or a stray stroke. Not expanded.\",\"Possible allegation (a citation within the gloss), but no rubric was read, so no Corpus title is proposed.\"],\"unclassified_marks\":[\"Large black I-beam shape (a vertical bar with horizontal crossbars) in the centre of L2's rows. Not writing: a solid mask or painted-out area, or a heavy ruling or frame artefact.\",\"Grey wavy horizontal strokes left and right of the black shape in L2's rows. Not writing that belongs to this region: faint traces or residue of painted-out ink from neighbouring regions.\"],\"ink_checklist\":{\"lines\":[{\"line\":1,\"rows\":\"19-48\",\"answer\":\"read in line 1 as '[...1...] ex'\"},{\"line\":1,\"item\":\"small stroke off line\",\"answer\":\"attached to 'ex' as a possible suspension mark or stray stroke (unresolved, flagged)\"},{\"line\":2,\"rows\":\"48-114\",\"answer\":\"read in line 2 as 'iii'\"},{\"line\":2,\"item\":\"small stroke 1 off line\",\"answer\":\"attached to 'iii' as a possible numeral bar\"},{\"line\":2,\"item\":\"small stroke 2 off line\",\"answer\":\"not writing: grey wavy residue beside the black I-beam shape\"}],\"items\":[]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"[...1...] ex\",\"constrained\":\"[...1...] ex\",\"second_seat\":\"(no reading)\",\"why_it_differs\":\"The second seat gave no reading. The blind and diplomatic readings agree. The work item is to zoom on the initial glyph to decide between ꝺ and ɔ, and on the stroke above x to decide whether it is a suspension mark.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"iii\",\"constrained\":\"iii\",\"second_seat\":\"(no reading)\",\"why_it_differs\":\"The second seat gave no reading. The work item is to zoom to confirm the minim count is 3 and whether the stroke above is a numeral bar.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r03 of leaf p_00065 (role recorded: marginal-note).\nINK CHECKLIST for g1r03: 2 line(s), 0 item(s).\n  L1: rows 19-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-114 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...] ex\", \"constrained\": \"[...1...] ex\", \"second_seat\": \"(no reading)\", \"why_it_differs\": \"The second seat gave no reading. The blind and diplomatic readings agree. The work item is to zoom on the initial glyph to decide between ꝺ and ɔ, and on the stroke above x to decide whether it is a suspension mark.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"iii\", \"constrained\": \"iii\", \"second_seat\": \"(no reading)\", \"why_it_differs\": \"The second seat gave no reading. The work item is to zoom to confirm the minim count is 3 and whether the stroke above is a numeral bar.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HbVWwYNXwXWmnp8U4VRQS7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0163QYyU3iLLSiEzTTSmkaa2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HbVWwYNXwXWmnp8U4VRQS7",
+   "content": "line 1: rows 11-56, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0163QYyU3iLLSiEzTTSmkaa2",
+   "content": "line 2: rows 40-122, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r03__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The looped glyph after the long lead-in stroke fits both ꝺ and ɔ. No mark above x; ex is clear.\", \"authority\": null, \"rejected_rivals\": [\"ꝺ\", \"ɔ\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 2, \"span\": \"iii\", \"text\": \"iii\", \"evidence\": \"G\", \"why\": \"Three separate minims are visible. The stroke above is the tail of x on line 1, not a numeral bar.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "start of line 1, left of the main letters",
+     "mark": "long horizontal wavy stroke (tilde-like). It leads into a round-backed glyph like a d or a reversed c (ꝺ / ɔ). It may be an abbreviation stroke or only a lead-in stroke.",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "position": "just above the x of 'ex'",
+     "mark": "short stroke off the line (counted as the 1 small stroke for L1). I cannot tell whether it is a suspension mark or a stray pen-touch.",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "under 'ex', minims 'iii'",
+     "mark": "a short stroke above or across the minims (counted for L2). Possibly a numeral bar.",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...] ex",
+     "unresolved_spans": [
+      "[...1...] at the start: a round-backed glyph, either ꝺ or ɔ, with a long lead-in stroke. The letter shapes admit d, de, or con-/cum (ɔ), and I cannot choose."
+     ]
+    },
+    {
+     "line": 2,
+     "text": "iii",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a marginal note made of a few strokes in the upper right of the region. It looks like an allegation or cross-reference: a leading sign, 'ex', and a numeral 'iii' written beneath. The context fits a reference such as '... ex. iii' (a book, title or chapter number). But nothing on the page names a rubric, so I did not query the titulus bank: there is nothing I have read that could be resolved. I did not consult the abbreviation bank for the first glyph, because the shape itself is undetermined. A bank hit would be generating a reading rather than filtering one.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...] ex",
+     "unresolved_spans": [
+      "[...1...]: initial round-backed glyph with a lead-in stroke (ꝺ or ɔ)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "iii",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...1...] ex",
+     "note": "No expansion offered. 'ex' may itself be suspended (ex[tra]?), but the ink does not show a clear suspension mark, so it is left as written."
+    },
+    {
+     "line": 2,
+     "text": "iii",
+     "note": "Roman numeral 3, written as it stands."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 initial glyph unresolved: the letters admit ꝺ (d/de) and ɔ (con/cum) equally.",
+    "L1 short stroke above 'ex': I cannot tell whether it is a suspension mark (which would make 'ex' an abbreviation such as ex[tra]) or a stray stroke. Not expanded.",
+    "Possible allegation (a citation within the gloss), but no rubric was read, so no Corpus title is proposed."
+   ],
+   "unclassified_marks": [
+    "Large black I-beam shape (a vertical bar with horizontal crossbars) in the centre of L2's rows. Not writing: a solid mask or painted-out area, or a heavy ruling or frame artefact.",
+    "Grey wavy horizontal strokes left and right of the black shape in L2's rows. Not writing that belongs to this region: faint traces or residue of painted-out ink from neighbouring regions."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "19-48",
+      "answer": "read in line 1 as '[...1...] ex'"
+     },
+     {
+      "line": 1,
+      "item": "small stroke off line",
+      "answer": "attached to 'ex' as a possible suspension mark or stray stroke (unresolved, flagged)"
+     },
+     {
+      "line": 2,
+      "rows": "48-114",
+      "answer": "read in line 2 as 'iii'"
+     },
+     {
+      "line": 2,
+      "item": "small stroke 1 off line",
+      "answer": "attached to 'iii' as a possible numeral bar"
+     },
+     {
+      "line": 2,
+      "item": "small stroke 2 off line",
+      "answer": "not writing: grey wavy residue beside the black I-beam shape"
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...] ex",
+     "constrained": "[...1...] ex",
+     "second_seat": "(no reading)",
+     "why_it_differs": "The second seat gave no reading. The blind and diplomatic readings agree. The work item is to zoom on the initial glyph to decide between ꝺ and ɔ, and on the stroke above x to decide whether it is a suspension mark."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "iii",
+     "constrained": "iii",
+     "second_seat": "(no reading)",
+     "why_it_differs": "The second seat gave no reading. The work item is to zoom to confirm the minim count is 3 and whether the stroke above is a numeral bar."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The looped glyph after the long lead-in stroke fits both ꝺ and ɔ. No mark above x; ex is clear.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝺ",
+      "ɔ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "iii",
+     "text": "iii",
+     "evidence": "G",
+     "why": "Three separate minims are visible. The stroke above is the tail of x on line 1, not a numeral bar.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2025,
+  2870,
+  5179
+ ],
+ "usd": 0.0676,
+ "protocol": "compact-fresh-adj"
+}

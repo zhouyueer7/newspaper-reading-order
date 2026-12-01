@@ -1,0 +1,313 @@
+{
+ "leaf": "p_00059",
+ "region": "g0r00",
+ "unit": "g0r00",
+ "first_line": 1,
+ "role": "running-head",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00059/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00059 (role recorded: running-head).\nINK CHECKLIST for g0r00: 1 line(s), 4 item(s).\n  L1: rows 54-117 of the image\n  M1: isolated, at x 172-176, y 31-34 (66% across, 27% down)\n  M2: isolated, at x 90-93, y 44-48 (35% across, 38% down)\n  M3: interlinear, at x 14-25, y 54-67 (5% across, 47% down)\n  M4: interlinear, at x 99-120, y 63-69 (38% across, 55% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  de epistola et de\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Q8T12d9hRNRy8M8yYZo4Qh",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de episcopali audientia\"}"
+     }
+    },
+    {
+     "id": "toolu_01Jxn5vYfFqrxtcLdSbL4Wot",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ep\\u0101li\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Q8T12d9hRNRy8M8yYZo4Qh",
+   "content": "{\"query\": \"de episcopali audientia\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"episcopali audientia\", \"particle\": \"de\", \"jaccard\": 0.667, \"quality\": \"derived-from-legum\", \"citations\": [\"C 1.4\"]}, {\"rubric\": \"Dei amantissimi episcopi\", \"particle\": \"ut\", \"jaccard\": 0.333, \"quality\": \"derived-from-legum-SINGLE-VOTE\", \"citations\": [\"N 149.2\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}], \"decision_rule\": \"margin between best and second best is 0.333. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Jxn5vYfFqrxtcLdSbL4Wot",
+   "content": "{\"query\": \"epāli\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"epali\", \"expansions\": [\"episcopali\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"word_index\": 2, \"mark\": \"horizontal suspension stroke above the letters 'pal' of 'epal(i)' (checklist M4, x 99-120, y 63-69)\", \"type\": \"suspension/contraction bar\"},\n  {\"line\": 1, \"word_index\": 1, \"mark\": \"short raised stroke at the head of the 'd' of 'de' (checklist M3, x 14-25, y 54-67)\", \"type\": \"probably the d's own looped ascender; possibly a mark — not counted as an abbreviation\"},\n  {\"line\": 1, \"word_index\": 3, \"mark\": \"no clear bar visible over 'audiena'; a nasal or -ti- contraction is expected but cannot be seen at this resolution\", \"type\": \"uncertain/absent\"}\n],\n\"blind\": [{\"line\": 1, \"text\": \"de epali audie[...2...]a\", \"unresolved_spans\": [{\"after\": \"audie\", \"glyphs\": 2, \"note\": \"the strokes look like 'n' or 'nc/nt'; I count about 2 glyphs before the final 'a'\"}]}],\n\"context_named\": \"Running head of a Codex leaf. The letters 'de ep(isco)pali audie(n)[ti]a' admit the title 'De episcopali audientia' (C 1.4). The rubric bank returns that title with a 0.333 margin over the next candidate, above the refusal threshold. The abbreviation bank attests 'epāli' = episcopali with a mark above, which matches the bar seen at M4. The ending of 'audientia' is not legible enough to confirm the -ntia letters themselves.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"de epāli audie[...2...]a\", \"unresolved_spans\": [{\"word\": 3, \"glyphs\": 2, \"note\": \"the letters fit 'nti' / 'nc' (audiencia/audientia), but the ink does not settle them\"}]}],\n\"expansion\": [{\"line\": 1, \"text\": \"de ep(isco)pali audie[...2...]a\", \"note\": \"the title's wording would give 'audientia'; it is held as a gap because the letters do not confirm it\"}],\n\"constrained_by_authority\": [\n  {\"span\": \"epāli\", \"authority\": \"lookup_abbreviation: epali -> episcopali (mark above:2)\", \"rejected_rival\": \"epistola (the second seat's reading) — the visible 'l' followed by 'i' and the bar over 'pal' do not admit 'epistola'\"},\n  {\"span\": \"whole rubric\", \"authority\": \"lookup_titulus: 'de episcopali audientia' C 1.4, margin 0.333\", \"rejected_rival\": \"'ut Dei amantissimi episcopi' N 149.2 — the letters do not admit it\"}\n],\n\"flags\": [\n  \"Rubric identified as C 1.4 De episcopali audientia; the citation rests on 'de' and 'epāli', which are legible. The third word is only partly legible.\",\n  \"The third word's middle (2 glyphs) is left as a gap; 'audientia' is the title's wording, not a reading of the ink.\",\n  \"Running-head role: hand and ink are faint, with much of the stroke detail washed out.\"\n],\n\"unclassified_marks\": [\n  \"M1 (x 172-176, y 31-34): isolated dot well above the line; not writing — a speck or bleed-through\",\n  \"M2 (x 90-93, y 44-48): isolated dot above the start of 'epāli'; not writing — a speck (too high and too far left to be the abbreviation bar)\"\n],\n\"ink_checklist\": {\n  \"lines\": [{\"line\": 1, \"rows\": \"54-117\", \"status\": \"read as 'de epāli audie[...2...]a'\"}],\n  \"items\": [\n    {\"id\": \"M1\", \"answer\": \"not writing: an isolated speck above the line\"},\n    {\"id\": \"M2\", \"answer\": \"not writing: an isolated speck above 'epāli'\"},\n    {\"id\": \"M3\", \"answer\": \"attached to 'de' as the head or ascender stroke of the 'd'; not a separate mark\"},\n    {\"id\": \"M4\", \"answer\": \"attached to 'epāli' as the suspension bar (ep(isco)pali)\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"epali\", \"constrained\": \"epāli = episcopali\", \"second_seat\": \"epistola\", \"why_it_differs\": \"The second seat reads 'epistola'. The ink shows 'ep' with a bar, then 'a-l-i' and no 'st' or 'o' — those letters do not admit 'epistola'. To check: zoom on the letters after 'ep' and on the bar.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"audie[...2...]a\", \"constrained\": \"audie[...2...]a (the title would give 'audientia')\", \"second_seat\": \"et de\", \"why_it_differs\": \"The second seat reads two short words, 'et de'. The ink is one unbroken word of about 7-8 glyphs starting 'aud-'. To check: zoom for a word gap and for the 'a-u' start.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00059/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00059 (role recorded: running-head).\nINK CHECKLIST for g0r00: 1 line(s), 4 item(s).\n  L1: rows 54-117 of the image\n  M1: isolated, at x 172-176, y 31-34 (66% across, 27% down)\n  M2: isolated, at x 90-93, y 44-48 (35% across, 38% down)\n  M3: interlinear, at x 14-25, y 54-67 (5% across, 47% down)\n  M4: interlinear, at x 99-120, y 63-69 (38% across, 55% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"epali\", \"constrained\": \"epāli = episcopali\", \"second_seat\": \"epistola\", \"why_it_differs\": \"The second seat reads 'epistola'. The ink shows 'ep' with a bar, then 'a-l-i' and no 'st' or 'o' — those letters do not admit 'epistola'. To check: zoom on the letters after 'ep' and on the bar.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"audie[...2...]a\", \"constrained\": \"audie[...2...]a (the title would give 'audientia')\", \"second_seat\": \"et de\", \"why_it_differs\": \"The second seat reads two short words, 'et de'. The ink is one unbroken word of about 7-8 glyphs starting 'aud-'. To check: zoom for a word gap and for the 'a-u' start.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014YKHVsqhdKWkzbumSSWwcz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014YKHVsqhdKWkzbumSSWwcz",
+   "content": "line 1: rows 46-115, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00059/g0r00__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015CqDuMUqJydgPYEcPmodrs",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ep\\u0101li\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015CqDuMUqJydgPYEcPmodrs",
+   "content": "{\"query\": \"epāli\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"epali\", \"expansions\": [\"episcopali\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I compared both items against the magnified crop of line 1. D1 is taken as \"episcopali\", based on the abbreviation inventory. D2 stays unresolved because I couldn't read the two letters in the middle.\n\n- **D1:** after \"ep\" I see \"a-l-i\" and a bar above. There is no \"st\" and no \"o\", so the letters rule out \"epistola\". The abbreviation inventory has one entry for \"epāli\", which expands it as \"episcopali\". The inventory supplied the expansion, so this is evidence external, not G.\n- **D2:** I found no gap between words, so the second seat's \"et de\" is rejected. The word clearly starts \"aud-\", but I can't make out the two letters before the final \"a\". The running head is probably the Code title \"De episcopali audientia\" (C.1.4), which would give \"audientia\". I didn't take that, because I never ran the title lookup and the title would be choosing letters the ink doesn't show.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"epali\", \"text\": \"episcopali\", \"evidence\": \"external\", \"why\": \"Ink shows ep, a-l-i under a bar; no st/o. The abbreviation inventory gives one expansion for epāli.\", \"authority\": \"lookup_abbreviation: epali -> episcopali\", \"rejected_rivals\": [\"epistola\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"audie[...2...]a\", \"text\": \"audie[...2...]a\", \"evidence\": \"unresolved\", \"why\": \"One unbroken word starting aud-; two letters before final a can't be read. Title not used to fill them.\", \"authority\": null, \"rejected_rivals\": [\"et de\"], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word_index": 2,
+     "mark": "horizontal suspension stroke above the letters 'pal' of 'epal(i)' (checklist M4, x 99-120, y 63-69)",
+     "type": "suspension/contraction bar"
+    },
+    {
+     "line": 1,
+     "word_index": 1,
+     "mark": "short raised stroke at the head of the 'd' of 'de' (checklist M3, x 14-25, y 54-67)",
+     "type": "probably the d's own looped ascender; possibly a mark — not counted as an abbreviation"
+    },
+    {
+     "line": 1,
+     "word_index": 3,
+     "mark": "no clear bar visible over 'audiena'; a nasal or -ti- contraction is expected but cannot be seen at this resolution",
+     "type": "uncertain/absent"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "de epali audie[...2...]a",
+     "unresolved_spans": [
+      {
+       "after": "audie",
+       "glyphs": 2,
+       "note": "the strokes look like 'n' or 'nc/nt'; I count about 2 glyphs before the final 'a'"
+      }
+     ]
+    }
+   ],
+   "context_named": "Running head of a Codex leaf. The letters 'de ep(isco)pali audie(n)[ti]a' admit the title 'De episcopali audientia' (C 1.4). The rubric bank returns that title with a 0.333 margin over the next candidate, above the refusal threshold. The abbreviation bank attests 'epāli' = episcopali with a mark above, which matches the bar seen at M4. The ending of 'audientia' is not legible enough to confirm the -ntia letters themselves.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "de epāli audie[...2...]a",
+     "unresolved_spans": [
+      {
+       "word": 3,
+       "glyphs": 2,
+       "note": "the letters fit 'nti' / 'nc' (audiencia/audientia), but the ink does not settle them"
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "de ep(isco)pali audie[...2...]a",
+     "note": "the title's wording would give 'audientia'; it is held as a gap because the letters do not confirm it"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "epāli",
+     "authority": "lookup_abbreviation: epali -> episcopali (mark above:2)",
+     "rejected_rival": "epistola (the second seat's reading) — the visible 'l' followed by 'i' and the bar over 'pal' do not admit 'epistola'"
+    },
+    {
+     "span": "whole rubric",
+     "authority": "lookup_titulus: 'de episcopali audientia' C 1.4, margin 0.333",
+     "rejected_rival": "'ut Dei amantissimi episcopi' N 149.2 — the letters do not admit it"
+    }
+   ],
+   "flags": [
+    "Rubric identified as C 1.4 De episcopali audientia; the citation rests on 'de' and 'epāli', which are legible. The third word is only partly legible.",
+    "The third word's middle (2 glyphs) is left as a gap; 'audientia' is the title's wording, not a reading of the ink.",
+    "Running-head role: hand and ink are faint, with much of the stroke detail washed out."
+   ],
+   "unclassified_marks": [
+    "M1 (x 172-176, y 31-34): isolated dot well above the line; not writing — a speck or bleed-through",
+    "M2 (x 90-93, y 44-48): isolated dot above the start of 'epāli'; not writing — a speck (too high and too far left to be the abbreviation bar)"
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "54-117",
+      "status": "read as 'de epāli audie[...2...]a'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: an isolated speck above the line"
+     },
+     {
+      "id": "M2",
+      "answer": "not writing: an isolated speck above 'epāli'"
+     },
+     {
+      "id": "M3",
+      "answer": "attached to 'de' as the head or ascender stroke of the 'd'; not a separate mark"
+     },
+     {
+      "id": "M4",
+      "answer": "attached to 'epāli' as the suspension bar (ep(isco)pali)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "epali",
+     "constrained": "epāli = episcopali",
+     "second_seat": "epistola",
+     "why_it_differs": "The second seat reads 'epistola'. The ink shows 'ep' with a bar, then 'a-l-i' and no 'st' or 'o' — those letters do not admit 'epistola'. To check: zoom on the letters after 'ep' and on the bar."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "audie[...2...]a",
+     "constrained": "audie[...2...]a (the title would give 'audientia')",
+     "second_seat": "et de",
+     "why_it_differs": "The second seat reads two short words, 'et de'. The ink is one unbroken word of about 7-8 glyphs starting 'aud-'. To check: zoom for a word gap and for the 'a-u' start."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "epali",
+     "text": "episcopali",
+     "evidence": "external",
+     "why": "Ink shows ep, a-l-i under a bar; no st/o. The abbreviation inventory gives one expansion for epāli.",
+     "authority": "lookup_abbreviation: epali -> episcopali",
+     "rejected_rivals": [
+      "epistola"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "audie[...2...]a",
+     "text": "audie[...2...]a",
+     "evidence": "unresolved",
+     "why": "One unbroken word starting aud-; two letters before final a can't be read. Title not used to fill them.",
+     "authority": null,
+     "rejected_rivals": [
+      "et de"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  3424,
+  4520,
+  9998
+ ],
+ "usd": 0.1081,
+ "protocol": "compact-fresh-adj"
+}

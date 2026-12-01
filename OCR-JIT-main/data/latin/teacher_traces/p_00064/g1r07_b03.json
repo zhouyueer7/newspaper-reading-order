@@ -1,0 +1,558 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r07",
+ "unit": "g1r07_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b03: 8 line(s), 0 item(s).\n  L1: rows 8-49 of the image\n  L2: rows 49-82 of the image\n  L3: rows 82-117 of the image\n  L4: rows 117-148 of the image\n  L5: rows 148-185 of the image\n  L6: rows 185-214 of the image\n  L7: rows 214-252 of the image; 1 small stroke(s) just off the line\n  L8: rows 252-287 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſcatholici.\n  Pricipalius.\n  1. regis qui\n  de dicto comu\n  ti infeudere\n  Oponat.\n  qui ⁊ ortho\n  doſi ſint post\n  ſint cipitater\n  in artificio herti\n  cos repelle.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"a possible suspension or nasal stroke over 'pric'. Not secure: the letters may simply be 'pricipali' with no mark\", \"position\": \"over letters 2-4\"},\n {\"line\": 1, \"mark\": \"point after the word\", \"position\": \"end of the line\"},\n {\"line\": 2, \"mark\": \"'ſ' followed by a point. This looks like a sigla\", \"position\": \"start of the line\"},\n {\"line\": 4, \"mark\": \"a curled stroke or colon-like mark after the last letter\", \"position\": \"end of the line, after 'feud-'\"},\n {\"line\": 5, \"mark\": \"point after the word\", \"position\": \"end of the line\"},\n {\"line\": 6, \"mark\": \"tironian et '⁊' (written like a 7)\", \"position\": \"between 'qui' and 'ortho'\"},\n {\"line\": 7, \"mark\": \"superscript s or hook above 'po'\", \"position\": \"end of the line\"},\n {\"line\": 8, \"mark\": \"possible stroke above the last letter\", \"position\": \"over the end of 'ciuitate'\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"[margin: c] Pricipali.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ſ. regis qui\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"dedit comi\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ti in feud[...1...]\", \"unresolved_spans\": [\"the last letter of 'feud-' plus its mark: u or o, cannot decide\"]},\n {\"line\": 5, \"text\": \"[margin: d] Oponat.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"qui ⁊ ortho\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"do[...1...]i ſint poˢ\", \"unresolved_spans\": [\"the third letter: either a long s or an x\"]},\n {\"line\": 8, \"text\": \"ſ[...2...]t ciuitate\", \"unresolved_spans\": [\"letters 2-3: 'ui' or 'in', with the same minims\"]}\n],\n\"context_named\": \"A gloss on a lemma 'principali' (reference letter c) about a king who granted a county (comitatus) in fief. A second lemma 'Oponat' (reference letter d) follows. Then a clause about orthodox men who may (pos-sint) ... a city. Line 7 ends in 'pos' and line 8 begins with 's?nt', so the ink may be one word, 'possint', split across the lines.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"Pricipali.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ſ. regis qui\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"dedit comi\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ti in feud[...1...]:\", \"unresolved_spans\": [\"the last letter: u or o\"]},\n {\"line\": 5, \"text\": \"Oponat.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"qui ⁊ ortho\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"do[...1...]i ſint poˢ\", \"unresolved_spans\": [\"the letter after 'do': ſ or x\"]},\n {\"line\": 8, \"text\": \"ſ[...2...]t ciuitate\", \"unresolved_spans\": [\"'ui' or 'in'\"]}\n],\n\"expansion\": [\n \"L1 Pri(n)cipali — only if the nasal stroke is real; otherwise the word stays as it is written\",\n \"L2 ſ. = s(cilicet)?, not confirmed in the abbreviation inventory\",\n \"L3-4 comi|ti = comiti (or comitatum?). The word continues onto the next line; I have not expanded it\",\n \"L6 ⁊ = et\",\n \"L6-7 ortho|do?i = orthodoxi, only if the letter is x\",\n \"L7-8 poˢ ... ? It may be 'pos|sint', but the word at the start of L8 cannot be settled\"\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"I made no calls to the authority banks. Nothing in this reading is constrained by doctrine.\",\n \"L1: the marginal 'c' is a reference letter, not part of the text.\",\n \"L5: the marginal 'd' is a reference letter. The initial O is a coloured or rubricated letter.\",\n \"L7: the context expects 'orthodoxi', but the letter shape looks more like ſ than x. I have left it unresolved.\",\n \"The partial line above L1 ('...catholici') and the partial line below L8 belong to other blocks. They are cut off and I have not read them.\"\n],\n\"unclassified_marks\": [\n \"L7: the small stroke just off the line is a horizontal pen stroke running under or before 'qui' from the left. It is not writing; it is probably a connector or a mark tied to a lemma.\"\n],\n\"ink_checklist\": {\"lines\": [\n \"L1 read as 'Pricipali.'\",\n \"L2 read as 'ſ. regis qui'\",\n \"L3 read as 'dedit comi'\",\n \"L4 read as 'ti in feud[...1...]:'\",\n \"L5 read as 'Oponat.'\",\n \"L6 read as 'qui ⁊ ortho'\",\n \"L7 read as 'do[...1...]i ſint poˢ'; the off-line stroke is not writing (a pen stroke)\",\n \"L8 read as 'ſ[...2...]t ciuitate'\"\n], \"items\": []},\n\"disagreements\": [\n {\"id\": \"D0\", \"line\": 0, \"blind\": \"(not read; outside L1)\", \"constrained\": \"(not read)\", \"second_seat\": \"ſcatholici.\", \"why_it_differs\": \"The second seat reads the cut-off line above L1 as a line of this block. The checklist has 8 lines, and that line is outside them.\"},\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"Pricipali.\", \"constrained\": \"Pricipali.\", \"second_seat\": \"Pricipalius.\", \"why_it_differs\": \"The second seat adds 'us'. I see only a point after the 'i'.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſ.\", \"constrained\": \"ſ.\", \"second_seat\": \"1.\", \"why_it_differs\": \"We read the opening letter differently: a long s used as a sigla against the numeral 1.\"},\n {\"id\": \"D3\", \"line\": 3, \"blind\": \"dedit comi\", \"constrained\": \"dedit comi\", \"second_seat\": \"de dicto comu\", \"why_it_differs\": \"We split the minims and the word differently: 'dedit' against 'de dicto', and 'comi' against 'comu'.\"},\n {\"id\": \"D4\", \"line\": 4, \"blind\": \"feud[...1...]\", \"constrained\": \"feud[...1...]:\", \"second_seat\": \"infeudere\", \"why_it_differs\": \"The second seat reads the end as '-ere'. I see one letter plus a mark.\"},\n {\"id\": \"D5\", \"line\": 7, \"blind\": \"do[...1...]i ſint poˢ\", \"constrained\": \"do[...1...]i ſint poˢ\", \"second_seat\": \"doſi ſint post\", \"why_it_differs\": \"The second seat chooses ſ and expands the superscript to 'post'. I leave the ſ/x letter open and do not expand the superscript.\"},\n {\"id\": \"D6\", \"line\": 8, \"blind\": \"ſ[...2...]t ciuitate\", \"constrained\": \"ſ[...2...]t ciuitate\", \"second_seat\": \"ſint cipitater\", \"why_it_differs\": \"The second seat reads the open minims as 'in', 'ciuitate' as 'cipitater', and the final mark as an r.\"},\n {\"id\": \"D7\", \"line\": 9, \"blind\": \"(outside the block)\", \"constrained\": \"(outside the block)\", \"second_seat\": \"in artificio herti / cos repelle.\", \"why_it_differs\": \"The second seat transcribes two lines beyond L8. They lie outside this block's 8 lines.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b03: 8 line(s), 0 item(s).\n  L1: rows 8-49 of the image\n  L2: rows 49-82 of the image\n  L3: rows 82-117 of the image\n  L4: rows 117-148 of the image\n  L5: rows 148-185 of the image\n  L6: rows 185-214 of the image\n  L7: rows 214-252 of the image; 1 small stroke(s) just off the line\n  L8: rows 252-287 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D0\", \"line\": 0, \"blind\": \"(not read; outside L1)\", \"constrained\": \"(not read)\", \"second_seat\": \"ſcatholici.\", \"why_it_differs\": \"The second seat reads the cut-off line above L1 as a line of this block. The checklist has 8 lines, and that line is outside them.\"}, {\"id\": \"D1\", \"line\": 1, \"blind\": \"Pricipali.\", \"constrained\": \"Pricipali.\", \"second_seat\": \"Pricipalius.\", \"why_it_differs\": \"The second seat adds 'us'. I see only a point after the 'i'.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſ.\", \"constrained\": \"ſ.\", \"second_seat\": \"1.\", \"why_it_differs\": \"We read the opening letter differently: a long s used as a sigla against the numeral 1.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"dedit comi\", \"constrained\": \"dedit comi\", \"second_seat\": \"de dicto comu\", \"why_it_differs\": \"We split the minims and the word differently: 'dedit' against 'de dicto', and 'comi' against 'comu'.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"feud[...1...]\", \"constrained\": \"feud[...1...]:\", \"second_seat\": \"infeudere\", \"why_it_differs\": \"The second seat reads the end as '-ere'. I see one letter plus a mark.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"do[...1...]i ſint poˢ\", \"constrained\": \"do[...1...]i ſint poˢ\", \"second_seat\": \"doſi ſint post\", \"why_it_differs\": \"The second seat chooses ſ and expands the superscript to 'post'. I leave the ſ/x letter open and do not expand the superscript.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ſ[...2...]t ciuitate\", \"constrained\": \"ſ[...2...]t ciuitate\", \"second_seat\": \"ſint cipitater\", \"why_it_differs\": \"The second seat reads the open minims as 'in', 'ciuitate' as 'cipitater', and the final mark as an r.\"}, {\"id\": \"D7\", \"line\": 9, \"blind\": \"(outside the block)\", \"constrained\": \"(outside the block)\", \"second_seat\": \"in artificio herti / cos repelle.\", \"why_it_differs\": \"The second seat transcribes two lines beyond L8. They lie outside this block's 8 lines.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01KTFprQ2YmVWR1rgEq3Kg6v",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0151Wye78LUMhZyczEmDqPZV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_013H92kV7FtzBeFfWbdnH6gp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01J9ucNfJF4XW7K2sX3xJy92",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01YRQqj6pT5yZjxDmgKKWiYF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01EkkgtTxK8i7qmCgAhkT2Dg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KTFprQ2YmVWR1rgEq3Kg6v",
+   "content": "line 1: rows 0-57, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0151Wye78LUMhZyczEmDqPZV",
+   "content": "line 2: rows 41-90, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013H92kV7FtzBeFfWbdnH6gp",
+   "content": "line 3: rows 74-125, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01J9ucNfJF4XW7K2sX3xJy92",
+   "content": "line 4: rows 109-156, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YRQqj6pT5yZjxDmgKKWiYF",
+   "content": "line 7: rows 206-260, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EkkgtTxK8i7qmCgAhkT2Dg",
+   "content": "line 8: rows 244-295, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b03__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_01RQeNbgsewwQsAmHrCX68MT",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"orthodo?i\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RQeNbgsewwQsAmHrCX68MT",
+   "content": "{\"query\": \"orthodo?i\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"h\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"do\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"ō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"T\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 1}, {\"form\": \"oꝺo\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 1}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D0\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The cut-off line lies above L1, so it is outside this block's 8 lines. Nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"ſcatholici.\"], \"glyph_count\": null}, {\"id\": \"D1\", \"line\": 1, \"span\": \"Pricipali.\", \"text\": \"Pricipali.\", \"evidence\": \"G\", \"why\": \"The zoom shows only a point after the final letter. There are no 'us' letters or 'us' mark.\", \"authority\": null, \"rejected_rivals\": [\"Pricipalius.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"ſ.\", \"text\": \"ſ.\", \"evidence\": \"G\", \"why\": \"A tall long s with a foot and a point. It is not shaped like the numeral 1.\", \"authority\": null, \"rejected_rivals\": [\"1.\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"dedit comi\", \"text\": \"dedit comi\", \"evidence\": \"G\", \"why\": \"There is no 'o' after 'dedit'. After the m, a single minim matches 'comi', which runs on as 'comi-ti' into L4.\", \"authority\": null, \"rejected_rivals\": [\"de dicto comu\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"feud[...1...]:\", \"text\": \"feud[...1...]:\", \"evidence\": \"unresolved\", \"why\": \"One letter and then a colon-like mark. No letters for '-ere' are visible.\", \"authority\": null, \"rejected_rivals\": [\"infeudere\"], \"glyph_count\": 1}, {\"id\": \"D5\", \"line\": 7, \"span\": \"do[...1...]i\", \"text\": \"doſi\", \"evidence\": \"G\", \"why\": \"In the zoom the open letter has a tall ascender, which fits long s and not a gothic x.\", \"authority\": null, \"rejected_rivals\": [\"doxi\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"ſ[...2...]t ciuitate\", \"text\": \"ſ[...2...]t ciuitate\", \"evidence\": \"unresolved\", \"why\": \"The minims could be in, ui or m. 'ciuitate' plainly has u and no p, and its final mark is not an r.\", \"authority\": null, \"rejected_rivals\": [\"ſint cipitater\"], \"glyph_count\": 2}, {\"id\": \"D7\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"These lines are below L8, outside this block's 8 lines. Nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"in artificio herti / cos repelle.\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "a possible suspension or nasal stroke over 'pric'. Not secure: the letters may simply be 'pricipali' with no mark",
+     "position": "over letters 2-4"
+    },
+    {
+     "line": 1,
+     "mark": "point after the word",
+     "position": "end of the line"
+    },
+    {
+     "line": 2,
+     "mark": "'ſ' followed by a point. This looks like a sigla",
+     "position": "start of the line"
+    },
+    {
+     "line": 4,
+     "mark": "a curled stroke or colon-like mark after the last letter",
+     "position": "end of the line, after 'feud-'"
+    },
+    {
+     "line": 5,
+     "mark": "point after the word",
+     "position": "end of the line"
+    },
+    {
+     "line": 6,
+     "mark": "tironian et '⁊' (written like a 7)",
+     "position": "between 'qui' and 'ortho'"
+    },
+    {
+     "line": 7,
+     "mark": "superscript s or hook above 'po'",
+     "position": "end of the line"
+    },
+    {
+     "line": 8,
+     "mark": "possible stroke above the last letter",
+     "position": "over the end of 'ciuitate'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[margin: c] Pricipali.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſ. regis qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dedit comi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ti in feud[...1...]",
+     "unresolved_spans": [
+      "the last letter of 'feud-' plus its mark: u or o, cannot decide"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "[margin: d] Oponat.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "qui ⁊ ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "do[...1...]i ſint poˢ",
+     "unresolved_spans": [
+      "the third letter: either a long s or an x"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ſ[...2...]t ciuitate",
+     "unresolved_spans": [
+      "letters 2-3: 'ui' or 'in', with the same minims"
+     ]
+    }
+   ],
+   "context_named": "A gloss on a lemma 'principali' (reference letter c) about a king who granted a county (comitatus) in fief. A second lemma 'Oponat' (reference letter d) follows. Then a clause about orthodox men who may (pos-sint) ... a city. Line 7 ends in 'pos' and line 8 begins with 's?nt', so the ink may be one word, 'possint', split across the lines.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Pricipali.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſ. regis qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dedit comi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ti in feud[...1...]:",
+     "unresolved_spans": [
+      "the last letter: u or o"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "Oponat.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "qui ⁊ ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "do[...1...]i ſint poˢ",
+     "unresolved_spans": [
+      "the letter after 'do': ſ or x"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ſ[...2...]t ciuitate",
+     "unresolved_spans": [
+      "'ui' or 'in'"
+     ]
+    }
+   ],
+   "expansion": [
+    "L1 Pri(n)cipali — only if the nasal stroke is real; otherwise the word stays as it is written",
+    "L2 ſ. = s(cilicet)?, not confirmed in the abbreviation inventory",
+    "L3-4 comi|ti = comiti (or comitatum?). The word continues onto the next line; I have not expanded it",
+    "L6 ⁊ = et",
+    "L6-7 ortho|do?i = orthodoxi, only if the letter is x",
+    "L7-8 poˢ ... ? It may be 'pos|sint', but the word at the start of L8 cannot be settled"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I made no calls to the authority banks. Nothing in this reading is constrained by doctrine.",
+    "L1: the marginal 'c' is a reference letter, not part of the text.",
+    "L5: the marginal 'd' is a reference letter. The initial O is a coloured or rubricated letter.",
+    "L7: the context expects 'orthodoxi', but the letter shape looks more like ſ than x. I have left it unresolved.",
+    "The partial line above L1 ('...catholici') and the partial line below L8 belong to other blocks. They are cut off and I have not read them."
+   ],
+   "unclassified_marks": [
+    "L7: the small stroke just off the line is a horizontal pen stroke running under or before 'qui' from the left. It is not writing; it is probably a connector or a mark tied to a lemma."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'Pricipali.'",
+     "L2 read as 'ſ. regis qui'",
+     "L3 read as 'dedit comi'",
+     "L4 read as 'ti in feud[...1...]:'",
+     "L5 read as 'Oponat.'",
+     "L6 read as 'qui ⁊ ortho'",
+     "L7 read as 'do[...1...]i ſint poˢ'; the off-line stroke is not writing (a pen stroke)",
+     "L8 read as 'ſ[...2...]t ciuitate'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D0",
+     "line": 0,
+     "blind": "(not read; outside L1)",
+     "constrained": "(not read)",
+     "second_seat": "ſcatholici.",
+     "why_it_differs": "The second seat reads the cut-off line above L1 as a line of this block. The checklist has 8 lines, and that line is outside them."
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "Pricipali.",
+     "constrained": "Pricipali.",
+     "second_seat": "Pricipalius.",
+     "why_it_differs": "The second seat adds 'us'. I see only a point after the 'i'."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ſ.",
+     "constrained": "ſ.",
+     "second_seat": "1.",
+     "why_it_differs": "We read the opening letter differently: a long s used as a sigla against the numeral 1."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "dedit comi",
+     "constrained": "dedit comi",
+     "second_seat": "de dicto comu",
+     "why_it_differs": "We split the minims and the word differently: 'dedit' against 'de dicto', and 'comi' against 'comu'."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "feud[...1...]",
+     "constrained": "feud[...1...]:",
+     "second_seat": "infeudere",
+     "why_it_differs": "The second seat reads the end as '-ere'. I see one letter plus a mark."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "do[...1...]i ſint poˢ",
+     "constrained": "do[...1...]i ſint poˢ",
+     "second_seat": "doſi ſint post",
+     "why_it_differs": "The second seat chooses ſ and expands the superscript to 'post'. I leave the ſ/x letter open and do not expand the superscript."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ſ[...2...]t ciuitate",
+     "constrained": "ſ[...2...]t ciuitate",
+     "second_seat": "ſint cipitater",
+     "why_it_differs": "The second seat reads the open minims as 'in', 'ciuitate' as 'cipitater', and the final mark as an r."
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "blind": "(outside the block)",
+     "constrained": "(outside the block)",
+     "second_seat": "in artificio herti / cos repelle.",
+     "why_it_differs": "The second seat transcribes two lines beyond L8. They lie outside this block's 8 lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D0",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The cut-off line lies above L1, so it is outside this block's 8 lines. Nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſcatholici."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "Pricipali.",
+     "text": "Pricipali.",
+     "evidence": "G",
+     "why": "The zoom shows only a point after the final letter. There are no 'us' letters or 'us' mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "Pricipalius."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ſ.",
+     "text": "ſ.",
+     "evidence": "G",
+     "why": "A tall long s with a foot and a point. It is not shaped like the numeral 1.",
+     "authority": null,
+     "rejected_rivals": [
+      "1."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "dedit comi",
+     "text": "dedit comi",
+     "evidence": "G",
+     "why": "There is no 'o' after 'dedit'. After the m, a single minim matches 'comi', which runs on as 'comi-ti' into L4.",
+     "authority": null,
+     "rejected_rivals": [
+      "de dicto comu"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "feud[...1...]:",
+     "text": "feud[...1...]:",
+     "evidence": "unresolved",
+     "why": "One letter and then a colon-like mark. No letters for '-ere' are visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "infeudere"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "do[...1...]i",
+     "text": "doſi",
+     "evidence": "G",
+     "why": "In the zoom the open letter has a tall ascender, which fits long s and not a gothic x.",
+     "authority": null,
+     "rejected_rivals": [
+      "doxi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ſ[...2...]t ciuitate",
+     "text": "ſ[...2...]t ciuitate",
+     "evidence": "unresolved",
+     "why": "The minims could be in, ui or m. 'ciuitate' plainly has u and no p, and its final mark is not an r.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſint cipitater"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "These lines are below L8, outside this block's 8 lines. Nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "in artificio herti / cos repelle."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  19108,
+  11132,
+  25838
+ ],
+ "usd": 0.3094,
+ "protocol": "compact-fresh-adj"
+}

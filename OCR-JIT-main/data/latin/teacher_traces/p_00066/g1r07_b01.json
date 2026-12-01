@@ -1,0 +1,540 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b01",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b01: 8 line(s), 2 item(s).\n  L1: rows 8-72 of the image; 4 small stroke(s) just off the line\n  L2: rows 72-104 of the image; 2 small stroke(s) just off the line\n  L3: rows 104-136 of the image\n  L4: rows 136-172 of the image\n  L5: rows 235-277 of the image; 1 small stroke(s) just off the line\n  L6: rows 277-308 of the image\n  L7: rows 308-343 of the image; 1 small stroke(s) just off the line\n  L8: rows 343-377 of the image\n  M1: isolated, at x 108-115, y 167-196 (31% across, 43% down)\n  M2: isolated, at x 117-129, y 176-198 (34% across, 46% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  neiōdīc\n  ſet tangi\n  mit c̄a\n  ſe d\n  h\n  na. accij.\n  1. fiſco fo\n  te hæcle\n  ccce. ut.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"position\":\"over the o after 'nei'\",\"mark\":\"horizontal stroke (macron-type)\"},{\"line\":1,\"position\":\"over/after the d of the final group 'dic'\",\"mark\":\"stroke above the line, apostrophe or macron type\"},{\"line\":1,\"position\":\"above the line at the top right, over the end of 'dic'\",\"mark\":\"small 2-3 stroke group (looks like 'ıɔ' or 'd'). It may be a reference sign. Kept separate here; see the ink checklist.\"},{\"line\":3,\"position\":\"over the final group 'ca'\",\"mark\":\"horizontal stroke (macron-type) over c/a\"},{\"line\":5,\"position\":\"after 'acci'\",\"mark\":\"comma-shaped stroke at the end of the line (punctus or -us/-ij type), not certain\"},{\"line\":6,\"position\":\"over the final 'o' of 'fo'\",\"mark\":\"possible stroke above the line, faint\"}],\n\"blind\":[{\"line\":1,\"text\":\"neiōdic\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſet tangi\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...3...]t cā\",\"unresolved_spans\":[\"the opening run of minims ('ini' / 'mi' / 'iui' / 'nu'): 3 glyphs, letters not settled\"]},{\"line\":4,\"text\":\"ſe [...1...]\",\"unresolved_spans\":[\"the letter after the gap: 'd' or 'o', 1 glyph\"]},{\"line\":5,\"text\":\"na.acci,\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"1. fiſco.fō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"t[...1...] hodie\",\"unresolved_spans\":[\"the second letter, 'c' or 'e', 1 glyph\"]},{\"line\":8,\"text\":\"ccc[...1...].ut.\",\"unresolved_spans\":[\"the 4th letter, 'c' or 'e', 1 glyph\"]}],\n\"context_named\":\"Fragmentary marginal gloss, narrow column, with lines broken mid-word. 'fiſco' (L6) and 'hodie' (L7) are the only full words I can read with confidence. 'ut.' (L8) looks like the start of a cross-reference. I could not settle any rubric, so I did not call the titulus or term-of-art banks, and nothing here was chosen from an authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"neiōdic\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſet tangi\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...3...]t cā\",\"unresolved_spans\":[\"opening run of minims, 3 glyphs\"]},{\"line\":4,\"text\":\"ſe [...1...]\",\"unresolved_spans\":[\"d/o, 1 glyph\"]},{\"line\":5,\"text\":\"na.acci,\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"1. fiſco.fō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"t[...1...] hodie\",\"unresolved_spans\":[\"c/e, 1 glyph\"]},{\"line\":8,\"text\":\"ccc[...1...].ut.\",\"unresolved_spans\":[\"c/e, 1 glyph\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"neiōdic: not expanded. The marks are seen, but the word they stand for is not determined.\"},{\"line\":3,\"text\":\"cā: not expanded (could be 'causa' or 'cum', undetermined)\"},{\"line\":6,\"text\":\"fiſco; fō not expanded\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L7: I read 'hodie' from the letter shapes (h, round o, d, i, e). The second seat reads 'hæcle'. Needs a close look at the line.\",\"L3: the run of minims is ambiguous. I am not choosing 'init' or 'mit' without a close look.\",\"L1: the small stroke group above the line at the top right may be a reference sign, not part of the text.\",\"No authority bank was used, so no reading here is constrained by doctrine.\"],\n\"unclassified_marks\":[\"Below L8 at the bottom edge there are tops of letters from the next line of the region (looks like 'mari…'). This is outside the 8 lines asked for, so it is not transcribed.\",\"A grey highlighted bracket/patch just before 'fiſco' in L6 is probably a painted-out area or a paper effect, not writing.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'neiōdic'; the 4 strokes just off the line are the abbreviation strokes and the small group above at the top right (possible reference sign)\",\"L2: read as 'ſet tangi'; the 2 strokes just off the line are the ascenders of ſ/t, not separate marks\",\"L3: read as '[...3...]t cā'\",\"L4: read as 'ſe [...1...]'\",\"L5: read as 'na.acci,'; the stroke just off the line is the final comma-shaped mark\",\"L6: read as '1. fiſco.fō'\",\"L7: read as 't[...1...] hodie'; the stroke just off the line is the ascender of h/d\",\"L8: read as 'ccc[...1...].ut.'\"],\"items\":[\"M1: read together with M2 as one letter-sign 'h' (or 'b'). M1 is the tall stem; this is a marginal sign/siglum between L4 and L5.\",\"M2: the bowl/limb of the same 'h'/'b' sign as M1\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":3,\"blind\":\"[...3...]t cā\",\"constrained\":\"[...3...]t cā\",\"second_seat\":\"mit c̄a\",\"why_it_differs\":\"The second seat settles the minims as 'mi' and puts the stroke over c rather than a. I leave the minim count undetermined.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"ſe [...1...]\",\"constrained\":\"ſe [...1...]\",\"second_seat\":\"ſe d\",\"why_it_differs\":\"The second seat reads 'd'. I see a letter that could be d or o.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"na.acci,\",\"constrained\":\"na.acci,\",\"second_seat\":\"na. accij.\",\"why_it_differs\":\"How the final mark is taken: 'ij.' (second seat) vs 'i,' (mine).\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"1. fiſco.fō\",\"constrained\":\"1. fiſco.fō\",\"second_seat\":\"1. fiſco fo\",\"why_it_differs\":\"Whether there is a punctus after fiſco and a stroke over the final o.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"t[...1...] hodie\",\"constrained\":\"t[...1...] hodie\",\"second_seat\":\"te hæcle\",\"why_it_differs\":\"The second seat reads 'e' as the second letter, which I leave open. It also reads the second word as 'hæcle'; I read 'hodie' (round o plus d vs æc plus l).\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"ccc[...1...].ut.\",\"constrained\":\"ccc[...1...].ut.\",\"second_seat\":\"ccce. ut.\",\"why_it_differs\":\"The second seat reads the 4th letter as e; I leave c/e open.\"},{\"id\":\"D7\",\"line\":1,\"blind\":\"neiōdic\",\"constrained\":\"neiōdic\",\"second_seat\":\"neiōdīc\",\"why_it_differs\":\"Where the second abbreviation stroke sits: over the i (second seat) or over/after the d (mine).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "over the o after 'nei'",
+     "mark": "horizontal stroke (macron-type)"
+    },
+    {
+     "line": 1,
+     "position": "over/after the d of the final group 'dic'",
+     "mark": "stroke above the line, apostrophe or macron type"
+    },
+    {
+     "line": 1,
+     "position": "above the line at the top right, over the end of 'dic'",
+     "mark": "small 2-3 stroke group (looks like 'ıɔ' or 'd'). It may be a reference sign. Kept separate here; see the ink checklist."
+    },
+    {
+     "line": 3,
+     "position": "over the final group 'ca'",
+     "mark": "horizontal stroke (macron-type) over c/a"
+    },
+    {
+     "line": 5,
+     "position": "after 'acci'",
+     "mark": "comma-shaped stroke at the end of the line (punctus or -us/-ij type), not certain"
+    },
+    {
+     "line": 6,
+     "position": "over the final 'o' of 'fo'",
+     "mark": "possible stroke above the line, faint"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "neiōdic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſet tangi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...3...]t cā",
+     "unresolved_spans": [
+      "the opening run of minims ('ini' / 'mi' / 'iui' / 'nu'): 3 glyphs, letters not settled"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ſe [...1...]",
+     "unresolved_spans": [
+      "the letter after the gap: 'd' or 'o', 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "na.acci,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "1. fiſco.fō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "t[...1...] hodie",
+     "unresolved_spans": [
+      "the second letter, 'c' or 'e', 1 glyph"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ccc[...1...].ut.",
+     "unresolved_spans": [
+      "the 4th letter, 'c' or 'e', 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "Fragmentary marginal gloss, narrow column, with lines broken mid-word. 'fiſco' (L6) and 'hodie' (L7) are the only full words I can read with confidence. 'ut.' (L8) looks like the start of a cross-reference. I could not settle any rubric, so I did not call the titulus or term-of-art banks, and nothing here was chosen from an authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "neiōdic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſet tangi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...3...]t cā",
+     "unresolved_spans": [
+      "opening run of minims, 3 glyphs"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ſe [...1...]",
+     "unresolved_spans": [
+      "d/o, 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "na.acci,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "1. fiſco.fō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "t[...1...] hodie",
+     "unresolved_spans": [
+      "c/e, 1 glyph"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ccc[...1...].ut.",
+     "unresolved_spans": [
+      "c/e, 1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "neiōdic: not expanded. The marks are seen, but the word they stand for is not determined."
+    },
+    {
+     "line": 3,
+     "text": "cā: not expanded (could be 'causa' or 'cum', undetermined)"
+    },
+    {
+     "line": 6,
+     "text": "fiſco; fō not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L7: I read 'hodie' from the letter shapes (h, round o, d, i, e). The second seat reads 'hæcle'. Needs a close look at the line.",
+    "L3: the run of minims is ambiguous. I am not choosing 'init' or 'mit' without a close look.",
+    "L1: the small stroke group above the line at the top right may be a reference sign, not part of the text.",
+    "No authority bank was used, so no reading here is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    "Below L8 at the bottom edge there are tops of letters from the next line of the region (looks like 'mari…'). This is outside the 8 lines asked for, so it is not transcribed.",
+    "A grey highlighted bracket/patch just before 'fiſco' in L6 is probably a painted-out area or a paper effect, not writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'neiōdic'; the 4 strokes just off the line are the abbreviation strokes and the small group above at the top right (possible reference sign)",
+     "L2: read as 'ſet tangi'; the 2 strokes just off the line are the ascenders of ſ/t, not separate marks",
+     "L3: read as '[...3...]t cā'",
+     "L4: read as 'ſe [...1...]'",
+     "L5: read as 'na.acci,'; the stroke just off the line is the final comma-shaped mark",
+     "L6: read as '1. fiſco.fō'",
+     "L7: read as 't[...1...] hodie'; the stroke just off the line is the ascender of h/d",
+     "L8: read as 'ccc[...1...].ut.'"
+    ],
+    "items": [
+     "M1: read together with M2 as one letter-sign 'h' (or 'b'). M1 is the tall stem; this is a marginal sign/siglum between L4 and L5.",
+     "M2: the bowl/limb of the same 'h'/'b' sign as M1"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 3,
+     "blind": "[...3...]t cā",
+     "constrained": "[...3...]t cā",
+     "second_seat": "mit c̄a",
+     "why_it_differs": "The second seat settles the minims as 'mi' and puts the stroke over c rather than a. I leave the minim count undetermined."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "ſe [...1...]",
+     "constrained": "ſe [...1...]",
+     "second_seat": "ſe d",
+     "why_it_differs": "The second seat reads 'd'. I see a letter that could be d or o."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "na.acci,",
+     "constrained": "na.acci,",
+     "second_seat": "na. accij.",
+     "why_it_differs": "How the final mark is taken: 'ij.' (second seat) vs 'i,' (mine)."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "1. fiſco.fō",
+     "constrained": "1. fiſco.fō",
+     "second_seat": "1. fiſco fo",
+     "why_it_differs": "Whether there is a punctus after fiſco and a stroke over the final o."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "t[...1...] hodie",
+     "constrained": "t[...1...] hodie",
+     "second_seat": "te hæcle",
+     "why_it_differs": "The second seat reads 'e' as the second letter, which I leave open. It also reads the second word as 'hæcle'; I read 'hodie' (round o plus d vs æc plus l)."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ccc[...1...].ut.",
+     "constrained": "ccc[...1...].ut.",
+     "second_seat": "ccce. ut.",
+     "why_it_differs": "The second seat reads the 4th letter as e; I leave c/e open."
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "blind": "neiōdic",
+     "constrained": "neiōdic",
+     "second_seat": "neiōdīc",
+     "why_it_differs": "Where the second abbreviation stroke sits: over the i (second seat) or over/after the d (mine)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 3,
+     "span": "[...3...]t cā",
+     "text": "[...3...]t cā",
+     "evidence": "unresolved",
+     "why": "Four minims before t could be mi, ui, iu, ni; no bank applies. Stroke sits over the a.",
+     "authority": null,
+     "rejected_rivals": [
+      "mit c̄a"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Open-topped round letter: could be d, o or v; nothing on the line selects one.",
+     "authority": null,
+     "rejected_rivals": [
+      "d",
+      "o"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "acci,",
+     "text": "acci,",
+     "evidence": "G",
+     "why": "Final letter is one minim; the mark below is a separate comma, not a j descender.",
+     "authority": null,
+     "rejected_rivals": [
+      "accij."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "fiſco.fō",
+     "text": "fiſco.fō",
+     "evidence": "G",
+     "why": "Punctus after fiſco is clearly visible; a hairline stroke sits over the final o.",
+     "authority": null,
+     "rejected_rivals": [
+      "fiſco fo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "t[...1...] hodie",
+     "text": "t[...1...] [...5...]",
+     "evidence": "unresolved",
+     "why": "Second letter could be c or e; the fused middle of the word allows both od and æc.",
+     "authority": null,
+     "rejected_rivals": [
+      "te",
+      "hodie",
+      "hæcle"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ccc[...1...]",
+     "text": "ccc[...1...]",
+     "evidence": "unresolved",
+     "why": "Fourth letter shows no clear e-bar; c and e both remain possible.",
+     "authority": null,
+     "rejected_rivals": [
+      "cccc",
+      "ccce"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "span": "dic",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Letters d i c are clear; second stroke's placement (over i, over d, or a curl) is undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "dīc",
+      "d̄ic"
+     ],
+     "glyph_count": 3
+    }
+   ]
+  }
+ },
+ "usage": [
+  41493,
+  7773,
+  22758
+ ],
+ "usd": 0.5745,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b01: 8 line(s), 2 item(s).\n  L1: rows 8-72 of the image; 4 small stroke(s) just off the line\n  L2: rows 72-104 of the image; 2 small stroke(s) just off the line\n  L3: rows 104-136 of the image\n  L4: rows 136-172 of the image\n  L5: rows 235-277 of the image; 1 small stroke(s) just off the line\n  L6: rows 277-308 of the image\n  L7: rows 308-343 of the image; 1 small stroke(s) just off the line\n  L8: rows 343-377 of the image\n  M1: isolated, at x 108-115, y 167-196 (31% across, 43% down)\n  M2: isolated, at x 117-129, y 176-198 (34% across, 46% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 3, \"blind\": \"[...3...]t cā\", \"constrained\": \"[...3...]t cā\", \"second_seat\": \"mit c̄a\", \"why_it_differs\": \"The second seat settles the minims as 'mi' and puts the stroke over c rather than a. I leave the minim count undetermined.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"ſe [...1...]\", \"constrained\": \"ſe [...1...]\", \"second_seat\": \"ſe d\", \"why_it_differs\": \"The second seat reads 'd'. I see a letter that could be d or o.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"na.acci,\", \"constrained\": \"na.acci,\", \"second_seat\": \"na. accij.\", \"why_it_differs\": \"How the final mark is taken: 'ij.' (second seat) vs 'i,' (mine).\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"1. fiſco.fō\", \"constrained\": \"1. fiſco.fō\", \"second_seat\": \"1. fiſco fo\", \"why_it_differs\": \"Whether there is a punctus after fiſco and a stroke over the final o.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"t[...1...] hodie\", \"constrained\": \"t[...1...] hodie\", \"second_seat\": \"te hæcle\", \"why_it_differs\": \"The second seat reads 'e' as the second letter, which I leave open. It also reads the second word as 'hæcle'; I read 'hodie' (round o plus d vs æc plus l).\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ccc[...1...].ut.\", \"constrained\": \"ccc[...1...].ut.\", \"second_seat\": \"ccce. ut.\", \"why_it_differs\": \"The second seat reads the 4th letter as e; I leave c/e open.\"}, {\"id\": \"D7\", \"line\": 1, \"blind\": \"neiōdic\", \"constrained\": \"neiōdic\", \"second_seat\": \"neiōdīc\", \"why_it_differs\": \"Where the second abbreviation stroke sits: over the i (second seat) or over/after the d (mine).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01VBsfMJ7f7Tuu9peVimLXri",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01LDCCsygTNfviRm9W3YNjf8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01475zhqxeR987qL9tTPpvJK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01T45QKu2ZiR5g12X93yT6rv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Rmeo2yLhNjUTiuXVPhmxmZ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_019aFF7KzNkvr7y3jrTf2a7y",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0146JMAMD4dbq7pHDKfEzRVv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VBsfMJ7f7Tuu9peVimLXri",
+   "content": "line 1: rows 0-80, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LDCCsygTNfviRm9W3YNjf8",
+   "content": "line 3: rows 96-144, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01475zhqxeR987qL9tTPpvJK",
+   "content": "line 4: rows 128-180, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T45QKu2ZiR5g12X93yT6rv",
+   "content": "line 5: rows 227-285, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Rmeo2yLhNjUTiuXVPhmxmZ",
+   "content": "line 6: rows 269-316, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019aFF7KzNkvr7y3jrTf2a7y",
+   "content": "line 7: rows 300-351, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0146JMAMD4dbq7pHDKfEzRVv",
+   "content": "line 8: rows 335-385, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g1r07_b01__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I worked through all seven items against the zoomed crops of their lines. Two are settled from the ink alone (D3, D4). The other five stay unresolved, and none of the reference lists could choose between the readings. For D1 and D2 I made no bank lookups because neither line clearly sits in a fixed term or title. On D5 the zoomed ink does not show the clear round \"o\" plus \"d\" that the blind reading assumed. I had considered keeping \"hodie\" there, but the ink doesn't settle it, so it stays open. On D7 the letters are clear; only where the abbreviation stroke sits is undetermined. The last field of each decision is the glyph count.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 3, \"span\": \"[...3...]t cā\", \"text\": \"[...3...]t cā\", \"evidence\": \"unresolved\", \"why\": \"Four minims before t could be mi, ui, iu, ni; no bank applies. Stroke sits over the a.\", \"authority\": null, \"rejected_rivals\": [\"mit c̄a\"], \"glyph_count\": 3},\n{\"id\": \"D2\", \"line\": 4, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Open-topped round letter: could be d, o or v; nothing on the line selects one.\", \"authority\": null, \"rejected_rivals\": [\"d\", \"o\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"acci,\", \"text\": \"acci,\", \"evidence\": \"G\", \"why\": \"Final letter is one minim; the mark below is a separate comma, not a j descender.\", \"authority\": null, \"rejected_rivals\": [\"accij.\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"fiſco.fō\", \"text\": \"fiſco.fō\", \"evidence\": \"G\", \"why\": \"Punctus after fiſco is clearly visible; a hairline stroke sits over the final o.\", \"authority\": null, \"rejected_rivals\": [\"fiſco fo\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"t[...1...] hodie\", \"text\": \"t[...1...] [...5...]\", \"evidence\": \"unresolved\", \"why\": \"Second letter could be c or e; the fused middle of the word allows both od and æc.\", \"authority\": null, \"rejected_rivals\": [\"te\", \"hodie\", \"hæcle\"], \"glyph_count\": 5},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"ccc[...1...]\", \"text\": \"ccc[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Fourth letter shows no clear e-bar; c and e both remain possible.\", \"authority\": null, \"rejected_rivals\": [\"cccc\", \"ccce\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 1, \"span\": \"dic\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Letters d i c are clear; second stroke's placement (over i, over d, or a curl) is undetermined.\", \"authority\": null, \"rejected_rivals\": [\"dīc\", \"d̄ic\"], \"glyph_count\": 3}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ]
+}

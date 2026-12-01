@@ -1,0 +1,581 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b01: 8 line(s), 1 item(s).\n  L1: rows 8-62 of the image; 1 small stroke(s) just off the line\n  L2: rows 62-99 of the image\n  L3: rows 99-132 of the image\n  L4: rows 132-170 of the image; 1 small stroke(s) just off the line\n  L5: rows 170-201 of the image\n  L6: rows 201-238 of the image; 1 small stroke(s) just off the line\n  L7: rows 238-276 of the image; 2 small stroke(s) just off the line\n  L8: rows 276-309 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 86-204, y 174-245 (19% across, 55% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  uicis .ſ. aithacono arepꝛ\n  tur man̄t. deſcis .c. fi. h\n  pelucitur\n  iunet ⁊b̓\n  é primum.\n  1.\n  Gromittē\n  i. fac̄ ē inuē\n  cno. hic\n  ē ſecund̓.\n  k.\n  ꝯſcripto\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01KU8zA3p9C1y8MkUrBrkf2Q",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"arcp\\u0304r\"}"
+     }
+    },
+    {
+     "id": "toolu_01CnJp4S1gCDvz6ca56awpM2",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"mant\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01BpLwmXpoXSGLPb9Nf1uvyM",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0332ducitur\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KU8zA3p9C1y8MkUrBrkf2Q",
+   "content": "{\"query\": \"arcp̄r\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CnJp4S1gCDvz6ca56awpM2",
+   "content": "{\"query\": \"mant̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BpLwmXpoXSGLPb9Nf1uvyM",
+   "content": "{\"query\": \"p̲ducitur\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_018oGAK5WmhrCqnvnTADC23p",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de sacrosanctis ecclesiis\"}"
+     }
+    },
+    {
+     "id": "toolu_01MhwhwK2XxQtQrANoamrJxp",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"archipresbiter\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018oGAK5WmhrCqnvnTADC23p",
+   "content": "{\"query\": \"de sacrosanctis ecclesiis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MhwhwK2XxQtQrANoamrJxp",
+   "content": "{\"query\": \"archipresbiter\", \"n_hits\": 13, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"archipresbyteri\", \"source\": \"title rubric\", \"in_rubrics\": [\"Officio archipresbyteri\"]}, {\"form\": \"inter inter\", \"source\": \"title rubric\", \"in_rubrics\": [\"pactis inter inter emptorem et\"]}, {\"form\": \"presbytero\", \"source\": \"title rubric\", \"in_rubrics\": [\"Presbytero non baptizato\", \"presbytero non baptizato\"]}, {\"form\": \"inter\", \"source\": \"title rubric\", \"in_rubrics\": [\"continuandis inter patrem\", \"donationibus inter\", \"donationibus inter virum et uxorem\"]}, {\"form\": \"liter\", \"source\": \"title rubric\", \"in_rubrics\": [\"LITER DARI POSSUNT\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ſıbı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"punctus on each side of a single letter ('.ſ.' or '.f.'), used as a sigla marker\",\"pos\":\"word 2\"},{\"line\":1,\"mark\":\"stroke through the ascender of the letter after 'ai' (barred h or l?)\",\"pos\":\"word 3\"},{\"line\":1,\"mark\":\"curl or macron at the end of 'arcp' plus a final r-shape; this is the small stroke just off the line\",\"pos\":\"word 4, line end\"},{\"line\":2,\"mark\":\"stroke over or through the t of 'mant'\",\"pos\":\"word 2\"},{\"line\":2,\"mark\":\"punctus on each side of '.c.' and after the next letter\",\"pos\":\"middle of line\"},{\"line\":3,\"mark\":\"stroke through the descender of the first p (per/par/por family)\",\"pos\":\"word 1\"},{\"line\":4,\"mark\":\"Tironian et '⁊' before b\",\"pos\":\"after word 2\"},{\"line\":4,\"mark\":\"hook above the final b; this is the small stroke just off the line\",\"pos\":\"line end\"},{\"line\":5,\"mark\":\"stroke over e ('ē')\",\"pos\":\"word 1\"},{\"line\":5,\"mark\":\"final -m written as a z-shaped (3-like) sign\",\"pos\":\"end of word 2\"},{\"line\":6,\"mark\":\"stroke over the final t/c\",\"pos\":\"end of word\"},{\"line\":7,\"mark\":\"stroke over c in 'fac'\",\"pos\":\"word 2\"},{\"line\":7,\"mark\":\"stroke over the final letters ('nuc̄')\",\"pos\":\"line end\"},{\"line\":8,\"mark\":\"punctus after 'tano'\",\"pos\":\"middle of line\"}],\n\"blind\":[{\"line\":1,\"text\":\"ncis .ſ. ai[...1...]hacono arcp̄r\",\"unresolved_spans\":[\"[...1...] is the barred ascender letter after 'ai'\"]},{\"line\":2,\"text\":\"tur mant̄. deſcis .c. [...2...]. h\",\"unresolved_spans\":[\"[...2...] is between '.c.' and '.h': read as 'ſi' or '⁊ i', and the ink does not decide\"]},{\"line\":3,\"text\":\"p̲ducitur\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"i. unet ⁊ b̓\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ē primuꝫ.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"1. [...1...]aomitt̄c\",\"unresolved_spans\":[\"[...1...] is the large initial M1, a C/G shape with a flourish\"]},{\"line\":7,\"text\":\"i. fac̄ eanuc̄\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tano. hic\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss-column fragment that seems to be about church officers ('archidiacono', 'archipresbiter'?), followed by numbered sub-glosses ('primum', the '1.' marker). I could not name a title: the titulus lookup refused because the margin was 0.000.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ncis .ſ. ai[...1...]hacono arcp̄r\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":2,\"text\":\"tur mant̄. deſcis .c. [...2...]. h\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":3,\"text\":\"p̲ducitur\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"i. unet ⁊ b̓\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ē primuꝫ.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"1. [...1...]aomitt̄c\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":7,\"text\":\"i. fac̄ eanuc̄\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tano. hic\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":5,\"text\":\"est primum.\"},{\"line\":3,\"text\":\"p(er/ro)ducitur: the expansion is left unchosen\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"The inventory does not attest 'arcp̄r' (L1). 'archipresbiter' fits the context, but I have not supplied it.\",\"The inventory does not attest 'mant̄' (L2).\",\"The inventory does not attest 'p̲ducitur' (L3), so I did not choose between per- and pro-.\",\"The titulus lookup for 'de sacrosanctis ecclesiis' was refused (margin 0.000), so the citation stays unresolved.\",\"The term-of-art bank returned 'archipresbyteri', but I did not use it, because the letters at the end of L1 are too short to confirm it.\"],\n\"unclassified_marks\":[\"M1 (x 86-204, y 174-245) is a large decorated initial at the start of L6, a C/G shape with a flourish. It is writing, but I cannot identify the letter, so it is counted as [...1...].\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as above; the stroke just off the line is the curl at the end of 'arcp̄r'\",\"L2: read\",\"L3: read\",\"L4: read; the stroke just off the line is the hook on b̓\",\"L5: read\",\"L6: read; the stroke just off the line is the '1.' in the left margin\",\"L7: read; the 2 strokes just off the line are the marks over 'fac̄' and 'nuc̄'\",\"L8: read; the stroke just off the line is a descender from the line below (the cut-off top of a 9th line), not writing in this region\"],\"items\":[\"M1: the decorated initial in L6, not transcribed as a letter\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ncis\",\"constrained\":\"ncis\",\"second_seat\":\"uicis\",\"why_it_differs\":\"The first letter could be a minim pair (n) or u+i.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ai[...1...]hacono\",\"constrained\":\"ai[...1...]hacono\",\"second_seat\":\"aithacono\",\"why_it_differs\":\"The second seat reads the barred ascender as t; I left it unresolved.\"},{\"id\":\"D3\",\"line\":1,\"blind\":\"arcp̄r\",\"constrained\":\"arcp̄r\",\"second_seat\":\"arepꝛ\",\"why_it_differs\":\"c vs e, and the mark at the end of the word.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"[...2...]\",\"constrained\":\"[...2...]\",\"second_seat\":\"fi\",\"why_it_differs\":\"The second seat gives a definite reading for a span I left unresolved.\"},{\"id\":\"D5\",\"line\":3,\"blind\":\"p̲ducitur\",\"constrained\":\"p̲ducitur\",\"second_seat\":\"pelucitur\",\"why_it_differs\":\"The second seat reads e+l where I see a barred p followed by d.\"},{\"id\":\"D6\",\"line\":4,\"blind\":\"i. unet\",\"constrained\":\"i. unet\",\"second_seat\":\"iunet\",\"why_it_differs\":\"Whether there is a punctus after i, i.e. whether 'i.' is a separate word.\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"1. [...1...]aomitt̄c\",\"constrained\":\"1. [...1...]aomitt̄c\",\"second_seat\":\"1. / Gromittē\",\"why_it_differs\":\"The second seat reads the initial as G followed by r; I see a, and mark the initial unresolved. The second seat also splits the line in two.\"},{\"id\":\"D8\",\"line\":7,\"blind\":\"fac̄ eanuc̄\",\"constrained\":\"fac̄ eanuc̄\",\"second_seat\":\"fac̄ ē inuē\",\"why_it_differs\":\"Word division, ea vs ē i, and the final c̄ vs ē.\"},{\"id\":\"D9\",\"line\":8,\"blind\":\"tano\",\"constrained\":\"tano\",\"second_seat\":\"cno\",\"why_it_differs\":\"The first letters: t+a vs c.\"},{\"id\":\"D10\",\"line\":\"9-11\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"ē ſecund̓. / k. / ꝯſcripto\",\"why_it_differs\":\"The second seat reads lines beyond the 8 lines in this image. They belong to the next part of the region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b01: 8 line(s), 1 item(s).\n  L1: rows 8-62 of the image; 1 small stroke(s) just off the line\n  L2: rows 62-99 of the image\n  L3: rows 99-132 of the image\n  L4: rows 132-170 of the image; 1 small stroke(s) just off the line\n  L5: rows 170-201 of the image\n  L6: rows 201-238 of the image; 1 small stroke(s) just off the line\n  L7: rows 238-276 of the image; 2 small stroke(s) just off the line\n  L8: rows 276-309 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 86-204, y 174-245 (19% across, 55% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ncis\", \"constrained\": \"ncis\", \"second_seat\": \"uicis\", \"why_it_differs\": \"The first letter could be a minim pair (n) or u+i.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ai[...1...]hacono\", \"constrained\": \"ai[...1...]hacono\", \"second_seat\": \"aithacono\", \"why_it_differs\": \"The second seat reads the barred ascender as t; I left it unresolved.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"arcp̄r\", \"constrained\": \"arcp̄r\", \"second_seat\": \"arepꝛ\", \"why_it_differs\": \"c vs e, and the mark at the end of the word.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"fi\", \"why_it_differs\": \"The second seat gives a definite reading for a span I left unresolved.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"p̲ducitur\", \"constrained\": \"p̲ducitur\", \"second_seat\": \"pelucitur\", \"why_it_differs\": \"The second seat reads e+l where I see a barred p followed by d.\"}, {\"id\": \"D6\", \"line\": 4, \"blind\": \"i. unet\", \"constrained\": \"i. unet\", \"second_seat\": \"iunet\", \"why_it_differs\": \"Whether there is a punctus after i, i.e. whether 'i.' is a separate word.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"1. [...1...]aomitt̄c\", \"constrained\": \"1. [...1...]aomitt̄c\", \"second_seat\": \"1. / Gromittē\", \"why_it_differs\": \"The second seat reads the initial as G followed by r; I see a, and mark the initial unresolved. The second seat also splits the line in two.\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"fac̄ eanuc̄\", \"constrained\": \"fac̄ eanuc̄\", \"second_seat\": \"fac̄ ē inuē\", \"why_it_differs\": \"Word division, ea vs ē i, and the final c̄ vs ē.\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"tano\", \"constrained\": \"tano\", \"second_seat\": \"cno\", \"why_it_differs\": \"The first letters: t+a vs c.\"}, {\"id\": \"D10\", \"line\": \"9-11\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ē ſecund̓. / k. / ꝯſcripto\", \"why_it_differs\": \"The second seat reads lines beyond the 8 lines in this image. They belong to the next part of the region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018kLkwVsePk3AJ2xLqZEv1s",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01FhWMKJ3zPYbMtmM9wsKhSF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01NmihG85pFrQXWSvFnGLjPB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01AujvazBehkgaHq7VYtX4pL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_011iP9PReXghLQjeka4q7GQC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Prexr4nJS8w73oDpsMVhpz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0175h1pJB1iEfd4hUGN74poi",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018kLkwVsePk3AJ2xLqZEv1s",
+   "content": "line 1: rows 0-70, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FhWMKJ3zPYbMtmM9wsKhSF",
+   "content": "line 2: rows 54-107, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NmihG85pFrQXWSvFnGLjPB",
+   "content": "line 3: rows 91-140, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AujvazBehkgaHq7VYtX4pL",
+   "content": "line 4: rows 124-178, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011iP9PReXghLQjeka4q7GQC",
+   "content": "line 6: rows 193-246, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Prexr4nJS8w73oDpsMVhpz",
+   "content": "line 7: rows 230-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0175h1pJB1iEfd4hUGN74poi",
+   "content": "line 8: rows 268-317, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b01__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus on each side of a single letter ('.ſ.' or '.f.'), used as a sigla marker",
+     "pos": "word 2"
+    },
+    {
+     "line": 1,
+     "mark": "stroke through the ascender of the letter after 'ai' (barred h or l?)",
+     "pos": "word 3"
+    },
+    {
+     "line": 1,
+     "mark": "curl or macron at the end of 'arcp' plus a final r-shape; this is the small stroke just off the line",
+     "pos": "word 4, line end"
+    },
+    {
+     "line": 2,
+     "mark": "stroke over or through the t of 'mant'",
+     "pos": "word 2"
+    },
+    {
+     "line": 2,
+     "mark": "punctus on each side of '.c.' and after the next letter",
+     "pos": "middle of line"
+    },
+    {
+     "line": 3,
+     "mark": "stroke through the descender of the first p (per/par/por family)",
+     "pos": "word 1"
+    },
+    {
+     "line": 4,
+     "mark": "Tironian et '⁊' before b",
+     "pos": "after word 2"
+    },
+    {
+     "line": 4,
+     "mark": "hook above the final b; this is the small stroke just off the line",
+     "pos": "line end"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over e ('ē')",
+     "pos": "word 1"
+    },
+    {
+     "line": 5,
+     "mark": "final -m written as a z-shaped (3-like) sign",
+     "pos": "end of word 2"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over the final t/c",
+     "pos": "end of word"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over c in 'fac'",
+     "pos": "word 2"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over the final letters ('nuc̄')",
+     "pos": "line end"
+    },
+    {
+     "line": 8,
+     "mark": "punctus after 'tano'",
+     "pos": "middle of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ncis .ſ. ai[...1...]hacono arcp̄r",
+     "unresolved_spans": [
+      "[...1...] is the barred ascender letter after 'ai'"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tur mant̄. deſcis .c. [...2...]. h",
+     "unresolved_spans": [
+      "[...2...] is between '.c.' and '.h': read as 'ſi' or '⁊ i', and the ink does not decide"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "p̲ducitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "i. unet ⁊ b̓",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ē primuꝫ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "1. [...1...]aomitt̄c",
+     "unresolved_spans": [
+      "[...1...] is the large initial M1, a C/G shape with a flourish"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "i. fac̄ eanuc̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tano. hic",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss-column fragment that seems to be about church officers ('archidiacono', 'archipresbiter'?), followed by numbered sub-glosses ('primum', the '1.' marker). I could not name a title: the titulus lookup refused because the margin was 0.000.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ncis .ſ. ai[...1...]hacono arcp̄r",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tur mant̄. deſcis .c. [...2...]. h",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "p̲ducitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "i. unet ⁊ b̓",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ē primuꝫ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "1. [...1...]aomitt̄c",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "i. fac̄ eanuc̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tano. hic",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "text": "est primum."
+    },
+    {
+     "line": 3,
+     "text": "p(er/ro)ducitur: the expansion is left unchosen"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The inventory does not attest 'arcp̄r' (L1). 'archipresbiter' fits the context, but I have not supplied it.",
+    "The inventory does not attest 'mant̄' (L2).",
+    "The inventory does not attest 'p̲ducitur' (L3), so I did not choose between per- and pro-.",
+    "The titulus lookup for 'de sacrosanctis ecclesiis' was refused (margin 0.000), so the citation stays unresolved.",
+    "The term-of-art bank returned 'archipresbyteri', but I did not use it, because the letters at the end of L1 are too short to confirm it."
+   ],
+   "unclassified_marks": [
+    "M1 (x 86-204, y 174-245) is a large decorated initial at the start of L6, a C/G shape with a flourish. It is writing, but I cannot identify the letter, so it is counted as [...1...]."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as above; the stroke just off the line is the curl at the end of 'arcp̄r'",
+     "L2: read",
+     "L3: read",
+     "L4: read; the stroke just off the line is the hook on b̓",
+     "L5: read",
+     "L6: read; the stroke just off the line is the '1.' in the left margin",
+     "L7: read; the 2 strokes just off the line are the marks over 'fac̄' and 'nuc̄'",
+     "L8: read; the stroke just off the line is a descender from the line below (the cut-off top of a 9th line), not writing in this region"
+    ],
+    "items": [
+     "M1: the decorated initial in L6, not transcribed as a letter"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ncis",
+     "constrained": "ncis",
+     "second_seat": "uicis",
+     "why_it_differs": "The first letter could be a minim pair (n) or u+i."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ai[...1...]hacono",
+     "constrained": "ai[...1...]hacono",
+     "second_seat": "aithacono",
+     "why_it_differs": "The second seat reads the barred ascender as t; I left it unresolved."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "arcp̄r",
+     "constrained": "arcp̄r",
+     "second_seat": "arepꝛ",
+     "why_it_differs": "c vs e, and the mark at the end of the word."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "[...2...]",
+     "constrained": "[...2...]",
+     "second_seat": "fi",
+     "why_it_differs": "The second seat gives a definite reading for a span I left unresolved."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "p̲ducitur",
+     "constrained": "p̲ducitur",
+     "second_seat": "pelucitur",
+     "why_it_differs": "The second seat reads e+l where I see a barred p followed by d."
+    },
+    {
+     "id": "D6",
+     "line": 4,
+     "blind": "i. unet",
+     "constrained": "i. unet",
+     "second_seat": "iunet",
+     "why_it_differs": "Whether there is a punctus after i, i.e. whether 'i.' is a separate word."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "1. [...1...]aomitt̄c",
+     "constrained": "1. [...1...]aomitt̄c",
+     "second_seat": "1. / Gromittē",
+     "why_it_differs": "The second seat reads the initial as G followed by r; I see a, and mark the initial unresolved. The second seat also splits the line in two."
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "fac̄ eanuc̄",
+     "constrained": "fac̄ eanuc̄",
+     "second_seat": "fac̄ ē inuē",
+     "why_it_differs": "Word division, ea vs ē i, and the final c̄ vs ē."
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "tano",
+     "constrained": "tano",
+     "second_seat": "cno",
+     "why_it_differs": "The first letters: t+a vs c."
+    },
+    {
+     "id": "D10",
+     "line": "9-11",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "ē ſecund̓. / k. / ꝯſcripto",
+     "why_it_differs": "The second seat reads lines beyond the 8 lines in this image. They belong to the next part of the region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  27916,
+  8198,
+  45795
+ ],
+ "usd": 0.5566,
+ "protocol": "compact-fresh-adj"
+}

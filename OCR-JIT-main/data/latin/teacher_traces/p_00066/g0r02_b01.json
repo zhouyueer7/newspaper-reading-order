@@ -1,0 +1,558 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r02",
+ "unit": "g0r02_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 0 item(s).\n  L1: rows 8-62 of the image; 1 small stroke(s) just off the line\n  L2: rows 62-101 of the image\n  L3: rows 101-144 of the image\n  L4: rows 144-186 of the image\n  L5: rows 186-229 of the image\n  L6: rows 229-273 of the image\n  L7: rows 273-316 of the image\n  L8: rows 316-357 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  nnt cuiquam ep̄i ul p̄bꝛi\n  uel cl̄ici nomen imponere\n  quam his qui paſſi fuerint\n  impoītum ſibi nomen ſac̄\n  dotale retineſſi ſibi penam\n  exilij cum facultatum ſuꝑ\n  ammiſione ſubituros: ſi\n  niu̓ſi preterea apollinaris\n  entichiamſte n̄ ecc̄as n̄mo\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"ep̄i\",\"mark\":\"horizontal stroke over p\",\"position\":\"above\"},{\"line\":1,\"word\":\"ul'\",\"mark\":\"apostrophe-like stroke after l\",\"position\":\"superscript, right\"},{\"line\":1,\"word\":\"p̄bri\",\"mark\":\"stroke through or over the p\",\"position\":\"above/through descender; the 'small stroke just off the line' probably belongs here or to ul'\"},{\"line\":2,\"word\":\"clici\",\"mark\":\"possible stroke over l, faint\",\"position\":\"above, uncertain\"},{\"line\":4,\"word\":\"poitum\",\"mark\":\"possible stroke over o\",\"position\":\"above, uncertain\"},{\"line\":4,\"word\":\"sac\",\"mark\":\"superscript stroke after c\",\"position\":\"superscript, end of line\"},{\"line\":5,\"word\":\"retine..\",\"mark\":\"superscript mark over the ſſ-group\",\"position\":\"above, cramped\"},{\"line\":6,\"word\":\"sua-\",\"mark\":\"ꝝ-type flourish at line end\",\"position\":\"after a, extending into margin\"},{\"line\":7,\"word\":\"subituros / si\",\"mark\":\"stroke or ligature at line end\",\"position\":\"end of line\"},{\"line\":8,\"word\":\"pret.a\",\"mark\":\"stroke over t / point\",\"position\":\"above and after t\"},{\"line\":8,\"word\":\"l'\",\"mark\":\"apostrophe after l\",\"position\":\"superscript, end of line\"}],\n\"blind\":[{\"line\":1,\"text\":\"nnt cuiquam epi ul' pbri\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uel clici nomen imponere\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"quam his qui passi fuerint\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"impoitum sibi nomen sac'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"dotale retine[...3...] sibi penam\",\"unresolved_spans\":[\"after retine: about 3 glyphs (ſſ + i/n) under a superscript mark\"]},{\"line\":6,\"text\":\"exilij cum facultatum suaꝝ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ammissione se subituros si\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"niusi pret.a apollinarit[...1...] l'\",\"unresolved_spans\":[\"glyph before the final l', u or e\"]}],\n\"context_named\":\"A legal text-column, a prohibition: no one may put the name of bishop or priest or cleric on someone, and those who have been given the priestly name and keep it face a penalty of exile with loss of their goods. It then moves on to the Apollinarists. Context matched against the letters only; I did not consult a printed edition and called no banks.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"nnt cuiquam ep̄i ul' p̄bꝛi\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uel cl̄ici nomen imponere\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"quam his qui paſſi fuerint\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"impōitum ſibi nomen ſac'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"dotale retine[...3...] ſibi penam\",\"unresolved_spans\":[\"retine + about 3 glyphs under a mark; the letters do not settle it\"]},{\"line\":6,\"text\":\"exilij cum facultatum ſuaꝝ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ammiſſione ſe ſubituros ſi\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"niuſi pret.a apollinarit[...1...] l'\",\"unresolved_spans\":[\"one glyph before l'\"]}],\n\"expansion\":[\"L1 ep(iscop)i u(e)l p(res)b(yte)ri\",\"L2 cl(er)ici\",\"L4 imp(os)itum ... sac(er)-\",\"L5 -dotale retine[...3...]\",\"L6 sua(rum)\",\"L8 pret(er)ea apollinarit[.] (ue)l\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was called, so nothing is constrained by authority.\",\"L2: the mark over cl in clici is faint. I keep cl̄ici because the expansion needs it, but the ink does not show it clearly.\",\"L5: the ending after retine is left as a gap. Both retinere and retinentes are possible from context, and the letters fit neither cleanly.\",\"L7: I read ſe before ſubituros and ſſ in ammiſſione. The second seat leaves out both.\",\"L8: the line-initial word niuſi is uncertain.\",\"The second seat gives a 9th line. The checklist for this region has only 8 lines, so that line lies outside the region.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1 read as above; the small stroke off the line is attached to ep̄i/p̄bꝛi as an abbreviation stroke\",\"L2 read\",\"L3 read\",\"L4 read\",\"L5 read, with one 3-glyph gap\",\"L6 read; the end flourish is attached to ſuaꝝ\",\"L7 read\",\"L8 read, with one 1-glyph gap\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":4,\"blind\":\"impoitum\",\"constrained\":\"impōitum\",\"second_seat\":\"impoītum\",\"why_it_differs\":\"The mark is placed over o by me and over i by the second seat.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"sac'\",\"constrained\":\"ſac'\",\"second_seat\":\"ſac̄\",\"why_it_differs\":\"The two readers give a different shape to the superscript mark.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"retine[...3...]\",\"constrained\":\"retine[...3...]\",\"second_seat\":\"retineſſi\",\"why_it_differs\":\"The second seat resolves the cramped group as ſſi; I leave it as a gap.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"suaꝝ\",\"constrained\":\"ſuaꝝ\",\"second_seat\":\"ſuꝑ\",\"why_it_differs\":\"The second seat reads the end flourish as ꝑ; I read it as a+ꝝ.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"ammissione se subituros si\",\"constrained\":\"ammiſſione ſe ſubituros ſi\",\"second_seat\":\"ammiſione ſubituros: ſi\",\"why_it_differs\":\"The second seat has a single ſ, no 'ſe', and punctuation after ſubituros.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"niusi pret.a apollinarit[...1...] l'\",\"constrained\":\"niuſi pret.a apollinarit[...1...] l'\",\"second_seat\":\"niu̓ſi preterea apollinaris\",\"why_it_differs\":\"The second seat expands preterea, reads -is rather than -it., and leaves out the final l'.\"},{\"id\":\"D7\",\"line\":9,\"blind\":\"\",\"constrained\":\"\",\"second_seat\":\"entichiamſte n̄ ecc̄as n̄mo\",\"why_it_differs\":\"This line is outside the 8-line checklist for this region.\"},{\"id\":\"D8\",\"line\":2,\"blind\":\"clici\",\"constrained\":\"cl̄ici\",\"second_seat\":\"cl̄ici\",\"why_it_differs\":\"The blind reading did not see the mark that the diplomatic reading and the second seat include.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "ep̄i",
+     "mark": "horizontal stroke over p",
+     "position": "above"
+    },
+    {
+     "line": 1,
+     "word": "ul'",
+     "mark": "apostrophe-like stroke after l",
+     "position": "superscript, right"
+    },
+    {
+     "line": 1,
+     "word": "p̄bri",
+     "mark": "stroke through or over the p",
+     "position": "above/through descender; the 'small stroke just off the line' probably belongs here or to ul'"
+    },
+    {
+     "line": 2,
+     "word": "clici",
+     "mark": "possible stroke over l, faint",
+     "position": "above, uncertain"
+    },
+    {
+     "line": 4,
+     "word": "poitum",
+     "mark": "possible stroke over o",
+     "position": "above, uncertain"
+    },
+    {
+     "line": 4,
+     "word": "sac",
+     "mark": "superscript stroke after c",
+     "position": "superscript, end of line"
+    },
+    {
+     "line": 5,
+     "word": "retine..",
+     "mark": "superscript mark over the ſſ-group",
+     "position": "above, cramped"
+    },
+    {
+     "line": 6,
+     "word": "sua-",
+     "mark": "ꝝ-type flourish at line end",
+     "position": "after a, extending into margin"
+    },
+    {
+     "line": 7,
+     "word": "subituros / si",
+     "mark": "stroke or ligature at line end",
+     "position": "end of line"
+    },
+    {
+     "line": 8,
+     "word": "pret.a",
+     "mark": "stroke over t / point",
+     "position": "above and after t"
+    },
+    {
+     "line": 8,
+     "word": "l'",
+     "mark": "apostrophe after l",
+     "position": "superscript, end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "nnt cuiquam epi ul' pbri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uel clici nomen imponere",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "quam his qui passi fuerint",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "impoitum sibi nomen sac'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "dotale retine[...3...] sibi penam",
+     "unresolved_spans": [
+      "after retine: about 3 glyphs (ſſ + i/n) under a superscript mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "exilij cum facultatum suaꝝ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ammissione se subituros si",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "niusi pret.a apollinarit[...1...] l'",
+     "unresolved_spans": [
+      "glyph before the final l', u or e"
+     ]
+    }
+   ],
+   "context_named": "A legal text-column, a prohibition: no one may put the name of bishop or priest or cleric on someone, and those who have been given the priestly name and keep it face a penalty of exile with loss of their goods. It then moves on to the Apollinarists. Context matched against the letters only; I did not consult a printed edition and called no banks.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "nnt cuiquam ep̄i ul' p̄bꝛi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uel cl̄ici nomen imponere",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "quam his qui paſſi fuerint",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "impōitum ſibi nomen ſac'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "dotale retine[...3...] ſibi penam",
+     "unresolved_spans": [
+      "retine + about 3 glyphs under a mark; the letters do not settle it"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "exilij cum facultatum ſuaꝝ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ammiſſione ſe ſubituros ſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "niuſi pret.a apollinarit[...1...] l'",
+     "unresolved_spans": [
+      "one glyph before l'"
+     ]
+    }
+   ],
+   "expansion": [
+    "L1 ep(iscop)i u(e)l p(res)b(yte)ri",
+    "L2 cl(er)ici",
+    "L4 imp(os)itum ... sac(er)-",
+    "L5 -dotale retine[...3...]",
+    "L6 sua(rum)",
+    "L8 pret(er)ea apollinarit[.] (ue)l"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was called, so nothing is constrained by authority.",
+    "L2: the mark over cl in clici is faint. I keep cl̄ici because the expansion needs it, but the ink does not show it clearly.",
+    "L5: the ending after retine is left as a gap. Both retinere and retinentes are possible from context, and the letters fit neither cleanly.",
+    "L7: I read ſe before ſubituros and ſſ in ammiſſione. The second seat leaves out both.",
+    "L8: the line-initial word niuſi is uncertain.",
+    "The second seat gives a 9th line. The checklist for this region has only 8 lines, so that line lies outside the region."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as above; the small stroke off the line is attached to ep̄i/p̄bꝛi as an abbreviation stroke",
+     "L2 read",
+     "L3 read",
+     "L4 read",
+     "L5 read, with one 3-glyph gap",
+     "L6 read; the end flourish is attached to ſuaꝝ",
+     "L7 read",
+     "L8 read, with one 1-glyph gap"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 4,
+     "blind": "impoitum",
+     "constrained": "impōitum",
+     "second_seat": "impoītum",
+     "why_it_differs": "The mark is placed over o by me and over i by the second seat."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "sac'",
+     "constrained": "ſac'",
+     "second_seat": "ſac̄",
+     "why_it_differs": "The two readers give a different shape to the superscript mark."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "retine[...3...]",
+     "constrained": "retine[...3...]",
+     "second_seat": "retineſſi",
+     "why_it_differs": "The second seat resolves the cramped group as ſſi; I leave it as a gap."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "suaꝝ",
+     "constrained": "ſuaꝝ",
+     "second_seat": "ſuꝑ",
+     "why_it_differs": "The second seat reads the end flourish as ꝑ; I read it as a+ꝝ."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "ammissione se subituros si",
+     "constrained": "ammiſſione ſe ſubituros ſi",
+     "second_seat": "ammiſione ſubituros: ſi",
+     "why_it_differs": "The second seat has a single ſ, no 'ſe', and punctuation after ſubituros."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "niusi pret.a apollinarit[...1...] l'",
+     "constrained": "niuſi pret.a apollinarit[...1...] l'",
+     "second_seat": "niu̓ſi preterea apollinaris",
+     "why_it_differs": "The second seat expands preterea, reads -is rather than -it., and leaves out the final l'."
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "entichiamſte n̄ ecc̄as n̄mo",
+     "why_it_differs": "This line is outside the 8-line checklist for this region."
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "blind": "clici",
+     "constrained": "cl̄ici",
+     "second_seat": "cl̄ici",
+     "why_it_differs": "The blind reading did not see the mark that the diplomatic reading and the second seat include."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 4,
+     "span": "impōitum",
+     "text": "impoitum",
+     "evidence": "G",
+     "why": "Zoom shows no superscript mark over o or i; the abbreviation is expected, not seen.",
+     "authority": null,
+     "rejected_rivals": [
+      "impōitum",
+      "impoītum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "ſac'",
+     "text": "ſac'",
+     "evidence": "G",
+     "why": "Long ſ visible; mark above c is a hooked apostrophe-shaped curl, not a straight bar.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſac̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "retine[...3...]",
+     "text": "retine[...3...]",
+     "evidence": "unresolved",
+     "why": "Group after retine shows a q-like descender with stacked marks; ink does not support ſſi.",
+     "authority": null,
+     "rejected_rivals": [
+      "retineſſi"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "ſuaꝝ",
+     "text": "ſuaꝝ",
+     "evidence": "G",
+     "why": "Distinct a visible before the ꝝ-shaped final; tail flourish drops toward line 7.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſuꝑ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "ammiſſione ſe ſubituros ſi",
+     "text": "ammiſſione ſe ſubituros ſi",
+     "evidence": "G",
+     "why": "Double long-s ligature, separate ſe, no punctuation after ſubituros all visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "ammiſione ſubituros: ſi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "apollinarit[...1...] l'",
+     "text": "apollinarit[...1...] l'",
+     "evidence": "unresolved",
+     "why": "pret.a stays abbreviated as written; ending after apollinar unclear; final l' clearly present.",
+     "authority": null,
+     "rejected_rivals": [
+      "preterea apollinaris"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 9 lies outside this 8-line checklist; nothing is inserted here.",
+     "authority": null,
+     "rejected_rivals": [
+      "entichiamſte n̄ ecc̄as n̄mo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "span": "cl̄ici",
+     "text": "clici",
+     "evidence": "G",
+     "why": "Zoom shows no bar or superscript on l or i in this word.",
+     "authority": null,
+     "rejected_rivals": [
+      "cl̄ici"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  47406,
+  6072,
+  24137
+ ],
+ "usd": 0.4322,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 0 item(s).\n  L1: rows 8-62 of the image; 1 small stroke(s) just off the line\n  L2: rows 62-101 of the image\n  L3: rows 101-144 of the image\n  L4: rows 144-186 of the image\n  L5: rows 186-229 of the image\n  L6: rows 229-273 of the image\n  L7: rows 273-316 of the image\n  L8: rows 316-357 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 4, \"blind\": \"impoitum\", \"constrained\": \"impōitum\", \"second_seat\": \"impoītum\", \"why_it_differs\": \"The mark is placed over o by me and over i by the second seat.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"sac'\", \"constrained\": \"ſac'\", \"second_seat\": \"ſac̄\", \"why_it_differs\": \"The two readers give a different shape to the superscript mark.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"retine[...3...]\", \"constrained\": \"retine[...3...]\", \"second_seat\": \"retineſſi\", \"why_it_differs\": \"The second seat resolves the cramped group as ſſi; I leave it as a gap.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"suaꝝ\", \"constrained\": \"ſuaꝝ\", \"second_seat\": \"ſuꝑ\", \"why_it_differs\": \"The second seat reads the end flourish as ꝑ; I read it as a+ꝝ.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"ammissione se subituros si\", \"constrained\": \"ammiſſione ſe ſubituros ſi\", \"second_seat\": \"ammiſione ſubituros: ſi\", \"why_it_differs\": \"The second seat has a single ſ, no 'ſe', and punctuation after ſubituros.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"niusi pret.a apollinarit[...1...] l'\", \"constrained\": \"niuſi pret.a apollinarit[...1...] l'\", \"second_seat\": \"niu̓ſi preterea apollinaris\", \"why_it_differs\": \"The second seat expands preterea, reads -is rather than -it., and leaves out the final l'.\"}, {\"id\": \"D7\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"entichiamſte n̄ ecc̄as n̄mo\", \"why_it_differs\": \"This line is outside the 8-line checklist for this region.\"}, {\"id\": \"D8\", \"line\": 2, \"blind\": \"clici\", \"constrained\": \"cl̄ici\", \"second_seat\": \"cl̄ici\", \"why_it_differs\": \"The blind reading did not see the mark that the diplomatic reading and the second seat include.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01A4tGXBShcCXqcxSf1pKBGC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01VXyFFRReaVsGeA66hmp28h",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_018vE19EZFV6SguMj6GU9DY7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01W1ru3Hc7TycQ22ztFcGoXW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_012MsVKNPkrwP4tB3vZorbir",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    },
+    {
+     "id": "toolu_012D3Rua6X8uzk9skPxqEarE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01A4tGXBShcCXqcxSf1pKBGC",
+   "content": "line 4: rows 136-194, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VXyFFRReaVsGeA66hmp28h",
+   "content": "line 5: rows 178-237, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018vE19EZFV6SguMj6GU9DY7",
+   "content": "line 6: rows 221-281, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01W1ru3Hc7TycQ22ztFcGoXW",
+   "content": "line 7: rows 265-324, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012MsVKNPkrwP4tB3vZorbir",
+   "content": "line 8: rows 308-365, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012D3Rua6X8uzk9skPxqEarE",
+   "content": "line 2: rows 54-109, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b01__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I worked through all 8 disputed items against the magnified lines and made no bank lookups. Five are settled by the ink and one was rejected as outside the 8-line checklist. Two stay unresolved: the cramped group in line 5, and the end of \"apollinar…\" in line 8, though line 8's final l' was confirmed. For D1 and D8, the crops show no abbreviation mark, so I went with the unmarked reading. The context suggests a mark should be there, but context is not ink.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 4, \"span\": \"impōitum\", \"text\": \"impoitum\", \"evidence\": \"G\", \"why\": \"Zoom shows no superscript mark over o or i; the abbreviation is expected, not seen.\", \"authority\": null, \"rejected_rivals\": [\"impōitum\", \"impoītum\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 4, \"span\": \"ſac'\", \"text\": \"ſac'\", \"evidence\": \"G\", \"why\": \"Long ſ visible; mark above c is a hooked apostrophe-shaped curl, not a straight bar.\", \"authority\": null, \"rejected_rivals\": [\"ſac̄\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"retine[...3...]\", \"text\": \"retine[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Group after retine shows a q-like descender with stacked marks; ink does not support ſſi.\", \"authority\": null, \"rejected_rivals\": [\"retineſſi\"], \"glyph_count\": 3},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"ſuaꝝ\", \"text\": \"ſuaꝝ\", \"evidence\": \"G\", \"why\": \"Distinct a visible before the ꝝ-shaped final; tail flourish drops toward line 7.\", \"authority\": null, \"rejected_rivals\": [\"ſuꝑ\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"ammiſſione ſe ſubituros ſi\", \"text\": \"ammiſſione ſe ſubituros ſi\", \"evidence\": \"G\", \"why\": \"Double long-s ligature, separate ſe, no punctuation after ſubituros all visible.\", \"authority\": null, \"rejected_rivals\": [\"ammiſione ſubituros: ſi\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"apollinarit[...1...] l'\", \"text\": \"apollinarit[...1...] l'\", \"evidence\": \"unresolved\", \"why\": \"pret.a stays abbreviated as written; ending after apollinar unclear; final l' clearly present.\", \"authority\": null, \"rejected_rivals\": [\"preterea apollinaris\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 9 lies outside this 8-line checklist; nothing is inserted here.\", \"authority\": null, \"rejected_rivals\": [\"entichiamſte n̄ ecc̄as n̄mo\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 2, \"span\": \"cl̄ici\", \"text\": \"clici\", \"evidence\": \"G\", \"why\": \"Zoom shows no bar or superscript on l or i in this word.\", \"authority\": null, \"rejected_rivals\": [\"cl̄ici\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ]
+}

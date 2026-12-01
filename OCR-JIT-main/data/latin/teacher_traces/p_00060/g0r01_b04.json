@@ -1,0 +1,621 @@
+{
+ "leaf": "p_00060",
+ "region": "g0r01",
+ "unit": "g0r01_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r01 of leaf p_00060 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 1 item(s).\n  L1: rows 8-50 of the image; 1 small stroke(s) just off the line\n  L2: rows 50-99 of the image; 2 small stroke(s) just off the line\n  L3: rows 99-141 of the image; 1 small stroke(s) just off the line\n  L4: rows 141-182 of the image; 1 small stroke(s) just off the line\n  L5: rows 182-221 of the image; 2 small stroke(s) just off the line\n  L6: rows 221-268 of the image; 2 small stroke(s) just off the line\n  L7: rows 268-314 of the image; 7 small stroke(s) just off the line\n  L8: rows 314-352 of the image; 6 small stroke(s) just off the line\n  M5: large, at x 603-656, y 192-264 (57% across, 53% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  lm̄amdamus et puniri\n  reuerentissimum ep̄m can\n  deꝑn suam excepticiē in ar\n  ditori manifestare et ita i\n  tq̄s statutum intrūmpe q̄r\n  in excepticiē n̄ numīate do\n  tis locum h̄t receptiūc. Id.\n  Enim licē uolumus siue\n  ab ingenuis senitoribꝰ\n  puer puniis p̄catus sine ser\n  iuli eccl̄itione maculatus\n  expoītus sit cum puerum\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"mark\":\"stroke over the o of ceptio-\",\"sits_on\":\"ceptiōem\"},\n {\"line\":1,\"mark\":\"bar over u\",\"sits_on\":\"adūr\"},\n {\"line\":2,\"mark\":\"stroke over c at line end\",\"sits_on\":\"fac̄\"},\n {\"line\":3,\"mark\":\"bar over m\",\"sits_on\":\"lm̄\"},\n {\"line\":4,\"mark\":\"bar over e/p\",\"sits_on\":\"ep̄m\"},\n {\"line\":5,\"mark\":\"stroke over o of exceptio-\",\"sits_on\":\"exceptiōem\"},\n {\"line\":7,\"mark\":\"bar over q\",\"sits_on\":\"tq̄s\"},\n {\"line\":7,\"mark\":\"bar over u\",\"sits_on\":\"intūm\"},\n {\"line\":7,\"mark\":\"bar or hook on final q\",\"sits_on\":\"q̄\"},\n {\"line\":8,\"mark\":\"stroke over o\",\"sits_on\":\"exceptiōe\"},\n {\"line\":8,\"mark\":\"tilde over n\",\"sits_on\":\"ñ\"},\n {\"line\":8,\"mark\":\"bar over i\",\"sits_on\":\"numīate\"}],\n\"blind\":[\n {\"line\":1,\"text\":\"ceptiōem opponit adūr e\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"um. et ea que acta sunt fac̄\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"lm̄. amdamus et puniri\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"reuerentissimum ep̄m [...3...]\",\"unresolved_spans\":[\"[...3...] final word: cam/eam\"]},\n {\"line\":5,\"text\":\"[...3...] suam exceptiōem ar\",\"unresolved_spans\":[\"[...3...] first word: dem/tem, with a mark\"]},\n {\"line\":6,\"text\":\"ditori manifestare et ita i\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"tq̄s statutum intūm [...3...] q̄\",\"unresolved_spans\":[\"[...3...] pe/p̄x before q̄\"]},\n {\"line\":8,\"text\":\"[...1...] in exceptiōe ñ numīate do\",\"unresolved_spans\":[\"[...1...] initial sign, possibly ꝯ\"]}],\n\"context_named\":\"Exceptio raised against a party (exceptionem opponit adversus eum), then an order (mandamus) about a bishop (episcopum). Line 8 has the term of art 'exceptio non numeratae d[otis/pecuniae]' (the defence that a dowry or sum was never actually paid over). I did not resolve the title, so the passage stays unidentified.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"ceptiōem opponit adūr e\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"um. et ea que acta sunt fac̄\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"lm̄. amdamus et puniri\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"reuerentissimum ep̄m [...3...]\",\"unresolved_spans\":[\"cam/eam: the letters do not decide\"]},\n {\"line\":5,\"text\":\"[...3...] suam exceptiōem ar\",\"unresolved_spans\":[\"dem/tem\"]},\n {\"line\":6,\"text\":\"ditori manifestare et ita i\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"tq̄s statutum intūm [...3...] q̄\",\"unresolved_spans\":[\"[...3...]\"]},\n {\"line\":8,\"text\":\"[...1...] in exceptiōe ñ numīate do\",\"unresolved_spans\":[\"initial sign\"]}],\n\"expansion\":[\n {\"line\":1,\"text\":\"[ex]ceptionem opponit adversus e-\"},\n {\"line\":2,\"text\":\"-um. et ea que acta sunt fac[...]\"},\n {\"line\":3,\"text\":\"[...] mandamus(?) et puniri\"},\n {\"line\":4,\"text\":\"reverentissimum episcopum [...3...]\"},\n {\"line\":5,\"text\":\"[...3...] suam exceptionem ar-\"},\n {\"line\":6,\"text\":\"-bitri(?) / -ditori manifestare et ita i-\"},\n {\"line\":7,\"text\":\"-[...] statutum [...] [...3...] q[uia]\"},\n {\"line\":8,\"text\":\"[...1...] in exceptione non numeratae do-\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was consulted. Every expansion comes only from the letters and is provisional.\",\"Line 3: 'amdamus' is read as written. 'mandamus' would be an emendation.\",\"Line 8: 'numīate' is expanded as numeratae from the letters alone. I did not check the term-of-art bank.\"],\n\"unclassified_marks\":[\"M5 (x 603-656, y 192-264): an interlinear gloss in a smaller hand above line 6 that runs on to the right. I read it partly as 'ad .s. publico de'. It is outside the main text and the reading is uncertain.\",\"Small 'h' above the start of line 6: an interlinear gloss letter, not part of the main text.\",\"Right margin at lines 7-8: a vertical marginal note, partly read as 'p / [..] / of. / pasto' (perhaps 'pacto'). Not part of the main text.\",\"Left margin at line 8: two small marginal signs, read as 'ep' and 'ia/ir'. Not part of the main text.\",\"Ink cut off at the top edge (rows 0-8): the foot of the line above. Not part of this region.\"],\n\"ink_checklist\":{\"lines\":[\n {\"line\":1,\"strokes\":\"1: the foot of the cut-off line above; not writing of this line\"},\n {\"line\":2,\"strokes\":\"2: the abbreviation stroke over c at line end, plus a small mark at the right; read as the mark on fac̄\"},\n {\"line\":3,\"strokes\":\"1: attached to lm̄ as a bar\"},\n {\"line\":4,\"strokes\":\"1: attached to ep̄m as a bar\"},\n {\"line\":5,\"strokes\":\"2: the mark on the first word, and the lower part of the M5 gloss\"},\n {\"line\":6,\"strokes\":\"2: the interlinear 'h' and the M5 gloss\"},\n {\"line\":7,\"strokes\":\"7: abbreviation bars on tq̄s, intūm and q̄, plus the right-margin 'p' and sign marks\"},\n {\"line\":8,\"strokes\":\"6: the left-margin 'ep'/'ia', the right-margin 'of.'/'pasto', and the bars on ñ and numīate\"}],\n \"items\":[{\"item\":\"M5\",\"answer\":\"not main-text writing: an interlinear gloss in a small hand, partly read as 'ad .s. publico de'; see unclassified_marks\"}]},\n\"disagreements\":[\n {\"id\":\"D0\",\"line\":0,\"blind\":\"lines 1-2 present\",\"constrained\":\"lines 1-2 present\",\"second_seat\":\"starts at my line 3 and gives 12 lines for an 8-line region\",\"why_it_differs\":\"The second seat is misaligned. Its last 4 lines ('tis locum h̄t ...' onward) are not in this image, so I compare only its first 6 lines with my lines 3-8.\"},\n {\"id\":\"D1\",\"line\":3,\"blind\":\"lm̄. amdamus et puniri\",\"constrained\":\"same\",\"second_seat\":\"lm̄amdamus et puniri\",\"why_it_differs\":\"Only word division and the point differ.\"},\n {\"id\":\"D2\",\"line\":4,\"blind\":\"[...3...]\",\"constrained\":\"[...3...]\",\"second_seat\":\"can\",\"why_it_differs\":\"The second seat chose c where I cannot tell c from e.\"},\n {\"id\":\"D3\",\"line\":5,\"blind\":\"[...3...] suam exceptiōem\",\"constrained\":\"same\",\"second_seat\":\"deꝑn suam excepticiē\",\"why_it_differs\":\"The first word and the abbreviated form of exceptionem differ. The second seat's 'ꝑ' is not supported by what I read.\"},\n {\"id\":\"D4\",\"line\":6,\"blind\":\"ditori ... et ita i\",\"constrained\":\"same\",\"second_seat\":\"ditori manifestare et ita i\",\"why_it_differs\":\"None.\"},\n {\"id\":\"D5\",\"line\":7,\"blind\":\"tq̄s statutum intūm [...3...] q̄\",\"constrained\":\"same\",\"second_seat\":\"tq̄s statutum intrūmpe q̄r\",\"why_it_differs\":\"The second seat reads 'r' inside the word and a final r. My reading leaves the span open.\"},\n {\"id\":\"D6\",\"line\":8,\"blind\":\"[...1...] in exceptiōe ñ numīate do\",\"constrained\":\"same\",\"second_seat\":\"in excepticiē n̄ numīate do\",\"why_it_differs\":\"The second seat omits the initial sign and gives a different form for exceptione.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r01 of leaf p_00060 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 1 item(s).\n  L1: rows 8-50 of the image; 1 small stroke(s) just off the line\n  L2: rows 50-99 of the image; 2 small stroke(s) just off the line\n  L3: rows 99-141 of the image; 1 small stroke(s) just off the line\n  L4: rows 141-182 of the image; 1 small stroke(s) just off the line\n  L5: rows 182-221 of the image; 2 small stroke(s) just off the line\n  L6: rows 221-268 of the image; 2 small stroke(s) just off the line\n  L7: rows 268-314 of the image; 7 small stroke(s) just off the line\n  L8: rows 314-352 of the image; 6 small stroke(s) just off the line\n  M5: large, at x 603-656, y 192-264 (57% across, 53% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D0\", \"line\": 0, \"blind\": \"lines 1-2 present\", \"constrained\": \"lines 1-2 present\", \"second_seat\": \"starts at my line 3 and gives 12 lines for an 8-line region\", \"why_it_differs\": \"The second seat is misaligned. Its last 4 lines ('tis locum h̄t ...' onward) are not in this image, so I compare only its first 6 lines with my lines 3-8.\"}, {\"id\": \"D1\", \"line\": 3, \"blind\": \"lm̄. amdamus et puniri\", \"constrained\": \"same\", \"second_seat\": \"lm̄amdamus et puniri\", \"why_it_differs\": \"Only word division and the point differ.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"[...3...]\", \"constrained\": \"[...3...]\", \"second_seat\": \"can\", \"why_it_differs\": \"The second seat chose c where I cannot tell c from e.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"[...3...] suam exceptiōem\", \"constrained\": \"same\", \"second_seat\": \"deꝑn suam excepticiē\", \"why_it_differs\": \"The first word and the abbreviated form of exceptionem differ. The second seat's 'ꝑ' is not supported by what I read.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"ditori ... et ita i\", \"constrained\": \"same\", \"second_seat\": \"ditori manifestare et ita i\", \"why_it_differs\": \"None.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"tq̄s statutum intūm [...3...] q̄\", \"constrained\": \"same\", \"second_seat\": \"tq̄s statutum intrūmpe q̄r\", \"why_it_differs\": \"The second seat reads 'r' inside the word and a final r. My reading leaves the span open.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"[...1...] in exceptiōe ñ numīate do\", \"constrained\": \"same\", \"second_seat\": \"in excepticiē n̄ numīate do\", \"why_it_differs\": \"The second seat omits the initial sign and gives a different form for exceptione.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01V1nRo2NLT9ofj1TkqGzmUK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_0194YYXbhEnaiSoLjv76JNzn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01QiN2cA6D8m86APk92RCg99",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_013zTm1qDY8WTozAdYbmxBjo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_011AKEMGusuc1qDZJFqrJG6e",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011cNNxTmntn6S3wiLteA2iR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01V1nRo2NLT9ofj1TkqGzmUK",
+   "content": "line 3: rows 91-149, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0194YYXbhEnaiSoLjv76JNzn",
+   "content": "line 4: rows 133-190, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QiN2cA6D8m86APk92RCg99",
+   "content": "line 5: rows 174-229, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013zTm1qDY8WTozAdYbmxBjo",
+   "content": "line 6: rows 213-276, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011AKEMGusuc1qDZJFqrJG6e",
+   "content": "line 7: rows 260-322, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011cNNxTmntn6S3wiLteA2iR",
+   "content": "line 8: rows 306-360, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r01_b04__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked lines 3–8 at higher magnification. Two disputed spans are now read from the ink (one sign in line 8 and one word in line 6), several earlier readings are confirmed, and three spans stay unresolved.\n\n- **D0:** No change to the text. The second seat started two lines late. Lines 1–2 are in this image, and its last four lines are not.\n- **D1:** I kept the point after lm̄ because I can see it in the ink. The second seat only divides the words differently.\n- **D2:** Still unresolved. The first letter of \"can\" (or \"ean\") looks the same as the c in \"cp̄in\", but I can't rule out e. None of the reference lists can settle it.\n- **D3:** The first word of line 5 is still unresolved. I don't see a \"per\" mark, so the second seat's ꝑ doesn't fit. \"exceptiōem\" is confirmed: the ink shows an o with a bar over it next to e, then m, not \"-ciē\".\n- **D4:** The gap in line 6 is plainly \"manifestare\".\n- **D5:** Still unresolved. After \"intūm\" the ink looks like p plus an x- or r-shaped mark, so I can't confirm the second seat's \"pe\". I couldn't confirm its final r either.\n- **D6:** The sign at the start of line 8 is clearly the Tironian \"et\" (⁊). \"exceptiōe\" and \"ñ\" match the ink, so I kept them.\n\n```json\n{\"decisions\": [{\"id\": \"D0\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines 1-2 are present in this image; second seat's line numbering is offset by two.\", \"authority\": null, \"rejected_rivals\": [\"second seat alignment from line 3\"], \"glyph_count\": null}, {\"id\": \"D1\", \"line\": 3, \"span\": \"lm̄. amdamus\", \"text\": \"lm̄. amdamus\", \"evidence\": \"G\", \"why\": \"Point after lm̄ is visible ink; word division otherwise identical.\", \"authority\": null, \"rejected_rivals\": [\"lm̄amdamus\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 4, \"span\": \"[...3...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"First letter matches c-form of cp̄in but e not excluded; no bank selects.\", \"authority\": null, \"rejected_rivals\": [\"can\", \"ean\"], \"glyph_count\": 3}, {\"id\": \"D3\", \"line\": 5, \"span\": \"[...3...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"First glyph ambiguous d/t; no p-with-stroke visible, so deꝑn unsupported.\", \"authority\": null, \"rejected_rivals\": [\"deꝑn\"], \"glyph_count\": 3}, {\"id\": \"D3\", \"line\": 5, \"span\": \"exceptiōem\", \"text\": \"exceptiōem\", \"evidence\": \"G\", \"why\": \"Ink shows barred o joined with e, then m; not -ciē.\", \"authority\": null, \"rejected_rivals\": [\"excepticiē\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 6, \"span\": \"...\", \"text\": \"manifestare\", \"evidence\": \"G\", \"why\": \"Letters m-a-n-i-f-e-s-t-a-r-e clearly legible in zoom.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 7, \"span\": \"[...3...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"After intūm, p plus x/r-like mark; 'pe' not admitted, final r uncertain.\", \"authority\": null, \"rejected_rivals\": [\"intrūmpe q̄r\"], \"glyph_count\": 3}, {\"id\": \"D6\", \"line\": 8, \"span\": \"[...1...]\", \"text\": \"⁊\", \"evidence\": \"G\", \"why\": \"Line-initial Tironian et (7-shape) clearly written in text ink.\", \"authority\": null, \"rejected_rivals\": [\"omission\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"exceptiōe ñ\", \"text\": \"exceptiōe ñ\", \"evidence\": \"G\", \"why\": \"Barred o joined with e, no -ci-; n carries a mark above.\", \"authority\": null, \"rejected_rivals\": [\"excepticiē n̄\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke over the o of ceptio-",
+     "sits_on": "ceptiōem"
+    },
+    {
+     "line": 1,
+     "mark": "bar over u",
+     "sits_on": "adūr"
+    },
+    {
+     "line": 2,
+     "mark": "stroke over c at line end",
+     "sits_on": "fac̄"
+    },
+    {
+     "line": 3,
+     "mark": "bar over m",
+     "sits_on": "lm̄"
+    },
+    {
+     "line": 4,
+     "mark": "bar over e/p",
+     "sits_on": "ep̄m"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over o of exceptio-",
+     "sits_on": "exceptiōem"
+    },
+    {
+     "line": 7,
+     "mark": "bar over q",
+     "sits_on": "tq̄s"
+    },
+    {
+     "line": 7,
+     "mark": "bar over u",
+     "sits_on": "intūm"
+    },
+    {
+     "line": 7,
+     "mark": "bar or hook on final q",
+     "sits_on": "q̄"
+    },
+    {
+     "line": 8,
+     "mark": "stroke over o",
+     "sits_on": "exceptiōe"
+    },
+    {
+     "line": 8,
+     "mark": "tilde over n",
+     "sits_on": "ñ"
+    },
+    {
+     "line": 8,
+     "mark": "bar over i",
+     "sits_on": "numīate"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ceptiōem opponit adūr e",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "um. et ea que acta sunt fac̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "lm̄. amdamus et puniri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "reuerentissimum ep̄m [...3...]",
+     "unresolved_spans": [
+      "[...3...] final word: cam/eam"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "[...3...] suam exceptiōem ar",
+     "unresolved_spans": [
+      "[...3...] first word: dem/tem, with a mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ditori manifestare et ita i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tq̄s statutum intūm [...3...] q̄",
+     "unresolved_spans": [
+      "[...3...] pe/p̄x before q̄"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "[...1...] in exceptiōe ñ numīate do",
+     "unresolved_spans": [
+      "[...1...] initial sign, possibly ꝯ"
+     ]
+    }
+   ],
+   "context_named": "Exceptio raised against a party (exceptionem opponit adversus eum), then an order (mandamus) about a bishop (episcopum). Line 8 has the term of art 'exceptio non numeratae d[otis/pecuniae]' (the defence that a dowry or sum was never actually paid over). I did not resolve the title, so the passage stays unidentified.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ceptiōem opponit adūr e",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "um. et ea que acta sunt fac̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "lm̄. amdamus et puniri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "reuerentissimum ep̄m [...3...]",
+     "unresolved_spans": [
+      "cam/eam: the letters do not decide"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "[...3...] suam exceptiōem ar",
+     "unresolved_spans": [
+      "dem/tem"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ditori manifestare et ita i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tq̄s statutum intūm [...3...] q̄",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "[...1...] in exceptiōe ñ numīate do",
+     "unresolved_spans": [
+      "initial sign"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[ex]ceptionem opponit adversus e-"
+    },
+    {
+     "line": 2,
+     "text": "-um. et ea que acta sunt fac[...]"
+    },
+    {
+     "line": 3,
+     "text": "[...] mandamus(?) et puniri"
+    },
+    {
+     "line": 4,
+     "text": "reverentissimum episcopum [...3...]"
+    },
+    {
+     "line": 5,
+     "text": "[...3...] suam exceptionem ar-"
+    },
+    {
+     "line": 6,
+     "text": "-bitri(?) / -ditori manifestare et ita i-"
+    },
+    {
+     "line": 7,
+     "text": "-[...] statutum [...] [...3...] q[uia]"
+    },
+    {
+     "line": 8,
+     "text": "[...1...] in exceptione non numeratae do-"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted. Every expansion comes only from the letters and is provisional.",
+    "Line 3: 'amdamus' is read as written. 'mandamus' would be an emendation.",
+    "Line 8: 'numīate' is expanded as numeratae from the letters alone. I did not check the term-of-art bank."
+   ],
+   "unclassified_marks": [
+    "M5 (x 603-656, y 192-264): an interlinear gloss in a smaller hand above line 6 that runs on to the right. I read it partly as 'ad .s. publico de'. It is outside the main text and the reading is uncertain.",
+    "Small 'h' above the start of line 6: an interlinear gloss letter, not part of the main text.",
+    "Right margin at lines 7-8: a vertical marginal note, partly read as 'p / [..] / of. / pasto' (perhaps 'pacto'). Not part of the main text.",
+    "Left margin at line 8: two small marginal signs, read as 'ep' and 'ia/ir'. Not part of the main text.",
+    "Ink cut off at the top edge (rows 0-8): the foot of the line above. Not part of this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "strokes": "1: the foot of the cut-off line above; not writing of this line"
+     },
+     {
+      "line": 2,
+      "strokes": "2: the abbreviation stroke over c at line end, plus a small mark at the right; read as the mark on fac̄"
+     },
+     {
+      "line": 3,
+      "strokes": "1: attached to lm̄ as a bar"
+     },
+     {
+      "line": 4,
+      "strokes": "1: attached to ep̄m as a bar"
+     },
+     {
+      "line": 5,
+      "strokes": "2: the mark on the first word, and the lower part of the M5 gloss"
+     },
+     {
+      "line": 6,
+      "strokes": "2: the interlinear 'h' and the M5 gloss"
+     },
+     {
+      "line": 7,
+      "strokes": "7: abbreviation bars on tq̄s, intūm and q̄, plus the right-margin 'p' and sign marks"
+     },
+     {
+      "line": 8,
+      "strokes": "6: the left-margin 'ep'/'ia', the right-margin 'of.'/'pasto', and the bars on ñ and numīate"
+     }
+    ],
+    "items": [
+     {
+      "item": "M5",
+      "answer": "not main-text writing: an interlinear gloss in a small hand, partly read as 'ad .s. publico de'; see unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D0",
+     "line": 0,
+     "blind": "lines 1-2 present",
+     "constrained": "lines 1-2 present",
+     "second_seat": "starts at my line 3 and gives 12 lines for an 8-line region",
+     "why_it_differs": "The second seat is misaligned. Its last 4 lines ('tis locum h̄t ...' onward) are not in this image, so I compare only its first 6 lines with my lines 3-8."
+    },
+    {
+     "id": "D1",
+     "line": 3,
+     "blind": "lm̄. amdamus et puniri",
+     "constrained": "same",
+     "second_seat": "lm̄amdamus et puniri",
+     "why_it_differs": "Only word division and the point differ."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "[...3...]",
+     "constrained": "[...3...]",
+     "second_seat": "can",
+     "why_it_differs": "The second seat chose c where I cannot tell c from e."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "[...3...] suam exceptiōem",
+     "constrained": "same",
+     "second_seat": "deꝑn suam excepticiē",
+     "why_it_differs": "The first word and the abbreviated form of exceptionem differ. The second seat's 'ꝑ' is not supported by what I read."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "ditori ... et ita i",
+     "constrained": "same",
+     "second_seat": "ditori manifestare et ita i",
+     "why_it_differs": "None."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "tq̄s statutum intūm [...3...] q̄",
+     "constrained": "same",
+     "second_seat": "tq̄s statutum intrūmpe q̄r",
+     "why_it_differs": "The second seat reads 'r' inside the word and a final r. My reading leaves the span open."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "[...1...] in exceptiōe ñ numīate do",
+     "constrained": "same",
+     "second_seat": "in excepticiē n̄ numīate do",
+     "why_it_differs": "The second seat omits the initial sign and gives a different form for exceptione."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D0",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines 1-2 are present in this image; second seat's line numbering is offset by two.",
+     "authority": null,
+     "rejected_rivals": [
+      "second seat alignment from line 3"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 3,
+     "span": "lm̄. amdamus",
+     "text": "lm̄. amdamus",
+     "evidence": "G",
+     "why": "Point after lm̄ is visible ink; word division otherwise identical.",
+     "authority": null,
+     "rejected_rivals": [
+      "lm̄amdamus"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "[...3...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "First letter matches c-form of cp̄in but e not excluded; no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "can",
+      "ean"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "[...3...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "First glyph ambiguous d/t; no p-with-stroke visible, so deꝑn unsupported.",
+     "authority": null,
+     "rejected_rivals": [
+      "deꝑn"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "exceptiōem",
+     "text": "exceptiōem",
+     "evidence": "G",
+     "why": "Ink shows barred o joined with e, then m; not -ciē.",
+     "authority": null,
+     "rejected_rivals": [
+      "excepticiē"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "...",
+     "text": "manifestare",
+     "evidence": "G",
+     "why": "Letters m-a-n-i-f-e-s-t-a-r-e clearly legible in zoom.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "[...3...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "After intūm, p plus x/r-like mark; 'pe' not admitted, final r uncertain.",
+     "authority": null,
+     "rejected_rivals": [
+      "intrūmpe q̄r"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "[...1...]",
+     "text": "⁊",
+     "evidence": "G",
+     "why": "Line-initial Tironian et (7-shape) clearly written in text ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "omission"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "exceptiōe ñ",
+     "text": "exceptiōe ñ",
+     "evidence": "G",
+     "why": "Barred o joined with e, no -ci-; n carries a mark above.",
+     "authority": null,
+     "rejected_rivals": [
+      "excepticiē n̄"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  7521,
+  9472,
+  15776
+ ],
+ "usd": 0.2258,
+ "protocol": "compact-fresh-adj"
+}

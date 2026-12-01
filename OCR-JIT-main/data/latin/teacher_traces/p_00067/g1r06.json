@@ -1,0 +1,613 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r06",
+ "unit": "g1r06",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00067 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 8 line(s), 2 item(s).\n  L1: rows 26-68 of the image\n  L2: rows 68-99 of the image; 1 small stroke(s) just off the line\n  L3: rows 99-140 of the image\n  L4: rows 140-176 of the image; 1 small stroke(s) just off the line\n  L5: rows 176-211 of the image\n  L6: rows 211-242 of the image; 1 small stroke(s) just off the line\n  L7: rows 242-275 of the image\n  L8: rows 275-312 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 202-252, y 42-100 (67% across, 12% down)\n  M2: large, at x 63-231, y 74-311 (21% across, 22% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  nec hec legi\n  tur. accur.\n  Creditua.\n  qui ipsi credent.\n  Creditua.\n  qua ipsi credi\n  bunt ad pro\n  stimum stat.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"opening stroke (paragraph or bracket sign) before 'nec'\",\"position\":\"left margin of line 1\"},{\"line\":1,\"mark\":\"possible suspension over 'hec'\",\"position\":\"over the h\"},{\"line\":2,\"mark\":\"suspension point(s) after 'tur' and after 'ccur'\",\"position\":\"on the baseline\"},{\"line\":2,\"mark\":\"small stroke just off the line\",\"position\":\"near 'accur', probably the sign for the Accursius siglum\"},{\"line\":3,\"mark\":\"large initial C, tinted grey or colour\",\"position\":\"left edge\"},{\"line\":4,\"mark\":\"small stroke just off the line\",\"position\":\"over 'q' or 'ipi' (sign for qui and ipsi)\"},{\"line\":4,\"mark\":\"stroke at the end of the word after 'credat'\",\"position\":\"before the final t\"},{\"line\":5,\"mark\":\"large initial C, black\",\"position\":\"left edge\"},{\"line\":6,\"mark\":\"small stroke just off the line\",\"position\":\"over 'ipi' (sign for ipsi)\"},{\"line\":7,\"mark\":\"point after 'bunt'\",\"position\":\"on the baseline\"},{\"line\":7,\"mark\":\"possible stroke on 'op'\",\"position\":\"over or through the p\"},{\"line\":8,\"mark\":\"small stroke just off the line\",\"position\":\"over 'stat' or the final minims\"}],\n\"blind\":[{\"line\":1,\"text\":\"nec hec legi\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"tur. a ccur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"Credi tiua.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"q̄ ipi credat[...1...]t.\",\"unresolved_spans\":[\"[...1...] after credat\"]},{\"line\":5,\"text\":\"Credi tiua.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"quia ipi credi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"bunt. a op[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph, u or i\"]},{\"line\":8,\"text\":\"stinum stat.\",\"unresolved_spans\":[]}],\n\"context_named\":\"A short gloss signed by Accursius ('accur.'), followed by two paragraphs that each begin 'Creditiua.' (or something close to it), about whether people believe or trust someone ('ipsi credatur / credibunt').\",\n\"diplomatic\":[{\"line\":1,\"text\":\"nec hec legi\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"tur. accur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"Creditiua.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"q̄ ipi credat[...1...]t.\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":5,\"text\":\"Creditiua.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"quia ipi credi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"bunt. a op[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":8,\"text\":\"stinum stat.\",\"unresolved_spans\":[]}],\n\"expansion\":[\"nec hec legitur. accur(sius).\",\"Creditiua.\",\"qui ipsi credat[...1...]t.\",\"Creditiua.\",\"quia ipsi credibunt. a op[...1...]stinum stat. (no expansion attempted across the line break; the word is undetermined)\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"No reference bank was called. Every reading comes from the ink alone.\",\"Line 2: I expanded 'accur.' as the Accursius siglum on palaeographic grounds alone. It has not been checked against the abbreviation inventory.\",\"Lines 3 and 5: I read the letters as 'Creditiua'. This is a non-word as it stands and has not been checked.\",\"Line 4: the ending after 'credat' is undetermined (credatur, credant or credent). One glyph is left unresolved.\",\"Lines 7-8: the word 'a op?…stinum' is undetermined. I did not force the second seat's 'ad pro / stimum'.\"],\n\"unclassified_marks\":[\"Line 1: an opening stroke before 'nec'. It may be a paragraph mark or a bracket and is not counted as a letter.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'nec hec legi'\",\"L2 read as 'tur. accur.'; the stroke just off the line is attached to 'accur' as a suspension mark\",\"L3 read as 'Creditiua.'\",\"L4 read as 'q̄ ipi credat[...1...]t.'; the stroke just off the line is attached to 'qui' or 'ipsi' as an abbreviation sign\",\"L5 read as 'Creditiua.'\",\"L6 read as 'quia ipi credi'; the stroke just off the line is attached to 'ipi' as the sign for ipsi\",\"L7 read as 'bunt. a op[...1...]'\",\"L8 read as 'stinum stat.'; the stroke just off the line is attached to 'stat' or 'stinum' as a mark of uncertain value\"],\"items\":[\"M1: the upper right of lines 1-2, i.e. the letters 'legi' and 'ccur.'. This is writing, read in lines 1-2.\",\"M2: the main text block of lines 2-8, including the large initials C at lines 3 and 5. This is writing, read in lines 2-8.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":3,\"blind\":\"Credi tiua.\",\"constrained\":\"Creditiua.\",\"second_seat\":\"Creditua.\",\"why_it_differs\":\"The second seat has no 'ti' between 'credi' and 'ua'. I see separate strokes for t and i.\"},{\"id\":\"D2\",\"line\":5,\"blind\":\"Credi tiua.\",\"constrained\":\"Creditiua.\",\"second_seat\":\"Creditua.\",\"why_it_differs\":\"The same issue as D1.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"q̄ ipi credat[...1...]t.\",\"constrained\":\"q̄ ipi credat[...1...]t.\",\"second_seat\":\"qui ipsi credent.\",\"why_it_differs\":\"I see 'credat' plus a stroke and a t. The second seat reads 'credent'. The vowel and the ending are disputed.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"quia ipi credi\",\"constrained\":\"quia ipi credi\",\"second_seat\":\"qua ipsi credi\",\"why_it_differs\":\"The second seat leaves out the i of 'quia'. It also writes 'ipsi' expanded, where the ink shows 'ipi' with a mark.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"bunt. a op[...1...]\",\"constrained\":\"bunt. a op[...1...]\",\"second_seat\":\"bunt ad pro\",\"why_it_differs\":\"I see 'a' followed by 'op', not 'ad' followed by 'pro'. The final glyph is undetermined.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"stinum stat.\",\"constrained\":\"stinum stat.\",\"second_seat\":\"stimum stat.\",\"why_it_differs\":\"The minim count is disputed: I read n, the second seat reads m.\"},{\"id\":\"D7\",\"line\":2,\"blind\":\"tur. a ccur.\",\"constrained\":\"tur. accur.\",\"second_seat\":\"tur. accur.\",\"why_it_differs\":\"A spacing difference only: the blind reading keeps the visible gap between 'a' and 'ccur'.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "opening stroke (paragraph or bracket sign) before 'nec'",
+     "position": "left margin of line 1"
+    },
+    {
+     "line": 1,
+     "mark": "possible suspension over 'hec'",
+     "position": "over the h"
+    },
+    {
+     "line": 2,
+     "mark": "suspension point(s) after 'tur' and after 'ccur'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 2,
+     "mark": "small stroke just off the line",
+     "position": "near 'accur', probably the sign for the Accursius siglum"
+    },
+    {
+     "line": 3,
+     "mark": "large initial C, tinted grey or colour",
+     "position": "left edge"
+    },
+    {
+     "line": 4,
+     "mark": "small stroke just off the line",
+     "position": "over 'q' or 'ipi' (sign for qui and ipsi)"
+    },
+    {
+     "line": 4,
+     "mark": "stroke at the end of the word after 'credat'",
+     "position": "before the final t"
+    },
+    {
+     "line": 5,
+     "mark": "large initial C, black",
+     "position": "left edge"
+    },
+    {
+     "line": 6,
+     "mark": "small stroke just off the line",
+     "position": "over 'ipi' (sign for ipsi)"
+    },
+    {
+     "line": 7,
+     "mark": "point after 'bunt'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 7,
+     "mark": "possible stroke on 'op'",
+     "position": "over or through the p"
+    },
+    {
+     "line": 8,
+     "mark": "small stroke just off the line",
+     "position": "over 'stat' or the final minims"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "nec hec legi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tur. a ccur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "Credi tiua.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "q̄ ipi credat[...1...]t.",
+     "unresolved_spans": [
+      "[...1...] after credat"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "Credi tiua.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "quia ipi credi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "bunt. a op[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph, u or i"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "stinum stat.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A short gloss signed by Accursius ('accur.'), followed by two paragraphs that each begin 'Creditiua.' (or something close to it), about whether people believe or trust someone ('ipsi credatur / credibunt').",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "nec hec legi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tur. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "Creditiua.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "q̄ ipi credat[...1...]t.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "Creditiua.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "quia ipi credi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "bunt. a op[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "stinum stat.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    "nec hec legitur. accur(sius).",
+    "Creditiua.",
+    "qui ipsi credat[...1...]t.",
+    "Creditiua.",
+    "quia ipsi credibunt. a op[...1...]stinum stat. (no expansion attempted across the line break; the word is undetermined)"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No reference bank was called. Every reading comes from the ink alone.",
+    "Line 2: I expanded 'accur.' as the Accursius siglum on palaeographic grounds alone. It has not been checked against the abbreviation inventory.",
+    "Lines 3 and 5: I read the letters as 'Creditiua'. This is a non-word as it stands and has not been checked.",
+    "Line 4: the ending after 'credat' is undetermined (credatur, credant or credent). One glyph is left unresolved.",
+    "Lines 7-8: the word 'a op?…stinum' is undetermined. I did not force the second seat's 'ad pro / stimum'."
+   ],
+   "unclassified_marks": [
+    "Line 1: an opening stroke before 'nec'. It may be a paragraph mark or a bracket and is not counted as a letter."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'nec hec legi'",
+     "L2 read as 'tur. accur.'; the stroke just off the line is attached to 'accur' as a suspension mark",
+     "L3 read as 'Creditiua.'",
+     "L4 read as 'q̄ ipi credat[...1...]t.'; the stroke just off the line is attached to 'qui' or 'ipsi' as an abbreviation sign",
+     "L5 read as 'Creditiua.'",
+     "L6 read as 'quia ipi credi'; the stroke just off the line is attached to 'ipi' as the sign for ipsi",
+     "L7 read as 'bunt. a op[...1...]'",
+     "L8 read as 'stinum stat.'; the stroke just off the line is attached to 'stat' or 'stinum' as a mark of uncertain value"
+    ],
+    "items": [
+     "M1: the upper right of lines 1-2, i.e. the letters 'legi' and 'ccur.'. This is writing, read in lines 1-2.",
+     "M2: the main text block of lines 2-8, including the large initials C at lines 3 and 5. This is writing, read in lines 2-8."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 3,
+     "blind": "Credi tiua.",
+     "constrained": "Creditiua.",
+     "second_seat": "Creditua.",
+     "why_it_differs": "The second seat has no 'ti' between 'credi' and 'ua'. I see separate strokes for t and i."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "Credi tiua.",
+     "constrained": "Creditiua.",
+     "second_seat": "Creditua.",
+     "why_it_differs": "The same issue as D1."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "q̄ ipi credat[...1...]t.",
+     "constrained": "q̄ ipi credat[...1...]t.",
+     "second_seat": "qui ipsi credent.",
+     "why_it_differs": "I see 'credat' plus a stroke and a t. The second seat reads 'credent'. The vowel and the ending are disputed."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "quia ipi credi",
+     "constrained": "quia ipi credi",
+     "second_seat": "qua ipsi credi",
+     "why_it_differs": "The second seat leaves out the i of 'quia'. It also writes 'ipsi' expanded, where the ink shows 'ipi' with a mark."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "bunt. a op[...1...]",
+     "constrained": "bunt. a op[...1...]",
+     "second_seat": "bunt ad pro",
+     "why_it_differs": "I see 'a' followed by 'op', not 'ad' followed by 'pro'. The final glyph is undetermined."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "stinum stat.",
+     "constrained": "stinum stat.",
+     "second_seat": "stimum stat.",
+     "why_it_differs": "The minim count is disputed: I read n, the second seat reads m."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "tur. a ccur.",
+     "constrained": "tur. accur.",
+     "second_seat": "tur. accur.",
+     "why_it_differs": "A spacing difference only: the blind reading keeps the visible gap between 'a' and 'ccur'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 3,
+     "span": "ti",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "In the zoom, minims follow 'credi' but I can't see a t crossbar. Two glyphs before 'ua'; no bank decides.",
+     "authority": null,
+     "rejected_rivals": [
+      "ti",
+      "(nothing: Creditua)"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "Credi tiua.",
+     "text": "Creditiua.",
+     "evidence": "G",
+     "why": "The zoom shows a crossed t and then i between 'credi' and 'ua'. The letters run on without a gap.",
+     "authority": null,
+     "rejected_rivals": [
+      "Creditua."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "credat[...1...]t",
+     "text": "credat[...1...]t",
+     "evidence": "unresolved",
+     "why": "The ink has a bowl-shaped a before the final t, so 'credent' doesn't fit. One stroke remains undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "credent"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "quia ipi credi",
+     "text": "quia ipi credi",
+     "evidence": "G",
+     "why": "The zoom clearly shows q-u-i-a. 'ipi' carries a mark and is kept unexpanded in the diplomatic text.",
+     "authority": null,
+     "rejected_rivals": [
+      "qua ipsi credi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "a op[...1...]",
+     "text": "a op[...1...]",
+     "evidence": "unresolved",
+     "why": "The round letter after a has no visible ascender. The last glyph after p is undetermined. 'pro' doesn't fit.",
+     "authority": null,
+     "rejected_rivals": [
+      "ad pro",
+      "aꝺ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "stinum",
+     "text": "stinum",
+     "evidence": "G",
+     "why": "By minim count, the zoom shows n, then u, then m. There are not enough minims for 'stimum'.",
+     "authority": null,
+     "rejected_rivals": [
+      "stimum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "span": "a ccur",
+     "text": "accur",
+     "evidence": "G",
+     "why": "In the zoom, the a sits tight against the cc. There is no real word space.",
+     "authority": null,
+     "rejected_rivals": [
+      "a ccur"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  43024,
+  6796,
+  24381
+ ],
+ "usd": 0.6712,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00067 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 8 line(s), 2 item(s).\n  L1: rows 26-68 of the image\n  L2: rows 68-99 of the image; 1 small stroke(s) just off the line\n  L3: rows 99-140 of the image\n  L4: rows 140-176 of the image; 1 small stroke(s) just off the line\n  L5: rows 176-211 of the image\n  L6: rows 211-242 of the image; 1 small stroke(s) just off the line\n  L7: rows 242-275 of the image\n  L8: rows 275-312 of the image; 1 small stroke(s) just off the line\n  M1: large, at x 202-252, y 42-100 (67% across, 12% down)\n  M2: large, at x 63-231, y 74-311 (21% across, 22% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 3, \"blind\": \"Credi tiua.\", \"constrained\": \"Creditiua.\", \"second_seat\": \"Creditua.\", \"why_it_differs\": \"The second seat has no 'ti' between 'credi' and 'ua'. I see separate strokes for t and i.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"Credi tiua.\", \"constrained\": \"Creditiua.\", \"second_seat\": \"Creditua.\", \"why_it_differs\": \"The same issue as D1.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"q̄ ipi credat[...1...]t.\", \"constrained\": \"q̄ ipi credat[...1...]t.\", \"second_seat\": \"qui ipsi credent.\", \"why_it_differs\": \"I see 'credat' plus a stroke and a t. The second seat reads 'credent'. The vowel and the ending are disputed.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"quia ipi credi\", \"constrained\": \"quia ipi credi\", \"second_seat\": \"qua ipsi credi\", \"why_it_differs\": \"The second seat leaves out the i of 'quia'. It also writes 'ipsi' expanded, where the ink shows 'ipi' with a mark.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"bunt. a op[...1...]\", \"constrained\": \"bunt. a op[...1...]\", \"second_seat\": \"bunt ad pro\", \"why_it_differs\": \"I see 'a' followed by 'op', not 'ad' followed by 'pro'. The final glyph is undetermined.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"stinum stat.\", \"constrained\": \"stinum stat.\", \"second_seat\": \"stimum stat.\", \"why_it_differs\": \"The minim count is disputed: I read n, the second seat reads m.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"tur. a ccur.\", \"constrained\": \"tur. accur.\", \"second_seat\": \"tur. accur.\", \"why_it_differs\": \"A spacing difference only: the blind reading keeps the visible gap between 'a' and 'ccur'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WHCD5WxrBjcsbBMKiM8dDK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01FHuG93gHLauTAXyhhzVF51",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01XzLKvoiF84oN9zbW9bYidr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01Kt4naY7hqfSzvmgHinuiFJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Xr8sq3PyLnx6N76majE4M8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01SwPS73toG68TUEvkumbi9U",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    },
+    {
+     "id": "toolu_01QZtnc8bNg8Nz9WhSwzmzsk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WHCD5WxrBjcsbBMKiM8dDK",
+   "content": "line 3: rows 91-148, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FHuG93gHLauTAXyhhzVF51",
+   "content": "line 5: rows 168-219, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XzLKvoiF84oN9zbW9bYidr",
+   "content": "line 4: rows 132-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kt4naY7hqfSzvmgHinuiFJ",
+   "content": "line 6: rows 203-250, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Xr8sq3PyLnx6N76majE4M8",
+   "content": "line 7: rows 234-283, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SwPS73toG68TUEvkumbi9U",
+   "content": "line 8: rows 267-320, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QZtnc8bNg8Nz9WhSwzmzsk",
+   "content": "line 2: rows 60-107, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r06__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 7,
+   "tool_calls": [
+    {
+     "id": "toolu_01DiYwjoTsEtHWjZJ9yKcYRW",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"ad pristinum statum\"}"
+     }
+    },
+    {
+     "id": "toolu_01F8yjZ6ZX2ivT4exSukVYJW",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"creditiua\"}"
+     }
+    },
+    {
+     "id": "toolu_01Vhi1gDXio5kRbtp3g2tjBL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ipi\"}"
+     }
+    },
+    {
+     "id": "toolu_015dUk47P1YZtEP1r3Z2k1pw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DiYwjoTsEtHWjZJ9yKcYRW",
+   "content": "{\"query\": \"ad pristinum statum\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"administratione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Administratione rerum ad civitates pertinentium\", \"Administratione rerum publicarum\", \"administratione tutorum\"]}, {\"form\": \"quadrimenstruis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quadrimenstruis tarn civilibus quam militaribus brevibus\"]}, {\"form\": \"adlegationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Si falsis adlegationibus excusatus sit\"]}, {\"form\": \"adiectionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"FISCALIS ET DE ADIECTIONIBUS\", \"adiectionibus\"]}, {\"form\": \"gladiatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Gladiatoribus penitus tollendis\"]}, {\"form\": \"adspirantibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"et de servis ad militiam vel dignitatem adspirantibus et ut nemo duplici militia vel dignitate et militia simul utatur\"]}, {\"form\": \"quernadrnodum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamentis: quernadrnodum testarnenta ordinantur\"]}, {\"form\": \"administratio\", \"source\": \"title rubric\", \"in_rubrics\": [\"nulli patriae suae administratio sine speciali permissu principis permittatur\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"aꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F8yjZ6ZX2ivT4exSukVYJW",
+   "content": "{\"query\": \"creditiua\", \"n_hits\": 13, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"creditis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Nec filius..:..de rebus creditis\", \"Rebus creditis ·et de iureiurando ( v =et iureiurando)\", \"creditis\"]}, {\"form\": \"creditor\", \"source\": \"title rubric\", \"in_rubrics\": [\"si antiquior creditor\"]}, {\"form\": \"reditu\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE DIVERSIS PRAEDIIS URBANIS ET RUSTICIS TEMPLORUM ET CIVITATUM ET OMNI REDITU CIVILI\"]}, {\"form\": \"reddi\", \"source\": \"title rubric\", \"in_rubrics\": [\"An per alium causae appellationum reddi possunt\"]}, {\"form\": \"dedit\", \"source\": \"title rubric\", \"in_rubrics\": [\"Tutore vel curatore qui satis non dedit\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺı.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vhi1gDXio5kRbtp3g2tjBL",
+   "content": "{\"query\": \"ipi\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ipi\", \"expansions\": [\"in partibus infidelium\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"ipi\", \"expansions\": [\"ipsi\"], \"mark_layer\": \"below:8\"}, {\"characters\": \"ipi\", \"expansions\": [\"ipsi\"], \"mark_layer\": \"above:2,3|groundline:6\"}, {\"characters\": \"ipi\", \"expansions\": [\"ipsius\"], \"mark_layer\": \"above:1,2,3|groundline:6\"}, {\"characters\": \"ipi\", \"expansions\": [\"ipsius\"], \"mark_layer\": \"above:2,3|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015dUk47P1YZtEP1r3Z2k1pw",
+   "content": "{\"query\": \"q̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Q\", \"expansions\": [\"Quintus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": null}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"above:1|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 3, \"span\": \"ti\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"In the zoom, minims follow 'credi' but I can't see a t crossbar. Two glyphs before 'ua'; no bank decides.\", \"authority\": null, \"rejected_rivals\": [\"ti\", \"(nothing: Creditua)\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 5, \"span\": \"Credi tiua.\", \"text\": \"Creditiua.\", \"evidence\": \"G\", \"why\": \"The zoom shows a crossed t and then i between 'credi' and 'ua'. The letters run on without a gap.\", \"authority\": null, \"rejected_rivals\": [\"Creditua.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"credat[...1...]t\", \"text\": \"credat[...1...]t\", \"evidence\": \"unresolved\", \"why\": \"The ink has a bowl-shaped a before the final t, so 'credent' doesn't fit. One stroke remains undetermined.\", \"authority\": null, \"rejected_rivals\": [\"credent\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"quia ipi credi\", \"text\": \"quia ipi credi\", \"evidence\": \"G\", \"why\": \"The zoom clearly shows q-u-i-a. 'ipi' carries a mark and is kept unexpanded in the diplomatic text.\", \"authority\": null, \"rejected_rivals\": [\"qua ipsi credi\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"a op[...1...]\", \"text\": \"a op[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The round letter after a has no visible ascender. The last glyph after p is undetermined. 'pro' doesn't fit.\", \"authority\": null, \"rejected_rivals\": [\"ad pro\", \"aꝺ\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"stinum\", \"text\": \"stinum\", \"evidence\": \"G\", \"why\": \"By minim count, the zoom shows n, then u, then m. There are not enough minims for 'stimum'.\", \"authority\": null, \"rejected_rivals\": [\"stimum\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 2, \"span\": \"a ccur\", \"text\": \"accur\", \"evidence\": \"G\", \"why\": \"In the zoom, the a sits tight against the cc. There is no real word space.\", \"authority\": null, \"rejected_rivals\": [\"a ccur\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

@@ -1,0 +1,451 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r04",
+ "unit": "g1r04_b05",
+ "first_line": 33,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-38 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b05: 6 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-80 of the image\n  L3: rows 80-111 of the image\n  L4: rows 111-145 of the image\n  L5: rows 145-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-213 of the image\n  M8: large, at x 153-203, y 15-76 (55% across, 7% down)\n  M9: large, at x 146-179, y 151-209 (53% across, 68% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  na &amp; poͬa\n  ſunt alic\n  uate here\n  ti cisibi\n  ſunt hec\n  poſſeſſio\n  nes ī qui\n  bꝰ nulla\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible tironian et (&), or a c-t ligature, after 'na'\",\"position\":\"glyphs 3-4 of line 1\",\"status\":\"uncertain: the shape fits both\"},{\"line\":3,\"mark\":\"a mark after 'hec' that looks like a semicolon or a comma\",\"position\":\"end of line 3\",\"status\":\"probably punctuation, not an abbreviation\"},{\"line\":5,\"mark\":\"short horizontal stroke over 'i' (the small stroke just off the line)\",\"position\":\"over the 4th glyph of line 5\"},{\"line\":6,\"mark\":\"superscript -us sign (ꝰ) after 'b', reaching down like a y\",\"position\":\"glyph 2 of line 6\"}],\n\"blind\":[{\"line\":1,\"text\":\"na[...2...] here\",\"unresolved_spans\":[\"[...2...] after 'na': either c+t or the & sign\"]},{\"line\":2,\"text\":\"ticis ſibi\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſunt hec ;\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"poſſeſſio\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nes ī qui\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"bꝰ nulla\",\"unresolved_spans\":[]}],\n\"context_named\":\"The end of a gloss that runs across lines: '... here-|ticis sibi sunt hec possessiones in quibus nulla ...'. The word 'heretici' (heretics) is split at the line end. The letters of 'here' and 'ticis' allow the word to be joined. No bank was needed to choose letters, so none was called.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"na[...2...] here\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":2,\"text\":\"ticis ſibi\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſunt hec ;\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"poſſeſſio\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nes ī qui\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"bꝰ nulla\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"na[...2...] here-\"},{\"line\":2,\"text\":\"ticis sibi\"},{\"line\":3,\"text\":\"sunt hec\"},{\"line\":4,\"text\":\"possessio-\"},{\"line\":5,\"text\":\"nes in qui-\"},{\"line\":6,\"text\":\"bus nulla\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: the 'h' of 'here' (and of 'hec' in L3) is written in a way that looks like 'lx'. I read it as h by matching the two words against each other, not from a bank.\",\"L1: the two glyphs after 'na' fit both 'ct' and the & sign. I left them open rather than guess.\",\"L5: I expanded ī as 'in' because the stroke sits over i; this is ordinary use, not taken from a bank.\"],\n\"unclassified_marks\":[\"Rows 0-8 at the top edge: the bottoms of letters from a line above, cut off by the crop. Not part of L1-L6 and not readable.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'na[...2...] here'\",\"L2: read as 'ticis ſibi'\",\"L3: read as 'ſunt hec ;'\",\"L4: read as 'poſſeſſio'\",\"L5: read as 'nes ī qui'; the small stroke just off the line is attached to 'ī' as its stroke for the missing n\",\"L6: read as 'bꝰ nulla'\"],\"items\":[\"M8: attached to 'here' (L1) and 'ſibi' (L2): the right-hand letter shapes of those words (h, r/e, ſ, b), read as part of those lines\",\"M9: attached to 'qui' (L5) and 'nulla' (L6): the q tail and the ll strokes, read as part of those lines\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"na[...2...] here\",\"constrained\":\"na[...2...] here\",\"second_seat\":\"na & poͬa / ſunt alic / uate here (three lines)\",\"why_it_differs\":\"The second seat gives 8 lines but the checklist has 6. Its 'na & poͬa' and 'ſunt alic' have no matching ink in my L1. Those lines probably belong to the next region up or are painted out. Its 'uate here' ends like my L1, and its '&' is one of my two options for the open span.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"ticis ſibi\",\"constrained\":\"ticis ſibi\",\"second_seat\":\"ti cisibi\",\"why_it_differs\":\"Different word breaks, and the second seat has no long ſ. My reading has 'ſibi' with a long s.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"ſunt hec ;\",\"constrained\":\"ſunt hec ;\",\"second_seat\":\"ſunt hec\",\"why_it_differs\":\"The second seat leaves out the mark at the end of the line, which I read as punctuation.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"nes ī qui\",\"constrained\":\"nes ī qui\",\"second_seat\":\"nes ī qui\",\"why_it_differs\":\"No difference in letters. Listed so the attached stroke can be confirmed.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"bꝰ nulla\",\"constrained\":\"bꝰ nulla\",\"second_seat\":\"bꝰ nulla\",\"why_it_differs\":\"No difference. The -us sign looks like a y in the image, so check it.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible tironian et (&), or a c-t ligature, after 'na'",
+     "position": "glyphs 3-4 of line 1",
+     "status": "uncertain: the shape fits both"
+    },
+    {
+     "line": 3,
+     "mark": "a mark after 'hec' that looks like a semicolon or a comma",
+     "position": "end of line 3",
+     "status": "probably punctuation, not an abbreviation"
+    },
+    {
+     "line": 5,
+     "mark": "short horizontal stroke over 'i' (the small stroke just off the line)",
+     "position": "over the 4th glyph of line 5"
+    },
+    {
+     "line": 6,
+     "mark": "superscript -us sign (ꝰ) after 'b', reaching down like a y",
+     "position": "glyph 2 of line 6"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "na[...2...] here",
+     "unresolved_spans": [
+      "[...2...] after 'na': either c+t or the & sign"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ticis ſibi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſunt hec ;",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "poſſeſſio",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nes ī qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "bꝰ nulla",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "The end of a gloss that runs across lines: '... here-|ticis sibi sunt hec possessiones in quibus nulla ...'. The word 'heretici' (heretics) is split at the line end. The letters of 'here' and 'ticis' allow the word to be joined. No bank was needed to choose letters, so none was called.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "na[...2...] here",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ticis ſibi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſunt hec ;",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "poſſeſſio",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nes ī qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "bꝰ nulla",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "na[...2...] here-"
+    },
+    {
+     "line": 2,
+     "text": "ticis sibi"
+    },
+    {
+     "line": 3,
+     "text": "sunt hec"
+    },
+    {
+     "line": 4,
+     "text": "possessio-"
+    },
+    {
+     "line": 5,
+     "text": "nes in qui-"
+    },
+    {
+     "line": 6,
+     "text": "bus nulla"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the 'h' of 'here' (and of 'hec' in L3) is written in a way that looks like 'lx'. I read it as h by matching the two words against each other, not from a bank.",
+    "L1: the two glyphs after 'na' fit both 'ct' and the & sign. I left them open rather than guess.",
+    "L5: I expanded ī as 'in' because the stroke sits over i; this is ordinary use, not taken from a bank."
+   ],
+   "unclassified_marks": [
+    "Rows 0-8 at the top edge: the bottoms of letters from a line above, cut off by the crop. Not part of L1-L6 and not readable."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'na[...2...] here'",
+     "L2: read as 'ticis ſibi'",
+     "L3: read as 'ſunt hec ;'",
+     "L4: read as 'poſſeſſio'",
+     "L5: read as 'nes ī qui'; the small stroke just off the line is attached to 'ī' as its stroke for the missing n",
+     "L6: read as 'bꝰ nulla'"
+    ],
+    "items": [
+     "M8: attached to 'here' (L1) and 'ſibi' (L2): the right-hand letter shapes of those words (h, r/e, ſ, b), read as part of those lines",
+     "M9: attached to 'qui' (L5) and 'nulla' (L6): the q tail and the ll strokes, read as part of those lines"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "na[...2...] here",
+     "constrained": "na[...2...] here",
+     "second_seat": "na & poͬa / ſunt alic / uate here (three lines)",
+     "why_it_differs": "The second seat gives 8 lines but the checklist has 6. Its 'na & poͬa' and 'ſunt alic' have no matching ink in my L1. Those lines probably belong to the next region up or are painted out. Its 'uate here' ends like my L1, and its '&' is one of my two options for the open span."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ticis ſibi",
+     "constrained": "ticis ſibi",
+     "second_seat": "ti cisibi",
+     "why_it_differs": "Different word breaks, and the second seat has no long ſ. My reading has 'ſibi' with a long s."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "ſunt hec ;",
+     "constrained": "ſunt hec ;",
+     "second_seat": "ſunt hec",
+     "why_it_differs": "The second seat leaves out the mark at the end of the line, which I read as punctuation."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "nes ī qui",
+     "constrained": "nes ī qui",
+     "second_seat": "nes ī qui",
+     "why_it_differs": "No difference in letters. Listed so the attached stroke can be confirmed."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "bꝰ nulla",
+     "constrained": "bꝰ nulla",
+     "second_seat": "bꝰ nulla",
+     "why_it_differs": "No difference. The -us sign looks like a y in the image, so check it."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...] here",
+     "text": "[...2...] hec",
+     "evidence": "unresolved",
+     "why": "Final word has the same ink as 'hec' in L3, so it is not 'here'. The two glyphs after 'na' stay undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "&",
+      "here",
+      "poͬa / ſunt alic (second seat's extra lines, no ink in this region)"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ticis ſibi",
+     "text": "ticis ſibi",
+     "evidence": "G",
+     "why": "Zoom shows the tall long-s descender before 'ibi', so the s is long. 'ticis' ends with a round s.",
+     "authority": null,
+     "rejected_rivals": [
+      "ti cisibi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": ";",
+     "text": ";",
+     "evidence": "G",
+     "why": "There is a clear separate mark after 'hec': a short vertical stroke with a dot. It is punctuation, not a letter.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "ī",
+     "text": "ī",
+     "evidence": "G",
+     "why": "The small stroke just off the line sits over the i as a nasal macron, giving ī = in.",
+     "authority": null,
+     "rejected_rivals": [
+      "i"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "bꝰ",
+     "text": "bꝰ",
+     "evidence": "G",
+     "why": "The y-like shape after b is the raised -us sign, hooked like a 9. That gives b(us), the end of qui-bus carried over from L5.",
+     "authority": null,
+     "rejected_rivals": [
+      "by"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  31913,
+  6744,
+  22474
+ ],
+ "usd": 0.4185,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-38 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b05: 6 line(s), 2 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-80 of the image\n  L3: rows 80-111 of the image\n  L4: rows 111-145 of the image\n  L5: rows 145-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-213 of the image\n  M8: large, at x 153-203, y 15-76 (55% across, 7% down)\n  M9: large, at x 146-179, y 151-209 (53% across, 68% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"na[...2...] here\", \"constrained\": \"na[...2...] here\", \"second_seat\": \"na & poͬa / ſunt alic / uate here (three lines)\", \"why_it_differs\": \"The second seat gives 8 lines but the checklist has 6. Its 'na & poͬa' and 'ſunt alic' have no matching ink in my L1. Those lines probably belong to the next region up or are painted out. Its 'uate here' ends like my L1, and its '&' is one of my two options for the open span.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ticis ſibi\", \"constrained\": \"ticis ſibi\", \"second_seat\": \"ti cisibi\", \"why_it_differs\": \"Different word breaks, and the second seat has no long ſ. My reading has 'ſibi' with a long s.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"ſunt hec ;\", \"constrained\": \"ſunt hec ;\", \"second_seat\": \"ſunt hec\", \"why_it_differs\": \"The second seat leaves out the mark at the end of the line, which I read as punctuation.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"nes ī qui\", \"constrained\": \"nes ī qui\", \"second_seat\": \"nes ī qui\", \"why_it_differs\": \"No difference in letters. Listed so the attached stroke can be confirmed.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"bꝰ nulla\", \"constrained\": \"bꝰ nulla\", \"second_seat\": \"bꝰ nulla\", \"why_it_differs\": \"No difference. The -us sign looks like a y in the image, so check it.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016rRB7K5XAPsWv5X56p9FvC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VzbVvNoDdyDye6QKcVAHTp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01YH4EUvzFeM2KkmYytWH11c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_0181LLVFqy8EQmprFc9kKH2e",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MfoutLyFUXUhRBCPvAiNUo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016rRB7K5XAPsWv5X56p9FvC",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VzbVvNoDdyDye6QKcVAHTp",
+   "content": "line 2: rows 35-88, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YH4EUvzFeM2KkmYytWH11c",
+   "content": "line 3: rows 72-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0181LLVFqy8EQmprFc9kKH2e",
+   "content": "line 5: rows 137-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MfoutLyFUXUhRBCPvAiNUo",
+   "content": "line 6: rows 172-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b05__adj__zoom105.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SjvJSxWB3gpW9rJxzju3Hb",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u012b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SjvJSxWB3gpW9rJxzju3Hb",
+   "content": "{\"query\": \"ī\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻ[i]\", \"expansions\": [\"communi\"], \"mark_layer\": \"above:1|groundline:4\"}, {\"characters\": \"i\", \"expansions\": [\"in\", \"intra\", \"inter\"], \"mark_layer\": null}, {\"characters\": \"I\", \"expansions\": [\"Iacobus\", \"Iesus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"I\", \"expansions\": [\"Istituzioni\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"I\", \"expansions\": [\"Iurisperitus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"I\", \"expansions\": [\"Item\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"i\", \"expansions\": [\"in\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"i\", \"expansions\": [\"in\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...] here\", \"text\": \"[...2...] hec\", \"evidence\": \"unresolved\", \"why\": \"Final word has the same ink as 'hec' in L3, so it is not 'here'. The two glyphs after 'na' stay undetermined.\", \"authority\": null, \"rejected_rivals\": [\"&\", \"here\", \"poͬa / ſunt alic (second seat's extra lines, no ink in this region)\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"ticis ſibi\", \"text\": \"ticis ſibi\", \"evidence\": \"G\", \"why\": \"Zoom shows the tall long-s descender before 'ibi', so the s is long. 'ticis' ends with a round s.\", \"authority\": null, \"rejected_rivals\": [\"ti cisibi\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \";\", \"text\": \";\", \"evidence\": \"G\", \"why\": \"There is a clear separate mark after 'hec': a short vertical stroke with a dot. It is punctuation, not a letter.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"ī\", \"text\": \"ī\", \"evidence\": \"G\", \"why\": \"The small stroke just off the line sits over the i as a nasal macron, giving ī = in.\", \"authority\": null, \"rejected_rivals\": [\"i\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"bꝰ\", \"text\": \"bꝰ\", \"evidence\": \"G\", \"why\": \"The y-like shape after b is the raised -us sign, hooked like a 9. That gives b(us), the end of qui-bus carried over from L5.\", \"authority\": null, \"rejected_rivals\": [\"by\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "leaf": "p_00064",
+ "region": "g0r01",
+ "unit": "g0r01_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r01 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 0 item(s).\n  L1: rows 8-51 of the image\n  L2: rows 51-95 of the image; 3 small stroke(s) just off the line\n  L3: rows 95-141 of the image; 1 small stroke(s) just off the line\n  L4: rows 141-184 of the image; 3 small stroke(s) just off the line\n  L5: rows 184-229 of the image; 3 small stroke(s) just off the line\n  L6: rows 229-274 of the image; 6 small stroke(s) just off the line\n  L7: rows 274-315 of the image; 1 small stroke(s) just off the line\n  L8: rows 315-360 of the image; 3 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  horarioqꝫ hānt facultatẽ\n  maniebris etiam de cinca\n  tibꝰ expellendis et ultiõ\n  ſupplicio tradendis qm̃ i\n  meh̃ his relinquendum\n  lociẽ in quo ip̃s etiam cle\n  m̃tis fiat iniuria cum eiſ\n  qꝫ legibꝰ que circa eos cete\n  rosqꝫ qui nr̃e fidei refraʒ. ĩ\n  turo lim late ſunt diuiſis\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"marks\":[]},\n{\"line\":2,\"marks\":[\"ꝰ after 'tib'\",\"tilde over the final 'o' of 'ultio'\"]},\n{\"line\":3,\"marks\":[\"tilde over the 'm' of 'qm'\"]},\n{\"line\":4,\"marks\":[\"stroke on the ascender of the 'h' of 'nich'\"]},\n{\"line\":5,\"marks\":[\"tilde over the free-standing 'e' after 'loci'\"]},\n{\"line\":6,\"marks\":[\"tilde over the first minims at the start of the line (word ending in 'tis')\",\"stroke over the minims of 'inuria'\"]},\n{\"line\":7,\"marks\":[\"ꝫ after 'q' at the start of the line\",\"ꝰ after 'legib'\"]},\n{\"line\":8,\"marks\":[\"ꝫ after 'rosq'\",\"tilde over 'nre'\",\"tilde over the final letter at the end of the line\"]}],\n\"blind\":[\n{\"line\":1,\"text\":\"manicheis etiam de ciuita\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"tibꝰ expellendis et ultiõ\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ſupplicio tradendis qm̃ i\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"nich̄ his relinquendum\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"loci ẽ in quo ipis etiam ele\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"m̃tis fiat inuria cunctiſ\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"qꝫ legibꝰ que circa eos cete\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"rosqꝫ qui nr̃e fidei refra[...2...]ã\",\"unresolved_spans\":[\"[...2...] between 'refra' and the final 'ã': two letters (perhaps 'ga'), not determined\"]}],\n\"context_named\":\"Code 1.5 (de haereticis): the clause about the Manichaeans being expelled from cities and handed to the final punishment, because nothing should be left to them where even the elements would suffer wrong; then all laws concerning them and others who oppose our faith.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"manicheis etiam de ciuita\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"tibꝰ expellendis et ultiõ\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ſupplicio tradendis qm̃ i\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"nich̄ his relinquendum\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"loci ẽ in quo ipis etiam ele\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"m̃tis fiat inuria cunctiſ\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"qꝫ legibꝰ que circa eos cete\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"rosqꝫ qui nr̃e fidei refra[...2...]ã\",\"unresolved_spans\":[\"[...2...] before the final 'ã'\"]}],\n\"expansion\":[\n{\"line\":2,\"text\":\"tibus expellendis et ultimo\"},\n{\"line\":3,\"text\":\"supplicio tradendis quoniam i-\"},\n{\"line\":4,\"text\":\"nichil his relinquendum\"},\n{\"line\":5,\"text\":\"loci est in quo ipsis etiam ele-\"},\n{\"line\":6,\"text\":\"mentis fiat iniuria cunctis\"},\n{\"line\":7,\"text\":\"que legibus que circa eos cete-\"},\n{\"line\":8,\"text\":\"rosque qui nostre fidei refra[...2...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"L5: 'ipis' is written as read, with no visible mark; the sense needs 'ipsis'. This is a possible scribal omission and is not emended.\",\n\"L6: 'inuria' has a stroke over it. I expanded it to 'iniuria' from context; the letters show only 'inuria'.\",\n\"L6: the line-initial 'm̃tis' completes 'ele-' from line 5 as 'elementis'. This expansion comes from context.\",\n\"L8: I could not resolve the ending of 'refra...'. I did not supply 'refragantur'.\"],\n\"unclassified_marks\":[\n\"Line 0: a line cut off above L1 at the top edge. It is not part of this checklist's 8 lines, so it is not read.\",\n\"L1: the bracket-like stroke at the far left, before 'manicheis', is not writing. It looks like a ruling or paragraph stroke.\"],\n\"ink_checklist\":{\"lines\":[\n\"L1: read as 'manicheis etiam de ciuita'\",\n\"L2: read; the 3 strokes off the line are attached to 'tib' as ꝰ and to 'ultio' as a tilde, and one is the ascender of the 'll' in 'expellendis'\",\n\"L3: read; the 1 stroke off the line is attached to 'qm' as a tilde\",\n\"L4: read; the 3 strokes off the line are the stroke on the 'h' of 'nich' and the ascenders of 'h' and 'l'\",\n\"L5: read; the 3 strokes off the line are attached to the 'e' after 'loci' as a tilde, plus the ascenders of 'l' and the long 'ſ'\",\n\"L6: read; the 6 strokes off the line are the tilde over the opening minims, the stroke over 'inuria', the dot or point after 'inuria', and the ascenders of 'f', 't' and long 'ſ'\",\n\"L7: read; the 1 stroke off the line is attached to 'legib' as ꝰ\",\n\"L8: read; the 3 strokes off the line are attached to 'nre' as a tilde, to the final letter as a tilde, and the descender of 'q'\"],\n\"items\":[]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"manicheis\",\"constrained\":\"manicheis\",\"second_seat\":\"maniebris\",\"why_it_differs\":\"The second seat reads 'cheis' as 'ebris'. I see a clear 'h' ascender after 'c'.\"},\n{\"id\":\"D2\",\"line\":1,\"blind\":\"ciuita\",\"constrained\":\"ciuita\",\"second_seat\":\"cinca\",\"why_it_differs\":\"Minim count. The second seat reads 'ciuita' as 'cinca' and loses the 'i' and 't'.\"},\n{\"id\":\"D3\",\"line\":4,\"blind\":\"nich̄\",\"constrained\":\"nich̄\",\"second_seat\":\"meh̃\",\"why_it_differs\":\"Minim grouping at the start of the line. 'ni' against 'm', and 'c' against 'e'.\"},\n{\"id\":\"D4\",\"line\":5,\"blind\":\"loci ẽ\",\"constrained\":\"loci ẽ\",\"second_seat\":\"lociẽ\",\"why_it_differs\":\"Word separation. I see a gap before the 'ẽ' that stands for 'est'.\"},\n{\"id\":\"D5\",\"line\":5,\"blind\":\"ipis\",\"constrained\":\"ipis\",\"second_seat\":\"ip̃s\",\"why_it_differs\":\"The second seat sees a mark on the 'p' and no 'i'. I see 'ipis' with no mark.\"},\n{\"id\":\"D6\",\"line\":5,\"blind\":\"ele\",\"constrained\":\"ele\",\"second_seat\":\"cle\",\"why_it_differs\":\"The first letter: 'e' against 'c'.\"},\n{\"id\":\"D7\",\"line\":6,\"blind\":\"inuria\",\"constrained\":\"inuria (expanded iniuria)\",\"second_seat\":\"iniuria\",\"why_it_differs\":\"Minim count in the middle of the word. The second seat writes a full 'iniuria'.\"},\n{\"id\":\"D8\",\"line\":6,\"blind\":\"cunctiſ\",\"constrained\":\"cunctiſ\",\"second_seat\":\"cum eiſ\",\"why_it_differs\":\"Word division and letters. The second seat reads 'cunct' as 'cum e'.\"},\n{\"id\":\"D9\",\"line\":8,\"blind\":\"refra[...2...]ã\",\"constrained\":\"refra[...2...]ã\",\"second_seat\":\"refraʒ. ĩ\",\"why_it_differs\":\"The ending is not determined. The second seat reads a ʒ, a point and 'ĩ'. I leave two glyphs unresolved.\"},\n{\"id\":\"D10\",\"line\":0,\"blind\":\"(not in region)\",\"constrained\":\"(not in region)\",\"second_seat\":\"horarioqꝫ hānt facultatẽ / turo lim late ſunt diuiſis\",\"why_it_differs\":\"The second seat transcribes the lines above L1 and below L8, which are outside this 8-line region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r01 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 0 item(s).\n  L1: rows 8-51 of the image\n  L2: rows 51-95 of the image; 3 small stroke(s) just off the line\n  L3: rows 95-141 of the image; 1 small stroke(s) just off the line\n  L4: rows 141-184 of the image; 3 small stroke(s) just off the line\n  L5: rows 184-229 of the image; 3 small stroke(s) just off the line\n  L6: rows 229-274 of the image; 6 small stroke(s) just off the line\n  L7: rows 274-315 of the image; 1 small stroke(s) just off the line\n  L8: rows 315-360 of the image; 3 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"manicheis\", \"constrained\": \"manicheis\", \"second_seat\": \"maniebris\", \"why_it_differs\": \"The second seat reads 'cheis' as 'ebris'. I see a clear 'h' ascender after 'c'.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ciuita\", \"constrained\": \"ciuita\", \"second_seat\": \"cinca\", \"why_it_differs\": \"Minim count. The second seat reads 'ciuita' as 'cinca' and loses the 'i' and 't'.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"nich̄\", \"constrained\": \"nich̄\", \"second_seat\": \"meh̃\", \"why_it_differs\": \"Minim grouping at the start of the line. 'ni' against 'm', and 'c' against 'e'.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"loci ẽ\", \"constrained\": \"loci ẽ\", \"second_seat\": \"lociẽ\", \"why_it_differs\": \"Word separation. I see a gap before the 'ẽ' that stands for 'est'.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"ipis\", \"constrained\": \"ipis\", \"second_seat\": \"ip̃s\", \"why_it_differs\": \"The second seat sees a mark on the 'p' and no 'i'. I see 'ipis' with no mark.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"ele\", \"constrained\": \"ele\", \"second_seat\": \"cle\", \"why_it_differs\": \"The first letter: 'e' against 'c'.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"inuria\", \"constrained\": \"inuria (expanded iniuria)\", \"second_seat\": \"iniuria\", \"why_it_differs\": \"Minim count in the middle of the word. The second seat writes a full 'iniuria'.\"}, {\"id\": \"D8\", \"line\": 6, \"blind\": \"cunctiſ\", \"constrained\": \"cunctiſ\", \"second_seat\": \"cum eiſ\", \"why_it_differs\": \"Word division and letters. The second seat reads 'cunct' as 'cum e'.\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"refra[...2...]ã\", \"constrained\": \"refra[...2...]ã\", \"second_seat\": \"refraʒ. ĩ\", \"why_it_differs\": \"The ending is not determined. The second seat reads a ʒ, a point and 'ĩ'. I leave two glyphs unresolved.\"}, {\"id\": \"D10\", \"line\": 0, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"horarioqꝫ hānt facultatẽ / turo lim late ſunt diuiſis\", \"why_it_differs\": \"The second seat transcribes the lines above L1 and below L8, which are outside this 8-line region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NhcVMrCadG8iUGDmwqCfPY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VatGqozK7XPkRH114HKxMn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_017DJQZMeWPsjs6LZ5M6FQEm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01NRLda4nLgQBrHHr6b3J66x",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01AMVUMKaWuu8NSynAscwRem",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NhcVMrCadG8iUGDmwqCfPY",
+   "content": "line 1: rows 0-59, magnified x1.99; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VatGqozK7XPkRH114HKxMn",
+   "content": "line 4: rows 133-192, magnified x1.99; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017DJQZMeWPsjs6LZ5M6FQEm",
+   "content": "line 5: rows 176-237, magnified x1.99; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NRLda4nLgQBrHHr6b3J66x",
+   "content": "line 6: rows 221-282, magnified x1.99; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AMVUMKaWuu8NSynAscwRem",
+   "content": "line 8: rows 307-368, magnified x1.99; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r01_b04__adj__zoom105.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": []
+    },
+    {
+     "line": 2,
+     "marks": [
+      "ꝰ after 'tib'",
+      "tilde over the final 'o' of 'ultio'"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "tilde over the 'm' of 'qm'"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": [
+      "stroke on the ascender of the 'h' of 'nich'"
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "tilde over the free-standing 'e' after 'loci'"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "tilde over the first minims at the start of the line (word ending in 'tis')",
+      "stroke over the minims of 'inuria'"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "ꝫ after 'q' at the start of the line",
+      "ꝰ after 'legib'"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "ꝫ after 'rosq'",
+      "tilde over 'nre'",
+      "tilde over the final letter at the end of the line"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "manicheis etiam de ciuita",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tibꝰ expellendis et ultiõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſupplicio tradendis qm̃ i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "nich̄ his relinquendum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "loci ẽ in quo ipis etiam ele",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "m̃tis fiat inuria cunctiſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "qꝫ legibꝰ que circa eos cete",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "rosqꝫ qui nr̃e fidei refra[...2...]ã",
+     "unresolved_spans": [
+      "[...2...] between 'refra' and the final 'ã': two letters (perhaps 'ga'), not determined"
+     ]
+    }
+   ],
+   "context_named": "Code 1.5 (de haereticis): the clause about the Manichaeans being expelled from cities and handed to the final punishment, because nothing should be left to them where even the elements would suffer wrong; then all laws concerning them and others who oppose our faith.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "manicheis etiam de ciuita",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tibꝰ expellendis et ultiõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſupplicio tradendis qm̃ i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "nich̄ his relinquendum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "loci ẽ in quo ipis etiam ele",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "m̃tis fiat inuria cunctiſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "qꝫ legibꝰ que circa eos cete",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "rosqꝫ qui nr̃e fidei refra[...2...]ã",
+     "unresolved_spans": [
+      "[...2...] before the final 'ã'"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "tibus expellendis et ultimo"
+    },
+    {
+     "line": 3,
+     "text": "supplicio tradendis quoniam i-"
+    },
+    {
+     "line": 4,
+     "text": "nichil his relinquendum"
+    },
+    {
+     "line": 5,
+     "text": "loci est in quo ipsis etiam ele-"
+    },
+    {
+     "line": 6,
+     "text": "mentis fiat iniuria cunctis"
+    },
+    {
+     "line": 7,
+     "text": "que legibus que circa eos cete-"
+    },
+    {
+     "line": 8,
+     "text": "rosque qui nostre fidei refra[...2...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L5: 'ipis' is written as read, with no visible mark; the sense needs 'ipsis'. This is a possible scribal omission and is not emended.",
+    "L6: 'inuria' has a stroke over it. I expanded it to 'iniuria' from context; the letters show only 'inuria'.",
+    "L6: the line-initial 'm̃tis' completes 'ele-' from line 5 as 'elementis'. This expansion comes from context.",
+    "L8: I could not resolve the ending of 'refra...'. I did not supply 'refragantur'."
+   ],
+   "unclassified_marks": [
+    "Line 0: a line cut off above L1 at the top edge. It is not part of this checklist's 8 lines, so it is not read.",
+    "L1: the bracket-like stroke at the far left, before 'manicheis', is not writing. It looks like a ruling or paragraph stroke."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'manicheis etiam de ciuita'",
+     "L2: read; the 3 strokes off the line are attached to 'tib' as ꝰ and to 'ultio' as a tilde, and one is the ascender of the 'll' in 'expellendis'",
+     "L3: read; the 1 stroke off the line is attached to 'qm' as a tilde",
+     "L4: read; the 3 strokes off the line are the stroke on the 'h' of 'nich' and the ascenders of 'h' and 'l'",
+     "L5: read; the 3 strokes off the line are attached to the 'e' after 'loci' as a tilde, plus the ascenders of 'l' and the long 'ſ'",
+     "L6: read; the 6 strokes off the line are the tilde over the opening minims, the stroke over 'inuria', the dot or point after 'inuria', and the ascenders of 'f', 't' and long 'ſ'",
+     "L7: read; the 1 stroke off the line is attached to 'legib' as ꝰ",
+     "L8: read; the 3 strokes off the line are attached to 'nre' as a tilde, to the final letter as a tilde, and the descender of 'q'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "manicheis",
+     "constrained": "manicheis",
+     "second_seat": "maniebris",
+     "why_it_differs": "The second seat reads 'cheis' as 'ebris'. I see a clear 'h' ascender after 'c'."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ciuita",
+     "constrained": "ciuita",
+     "second_seat": "cinca",
+     "why_it_differs": "Minim count. The second seat reads 'ciuita' as 'cinca' and loses the 'i' and 't'."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "nich̄",
+     "constrained": "nich̄",
+     "second_seat": "meh̃",
+     "why_it_differs": "Minim grouping at the start of the line. 'ni' against 'm', and 'c' against 'e'."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "loci ẽ",
+     "constrained": "loci ẽ",
+     "second_seat": "lociẽ",
+     "why_it_differs": "Word separation. I see a gap before the 'ẽ' that stands for 'est'."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "ipis",
+     "constrained": "ipis",
+     "second_seat": "ip̃s",
+     "why_it_differs": "The second seat sees a mark on the 'p' and no 'i'. I see 'ipis' with no mark."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "ele",
+     "constrained": "ele",
+     "second_seat": "cle",
+     "why_it_differs": "The first letter: 'e' against 'c'."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "inuria",
+     "constrained": "inuria (expanded iniuria)",
+     "second_seat": "iniuria",
+     "why_it_differs": "Minim count in the middle of the word. The second seat writes a full 'iniuria'."
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "blind": "cunctiſ",
+     "constrained": "cunctiſ",
+     "second_seat": "cum eiſ",
+     "why_it_differs": "Word division and letters. The second seat reads 'cunct' as 'cum e'."
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "refra[...2...]ã",
+     "constrained": "refra[...2...]ã",
+     "second_seat": "refraʒ. ĩ",
+     "why_it_differs": "The ending is not determined. The second seat reads a ʒ, a point and 'ĩ'. I leave two glyphs unresolved."
+    },
+    {
+     "id": "D10",
+     "line": 0,
+     "blind": "(not in region)",
+     "constrained": "(not in region)",
+     "second_seat": "horarioqꝫ hānt facultatẽ / turo lim late ſunt diuiſis",
+     "why_it_differs": "The second seat transcribes the lines above L1 and below L8, which are outside this 8-line region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  21861,
+  7499,
+  38041
+ ],
+ "usd": 0.3877,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,482 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r04",
+ "unit": "g1r04_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b02: 8 line(s), 1 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-70 of the image\n  L3: rows 70-108 of the image\n  L4: rows 108-142 of the image\n  L5: rows 142-174 of the image; 1 small stroke(s) just off the line\n  L6: rows 174-211 of the image; 1 small stroke(s) just off the line\n  L7: rows 211-241 of the image\n  L8: rows 241-274 of the image\n  M2: large, at x 70-207, y 6-103 (25% across, 2% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  locant. &amp; iu\n  debat. ac\n  Coecum\n  ta. a. iſtria.\n  Decemi\n  mus uen\n  dicans.\n  c. cuncti.\n  ꝯtra. &amp; ar\n  nani ꝯtm.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"punctus after 'debat' and after 'ac'\", \"position\": \"on the baseline\"},\n  {\"line\": 2, \"mark\": \"large initial C (M2), with the guide letter '.c' in the left margin\", \"position\": \"start of the line; the initial reaches into L3\"},\n  {\"line\": 3, \"mark\": \"puncti around a single letter ('.i.' or '.a.')\", \"position\": \"middle of the line\"},\n  {\"line\": 3, \"mark\": \"possible stroke over the last letters of 'istria'\", \"position\": \"above the line, end of the word\"},\n  {\"line\": 4, \"mark\": \"large initial D (part of the M2 area), with the guide letter '.d' in the left margin\", \"position\": \"start of the line\"},\n  {\"line\": 6, \"mark\": \"punctus after 'dicans'\", \"position\": \"on the baseline\"},\n  {\"line\": 7, \"mark\": \"puncti around 'c' and after 'cuncti'\", \"position\": \"on the baseline\"},\n  {\"line\": 7, \"mark\": \"marginal 'ↄ' with a stroke over it (con-/contra sign)\", \"position\": \"right margin, rows ~185-220\"},\n  {\"line\": 8, \"mark\": \"con- sign 'ꝯ' at the start of the word\", \"position\": \"start of the line\"},\n  {\"line\": 8, \"mark\": \"tironian et '⁊'\", \"position\": \"middle of the line\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"debat. ac.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"C oecum\", \"unresolved_spans\": [\"the 2nd and 3rd letters could be 'oe' or 'oc'\"]},\n  {\"line\": 3, \"text\": \"ta. [...1...]. istria.\", \"unresolved_spans\": [\"[...1...] is 'i' or 'a'\"]},\n  {\"line\": 4, \"text\": \"D e[...3...]i\", \"unresolved_spans\": [\"[...3...] reads as 'cem' or 'ccem'; minim count ambiguous ('rn' vs 'm')\"]},\n  {\"line\": 5, \"text\": \"mus uen\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"dicans.\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"c. cuncti.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"ꝯtra. ⁊ ar\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss column. Its lemmata are marked by initials with guide letters (c, d). 'Decemimus/Decernimus ... uendicans' and 'c. cuncti' (a cross-reference) fit a gloss on a Code title. No bank was consulted, so nothing here is resolved by an authority.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"debat. ac.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"Coecum\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"ta. [...1...]. istria.\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 4, \"text\": \"De[...3...]i\", \"unresolved_spans\": [\"[...3...]\"]},\n  {\"line\": 5, \"text\": \"mus uen\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"dicans.\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"c. cuncti.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"ꝯtra. ⁊ ar\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 7, \"text\": \"c(odice) cuncti\", \"note\": \"'c.' taken as a cross-reference siglum; not confirmed\"},\n  {\"line\": 8, \"text\": \"contra et ar[...]\", \"note\": \"'ꝯ' expanded as con-; the word continues on a line outside this region\"},\n  {\"line\": 4, \"text\": \"De[...3...]i\", \"note\": \"if the minims are 'rn', this would be 'Decerni-' + 'mus' (L5); left open\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L4: 'Decemi' vs 'Decerni': the minims do not settle 'm' vs 'rn', so the span is left as a gap.\",\n  \"L2: 'oe' vs 'oc' after the initial C is uncertain.\",\n  \"L3: the letter between the puncti is either 'i' or 'a'.\",\n  \"L5: the small stroke off the line was not identified.\"\n],\n\"unclassified_marks\": [\n  \"L5: a small stroke just off the line. It is not identified, and I cannot tell whether it is a mark or a stain.\",\n  \"Sliver of ink at rows 0-8 above L1: residue of the line before this region, which is painted out; not read.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'debat. ac.'\",\n    \"L2: read as 'Coecum'; the guide letter '.c' sits in the left margin\",\n    \"L3: read as 'ta. [...1...]. istria.'\",\n    \"L4: read as 'De[...3...]i'; the guide letter '.d' sits in the left margin\",\n    \"L5: read as 'mus uen'; the stroke off the line is listed in unclassified_marks\",\n    \"L6: read as 'dicans.'; the stroke off the line is the marginal 'ↄ' with a stroke over it, at the right, spanning L6-L7\",\n    \"L7: read as 'c. cuncti.'\",\n    \"L8: read as 'ꝯtra. ⁊ ar'\"\n  ],\n  \"items\": [\"M2: the large decorated initials C (L2-L3) and D (L4), attached to 'oecum' and 'e...i' as their first letters\"]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"locant. & iu\", \"why_it_differs\": \"The second seat reads a line above L1 that this region does not contain. Only a sliver of ink shows there, and it belongs to the previous region.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"ta. [...1...]. istria.\", \"constrained\": \"ta. [...1...]. istria.\", \"second_seat\": \"ta. a. iſtria.\", \"why_it_differs\": \"The second seat reads the letter between the puncti as 'a'; I left it open ('i' or 'a'). It also writes long ſ.\"},\n  {\"id\": \"D3\", \"line\": 4, \"blind\": \"D e[...3...]i\", \"constrained\": \"De[...3...]i\", \"second_seat\": \"Decemi\", \"why_it_differs\": \"The minim count is ambiguous ('cem', 'ccem' or 'cern'). The second seat chose 'cem'.\"},\n  {\"id\": \"D4\", \"line\": 2, \"blind\": \"C oecum\", \"constrained\": \"Coecum\", \"second_seat\": \"Coecum\", \"why_it_differs\": \"The text agrees; my blind reading only writes the initial apart from the word. The 'oe' vs 'oc' doubt is still flagged.\"},\n  {\"id\": \"D5\", \"line\": 8, \"blind\": \"ꝯtra. ⁊ ar\", \"constrained\": \"ꝯtra. ⁊ ar\", \"second_seat\": \"ꝯtra. & ar\", \"why_it_differs\": \"Only the transcription of the tironian et differs (⁊ vs &). The readings are the same.\"},\n  {\"id\": \"D6\", \"line\": 9, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"nani ꝯtm.\", \"why_it_differs\": \"The second seat reads a line below L8 that is outside this region's 8 lines.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus after 'debat' and after 'ac'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 2,
+     "mark": "large initial C (M2), with the guide letter '.c' in the left margin",
+     "position": "start of the line; the initial reaches into L3"
+    },
+    {
+     "line": 3,
+     "mark": "puncti around a single letter ('.i.' or '.a.')",
+     "position": "middle of the line"
+    },
+    {
+     "line": 3,
+     "mark": "possible stroke over the last letters of 'istria'",
+     "position": "above the line, end of the word"
+    },
+    {
+     "line": 4,
+     "mark": "large initial D (part of the M2 area), with the guide letter '.d' in the left margin",
+     "position": "start of the line"
+    },
+    {
+     "line": 6,
+     "mark": "punctus after 'dicans'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 7,
+     "mark": "puncti around 'c' and after 'cuncti'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 7,
+     "mark": "marginal 'ↄ' with a stroke over it (con-/contra sign)",
+     "position": "right margin, rows ~185-220"
+    },
+    {
+     "line": 8,
+     "mark": "con- sign 'ꝯ' at the start of the word",
+     "position": "start of the line"
+    },
+    {
+     "line": 8,
+     "mark": "tironian et '⁊'",
+     "position": "middle of the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "debat. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "C oecum",
+     "unresolved_spans": [
+      "the 2nd and 3rd letters could be 'oe' or 'oc'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ta. [...1...]. istria.",
+     "unresolved_spans": [
+      "[...1...] is 'i' or 'a'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "D e[...3...]i",
+     "unresolved_spans": [
+      "[...3...] reads as 'cem' or 'ccem'; minim count ambiguous ('rn' vs 'm')"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "mus uen",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "dicans.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "c. cuncti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ꝯtra. ⁊ ar",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss column. Its lemmata are marked by initials with guide letters (c, d). 'Decemimus/Decernimus ... uendicans' and 'c. cuncti' (a cross-reference) fit a gloss on a Code title. No bank was consulted, so nothing here is resolved by an authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "debat. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "Coecum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ta. [...1...]. istria.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "De[...3...]i",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "mus uen",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "dicans.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "c. cuncti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ꝯtra. ⁊ ar",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 7,
+     "text": "c(odice) cuncti",
+     "note": "'c.' taken as a cross-reference siglum; not confirmed"
+    },
+    {
+     "line": 8,
+     "text": "contra et ar[...]",
+     "note": "'ꝯ' expanded as con-; the word continues on a line outside this region"
+    },
+    {
+     "line": 4,
+     "text": "De[...3...]i",
+     "note": "if the minims are 'rn', this would be 'Decerni-' + 'mus' (L5); left open"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L4: 'Decemi' vs 'Decerni': the minims do not settle 'm' vs 'rn', so the span is left as a gap.",
+    "L2: 'oe' vs 'oc' after the initial C is uncertain.",
+    "L3: the letter between the puncti is either 'i' or 'a'.",
+    "L5: the small stroke off the line was not identified."
+   ],
+   "unclassified_marks": [
+    "L5: a small stroke just off the line. It is not identified, and I cannot tell whether it is a mark or a stain.",
+    "Sliver of ink at rows 0-8 above L1: residue of the line before this region, which is painted out; not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'debat. ac.'",
+     "L2: read as 'Coecum'; the guide letter '.c' sits in the left margin",
+     "L3: read as 'ta. [...1...]. istria.'",
+     "L4: read as 'De[...3...]i'; the guide letter '.d' sits in the left margin",
+     "L5: read as 'mus uen'; the stroke off the line is listed in unclassified_marks",
+     "L6: read as 'dicans.'; the stroke off the line is the marginal 'ↄ' with a stroke over it, at the right, spanning L6-L7",
+     "L7: read as 'c. cuncti.'",
+     "L8: read as 'ꝯtra. ⁊ ar'"
+    ],
+    "items": [
+     "M2: the large decorated initials C (L2-L3) and D (L4), attached to 'oecum' and 'e...i' as their first letters"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "locant. & iu",
+     "why_it_differs": "The second seat reads a line above L1 that this region does not contain. Only a sliver of ink shows there, and it belongs to the previous region."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "ta. [...1...]. istria.",
+     "constrained": "ta. [...1...]. istria.",
+     "second_seat": "ta. a. iſtria.",
+     "why_it_differs": "The second seat reads the letter between the puncti as 'a'; I left it open ('i' or 'a'). It also writes long ſ."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "D e[...3...]i",
+     "constrained": "De[...3...]i",
+     "second_seat": "Decemi",
+     "why_it_differs": "The minim count is ambiguous ('cem', 'ccem' or 'cern'). The second seat chose 'cem'."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "C oecum",
+     "constrained": "Coecum",
+     "second_seat": "Coecum",
+     "why_it_differs": "The text agrees; my blind reading only writes the initial apart from the word. The 'oe' vs 'oc' doubt is still flagged."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "ꝯtra. ⁊ ar",
+     "constrained": "ꝯtra. ⁊ ar",
+     "second_seat": "ꝯtra. & ar",
+     "why_it_differs": "Only the transcription of the tironian et differs (⁊ vs &). The readings are the same."
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "nani ꝯtm.",
+     "why_it_differs": "The second seat reads a line below L8 that is outside this region's 8 lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No line above L1 in this region; the sliver of ink belongs to the previous region.",
+     "authority": null,
+     "rejected_rivals": [
+      "locant. & iu"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The letter between the dots shows short strokes that fit 'u' or 'i'; 'a' is not supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "a",
+      "i",
+      "u"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "De[...3...]i",
+     "text": "De[...3...]i",
+     "evidence": "unresolved",
+     "why": "The short strokes after 'De' can't be counted reliably: 'cem', 'ccem' and 'cern' all fit.",
+     "authority": null,
+     "rejected_rivals": [
+      "Decemi"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "Coecum",
+     "text": "C[...2...]cum",
+     "evidence": "unresolved",
+     "why": "The initial C belongs to the word; the next two letters could be 'oe' or 'oc'.",
+     "authority": null,
+     "rejected_rivals": [
+      "Coecum",
+      "Coccum"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "⁊",
+     "text": "⁊",
+     "evidence": "G",
+     "why": "The 7-shaped tironian et is transcribed as ⁊; the reading itself is unchanged.",
+     "authority": null,
+     "rejected_rivals": [
+      "&"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region has only 8 lines; 'nani ꝯtm.' belongs to the next region.",
+     "authority": null,
+     "rejected_rivals": [
+      "nani ꝯtm."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  38815,
+  6682,
+  22906
+ ],
+ "usd": 0.3903,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b02: 8 line(s), 1 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-70 of the image\n  L3: rows 70-108 of the image\n  L4: rows 108-142 of the image\n  L5: rows 142-174 of the image; 1 small stroke(s) just off the line\n  L6: rows 174-211 of the image; 1 small stroke(s) just off the line\n  L7: rows 211-241 of the image\n  L8: rows 241-274 of the image\n  M2: large, at x 70-207, y 6-103 (25% across, 2% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"locant. & iu\", \"why_it_differs\": \"The second seat reads a line above L1 that this region does not contain. Only a sliver of ink shows there, and it belongs to the previous region.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"ta. [...1...]. istria.\", \"constrained\": \"ta. [...1...]. istria.\", \"second_seat\": \"ta. a. iſtria.\", \"why_it_differs\": \"The second seat reads the letter between the puncti as 'a'; I left it open ('i' or 'a'). It also writes long ſ.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"D e[...3...]i\", \"constrained\": \"De[...3...]i\", \"second_seat\": \"Decemi\", \"why_it_differs\": \"The minim count is ambiguous ('cem', 'ccem' or 'cern'). The second seat chose 'cem'.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"C oecum\", \"constrained\": \"Coecum\", \"second_seat\": \"Coecum\", \"why_it_differs\": \"The text agrees; my blind reading only writes the initial apart from the word. The 'oe' vs 'oc' doubt is still flagged.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"ꝯtra. ⁊ ar\", \"constrained\": \"ꝯtra. ⁊ ar\", \"second_seat\": \"ꝯtra. & ar\", \"why_it_differs\": \"Only the transcription of the tironian et differs (⁊ vs &). The readings are the same.\"}, {\"id\": \"D6\", \"line\": 9, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"nani ꝯtm.\", \"why_it_differs\": \"The second seat reads a line below L8 that is outside this region's 8 lines.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011UX8FnA97U2o9kZQKkCg1R",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01SgjPbPXco6j8H1S2s8hwKe",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01XheERWxpaYi1Qj3CMRPPbh",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_016wdqfy9CZKzCHV1ibdrTcA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011UX8FnA97U2o9kZQKkCg1R",
+   "content": "line 3: rows 62-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SgjPbPXco6j8H1S2s8hwKe",
+   "content": "line 4: rows 100-150, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XheERWxpaYi1Qj3CMRPPbh",
+   "content": "line 2: rows 34-78, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016wdqfy9CZKzCHV1ibdrTcA",
+   "content": "line 8: rows 233-282, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b02__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked lines 2, 3, 4 and 8 against the magnified crops; lines 0 and 9 are outside this region. Three of the six items are now settled from the ink. The other three stay as declared gaps: one letter in line 3, two in line 2 and three in line 4.\n\n- **Lines 0 and 9 (D1, D6):** this region has nothing there. The second seat's \"locant. & iu\" and \"nani ꝯtm.\" belong to neighbouring regions.\n- **Line 3 (D2):** the letter between the dots looks like a pair of short strokes. That fits 'u' or 'i', and the ink doesn't decide between them. Taking 'a' wasn't justified.\n- **Line 4 (D4 on the checklist, D3 here):** the short strokes after 'De' can't be counted with confidence, so 'cem' wasn't justified either.\n- **Line 2 (D4):** I reopened this one rather than keeping \"Coecum\". The two letters after the initial C could be 'oe' or 'oc', and the crop doesn't settle it.\n- **Line 8 (D5):** the mark is shaped like a 7, so the right transcription is ⁊, not &.\n\nNone of these decisions relies on the reference banks.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No line above L1 in this region; the sliver of ink belongs to the previous region.\", \"authority\": null, \"rejected_rivals\": [\"locant. & iu\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The letter between the dots shows short strokes that fit 'u' or 'i'; 'a' is not supported.\", \"authority\": null, \"rejected_rivals\": [\"a\", \"i\", \"u\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"De[...3...]i\", \"text\": \"De[...3...]i\", \"evidence\": \"unresolved\", \"why\": \"The short strokes after 'De' can't be counted reliably: 'cem', 'ccem' and 'cern' all fit.\", \"authority\": null, \"rejected_rivals\": [\"Decemi\"], \"glyph_count\": 3},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"Coecum\", \"text\": \"C[...2...]cum\", \"evidence\": \"unresolved\", \"why\": \"The initial C belongs to the word; the next two letters could be 'oe' or 'oc'.\", \"authority\": null, \"rejected_rivals\": [\"Coecum\", \"Coccum\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"⁊\", \"text\": \"⁊\", \"evidence\": \"G\", \"why\": \"The 7-shaped tironian et is transcribed as ⁊; the reading itself is unchanged.\", \"authority\": null, \"rejected_rivals\": [\"&\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region has only 8 lines; 'nani ꝯtm.' belongs to the next region.\", \"authority\": null, \"rejected_rivals\": [\"nani ꝯtm.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ]
+}

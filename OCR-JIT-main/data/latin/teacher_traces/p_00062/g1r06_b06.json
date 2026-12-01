@@ -1,0 +1,668 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b06",
+ "first_line": 41,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b06: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-74 of the image\n  L3: rows 74-108 of the image\n  L4: rows 108-143 of the image; 3 small stroke(s) just off the line\n  L5: rows 143-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-213 of the image; 2 small stroke(s) just off the line\n  L7: rows 213-244 of the image\n  L8: rows 244-278 of the image\n  M10: large, at x 350-381, y -20-38 (50% across, -7% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  urbes .i. quei\n  po. inpyha l\n  affroius ac.\n  .e\n  ¶ De clicis y\n  poth. ut ed\n  ritarie. act̃ .ſa.\n  .f\n  Calia. omnia.\n  ut in quātū\n  facere poſſit\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"mark\":\"dot after 'po'\",\"position\":\"after the 2nd glyph\"},\n{\"line\":1,\"mark\":\"possible suspension stroke over or through 'p' of 'inp'\",\"position\":\"at the 5th glyph; the shape is uncertain\"},\n{\"line\":1,\"mark\":\"colon-like punctus after 'inp?r'\",\"position\":\"after the 7th glyph\"},\n{\"line\":1,\"mark\":\"dots separating 'h', 'a' and 'l'\",\"position\":\"end of the line\"},\n{\"line\":2,\"mark\":\"dot before 'ac' and dot after it\",\"position\":\"end of the line\"},\n{\"line\":4,\"mark\":\"dot after 'poth'\",\"position\":\"after the 4th glyph\"},\n{\"line\":4,\"mark\":\"apostrophe-like mark on 'd'\",\"position\":\"last glyph\"},\n{\"line\":4,\"mark\":\"dots around 'c'\",\"position\":\"before and after the 'c'\"},\n{\"line\":5,\"mark\":\"stroke on 'u' of 'ut'\",\"position\":\"at the 4th and 5th glyphs\"},\n{\"line\":5,\"mark\":\"double dot before 'act'\",\"position\":\"middle of the line\"},\n{\"line\":5,\"mark\":\"tilde-like stroke on 't' of 'act'\",\"position\":\"middle of the line\"},\n{\"line\":5,\"mark\":\"dot before and after 'ſi'\",\"position\":\"end of the line\"},\n{\"line\":6,\"mark\":\"macron over the final 'a' of 'omnia'\",\"position\":\"last glyph\"},\n{\"line\":7,\"mark\":\"macron over 'a' in 'quati'\",\"position\":\"9th glyph\"},\n{\"line\":8,\"mark\":\"none clearly seen\",\"position\":\"-\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"po. inp[...1...]r: h. a. l.\",\"unresolved_spans\":[\"[...1...] one minim or abbreviation stroke after 'inp'\"]},\n{\"line\":2,\"text\":\"aſſiduus. ac.\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"C[...1...]ccitatis y\",\"unresolved_spans\":[\"[...1...] the initial/rubricated C may include a second letter, e or a ligature\"]},\n{\"line\":4,\"text\":\"poth. ut. c. d'\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"iti. ut. .. act. ſi.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"C alia. omnia.\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"ut in quāti\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"faceit poſſit\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss pointing to the Institutes. The words 'alia omnia ... ut in quantum facere possit' match the beneficium competentiae ('in quantum facere possunt') in the title on actions (de actionibus, abbreviated 'act.'). 'y'/'poth.' across lines 3-4 can be read as one word split by the line break: ypoth(eca). I did not consult any edition.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"po. inp[...1...]r: h. a. l.\",\"unresolved_spans\":[\"[...1...]\"]},\n{\"line\":2,\"text\":\"aſſiduus. ac.\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"C[...1...]ccitatis y\",\"unresolved_spans\":[\"[...1...]\"]},\n{\"line\":4,\"text\":\"poth. ut. c. d'\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"iti. ut. .. act. ſi.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"C alia. omnia.\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"ut in quāti\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"faceit poſſit\",\"unresolved_spans\":[]}],\n\"expansion\":[\n{\"line\":3,\"text\":\"y- (continues on line 4)\"},\n{\"line\":4,\"text\":\"ypoth(eca?) ut [...] \"},\n{\"line\":5,\"text\":\"... ut [infra] de act(ionibus) §? ſi\"},\n{\"line\":6,\"text\":\"alia omnia(m?)\"},\n{\"line\":7,\"text\":\"ut in quant(um)? — the letters show 'quāti', not 'quātū'\"},\n{\"line\":8,\"text\":\"faceit (= facere? / faciat?) possit\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"No authority bank was consulted. All expansions are guesses from context and are left unconfirmed.\",\n\"Line 3: I cannot tell whether the initial C is followed by e (giving 'Cecitatis'). I count 1 glyph as unresolved.\",\n\"Line 7: the ink reads 'quāti'. The expected 'quantum' is not what the letters admit, so I keep 'quāti'.\",\n\"Line 8: 'faceit' is kept diplomatically. 'faceret' would need an abbreviation mark that I did not see.\",\n\"Line 5: the reading 'act.' = actionibus comes from context and is not confirmed by the bank.\"],\n\"unclassified_marks\":[\n\"Partial ink in the top rows (y 0-8), cut off at the edge: probably the end of line 40 (the line before this block), so I do not read it here.\",\n\"M10: probably a descender or a fragment from line 40 crossing into the L1 band at mid-column. It is not read as part of L1's letters. This is uncertain.\"],\n\"ink_checklist\":{\n\"lines\":[\n\"L1: read as 'po. inp[...1...]r: h. a. l.'\",\n\"L2: read as 'aſſiduus. ac.'\",\n\"L3: read as 'C[...1...]ccitatis y'. The marginal '.e' to the left is a paragraph letter (siglum).\",\n\"L4: read as 'poth. ut. c. d''. The 3 small strokes: the dots around 'c' and the mark on 'd' (attached to 'c. d'' as punctuation/abbreviation), or the lower part of the marginal '.e'. This is uncertain.\",\n\"L5: read as 'iti. ut. .. act. ſi.'. The 1 small stroke is attached to 'act' as an abbreviation stroke.\",\n\"L6: read as 'C alia. omnia.'. The 2 small strokes are the marginal siglum '.f' (a dot and an f).\",\n\"L7: read as 'ut in quāti'\",\n\"L8: read as 'faceit poſſit'\"],\n\"items\":[\"M10: not writing of this block. It is a probable fragment of line 40 crossing the top of L1 (uncertain).\"]},\n\"disagreements\":[\n{\"id\":\"D0\",\"line\":0,\"blind\":\"(not read: line 40, outside this block)\",\"constrained\":\"-\",\"second_seat\":\"urbes .i. quei\",\"why_it_differs\":\"The second seat transcribed the cut-off line above this block.\"},\n{\"id\":\"D1\",\"line\":1,\"blind\":\"po. inp[...1...]r: h. a. l.\",\"constrained\":\"same\",\"second_seat\":\"po. inpyha l\",\"why_it_differs\":\"r vs y after 'inp', and whether the punctus are separate. Needs zoom.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"aſſiduus. ac.\",\"constrained\":\"same\",\"second_seat\":\"affroius ac.\",\"why_it_differs\":\"How the minims and the second letter group are segmented: 'idu' vs 'ro'. Long s vs f.\"},\n{\"id\":\"D3\",\"line\":3,\"blind\":\"C[...1...]ccitatis y\",\"constrained\":\"same\",\"second_seat\":\"¶ De clicis y\",\"why_it_differs\":\"Second seat reads 'De' plus a shorter word. I see a C initial and about 8 letters ending '-tatis'.\"},\n{\"id\":\"D4\",\"line\":3,\"blind\":\"(.e counted as a marginal siglum on L3)\",\"constrained\":\"same\",\"second_seat\":\".e on its own line\",\"why_it_differs\":\"Placement of the marginal siglum only.\"},\n{\"id\":\"D5\",\"line\":4,\"blind\":\"poth. ut. c. d'\",\"constrained\":\"same\",\"second_seat\":\"poth. ut ed\",\"why_it_differs\":\"Second seat reads 'ed' where I see 'c. d''. Possibly 'e' rather than 'c'.\"},\n{\"id\":\"D6\",\"line\":5,\"blind\":\"iti. ut. .. act. ſi.\",\"constrained\":\"same\",\"second_seat\":\"ritarie. act̃ .ſa.\",\"why_it_differs\":\"Second seat reads one word, 'ritarie', where I read 'iti. ut.'. It also has 'ſa' vs my 'ſi', and a tilde on act.\"},\n{\"id\":\"D7\",\"line\":6,\"blind\":\"C alia. omnia.\",\"constrained\":\"same\",\"second_seat\":\"Calia. omnia.\",\"why_it_differs\":\"Whether the initial C is separate. We disagree on the macron over the final a.\"},\n{\"id\":\"D8\",\"line\":7,\"blind\":\"ut in quāti\",\"constrained\":\"same\",\"second_seat\":\"ut in quātū\",\"why_it_differs\":\"Final 'ti' vs 'tū'. The minim count and the end mark need checking.\"},\n{\"id\":\"D9\",\"line\":8,\"blind\":\"faceit poſſit\",\"constrained\":\"same\",\"second_seat\":\"facere poſſit\",\"why_it_differs\":\"'it' vs 're'. Second seat may be normalising.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b06: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-74 of the image\n  L3: rows 74-108 of the image\n  L4: rows 108-143 of the image; 3 small stroke(s) just off the line\n  L5: rows 143-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-213 of the image; 2 small stroke(s) just off the line\n  L7: rows 213-244 of the image\n  L8: rows 244-278 of the image\n  M10: large, at x 350-381, y -20-38 (50% across, -7% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D0\", \"line\": 0, \"blind\": \"(not read: line 40, outside this block)\", \"constrained\": \"-\", \"second_seat\": \"urbes .i. quei\", \"why_it_differs\": \"The second seat transcribed the cut-off line above this block.\"}, {\"id\": \"D1\", \"line\": 1, \"blind\": \"po. inp[...1...]r: h. a. l.\", \"constrained\": \"same\", \"second_seat\": \"po. inpyha l\", \"why_it_differs\": \"r vs y after 'inp', and whether the punctus are separate. Needs zoom.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"aſſiduus. ac.\", \"constrained\": \"same\", \"second_seat\": \"affroius ac.\", \"why_it_differs\": \"How the minims and the second letter group are segmented: 'idu' vs 'ro'. Long s vs f.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"C[...1...]ccitatis y\", \"constrained\": \"same\", \"second_seat\": \"¶ De clicis y\", \"why_it_differs\": \"Second seat reads 'De' plus a shorter word. I see a C initial and about 8 letters ending '-tatis'.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"(.e counted as a marginal siglum on L3)\", \"constrained\": \"same\", \"second_seat\": \".e on its own line\", \"why_it_differs\": \"Placement of the marginal siglum only.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"poth. ut. c. d'\", \"constrained\": \"same\", \"second_seat\": \"poth. ut ed\", \"why_it_differs\": \"Second seat reads 'ed' where I see 'c. d''. Possibly 'e' rather than 'c'.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"iti. ut. .. act. ſi.\", \"constrained\": \"same\", \"second_seat\": \"ritarie. act̃ .ſa.\", \"why_it_differs\": \"Second seat reads one word, 'ritarie', where I read 'iti. ut.'. It also has 'ſa' vs my 'ſi', and a tilde on act.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"C alia. omnia.\", \"constrained\": \"same\", \"second_seat\": \"Calia. omnia.\", \"why_it_differs\": \"Whether the initial C is separate. We disagree on the macron over the final a.\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"ut in quāti\", \"constrained\": \"same\", \"second_seat\": \"ut in quātū\", \"why_it_differs\": \"Final 'ti' vs 'tū'. The minim count and the end mark need checking.\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"faceit poſſit\", \"constrained\": \"same\", \"second_seat\": \"facere poſſit\", \"why_it_differs\": \"'it' vs 're'. Second seat may be normalising.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Tc97ud6LRSSDxzu1WPv4f7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_013xTmJA6YKEaya7qgLRpF9t",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01LpAwi4te27hXNRhXc4koH7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01M639EMcb5QCyzEdztyXmG8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_013aTUechk5kTM4Q2JVcCndS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01L4jNM72F65qcnbNrbPgs5q",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01HDLD76E4ZK1P6BqoJoczQv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Em9T4k61rGyxcYB3pWTqnx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Tc97ud6LRSSDxzu1WPv4f7",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013xTmJA6YKEaya7qgLRpF9t",
+   "content": "line 2: rows 33-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LpAwi4te27hXNRhXc4koH7",
+   "content": "line 3: rows 66-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M639EMcb5QCyzEdztyXmG8",
+   "content": "line 4: rows 100-151, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013aTUechk5kTM4Q2JVcCndS",
+   "content": "line 5: rows 135-189, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L4jNM72F65qcnbNrbPgs5q",
+   "content": "line 6: rows 173-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HDLD76E4ZK1P6BqoJoczQv",
+   "content": "line 7: rows 205-252, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Em9T4k61rGyxcYB3pWTqnx",
+   "content": "line 8: rows 236-286, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b06__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I compared each disputed span with its zoomed line. No authority bank was consulted: in every case either the ink decided it or the ink was too unclear for any bank to choose between readings. Most of the blind reading stands. These items change it:\n- **Line 3 (D3):** the large C initial is certain, but I can't make out the word after it. It is now a gap of 9 glyphs.\n- **Line 4 (D5):** one letter can't be told apart as c or e, so it is now a 1-glyph gap.\n- **Line 5 (D6):** the \"ut.\" group is now a 2-glyph gap.\n- **Line 6 (D7):** there is a stroke over the final a, so it now reads \"omniā\".\n\n```json\n{\"decisions\": [\n{\"id\": \"D0\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 40 lies outside this block; its cut-off ink is not this region's to transcribe.\", \"authority\": null, \"rejected_rivals\": [\"urbes .i. quei\"], \"glyph_count\": null},\n{\"id\": \"D1\", \"line\": 1, \"span\": \"inp[...1...]r:\", \"text\": \"inpr:\", \"evidence\": \"G\", \"why\": \"After inp the letter is r with a colon; no y descender. Separate punctus between h, a and l.\", \"authority\": null, \"rejected_rivals\": [\"inpyha\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"aſſiduus. ac.\", \"text\": \"aſſiduus. ac.\", \"evidence\": \"G\", \"why\": \"A round d with an ascender stands where 'ro' was read. The tall s has no crossbar, so it is long s.\", \"authority\": null, \"rejected_rivals\": [\"affroius\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"C[...1...]ccitatis y\", \"text\": \"C[...9...]\", \"evidence\": \"unresolved\", \"why\": \"The large C initial is certain. I can't segment the run of c/t/i minims or the final hooked mark.\", \"authority\": null, \"rejected_rivals\": [\"De clicis y\", \"ccitatis y\"], \"glyph_count\": 9},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"\", \"text\": \".e\", \"evidence\": \"G\", \"why\": \"The marginal siglum sits level with line 3, to the left of the C initial, not on a line of its own.\", \"authority\": null, \"rejected_rivals\": [\".e on its own line\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"c.\", \"text\": \"[...1...].\", \"evidence\": \"unresolved\", \"why\": \"A separate letter with a punctus, then d'. Its head could be c or e.\", \"authority\": null, \"rejected_rivals\": [\"ed\", \"c.\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 5, \"span\": \"ut.\", \"text\": \"[...2...].\", \"evidence\": \"unresolved\", \"why\": \"A punctus after 'iti' rules out one word. The next group with its mark above reads as ut or ue.\", \"authority\": null, \"rejected_rivals\": [\"ritarie\", \"ut.\"], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"C alia. omnia.\", \"text\": \"C alia. omniā.\", \"evidence\": \"G\", \"why\": \"The shaded initial C stands apart before a punctus and alia. There is a stroke over the final a.\", \"authority\": null, \"rejected_rivals\": [\"Calia.\", \"omnia.\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 7, \"span\": \"quāti\", \"text\": \"quāti\", \"evidence\": \"G\", \"why\": \"Only one minim follows t and there is no mark over it, so it is i, not ū.\", \"authority\": null, \"rejected_rivals\": [\"quātū\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 8, \"span\": \"faceit\", \"text\": \"faceit\", \"evidence\": \"G\", \"why\": \"After the e come a minim and a t; there is no r shape, so 'facere' is a normalisation.\", \"authority\": null, \"rejected_rivals\": [\"facere\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "dot after 'po'",
+     "position": "after the 2nd glyph"
+    },
+    {
+     "line": 1,
+     "mark": "possible suspension stroke over or through 'p' of 'inp'",
+     "position": "at the 5th glyph; the shape is uncertain"
+    },
+    {
+     "line": 1,
+     "mark": "colon-like punctus after 'inp?r'",
+     "position": "after the 7th glyph"
+    },
+    {
+     "line": 1,
+     "mark": "dots separating 'h', 'a' and 'l'",
+     "position": "end of the line"
+    },
+    {
+     "line": 2,
+     "mark": "dot before 'ac' and dot after it",
+     "position": "end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "dot after 'poth'",
+     "position": "after the 4th glyph"
+    },
+    {
+     "line": 4,
+     "mark": "apostrophe-like mark on 'd'",
+     "position": "last glyph"
+    },
+    {
+     "line": 4,
+     "mark": "dots around 'c'",
+     "position": "before and after the 'c'"
+    },
+    {
+     "line": 5,
+     "mark": "stroke on 'u' of 'ut'",
+     "position": "at the 4th and 5th glyphs"
+    },
+    {
+     "line": 5,
+     "mark": "double dot before 'act'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 5,
+     "mark": "tilde-like stroke on 't' of 'act'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 5,
+     "mark": "dot before and after 'ſi'",
+     "position": "end of the line"
+    },
+    {
+     "line": 6,
+     "mark": "macron over the final 'a' of 'omnia'",
+     "position": "last glyph"
+    },
+    {
+     "line": 7,
+     "mark": "macron over 'a' in 'quati'",
+     "position": "9th glyph"
+    },
+    {
+     "line": 8,
+     "mark": "none clearly seen",
+     "position": "-"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "po. inp[...1...]r: h. a. l.",
+     "unresolved_spans": [
+      "[...1...] one minim or abbreviation stroke after 'inp'"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "aſſiduus. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "C[...1...]ccitatis y",
+     "unresolved_spans": [
+      "[...1...] the initial/rubricated C may include a second letter, e or a ligature"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "poth. ut. c. d'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "iti. ut. .. act. ſi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "C alia. omnia.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ut in quāti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "faceit poſſit",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss pointing to the Institutes. The words 'alia omnia ... ut in quantum facere possit' match the beneficium competentiae ('in quantum facere possunt') in the title on actions (de actionibus, abbreviated 'act.'). 'y'/'poth.' across lines 3-4 can be read as one word split by the line break: ypoth(eca). I did not consult any edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "po. inp[...1...]r: h. a. l.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "aſſiduus. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "C[...1...]ccitatis y",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "poth. ut. c. d'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "iti. ut. .. act. ſi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "C alia. omnia.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ut in quāti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "faceit poſſit",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "text": "y- (continues on line 4)"
+    },
+    {
+     "line": 4,
+     "text": "ypoth(eca?) ut [...] "
+    },
+    {
+     "line": 5,
+     "text": "... ut [infra] de act(ionibus) §? ſi"
+    },
+    {
+     "line": 6,
+     "text": "alia omnia(m?)"
+    },
+    {
+     "line": 7,
+     "text": "ut in quant(um)? — the letters show 'quāti', not 'quātū'"
+    },
+    {
+     "line": 8,
+     "text": "faceit (= facere? / faciat?) possit"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No authority bank was consulted. All expansions are guesses from context and are left unconfirmed.",
+    "Line 3: I cannot tell whether the initial C is followed by e (giving 'Cecitatis'). I count 1 glyph as unresolved.",
+    "Line 7: the ink reads 'quāti'. The expected 'quantum' is not what the letters admit, so I keep 'quāti'.",
+    "Line 8: 'faceit' is kept diplomatically. 'faceret' would need an abbreviation mark that I did not see.",
+    "Line 5: the reading 'act.' = actionibus comes from context and is not confirmed by the bank."
+   ],
+   "unclassified_marks": [
+    "Partial ink in the top rows (y 0-8), cut off at the edge: probably the end of line 40 (the line before this block), so I do not read it here.",
+    "M10: probably a descender or a fragment from line 40 crossing into the L1 band at mid-column. It is not read as part of L1's letters. This is uncertain."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'po. inp[...1...]r: h. a. l.'",
+     "L2: read as 'aſſiduus. ac.'",
+     "L3: read as 'C[...1...]ccitatis y'. The marginal '.e' to the left is a paragraph letter (siglum).",
+     "L4: read as 'poth. ut. c. d''. The 3 small strokes: the dots around 'c' and the mark on 'd' (attached to 'c. d'' as punctuation/abbreviation), or the lower part of the marginal '.e'. This is uncertain.",
+     "L5: read as 'iti. ut. .. act. ſi.'. The 1 small stroke is attached to 'act' as an abbreviation stroke.",
+     "L6: read as 'C alia. omnia.'. The 2 small strokes are the marginal siglum '.f' (a dot and an f).",
+     "L7: read as 'ut in quāti'",
+     "L8: read as 'faceit poſſit'"
+    ],
+    "items": [
+     "M10: not writing of this block. It is a probable fragment of line 40 crossing the top of L1 (uncertain)."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D0",
+     "line": 0,
+     "blind": "(not read: line 40, outside this block)",
+     "constrained": "-",
+     "second_seat": "urbes .i. quei",
+     "why_it_differs": "The second seat transcribed the cut-off line above this block."
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "po. inp[...1...]r: h. a. l.",
+     "constrained": "same",
+     "second_seat": "po. inpyha l",
+     "why_it_differs": "r vs y after 'inp', and whether the punctus are separate. Needs zoom."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "aſſiduus. ac.",
+     "constrained": "same",
+     "second_seat": "affroius ac.",
+     "why_it_differs": "How the minims and the second letter group are segmented: 'idu' vs 'ro'. Long s vs f."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "C[...1...]ccitatis y",
+     "constrained": "same",
+     "second_seat": "¶ De clicis y",
+     "why_it_differs": "Second seat reads 'De' plus a shorter word. I see a C initial and about 8 letters ending '-tatis'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "(.e counted as a marginal siglum on L3)",
+     "constrained": "same",
+     "second_seat": ".e on its own line",
+     "why_it_differs": "Placement of the marginal siglum only."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "poth. ut. c. d'",
+     "constrained": "same",
+     "second_seat": "poth. ut ed",
+     "why_it_differs": "Second seat reads 'ed' where I see 'c. d''. Possibly 'e' rather than 'c'."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "iti. ut. .. act. ſi.",
+     "constrained": "same",
+     "second_seat": "ritarie. act̃ .ſa.",
+     "why_it_differs": "Second seat reads one word, 'ritarie', where I read 'iti. ut.'. It also has 'ſa' vs my 'ſi', and a tilde on act."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "C alia. omnia.",
+     "constrained": "same",
+     "second_seat": "Calia. omnia.",
+     "why_it_differs": "Whether the initial C is separate. We disagree on the macron over the final a."
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "ut in quāti",
+     "constrained": "same",
+     "second_seat": "ut in quātū",
+     "why_it_differs": "Final 'ti' vs 'tū'. The minim count and the end mark need checking."
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "faceit poſſit",
+     "constrained": "same",
+     "second_seat": "facere poſſit",
+     "why_it_differs": "'it' vs 're'. Second seat may be normalising."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D0",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 40 lies outside this block; its cut-off ink is not this region's to transcribe.",
+     "authority": null,
+     "rejected_rivals": [
+      "urbes .i. quei"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "inp[...1...]r:",
+     "text": "inpr:",
+     "evidence": "G",
+     "why": "After inp the letter is r with a colon; no y descender. Separate punctus between h, a and l.",
+     "authority": null,
+     "rejected_rivals": [
+      "inpyha"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "aſſiduus. ac.",
+     "text": "aſſiduus. ac.",
+     "evidence": "G",
+     "why": "A round d with an ascender stands where 'ro' was read. The tall s has no crossbar, so it is long s.",
+     "authority": null,
+     "rejected_rivals": [
+      "affroius"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "C[...1...]ccitatis y",
+     "text": "C[...9...]",
+     "evidence": "unresolved",
+     "why": "The large C initial is certain. I can't segment the run of c/t/i minims or the final hooked mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "De clicis y",
+      "ccitatis y"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "",
+     "text": ".e",
+     "evidence": "G",
+     "why": "The marginal siglum sits level with line 3, to the left of the C initial, not on a line of its own.",
+     "authority": null,
+     "rejected_rivals": [
+      ".e on its own line"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "c.",
+     "text": "[...1...].",
+     "evidence": "unresolved",
+     "why": "A separate letter with a punctus, then d'. Its head could be c or e.",
+     "authority": null,
+     "rejected_rivals": [
+      "ed",
+      "c."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "ut.",
+     "text": "[...2...].",
+     "evidence": "unresolved",
+     "why": "A punctus after 'iti' rules out one word. The next group with its mark above reads as ut or ue.",
+     "authority": null,
+     "rejected_rivals": [
+      "ritarie",
+      "ut."
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "C alia. omnia.",
+     "text": "C alia. omniā.",
+     "evidence": "G",
+     "why": "The shaded initial C stands apart before a punctus and alia. There is a stroke over the final a.",
+     "authority": null,
+     "rejected_rivals": [
+      "Calia.",
+      "omnia."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "span": "quāti",
+     "text": "quāti",
+     "evidence": "G",
+     "why": "Only one minim follows t and there is no mark over it, so it is i, not ū.",
+     "authority": null,
+     "rejected_rivals": [
+      "quātū"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "span": "faceit",
+     "text": "faceit",
+     "evidence": "G",
+     "why": "After the e come a minim and a t; there is no r shape, so 'facere' is a normalisation.",
+     "authority": null,
+     "rejected_rivals": [
+      "facere"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5680,
+  9239,
+  8892
+ ],
+ "usd": 0.2111,
+ "protocol": "compact-fresh-adj"
+}

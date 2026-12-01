@@ -1,0 +1,612 @@
+{
+ "leaf": "p_00068",
+ "region": "g0r01",
+ "unit": "g0r01_b05",
+ "first_line": 33,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r01 of leaf p_00068 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b05: 8 line(s), 0 item(s).\n  L1: rows 8-50 of the image\n  L2: rows 50-98 of the image\n  L3: rows 98-136 of the image\n  L4: rows 136-187 of the image\n  L5: rows 187-229 of the image\n  L6: rows 229-274 of the image\n  L7: rows 274-319 of the image\n  L8: rows 319-361 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  q̄ nr̄ē conſtitutiones de peīˢ\n  pas anorum et ſamari\n  torum. ⁊ mōtamſtarum et\n  catoſcos norum et orphita\n  rum cet̄orumqƺ bꝛ̄ticorum\n  eā conſtituerunt ex hac na\n  lege confirmandas et in ꝑ\n  petuum ualitutis.\n  me\n  au\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"mark\":\"macron/stroke over q\",\"on\":\"q̄\"},\n{\"line\":1,\"mark\":\"macron over n-r\",\"on\":\"nr̄e\"},\n{\"line\":1,\"mark\":\"superscript sign above the last letters (looks like ˢ/ⁱ, on its own, like an apostrophe)\",\"on\":\"pei\"},\n{\"line\":2,\"mark\":\"superscript hook/apostrophe after final r\",\"on\":\"manicheor'\"},\n{\"line\":4,\"mark\":\"tironian et\",\"on\":\"⁊\"},\n{\"line\":4,\"mark\":\"macron over o\",\"on\":\"mōtaniſtarum\"},\n{\"line\":6,\"mark\":\"qƺ sign (-que)\",\"on\":\"cetorumqƺ\"},\n{\"line\":6,\"mark\":\"macron/stroke over h\",\"on\":\"h̄ticorum\"},\n{\"line\":7,\"mark\":\"macron over a\",\"on\":\"cā\"},\n{\"line\":7,\"mark\":\"macron over n-r (faint)\",\"on\":\"nr̄a\"},\n{\"line\":8,\"mark\":\"stroke through descender of p (per)\",\"on\":\"ꝑ\"}\n],\n\"blind\":[\n{\"line\":1,\"text\":\"q̄ nr̄e conſtitutiones de pei[ˢ]\",\"unresolved_spans\":[\"superscript after pei: 1 glyph, shape not determined\"]},\n{\"line\":2,\"text\":\"paganorum et manicheor'\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"et borboritarum et ſamari\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"torum. ⁊ mōtaniſtarum et\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"ta[...1...]oſcognorum et orphita\",\"unresolved_spans\":[\"3rd glyph: t or r or c, 1 glyph\"]},\n{\"line\":6,\"text\":\"rum cetorumqƺ h̄ticorum\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"cā conſtituerunt ex hac nr̄a\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"lege confirmandas et in ꝑ\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"Codex rubric/constitution text about heretics: a list of sects (pagans, Manichaeans, Borborites, Samaritans, Montanists, Tascodrogi, Ophites and the other heretics), with earlier constitutions confirmed by this law and to remain valid in perpetuity.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"q̄ nr̄e conſtitutiones de pei[ˢ]\",\"unresolved_spans\":[\"superscript: 1 glyph\"]},\n{\"line\":2,\"text\":\"paganorum et manicheor'\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"et borboritarum et ſamari\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"torum. ⁊ mōtaniſtarum et\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"ta[...1...]oſcognorum et orphita\",\"unresolved_spans\":[\"1 glyph\"]},\n{\"line\":6,\"text\":\"rum cetorumqƺ h̄ticorum\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"cā conſtituerunt ex hac nr̄a\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"lege confirmandas et in ꝑ\",\"unresolved_spans\":[]}\n],\n\"expansion\":[\n{\"line\":1,\"text\":\"que nostre constitutiones de pe[...2...]\",\"note\":\"the word under the superscript is left unexpanded\"},\n{\"line\":2,\"text\":\"paganorum et manicheorum\"},\n{\"line\":3,\"text\":\"et borboritarum et samari-\"},\n{\"line\":4,\"text\":\"-torum et montanistarum et\"},\n{\"line\":5,\"text\":\"ta[...1...]oscognorum et orphita-\"},\n{\"line\":6,\"text\":\"-rum ceterorumque hereticorum\"},\n{\"line\":7,\"text\":\"cā constituerunt ex hac nostra\"},\n{\"line\":8,\"text\":\"lege confirmandas et in per-\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"L1: I did not expand the superscript over 'pei'. The letters do not settle the word.\",\n\"L5: the sect name is a non-word as written; the 3rd glyph is undetermined. It was not normalised to a known sect name.\",\n\"L7: 'cā' was left unexpanded. The macron's value is not settled by the letters.\",\n\"No bank lookups were made. Nothing here is constrained by doctrine.\"\n],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\n\"L1 read as 'q̄ nr̄e conſtitutiones de pei[ˢ]'\",\n\"L2 read as 'paganorum et manicheor''\",\n\"L3 read as 'et borboritarum et ſamari'\",\n\"L4 read as 'torum. ⁊ mōtaniſtarum et'\",\n\"L5 read as 'ta[...1...]oſcognorum et orphita'\",\n\"L6 read as 'rum cetorumqƺ h̄ticorum'\",\n\"L7 read as 'cā conſtituerunt ex hac nr̄a'\",\n\"L8 read as 'lege confirmandas et in ꝑ'\"],\"items\":[]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":2,\"blind\":\"paganorum et manicheor'\",\"constrained\":\"paganorum et manicheor'\",\"second_seat\":\"pas anorum et ſamari\",\"why_it_differs\":\"The second seat merged lines 2 and 3. It dropped 'et manicheor'' and 'et borbori-', and read g as s.\"},\n{\"id\":\"D2\",\"line\":\"3-8\",\"blind\":\"8 lines\",\"constrained\":\"8 lines\",\"second_seat\":\"lines offset by one, plus extra 'petuum ualitutis.' 'me' 'au'\",\"why_it_differs\":\"After the merge, the second seat's line numbers are shifted by one. Its extra lines come from ink that was painted out of this image, so they are not in this region.\"},\n{\"id\":\"D3\",\"line\":5,\"blind\":\"ta[...1...]oſcognorum\",\"constrained\":\"ta[...1...]oſcognorum\",\"second_seat\":\"catoſcos norum\",\"why_it_differs\":\"The first glyph reads as t here, c in the second seat. The second seat also read g as s and split the word.\"},\n{\"id\":\"D4\",\"line\":6,\"blind\":\"h̄ticorum\",\"constrained\":\"h̄ticorum\",\"second_seat\":\"bꝛ̄ticorum\",\"why_it_differs\":\"The first letter is read as h with a stroke here, b with r-rotunda in the second seat.\"},\n{\"id\":\"D5\",\"line\":6,\"blind\":\"cetorumqƺ\",\"constrained\":\"cetorumqƺ\",\"second_seat\":\"cet̄orumqƺ\",\"why_it_differs\":\"The second seat puts a mark over t. I see no mark there in my reading.\"},\n{\"id\":\"D6\",\"line\":7,\"blind\":\"cā ... nr̄a\",\"constrained\":\"cā ... nr̄a\",\"second_seat\":\"eā ... na\",\"why_it_differs\":\"The first letter is read as c here, e in the second seat. The second seat also misses the mark over 'nra'.\"},\n{\"id\":\"D7\",\"line\":1,\"blind\":\"pei[ˢ]\",\"constrained\":\"pei[ˢ]\",\"second_seat\":\"peīˢ\",\"why_it_differs\":\"The second seat adds a macron over i. I see only the superscript sign.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "macron/stroke over q",
+     "on": "q̄"
+    },
+    {
+     "line": 1,
+     "mark": "macron over n-r",
+     "on": "nr̄e"
+    },
+    {
+     "line": 1,
+     "mark": "superscript sign above the last letters (looks like ˢ/ⁱ, on its own, like an apostrophe)",
+     "on": "pei"
+    },
+    {
+     "line": 2,
+     "mark": "superscript hook/apostrophe after final r",
+     "on": "manicheor'"
+    },
+    {
+     "line": 4,
+     "mark": "tironian et",
+     "on": "⁊"
+    },
+    {
+     "line": 4,
+     "mark": "macron over o",
+     "on": "mōtaniſtarum"
+    },
+    {
+     "line": 6,
+     "mark": "qƺ sign (-que)",
+     "on": "cetorumqƺ"
+    },
+    {
+     "line": 6,
+     "mark": "macron/stroke over h",
+     "on": "h̄ticorum"
+    },
+    {
+     "line": 7,
+     "mark": "macron over a",
+     "on": "cā"
+    },
+    {
+     "line": 7,
+     "mark": "macron over n-r (faint)",
+     "on": "nr̄a"
+    },
+    {
+     "line": 8,
+     "mark": "stroke through descender of p (per)",
+     "on": "ꝑ"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "q̄ nr̄e conſtitutiones de pei[ˢ]",
+     "unresolved_spans": [
+      "superscript after pei: 1 glyph, shape not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "paganorum et manicheor'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "et borboritarum et ſamari",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "torum. ⁊ mōtaniſtarum et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ta[...1...]oſcognorum et orphita",
+     "unresolved_spans": [
+      "3rd glyph: t or r or c, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "rum cetorumqƺ h̄ticorum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "cā conſtituerunt ex hac nr̄a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "lege confirmandas et in ꝑ",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Codex rubric/constitution text about heretics: a list of sects (pagans, Manichaeans, Borborites, Samaritans, Montanists, Tascodrogi, Ophites and the other heretics), with earlier constitutions confirmed by this law and to remain valid in perpetuity.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "q̄ nr̄e conſtitutiones de pei[ˢ]",
+     "unresolved_spans": [
+      "superscript: 1 glyph"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "paganorum et manicheor'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "et borboritarum et ſamari",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "torum. ⁊ mōtaniſtarum et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ta[...1...]oſcognorum et orphita",
+     "unresolved_spans": [
+      "1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "rum cetorumqƺ h̄ticorum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "cā conſtituerunt ex hac nr̄a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "lege confirmandas et in ꝑ",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "que nostre constitutiones de pe[...2...]",
+     "note": "the word under the superscript is left unexpanded"
+    },
+    {
+     "line": 2,
+     "text": "paganorum et manicheorum"
+    },
+    {
+     "line": 3,
+     "text": "et borboritarum et samari-"
+    },
+    {
+     "line": 4,
+     "text": "-torum et montanistarum et"
+    },
+    {
+     "line": 5,
+     "text": "ta[...1...]oscognorum et orphita-"
+    },
+    {
+     "line": 6,
+     "text": "-rum ceterorumque hereticorum"
+    },
+    {
+     "line": 7,
+     "text": "cā constituerunt ex hac nostra"
+    },
+    {
+     "line": 8,
+     "text": "lege confirmandas et in per-"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: I did not expand the superscript over 'pei'. The letters do not settle the word.",
+    "L5: the sect name is a non-word as written; the 3rd glyph is undetermined. It was not normalised to a known sect name.",
+    "L7: 'cā' was left unexpanded. The macron's value is not settled by the letters.",
+    "No bank lookups were made. Nothing here is constrained by doctrine."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'q̄ nr̄e conſtitutiones de pei[ˢ]'",
+     "L2 read as 'paganorum et manicheor''",
+     "L3 read as 'et borboritarum et ſamari'",
+     "L4 read as 'torum. ⁊ mōtaniſtarum et'",
+     "L5 read as 'ta[...1...]oſcognorum et orphita'",
+     "L6 read as 'rum cetorumqƺ h̄ticorum'",
+     "L7 read as 'cā conſtituerunt ex hac nr̄a'",
+     "L8 read as 'lege confirmandas et in ꝑ'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "paganorum et manicheor'",
+     "constrained": "paganorum et manicheor'",
+     "second_seat": "pas anorum et ſamari",
+     "why_it_differs": "The second seat merged lines 2 and 3. It dropped 'et manicheor'' and 'et borbori-', and read g as s."
+    },
+    {
+     "id": "D2",
+     "line": "3-8",
+     "blind": "8 lines",
+     "constrained": "8 lines",
+     "second_seat": "lines offset by one, plus extra 'petuum ualitutis.' 'me' 'au'",
+     "why_it_differs": "After the merge, the second seat's line numbers are shifted by one. Its extra lines come from ink that was painted out of this image, so they are not in this region."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "ta[...1...]oſcognorum",
+     "constrained": "ta[...1...]oſcognorum",
+     "second_seat": "catoſcos norum",
+     "why_it_differs": "The first glyph reads as t here, c in the second seat. The second seat also read g as s and split the word."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "h̄ticorum",
+     "constrained": "h̄ticorum",
+     "second_seat": "bꝛ̄ticorum",
+     "why_it_differs": "The first letter is read as h with a stroke here, b with r-rotunda in the second seat."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "cetorumqƺ",
+     "constrained": "cetorumqƺ",
+     "second_seat": "cet̄orumqƺ",
+     "why_it_differs": "The second seat puts a mark over t. I see no mark there in my reading."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "cā ... nr̄a",
+     "constrained": "cā ... nr̄a",
+     "second_seat": "eā ... na",
+     "why_it_differs": "The first letter is read as c here, e in the second seat. The second seat also misses the mark over 'nra'."
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "blind": "pei[ˢ]",
+     "constrained": "pei[ˢ]",
+     "second_seat": "peīˢ",
+     "why_it_differs": "The second seat adds a macron over i. I see only the superscript sign."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "paganorum et manicheor'",
+     "text": "paganorum et manicheor'",
+     "evidence": "G",
+     "why": "Line 2 crop ends at manicheor'; et borbori- is on line 3 and g has its own bowl, not s.",
+     "authority": null,
+     "rejected_rivals": [
+      "pas anorum et ſamari"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The image has eight separate ink lines; the second seat's extra lines come from ink painted out of this region.",
+     "authority": null,
+     "rejected_rivals": [
+      "petuum ualitutis.",
+      "me",
+      "au"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "ta",
+     "text": "ta",
+     "evidence": "G",
+     "why": "First glyph has a crossbar like the t opening torum on line 4, so it is t, not c. Next glyph stays unread.",
+     "authority": null,
+     "rejected_rivals": [
+      "ca"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "h̄",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Letter with crossed ascender could be h or b; abbreviation list has neither form.",
+     "authority": null,
+     "rejected_rivals": [
+      "h̄",
+      "bꝛ̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "cetorumqƺ",
+     "text": "cet̄orumqƺ",
+     "evidence": "G",
+     "why": "The crop shows a small stroke above the t of cetorum.",
+     "authority": null,
+     "rejected_rivals": [
+      "cetorumqƺ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "c",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Can't tell if first letter has e's tongue; list has both cā and eā.",
+     "authority": null,
+     "rejected_rivals": [
+      "c",
+      "e"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "nr̄a",
+     "text": "nr̄a",
+     "evidence": "G",
+     "why": "The crop shows a stroke over the middle of nra, so the mark is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "na"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 1,
+     "span": "pei",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Stroke sits over pe area, not clearly over i; its range is unclear.",
+     "authority": null,
+     "rejected_rivals": [
+      "peī",
+      "pei"
+     ],
+     "glyph_count": 3
+    }
+   ]
+  }
+ },
+ "usage": [
+  48456,
+  8693,
+  34645
+ ],
+ "usd": 0.5356,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r01 of leaf p_00068 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b05: 8 line(s), 0 item(s).\n  L1: rows 8-50 of the image\n  L2: rows 50-98 of the image\n  L3: rows 98-136 of the image\n  L4: rows 136-187 of the image\n  L5: rows 187-229 of the image\n  L6: rows 229-274 of the image\n  L7: rows 274-319 of the image\n  L8: rows 319-361 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"paganorum et manicheor'\", \"constrained\": \"paganorum et manicheor'\", \"second_seat\": \"pas anorum et ſamari\", \"why_it_differs\": \"The second seat merged lines 2 and 3. It dropped 'et manicheor'' and 'et borbori-', and read g as s.\"}, {\"id\": \"D2\", \"line\": \"3-8\", \"blind\": \"8 lines\", \"constrained\": \"8 lines\", \"second_seat\": \"lines offset by one, plus extra 'petuum ualitutis.' 'me' 'au'\", \"why_it_differs\": \"After the merge, the second seat's line numbers are shifted by one. Its extra lines come from ink that was painted out of this image, so they are not in this region.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"ta[...1...]oſcognorum\", \"constrained\": \"ta[...1...]oſcognorum\", \"second_seat\": \"catoſcos norum\", \"why_it_differs\": \"The first glyph reads as t here, c in the second seat. The second seat also read g as s and split the word.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"h̄ticorum\", \"constrained\": \"h̄ticorum\", \"second_seat\": \"bꝛ̄ticorum\", \"why_it_differs\": \"The first letter is read as h with a stroke here, b with r-rotunda in the second seat.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"cetorumqƺ\", \"constrained\": \"cetorumqƺ\", \"second_seat\": \"cet̄orumqƺ\", \"why_it_differs\": \"The second seat puts a mark over t. I see no mark there in my reading.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"cā ... nr̄a\", \"constrained\": \"cā ... nr̄a\", \"second_seat\": \"eā ... na\", \"why_it_differs\": \"The first letter is read as c here, e in the second seat. The second seat also misses the mark over 'nra'.\"}, {\"id\": \"D7\", \"line\": 1, \"blind\": \"pei[ˢ]\", \"constrained\": \"pei[ˢ]\", \"second_seat\": \"peīˢ\", \"why_it_differs\": \"The second seat adds a macron over i. I see only the superscript sign.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01B6YFYjyiohaytevUDU4VHG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Vvx8X5RdT1P6usMFFGj8Ub",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01DBhFYAYKzENRaeEoGK4Fwd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019xgjb7QFFPHocNFRGRVEFx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01A218THnuCrMUcHEodbEy1x",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B6YFYjyiohaytevUDU4VHG",
+   "content": "line 1: rows 0-58, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vvx8X5RdT1P6usMFFGj8Ub",
+   "content": "line 2: rows 42-106, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DBhFYAYKzENRaeEoGK4Fwd",
+   "content": "line 5: rows 179-237, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019xgjb7QFFPHocNFRGRVEFx",
+   "content": "line 6: rows 221-282, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01A218THnuCrMUcHEodbEy1x",
+   "content": "line 7: rows 266-327, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g0r01_b05__adj__zoom105.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01SaarE1tvSHrUc1eVSPUd9o",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"h\\u0304ticorum\"}"
+     }
+    },
+    {
+     "id": "toolu_01AV1iZa1VNL74ZuYUsR88x8",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"b\\ua75b\\u0304ticorum\"}"
+     }
+    },
+    {
+     "id": "toolu_01Ra1q1AS7bm8e7i6pcrjEaN",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u0101\"}"
+     }
+    },
+    {
+     "id": "toolu_01NXE3eQfnvUc53nrjzkrd43",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"e\\u0101\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SaarE1tvSHrUc1eVSPUd9o",
+   "content": "{\"query\": \"h̄ticorum\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AV1iZa1VNL74ZuYUsR88x8",
+   "content": "{\"query\": \"bꝛ̄ticorum\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ra1q1AS7bm8e7i6pcrjEaN",
+   "content": "{\"query\": \"cā\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"c[a]\", \"expansions\": [\"centenara (centinaia)\"], \"mark_layer\": \"above:1|groundline:5\"}, {\"characters\": \"c[a]\", \"expansions\": [\"contra\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"c[a]\", \"expansions\": [\"caetera, -causa\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"c[a]\", \"expansions\": [\"circa\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"c[a]\", \"expansions\": [\"cinquantina\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"c[a]\", \"expansions\": [\"creatura\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ca\", \"expansions\": [\"cura\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ca\", \"expansions\": [\"casus\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NXE3eQfnvUc53nrjzkrd43",
+   "content": "{\"query\": \"eā\", \"n_hits\": 4, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"e[a]\", \"expansions\": [\"ecclesia\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e[a]\", \"expansions\": [\"entia\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ea\", \"expansions\": [\"eadem\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ea\", \"expansions\": [\"eam\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I adjudicated all seven work items against the zoomed ink. Three are settled by the ink: lines 2 and 1–8 stay as they are, and line 7's \"nr̄a\" stays. One correction is accepted: the second seat was right that line 6 \"cetorumqƺ\" has a mark over the t. Three spans are left unresolved, with glyph counts:\n\n- **D3 (line 5):** the first glyph is t, but the next glyph is still unread.\n- **D4 (line 6):** the letter could be h or b, and the abbreviation list has neither \"h̄ticorum\" nor \"bꝛ̄ticorum\".\n- **D6 and D7 (lines 7 and 1):** the first letter of line 7 could be c or e, and the stroke near \"pei\" in line 1 may sit over e rather than i.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"paganorum et manicheor'\", \"text\": \"paganorum et manicheor'\", \"evidence\": \"G\", \"why\": \"Line 2 crop ends at manicheor'; et borbori- is on line 3 and g has its own bowl, not s.\", \"authority\": null, \"rejected_rivals\": [\"pas anorum et ſamari\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The image has eight separate ink lines; the second seat's extra lines come from ink painted out of this region.\", \"authority\": null, \"rejected_rivals\": [\"petuum ualitutis.\", \"me\", \"au\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"ta\", \"text\": \"ta\", \"evidence\": \"G\", \"why\": \"First glyph has a crossbar like the t opening torum on line 4, so it is t, not c. Next glyph stays unread.\", \"authority\": null, \"rejected_rivals\": [\"ca\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"h̄\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Letter with crossed ascender could be h or b; abbreviation list has neither form.\", \"authority\": null, \"rejected_rivals\": [\"h̄\", \"bꝛ̄\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"cetorumqƺ\", \"text\": \"cet̄orumqƺ\", \"evidence\": \"G\", \"why\": \"The crop shows a small stroke above the t of cetorum.\", \"authority\": null, \"rejected_rivals\": [\"cetorumqƺ\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"c\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Can't tell if first letter has e's tongue; list has both cā and eā.\", \"authority\": null, \"rejected_rivals\": [\"c\", \"e\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"nr̄a\", \"text\": \"nr̄a\", \"evidence\": \"G\", \"why\": \"The crop shows a stroke over the middle of nra, so the mark is there.\", \"authority\": null, \"rejected_rivals\": [\"na\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 1, \"span\": \"pei\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Stroke sits over pe area, not clearly over i; its range is unclear.\", \"authority\": null, \"rejected_rivals\": [\"peī\", \"pei\"], \"glyph_count\": 3}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

@@ -1,0 +1,701 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r05",
+ "unit": "g1r05_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b03: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image; 2 small stroke(s) just off the line\n  L2: rows 47-81 of the image; 3 small stroke(s) just off the line\n  L3: rows 81-112 of the image\n  L4: rows 112-151 of the image; 2 small stroke(s) just off the line\n  L5: rows 151-184 of the image; 2 small stroke(s) just off the line\n  L6: rows 184-220 of the image; 1 small stroke(s) just off the line\n  L7: rows 220-254 of the image\n  L8: rows 254-284 of the image; 1 small stroke(s) just off the line\n  M4: large, at x 220-277, y 54-112 (53% across, 18% down)\n  M5: large, at x 151-232, y 187-255 (37% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  qui nisuit\n  quonon ē i\n  inst̄ misti\n  uꝰ ꝯdē ē pot̄\n  ut ff. dehe\n  s ēs. quiali\n  ena. ⁊c. que\n  quā. acc.\n  indici\n  e.\n  Conmectiā.\n  i. aliq̄ uid.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"mark\":\"three short oblique hairlines left of the line start (x≈140)\",\"sits\":\"in the left margin before 'iusta'; no abbreviation value is visible\"},\n {\"line\":1,\"mark\":\"possible overstroke above the last minims ('-sti')\",\"sits\":\"over the end of 'misti'; it is faint and may be cropped ink from the line above\"},\n {\"line\":2,\"mark\":\"suspension or superscript form after the first letter\",\"sits\":\"over the first group ('u' + 'o'/'ꝰ')\"},\n {\"line\":2,\"mark\":\"con-sign ꝯ\",\"sits\":\"at the start of the second word\"},\n {\"line\":2,\"mark\":\"macron\",\"sits\":\"over the 'e' of the second word ('ꝯdē')\"},\n {\"line\":2,\"mark\":\"tilde or macron\",\"sits\":\"over the single letter between 'ꝯdē' and 'pot' ('ñ'/'ē')\"},\n {\"line\":2,\"mark\":\"stroke or point after 'pot'\",\"sits\":\"at the end of the line\"},\n {\"line\":3,\"mark\":\"double-f siglum 'ff.'\",\"sits\":\"second word\"},\n {\"line\":4,\"mark\":\"macron(s)\",\"sits\":\"over the first two letters ('ēē'/'s ēs')\"},\n {\"line\":4,\"mark\":\"punctus\",\"sits\":\"after the first word\"},\n {\"line\":5,\"mark\":\"punctus\",\"sits\":\"after 'ena'\"},\n {\"line\":5,\"mark\":\"tironian et ⁊ + c (⁊c.)\",\"sits\":\"middle of the line\"},\n {\"line\":5,\"mark\":\"superscript hook or apostrophe\",\"sits\":\"after 'que' at the line end\"},\n {\"line\":6,\"mark\":\"macron\",\"sits\":\"over the 'a' of 'qua'\"},\n {\"line\":6,\"mark\":\"punctus after 'qua'; punctus after 'acc'\",\"sits\":\"end of words\"},\n {\"line\":6,\"mark\":\"horizontal underline\",\"sits\":\"under 'quā. acc.'\"},\n {\"line\":7,\"mark\":\"macron\",\"sits\":\"over the final 'a' ('-tiā')\"},\n {\"line\":7,\"mark\":\"punctus\",\"sits\":\"after 'c' in the left margin and at the line end\"},\n {\"line\":8,\"mark\":\"punctus\",\"sits\":\"after the initial 'i' (i. = id est) and at the end\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\"iustamisti\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"uo ꝯdē ñ pot.\",\"unresolved_spans\":[\"first group: 'uo' or 'uꝰ' — 2 glyphs, letters not determined\"]},\n {\"line\":3,\"text\":\"ut. ff. dehe\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"[...2...]. quiali\",\"unresolved_spans\":[\"[...2...] — two letters with macrons, 'ēē' or 'sē'\"]},\n {\"line\":5,\"text\":\"ena. ⁊c. que'\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"quā. acc.\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"c. Conmectiā.\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"i. aliquid.\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"A gloss in a legal column. It contains a Digest allegation 'ff. de he[...]', which breaks off and is not resolved. The phrase 'qui aliena ... quam acc[...]' follows, and then a lemma 'Conmectia' (commenticia) glossed 'i. aliquid' (id est, something). Context is used only to check whether the letters admit the readings; it does not supply any letters.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"iustamisti\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"[...2...] ꝯdē ñ pot.\",\"unresolved_spans\":[\"[...2...] first group, u + o/ꝰ\"]},\n {\"line\":3,\"text\":\"ut ff. dehe\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"[...2...]. quiali\",\"unresolved_spans\":[\"[...2...]\"]},\n {\"line\":5,\"text\":\"ena. ⁊c. que'\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"quā. acc.\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"c. Conmectiā.\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"i. aliquid.\",\"unresolved_spans\":[]}\n],\n\"expansion\":[\n {\"line\":2,\"text\":\"[..] con[..]dem non pot[est]\",\"note\":\"ꝯ=con; ñ=non is the usual value, but the letter could also be ē=est. Not checked against the bank.\"},\n {\"line\":3,\"text\":\"ut ff. de he[...]\",\"note\":\"The title is incomplete and runs over into line 4. It is not resolved, and no titulus lookup was made from such a short stem.\"},\n {\"line\":4,\"text\":\"[..]. qui ali-\",\"note\":\"\"},\n {\"line\":5,\"text\":\"-ena et cetera que[...]\",\"note\":\"\"},\n {\"line\":6,\"text\":\"quam. acc[...]\",\"note\":\"The suspension 'acc.' is left unexpanded.\"},\n {\"line\":7,\"text\":\"c. Conmecti[a]m / Conmectia\",\"note\":\"The macron is left as written; the lemma has a capital C.\"},\n {\"line\":8,\"text\":\"id est aliquid.\",\"note\":\"\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"No authority bank was consulted, so no reading is constrained by doctrine.\",\n \"Line 3 'ff. dehe' is a broken-off title stem. It is left unresolved because no titulus decision was possible.\",\n \"Line 2 'ñ' versus 'ē' is not settled from the ink; this is for pass 5.\",\n \"Line 4 opening: two letters under macrons, undetermined.\"\n],\n\"unclassified_marks\":[\n \"Faint 'iudici' with an 'x'-like sign above it, at x≈310-365, y≈40-80, outside the column. This is painted-out or ghost ink from another region and is not read as part of this region.\",\n \"Faint vertical strokes at the right edge (x≈340-390, y≈170-280): not writing, likely show-through or the page edge.\",\n \"Cropped ink at the very top (y<8), the descenders of line 16: outside this block.\"\n],\n\"ink_checklist\":{\n \"lines\":[\n  \"L1: read in line 1 as 'iustamisti'. Of the 2 small strokes, one is the oblique hairlines at the left margin (not writing: pen-trial or line-filler) and the other is the overstroke at the line end (attached to 'misti').\",\n  \"L2: read in line 2. The 3 small strokes are attached as the macrons over 'ꝯdē' and 'ñ' and the superscript on the first group.\",\n  \"L3: read in line 3 as 'ut ff. dehe'.\",\n  \"L4: read in line 4. The 2 small strokes are attached as the macrons over the first two letters.\",\n  \"L5: read in line 5. The 2 small strokes are attached as the apostrophe after 'que' and the stroke of ⁊.\",\n  \"L6: read in line 6. The 1 small stroke is attached as the macron over 'quā'.\",\n  \"L7: read in line 7 as 'c. Conmectiā.'\",\n  \"L8: read in line 8. The 1 small stroke is attached as the punctus/flourish after 'i'.\"\n ],\n \"items\":[\n  \"M4 (x220-277, y54-112): attached to line 2 'ñ pot.' and line 3 'dehe' as the ascenders and letter bodies at the right of those words. It is the main text strokes, not a separate mark.\",\n  \"M5 (x151-232, y187-255): attached to line 7 as the enlarged initial 'C' of 'Conmectiā', together with the underline under line 6 'quā. acc.'\"\n ]\n},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":1,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"qui nisuit / quonon ē i\",\"why_it_differs\":\"The second seat reads two lines above my line 1. That ink is cropped or outside rows 8-284; only descenders are visible.\"},\n {\"id\":\"D2\",\"line\":1,\"blind\":\"iustamisti\",\"constrained\":\"iustamisti\",\"second_seat\":\"inst̄ misti\",\"why_it_differs\":\"Second letter: u versus n (minims). The second seat also reads a macron over 'inst' and a word break.\"},\n {\"id\":\"D3\",\"line\":2,\"blind\":\"uo\",\"constrained\":\"[...2...]\",\"second_seat\":\"uꝰ\",\"why_it_differs\":\"The superscript after u: plain o or the us-sign ꝰ.\"},\n {\"id\":\"D4\",\"line\":2,\"blind\":\"ñ\",\"constrained\":\"ñ\",\"second_seat\":\"ē\",\"why_it_differs\":\"The single abbreviated letter before 'pot': n with tilde (non) or e with macron (est).\"},\n {\"id\":\"D5\",\"line\":2,\"blind\":\"pot.\",\"constrained\":\"pot.\",\"second_seat\":\"pot̄\",\"why_it_differs\":\"The final stroke is read as a punctus by me and as an abbreviation bar by the second seat.\"},\n {\"id\":\"D6\",\"line\":3,\"blind\":\"ut.\",\"constrained\":\"ut\",\"second_seat\":\"ut\",\"why_it_differs\":\"The blind reading has a punctus after 'ut' that the diplomatic reading drops.\"},\n {\"id\":\"D7\",\"line\":4,\"blind\":\"[...2...].\",\"constrained\":\"[...2...].\",\"second_seat\":\"s ēs.\",\"why_it_differs\":\"The second seat reads three glyphs ('s ēs'); I count two letters with macrons and leave them undetermined.\"},\n {\"id\":\"D8\",\"line\":5,\"blind\":\"que'\",\"constrained\":\"que'\",\"second_seat\":\"que\",\"why_it_differs\":\"The second seat omits the superscript hook after 'que'.\"},\n {\"id\":\"D9\",\"line\":7,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"indici / e.\",\"why_it_differs\":\"The second seat takes the faint 'iudici' at the right as text. I treat it as another region's ghost ink, and the second seat's 'e.' may be the marginal 'c.' misread.\"},\n {\"id\":\"D10\",\"line\":7,\"blind\":\"c. Conmectiā.\",\"constrained\":\"c. Conmectiā.\",\"second_seat\":\"Conmectiā.\",\"why_it_differs\":\"The second seat leaves out the marginal 'c.' before the lemma.\"},\n {\"id\":\"D11\",\"line\":8,\"blind\":\"aliquid.\",\"constrained\":\"aliquid.\",\"second_seat\":\"aliq̄ uid.\",\"why_it_differs\":\"The second seat reads an abbreviation bar on q and a word break that I do not see.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b03: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image; 2 small stroke(s) just off the line\n  L2: rows 47-81 of the image; 3 small stroke(s) just off the line\n  L3: rows 81-112 of the image\n  L4: rows 112-151 of the image; 2 small stroke(s) just off the line\n  L5: rows 151-184 of the image; 2 small stroke(s) just off the line\n  L6: rows 184-220 of the image; 1 small stroke(s) just off the line\n  L7: rows 220-254 of the image\n  L8: rows 254-284 of the image; 1 small stroke(s) just off the line\n  M4: large, at x 220-277, y 54-112 (53% across, 18% down)\n  M5: large, at x 151-232, y 187-255 (37% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"qui nisuit / quonon ē i\", \"why_it_differs\": \"The second seat reads two lines above my line 1. That ink is cropped or outside rows 8-284; only descenders are visible.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"iustamisti\", \"constrained\": \"iustamisti\", \"second_seat\": \"inst̄ misti\", \"why_it_differs\": \"Second letter: u versus n (minims). The second seat also reads a macron over 'inst' and a word break.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"uo\", \"constrained\": \"[...2...]\", \"second_seat\": \"uꝰ\", \"why_it_differs\": \"The superscript after u: plain o or the us-sign ꝰ.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"ñ\", \"constrained\": \"ñ\", \"second_seat\": \"ē\", \"why_it_differs\": \"The single abbreviated letter before 'pot': n with tilde (non) or e with macron (est).\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"pot.\", \"constrained\": \"pot.\", \"second_seat\": \"pot̄\", \"why_it_differs\": \"The final stroke is read as a punctus by me and as an abbreviation bar by the second seat.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"ut.\", \"constrained\": \"ut\", \"second_seat\": \"ut\", \"why_it_differs\": \"The blind reading has a punctus after 'ut' that the diplomatic reading drops.\"}, {\"id\": \"D7\", \"line\": 4, \"blind\": \"[...2...].\", \"constrained\": \"[...2...].\", \"second_seat\": \"s ēs.\", \"why_it_differs\": \"The second seat reads three glyphs ('s ēs'); I count two letters with macrons and leave them undetermined.\"}, {\"id\": \"D8\", \"line\": 5, \"blind\": \"que'\", \"constrained\": \"que'\", \"second_seat\": \"que\", \"why_it_differs\": \"The second seat omits the superscript hook after 'que'.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"indici / e.\", \"why_it_differs\": \"The second seat takes the faint 'iudici' at the right as text. I treat it as another region's ghost ink, and the second seat's 'e.' may be the marginal 'c.' misread.\"}, {\"id\": \"D10\", \"line\": 7, \"blind\": \"c. Conmectiā.\", \"constrained\": \"c. Conmectiā.\", \"second_seat\": \"Conmectiā.\", \"why_it_differs\": \"The second seat leaves out the marginal 'c.' before the lemma.\"}, {\"id\": \"D11\", \"line\": 8, \"blind\": \"aliquid.\", \"constrained\": \"aliquid.\", \"second_seat\": \"aliq̄ uid.\", \"why_it_differs\": \"The second seat reads an abbreviation bar on q and a word break that I do not see.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I'll magnify each line that has a disputed item before deciding.",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01E72u3VHjpVXf7tm9yLaYb8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019tJDsZJoABVdBdRKC5w59c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01XhjP4utdA18GgjJVNCuXzM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01L1x9FU3yAsvUpRGFExFHsP",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01FNQzG4ufgPUy1n2EyNJj1r",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Psvzx6jERUwYsMbjgFiar5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01K8t6UHhivyjFj1PyFJuvey",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01E72u3VHjpVXf7tm9yLaYb8",
+   "content": "line 1: rows 0-55, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019tJDsZJoABVdBdRKC5w59c",
+   "content": "line 2: rows 39-89, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XhjP4utdA18GgjJVNCuXzM",
+   "content": "line 3: rows 73-120, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L1x9FU3yAsvUpRGFExFHsP",
+   "content": "line 4: rows 104-159, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FNQzG4ufgPUy1n2EyNJj1r",
+   "content": "line 5: rows 143-192, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Psvzx6jERUwYsMbjgFiar5",
+   "content": "line 7: rows 212-262, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01K8t6UHhivyjFj1PyFJuvey",
+   "content": "line 8: rows 246-292, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b03__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I decided 6 of the 11 items from the ink: D4, D5, D6, D8, D10 and D11. Three items (D1, D2 and D9) concern text that should not be added (D2 only the proposed bar and word break; its disputed letter stays open). D2, D3 and D7 stay unresolved, each with its glyph count. I didn't use any of the reference banks, because none of the decisions needed one.\n\n- **Unresolved:** at D2 the two minims after the first *i* can be read as u or n. That one letter is now `[...1...]`. Its full candidates are \"iustamisti\" and \"instamisti\". At D3 the second glyph sits on the baseline, so it is neither a superscript o nor the us-sign. At D7 I count two letters with bars, not the second seat's three.\n- **Line 1:** the earlier diplomatic for this line was \"iustamisti\", so that is the span D2 replaces. Your Pass 3 reading may not have included the u/n gap yet.\n- **D6:** your constrained text has \"ut\" on line 3, so the decision adds the stop.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines above row 8 are cropped; only descenders show, and descenders cannot be read as text.\", \"authority\": null, \"rejected_rivals\": [\"qui nisuit / quonon ē i\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"iustamisti\", \"text\": \"i[...1...]stamisti\", \"evidence\": \"unresolved\", \"why\": \"Two minims can be read as u or n; no bar over 'st' and no word break visible.\", \"authority\": null, \"rejected_rivals\": [\"inst̄ misti\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Second glyph is a round 9/ɔ-like form on the baseline; neither superscript o nor ꝰ.\", \"authority\": null, \"rejected_rivals\": [\"uo\", \"uꝰ\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"ñ\", \"text\": \"ñ\", \"evidence\": \"G\", \"why\": \"Two minims under the tilde make n; no e-bowl.\", \"authority\": null, \"rejected_rivals\": [\"ē\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"pot.\", \"text\": \"pot.\", \"evidence\": \"G\", \"why\": \"Mark is a baseline dot after t, not a bar above.\", \"authority\": null, \"rejected_rivals\": [\"pot̄\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 3, \"span\": \"ut\", \"text\": \"ut.\", \"evidence\": \"G\", \"why\": \"Clear punctus between 'ut' and 'ff.' in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"ut\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 4, \"span\": \"[...2...].\", \"text\": \"[...2...].\", \"evidence\": \"unresolved\", \"why\": \"Ink shows two barred letters, not three; letter forms undetermined.\", \"authority\": null, \"rejected_rivals\": [\"s ēs.\"], \"glyph_count\": 2},\n{\"id\": \"D8\", \"line\": 5, \"span\": \"que'\", \"text\": \"que'\", \"evidence\": \"G\", \"why\": \"Superscript hook clearly visible after final e.\", \"authority\": null, \"rejected_rivals\": [\"que\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 7, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Faint 'iudici' is ghost ink from another region; 'e.' is the marginal 'c.'.\", \"authority\": null, \"rejected_rivals\": [\"indici / e.\"], \"glyph_count\": null},\n{\"id\": \"D10\", \"line\": 7, \"span\": \"c. \", \"text\": \"c. \", \"evidence\": \"G\", \"why\": \"Marginal 'c.' with punctus clearly inked before the lemma.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": null},\n{\"id\": \"D11\", \"line\": 8, \"span\": \"aliquid.\", \"text\": \"aliquid.\", \"evidence\": \"G\", \"why\": \"No bar on q; letters run on without a break.\", \"authority\": null, \"rejected_rivals\": [\"aliq̄ uid.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "three short oblique hairlines left of the line start (x≈140)",
+     "sits": "in the left margin before 'iusta'; no abbreviation value is visible"
+    },
+    {
+     "line": 1,
+     "mark": "possible overstroke above the last minims ('-sti')",
+     "sits": "over the end of 'misti'; it is faint and may be cropped ink from the line above"
+    },
+    {
+     "line": 2,
+     "mark": "suspension or superscript form after the first letter",
+     "sits": "over the first group ('u' + 'o'/'ꝰ')"
+    },
+    {
+     "line": 2,
+     "mark": "con-sign ꝯ",
+     "sits": "at the start of the second word"
+    },
+    {
+     "line": 2,
+     "mark": "macron",
+     "sits": "over the 'e' of the second word ('ꝯdē')"
+    },
+    {
+     "line": 2,
+     "mark": "tilde or macron",
+     "sits": "over the single letter between 'ꝯdē' and 'pot' ('ñ'/'ē')"
+    },
+    {
+     "line": 2,
+     "mark": "stroke or point after 'pot'",
+     "sits": "at the end of the line"
+    },
+    {
+     "line": 3,
+     "mark": "double-f siglum 'ff.'",
+     "sits": "second word"
+    },
+    {
+     "line": 4,
+     "mark": "macron(s)",
+     "sits": "over the first two letters ('ēē'/'s ēs')"
+    },
+    {
+     "line": 4,
+     "mark": "punctus",
+     "sits": "after the first word"
+    },
+    {
+     "line": 5,
+     "mark": "punctus",
+     "sits": "after 'ena'"
+    },
+    {
+     "line": 5,
+     "mark": "tironian et ⁊ + c (⁊c.)",
+     "sits": "middle of the line"
+    },
+    {
+     "line": 5,
+     "mark": "superscript hook or apostrophe",
+     "sits": "after 'que' at the line end"
+    },
+    {
+     "line": 6,
+     "mark": "macron",
+     "sits": "over the 'a' of 'qua'"
+    },
+    {
+     "line": 6,
+     "mark": "punctus after 'qua'; punctus after 'acc'",
+     "sits": "end of words"
+    },
+    {
+     "line": 6,
+     "mark": "horizontal underline",
+     "sits": "under 'quā. acc.'"
+    },
+    {
+     "line": 7,
+     "mark": "macron",
+     "sits": "over the final 'a' ('-tiā')"
+    },
+    {
+     "line": 7,
+     "mark": "punctus",
+     "sits": "after 'c' in the left margin and at the line end"
+    },
+    {
+     "line": 8,
+     "mark": "punctus",
+     "sits": "after the initial 'i' (i. = id est) and at the end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "iustamisti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uo ꝯdē ñ pot.",
+     "unresolved_spans": [
+      "first group: 'uo' or 'uꝰ' — 2 glyphs, letters not determined"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ut. ff. dehe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "[...2...]. quiali",
+     "unresolved_spans": [
+      "[...2...] — two letters with macrons, 'ēē' or 'sē'"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "ena. ⁊c. que'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "quā. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "c. Conmectiā.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "i. aliquid.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss in a legal column. It contains a Digest allegation 'ff. de he[...]', which breaks off and is not resolved. The phrase 'qui aliena ... quam acc[...]' follows, and then a lemma 'Conmectia' (commenticia) glossed 'i. aliquid' (id est, something). Context is used only to check whether the letters admit the readings; it does not supply any letters.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "iustamisti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...2...] ꝯdē ñ pot.",
+     "unresolved_spans": [
+      "[...2...] first group, u + o/ꝰ"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ut ff. dehe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "[...2...]. quiali",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "ena. ⁊c. que'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "quā. acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "c. Conmectiā.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "i. aliquid.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "[..] con[..]dem non pot[est]",
+     "note": "ꝯ=con; ñ=non is the usual value, but the letter could also be ē=est. Not checked against the bank."
+    },
+    {
+     "line": 3,
+     "text": "ut ff. de he[...]",
+     "note": "The title is incomplete and runs over into line 4. It is not resolved, and no titulus lookup was made from such a short stem."
+    },
+    {
+     "line": 4,
+     "text": "[..]. qui ali-",
+     "note": ""
+    },
+    {
+     "line": 5,
+     "text": "-ena et cetera que[...]",
+     "note": ""
+    },
+    {
+     "line": 6,
+     "text": "quam. acc[...]",
+     "note": "The suspension 'acc.' is left unexpanded."
+    },
+    {
+     "line": 7,
+     "text": "c. Conmecti[a]m / Conmectia",
+     "note": "The macron is left as written; the lemma has a capital C."
+    },
+    {
+     "line": 8,
+     "text": "id est aliquid.",
+     "note": ""
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No authority bank was consulted, so no reading is constrained by doctrine.",
+    "Line 3 'ff. dehe' is a broken-off title stem. It is left unresolved because no titulus decision was possible.",
+    "Line 2 'ñ' versus 'ē' is not settled from the ink; this is for pass 5.",
+    "Line 4 opening: two letters under macrons, undetermined."
+   ],
+   "unclassified_marks": [
+    "Faint 'iudici' with an 'x'-like sign above it, at x≈310-365, y≈40-80, outside the column. This is painted-out or ghost ink from another region and is not read as part of this region.",
+    "Faint vertical strokes at the right edge (x≈340-390, y≈170-280): not writing, likely show-through or the page edge.",
+    "Cropped ink at the very top (y<8), the descenders of line 16: outside this block."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as 'iustamisti'. Of the 2 small strokes, one is the oblique hairlines at the left margin (not writing: pen-trial or line-filler) and the other is the overstroke at the line end (attached to 'misti').",
+     "L2: read in line 2. The 3 small strokes are attached as the macrons over 'ꝯdē' and 'ñ' and the superscript on the first group.",
+     "L3: read in line 3 as 'ut ff. dehe'.",
+     "L4: read in line 4. The 2 small strokes are attached as the macrons over the first two letters.",
+     "L5: read in line 5. The 2 small strokes are attached as the apostrophe after 'que' and the stroke of ⁊.",
+     "L6: read in line 6. The 1 small stroke is attached as the macron over 'quā'.",
+     "L7: read in line 7 as 'c. Conmectiā.'",
+     "L8: read in line 8. The 1 small stroke is attached as the punctus/flourish after 'i'."
+    ],
+    "items": [
+     "M4 (x220-277, y54-112): attached to line 2 'ñ pot.' and line 3 'dehe' as the ascenders and letter bodies at the right of those words. It is the main text strokes, not a separate mark.",
+     "M5 (x151-232, y187-255): attached to line 7 as the enlarged initial 'C' of 'Conmectiā', together with the underline under line 6 'quā. acc.'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "qui nisuit / quonon ē i",
+     "why_it_differs": "The second seat reads two lines above my line 1. That ink is cropped or outside rows 8-284; only descenders are visible."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "iustamisti",
+     "constrained": "iustamisti",
+     "second_seat": "inst̄ misti",
+     "why_it_differs": "Second letter: u versus n (minims). The second seat also reads a macron over 'inst' and a word break."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "uo",
+     "constrained": "[...2...]",
+     "second_seat": "uꝰ",
+     "why_it_differs": "The superscript after u: plain o or the us-sign ꝰ."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "ñ",
+     "constrained": "ñ",
+     "second_seat": "ē",
+     "why_it_differs": "The single abbreviated letter before 'pot': n with tilde (non) or e with macron (est)."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "pot.",
+     "constrained": "pot.",
+     "second_seat": "pot̄",
+     "why_it_differs": "The final stroke is read as a punctus by me and as an abbreviation bar by the second seat."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "ut.",
+     "constrained": "ut",
+     "second_seat": "ut",
+     "why_it_differs": "The blind reading has a punctus after 'ut' that the diplomatic reading drops."
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "blind": "[...2...].",
+     "constrained": "[...2...].",
+     "second_seat": "s ēs.",
+     "why_it_differs": "The second seat reads three glyphs ('s ēs'); I count two letters with macrons and leave them undetermined."
+    },
+    {
+     "id": "D8",
+     "line": 5,
+     "blind": "que'",
+     "constrained": "que'",
+     "second_seat": "que",
+     "why_it_differs": "The second seat omits the superscript hook after 'que'."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "indici / e.",
+     "why_it_differs": "The second seat takes the faint 'iudici' at the right as text. I treat it as another region's ghost ink, and the second seat's 'e.' may be the marginal 'c.' misread."
+    },
+    {
+     "id": "D10",
+     "line": 7,
+     "blind": "c. Conmectiā.",
+     "constrained": "c. Conmectiā.",
+     "second_seat": "Conmectiā.",
+     "why_it_differs": "The second seat leaves out the marginal 'c.' before the lemma."
+    },
+    {
+     "id": "D11",
+     "line": 8,
+     "blind": "aliquid.",
+     "constrained": "aliquid.",
+     "second_seat": "aliq̄ uid.",
+     "why_it_differs": "The second seat reads an abbreviation bar on q and a word break that I do not see."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines above row 8 are cropped; only descenders show, and descenders cannot be read as text.",
+     "authority": null,
+     "rejected_rivals": [
+      "qui nisuit / quonon ē i"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "iustamisti",
+     "text": "i[...1...]stamisti",
+     "evidence": "unresolved",
+     "why": "Two minims can be read as u or n; no bar over 'st' and no word break visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "inst̄ misti"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Second glyph is a round 9/ɔ-like form on the baseline; neither superscript o nor ꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "uo",
+      "uꝰ"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "ñ",
+     "text": "ñ",
+     "evidence": "G",
+     "why": "Two minims under the tilde make n; no e-bowl.",
+     "authority": null,
+     "rejected_rivals": [
+      "ē"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "pot.",
+     "text": "pot.",
+     "evidence": "G",
+     "why": "Mark is a baseline dot after t, not a bar above.",
+     "authority": null,
+     "rejected_rivals": [
+      "pot̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "ut",
+     "text": "ut.",
+     "evidence": "G",
+     "why": "Clear punctus between 'ut' and 'ff.' in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "ut"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "span": "[...2...].",
+     "text": "[...2...].",
+     "evidence": "unresolved",
+     "why": "Ink shows two barred letters, not three; letter forms undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "s ēs."
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D8",
+     "line": 5,
+     "span": "que'",
+     "text": "que'",
+     "evidence": "G",
+     "why": "Superscript hook clearly visible after final e.",
+     "authority": null,
+     "rejected_rivals": [
+      "que"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Faint 'iudici' is ghost ink from another region; 'e.' is the marginal 'c.'.",
+     "authority": null,
+     "rejected_rivals": [
+      "indici / e."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D10",
+     "line": 7,
+     "span": "c. ",
+     "text": "c. ",
+     "evidence": "G",
+     "why": "Marginal 'c.' with punctus clearly inked before the lemma.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D11",
+     "line": 8,
+     "span": "aliquid.",
+     "text": "aliquid.",
+     "evidence": "G",
+     "why": "No bar on q; letters run on without a break.",
+     "authority": null,
+     "rejected_rivals": [
+      "aliq̄ uid."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6426,
+  9616,
+  14922
+ ],
+ "usd": 0.224,
+ "protocol": "compact-fresh-adj"
+}

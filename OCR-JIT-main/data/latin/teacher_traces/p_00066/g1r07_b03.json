@@ -1,0 +1,529 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b03",
+ "first_line": 17,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b03: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-80 of the image\n  L3: rows 80-112 of the image; 1 small stroke(s) just off the line\n  L4: rows 112-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-180 of the image\n  L6: rows 180-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-250 of the image\n  L8: rows 250-286 of the image; 1 small stroke(s) just off the line\n  M4: large, at x 213-240, y 147-212 (61% across, 50% down)\n  M5: large, at x 179-211, y 253-311 (51% across, 86% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  12. Conpen\n  dium. di\n  ſcentes.\n  l. Capnē\n  tur. diſce\n  tes hrſiz\n  in x. libra\n  aunſet\n  ſemates\n  de portan\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":2,\"position\":\"over the final e of 'Capne' (after 'p n'), at the right end of the word\",\"mark\":\"horizontal stroke (macron-type)\"},{\"line\":2,\"position\":\"far left of the column, x≈110-125, before the large initial C\",\"mark\":\"letter-like sign 'l' with a point, probably a gloss or paragraph number, not part of the word\"},{\"line\":2,\"position\":\"initial C of 'Capne'\",\"mark\":\"enlarged or display initial, not an abbreviation\"},{\"line\":3,\"position\":\"over or after the final e of 'disce' at the line end\",\"mark\":\"stroke over the final letter; this is the small stroke just off L3\"},{\"line\":4,\"position\":\"end of the second word, 'h..z'\",\"mark\":\"z-shaped or 3-shaped final sign, probably an abbreviation sign rather than a letter z; not expanded\"},{\"line\":4,\"position\":\"after the second word, at the right edge\",\"mark\":\"';'-shaped sign (punctus with a tail); this is the small stroke just off L4\"},{\"line\":5,\"position\":\"around the 'x'\",\"mark\":\"points on both sides of a numeral: '.x.'\"},{\"line\":5,\"position\":\"end of 'libr.'\",\"mark\":\"final letter has a hooked or looped stroke and may be an abbreviated ending\"}],\n\"blind\":[{\"line\":1,\"text\":\"ſcentes.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"l. Capnē\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"tur. diſcē\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tes h[...2...]z;\",\"unresolved_spans\":[\"[...2...] between h and z: an r-like stroke followed by e or s; the letters are not determined\"]},{\"line\":5,\"text\":\"in .x. libr[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph: i with a hook, or a; not determined\"]},{\"line\":6,\"text\":\"aunſe[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph: r or t; the crossbar is not certain\"]},{\"line\":7,\"text\":\"ſemates\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"de portan\",\"unresolved_spans\":[]}],\n\"context_named\":\"A marginal note in a running narrow column. It seems to be about people who learn something forbidden ('discentes ...') being punished ('...ntur'), with a reference to a tenth book ('in .x. libr.') and possibly a penalty of deportation ('deportan[tur]'). The context points to this kind of material but does not settle it. I did not consult the authority banks, so I resolved no word by doctrine or by the index of titles, and no word's letters are expanded on the basis of context.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſcentes.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"l. Capnē\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"tur. diſcē\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tes h[...2...]z;\",\"unresolved_spans\":[\"[...2...] letters not determined\"]},{\"line\":5,\"text\":\"in .x. libr[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph i or a\"]},{\"line\":6,\"text\":\"aunſe[...1...]\",\"unresolved_spans\":[\"[...1...] r or t\"]},{\"line\":7,\"text\":\"ſemates\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"de portan\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"[di]scentes.\"},{\"line\":2,\"text\":\"l. Cap[...]n[...]e-\"},{\"line\":3,\"text\":\"tur. disce(n)-\"},{\"line\":4,\"text\":\"tes h[...2...]z;\"},{\"line\":5,\"text\":\"in .x. libr[...1...]\"},{\"line\":6,\"text\":\"aunse[...1...]\"},{\"line\":7,\"text\":\"semates\"},{\"line\":8,\"text\":\"de portan-\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L2 'Capnē': the abbreviation is not expanded. 'Capiuntur', 'Capientur' and a form of 'puniuntur' are all possible, and none was checked against the abbreviation inventory.\",\"L3 'diſcē': I read the mark as a nasal stroke that runs on to 'tes' in L4 ('discentes'), on the evidence of the letters and the line break only.\",\"L4: the final z-shaped sign is probably an abbreviation sign. The word is left unresolved and I do not propose 'heresim' or 'artem'.\",\"L5: I do not decide between 'libri' and 'libra'.\",\"L6: I do not decide between 'aunſer' and 'aunſet'; the word is not understood.\",\"L7 'ſemates': I give the letters as read; the word is not understood.\",\"L8 'de portan': the gap after 'de' is in the ink; 'deportan-' is likely joined in sense.\"],\n\"unclassified_marks\":[\"M4 (x 213-240, y 147-212, across L5-L6): a tall stroke that falls at the 'libr-' and 'aunſe-' area. It is probably the ascender or descender of the long ſ in L6 or the b in L5. I count it as part of the letters, not as a separate mark, but this is not certain.\",\"M5 (x 179-211, y 253-311): it starts at L8 and runs below the last line on the checklist. It is probably the descender of the p in 'portan' together with the top of a line below, which is cut off. That lower ink is not read and is outside the eight lines.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'ſcentes.'\",\"L2: read as 'l. Capnē'\",\"L3: read as 'tur. diſcē'; small stroke: attached to 'diſcē' as a stroke over the final e\",\"L4: read as 'tes h[...2...]z;'; small stroke: attached after the word as ';'\",\"L5: read as 'in .x. libr[...1...]'\",\"L6: read as 'aunſe[...1...]'; small stroke: attached to the long ſ (ascender tip) or the top of the final letter, not separate writing\",\"L7: read as 'ſemates'\",\"L8: read as 'de portan'; small stroke: not writing for this line, the top of the line below (cut off)\"],\"items\":[\"M4: attached to the long ſ of 'aunſe-' (L6) or the b of 'libr-' (L5) as part of a letter\",\"M5: attached to the p of 'portan' (L8) as its descender, plus the cut-off ink of the next line, which is not read\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"12. Conpen / dium. di\",\"why_it_differs\":\"The second seat has two lines above L1. Those lines are not in this region's image; only cut-off ink above 'ſcentes' can be seen. They likely come from the region's lines 15-16, so the line numbering of the two readings is out of step.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"l. Capnē\",\"constrained\":\"l. Capnē\",\"second_seat\":\"l. Capnē\",\"why_it_differs\":\"No difference in the letters. All three readings leave the abbreviation unexpanded, so it is not a disagreement.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"tur. diſcē\",\"constrained\":\"tur. diſcē\",\"second_seat\":\"tur. diſce\",\"why_it_differs\":\"The second seat leaves out the stroke over the final e. Need to check whether the mark is there.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"tes h[...2...]z;\",\"constrained\":\"tes h[...2...]z;\",\"second_seat\":\"tes hrſiz\",\"why_it_differs\":\"The second seat reads 'rſi' (3 glyphs) where I leave 2 glyphs unresolved, and it drops the final ';'. The glyph count and the letters both differ.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"in .x. libr[...1...]\",\"constrained\":\"in .x. libr[...1...]\",\"second_seat\":\"in x. libra\",\"why_it_differs\":\"The second seat settles the final letter as a; I leave it open between i and a. It also leaves out the point before x.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"aunſe[...1...]\",\"constrained\":\"aunſe[...1...]\",\"second_seat\":\"aunſet\",\"why_it_differs\":\"The second seat reads final t; my reading leans to r but is left open.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ſemates\",\"constrained\":\"ſemates\",\"second_seat\":\"ſemates\",\"why_it_differs\":\"Agreement.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"de portan\",\"constrained\":\"de portan\",\"second_seat\":\"de portan\",\"why_it_differs\":\"Agreement.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "position": "over the final e of 'Capne' (after 'p n'), at the right end of the word",
+     "mark": "horizontal stroke (macron-type)"
+    },
+    {
+     "line": 2,
+     "position": "far left of the column, x≈110-125, before the large initial C",
+     "mark": "letter-like sign 'l' with a point, probably a gloss or paragraph number, not part of the word"
+    },
+    {
+     "line": 2,
+     "position": "initial C of 'Capne'",
+     "mark": "enlarged or display initial, not an abbreviation"
+    },
+    {
+     "line": 3,
+     "position": "over or after the final e of 'disce' at the line end",
+     "mark": "stroke over the final letter; this is the small stroke just off L3"
+    },
+    {
+     "line": 4,
+     "position": "end of the second word, 'h..z'",
+     "mark": "z-shaped or 3-shaped final sign, probably an abbreviation sign rather than a letter z; not expanded"
+    },
+    {
+     "line": 4,
+     "position": "after the second word, at the right edge",
+     "mark": "';'-shaped sign (punctus with a tail); this is the small stroke just off L4"
+    },
+    {
+     "line": 5,
+     "position": "around the 'x'",
+     "mark": "points on both sides of a numeral: '.x.'"
+    },
+    {
+     "line": 5,
+     "position": "end of 'libr.'",
+     "mark": "final letter has a hooked or looped stroke and may be an abbreviated ending"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſcentes.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "l. Capnē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tur. diſcē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tes h[...2...]z;",
+     "unresolved_spans": [
+      "[...2...] between h and z: an r-like stroke followed by e or s; the letters are not determined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "in .x. libr[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph: i with a hook, or a; not determined"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "aunſe[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph: r or t; the crossbar is not certain"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſemates",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "de portan",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal note in a running narrow column. It seems to be about people who learn something forbidden ('discentes ...') being punished ('...ntur'), with a reference to a tenth book ('in .x. libr.') and possibly a penalty of deportation ('deportan[tur]'). The context points to this kind of material but does not settle it. I did not consult the authority banks, so I resolved no word by doctrine or by the index of titles, and no word's letters are expanded on the basis of context.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſcentes.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "l. Capnē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tur. diſcē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tes h[...2...]z;",
+     "unresolved_spans": [
+      "[...2...] letters not determined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "in .x. libr[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph i or a"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "aunſe[...1...]",
+     "unresolved_spans": [
+      "[...1...] r or t"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſemates",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "de portan",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[di]scentes."
+    },
+    {
+     "line": 2,
+     "text": "l. Cap[...]n[...]e-"
+    },
+    {
+     "line": 3,
+     "text": "tur. disce(n)-"
+    },
+    {
+     "line": 4,
+     "text": "tes h[...2...]z;"
+    },
+    {
+     "line": 5,
+     "text": "in .x. libr[...1...]"
+    },
+    {
+     "line": 6,
+     "text": "aunse[...1...]"
+    },
+    {
+     "line": 7,
+     "text": "semates"
+    },
+    {
+     "line": 8,
+     "text": "de portan-"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2 'Capnē': the abbreviation is not expanded. 'Capiuntur', 'Capientur' and a form of 'puniuntur' are all possible, and none was checked against the abbreviation inventory.",
+    "L3 'diſcē': I read the mark as a nasal stroke that runs on to 'tes' in L4 ('discentes'), on the evidence of the letters and the line break only.",
+    "L4: the final z-shaped sign is probably an abbreviation sign. The word is left unresolved and I do not propose 'heresim' or 'artem'.",
+    "L5: I do not decide between 'libri' and 'libra'.",
+    "L6: I do not decide between 'aunſer' and 'aunſet'; the word is not understood.",
+    "L7 'ſemates': I give the letters as read; the word is not understood.",
+    "L8 'de portan': the gap after 'de' is in the ink; 'deportan-' is likely joined in sense."
+   ],
+   "unclassified_marks": [
+    "M4 (x 213-240, y 147-212, across L5-L6): a tall stroke that falls at the 'libr-' and 'aunſe-' area. It is probably the ascender or descender of the long ſ in L6 or the b in L5. I count it as part of the letters, not as a separate mark, but this is not certain.",
+    "M5 (x 179-211, y 253-311): it starts at L8 and runs below the last line on the checklist. It is probably the descender of the p in 'portan' together with the top of a line below, which is cut off. That lower ink is not read and is outside the eight lines."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'ſcentes.'",
+     "L2: read as 'l. Capnē'",
+     "L3: read as 'tur. diſcē'; small stroke: attached to 'diſcē' as a stroke over the final e",
+     "L4: read as 'tes h[...2...]z;'; small stroke: attached after the word as ';'",
+     "L5: read as 'in .x. libr[...1...]'",
+     "L6: read as 'aunſe[...1...]'; small stroke: attached to the long ſ (ascender tip) or the top of the final letter, not separate writing",
+     "L7: read as 'ſemates'",
+     "L8: read as 'de portan'; small stroke: not writing for this line, the top of the line below (cut off)"
+    ],
+    "items": [
+     "M4: attached to the long ſ of 'aunſe-' (L6) or the b of 'libr-' (L5) as part of a letter",
+     "M5: attached to the p of 'portan' (L8) as its descender, plus the cut-off ink of the next line, which is not read"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "12. Conpen / dium. di",
+     "why_it_differs": "The second seat has two lines above L1. Those lines are not in this region's image; only cut-off ink above 'ſcentes' can be seen. They likely come from the region's lines 15-16, so the line numbering of the two readings is out of step."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "l. Capnē",
+     "constrained": "l. Capnē",
+     "second_seat": "l. Capnē",
+     "why_it_differs": "No difference in the letters. All three readings leave the abbreviation unexpanded, so it is not a disagreement."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "tur. diſcē",
+     "constrained": "tur. diſcē",
+     "second_seat": "tur. diſce",
+     "why_it_differs": "The second seat leaves out the stroke over the final e. Need to check whether the mark is there."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "tes h[...2...]z;",
+     "constrained": "tes h[...2...]z;",
+     "second_seat": "tes hrſiz",
+     "why_it_differs": "The second seat reads 'rſi' (3 glyphs) where I leave 2 glyphs unresolved, and it drops the final ';'. The glyph count and the letters both differ."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "in .x. libr[...1...]",
+     "constrained": "in .x. libr[...1...]",
+     "second_seat": "in x. libra",
+     "why_it_differs": "The second seat settles the final letter as a; I leave it open between i and a. It also leaves out the point before x."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "aunſe[...1...]",
+     "constrained": "aunſe[...1...]",
+     "second_seat": "aunſet",
+     "why_it_differs": "The second seat reads final t; my reading leans to r but is left open."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ſemates",
+     "constrained": "ſemates",
+     "second_seat": "ſemates",
+     "why_it_differs": "Agreement."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "de portan",
+     "constrained": "de portan",
+     "second_seat": "de portan",
+     "why_it_differs": "Agreement."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's 'Conpen / dium. di' is outside this image; only cut-off ink above L1. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "12. Conpen / dium. di"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "l. Capnē",
+     "text": "l. Capnē",
+     "evidence": "G",
+     "why": "All readings agree; the abbreviation is kept as written.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "diſcē",
+     "text": "diſcē",
+     "evidence": "G",
+     "why": "Zoom shows an abbreviation stroke over the final e.",
+     "authority": null,
+     "rejected_rivals": [
+      "diſce"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "h[...2...]z;",
+     "text": "h[...2...]z;",
+     "evidence": "unresolved",
+     "why": "Ink between h and z could be r+ſ or r+ſ+i; letters undetermined. The ';' marks are present.",
+     "authority": null,
+     "rejected_rivals": [
+      "hrſiz"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "in .x. libr[...1...]",
+     "text": "in x. libr[...1...]",
+     "evidence": "unresolved",
+     "why": "No point visible before x. The last letter, under a stroke, could be a or i.",
+     "authority": null,
+     "rejected_rivals": [
+      "libra",
+      "libri"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "aunſe[...1...]",
+     "text": ".aunſer",
+     "evidence": "G",
+     "why": "Final letter has an r-shaped head with no crossbar, so not t. A leading point is visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "aunſet"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "ſemates",
+     "text": "ſemates",
+     "evidence": "G",
+     "why": "The ink agrees with the reading as it stands.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "de portan",
+     "text": "de portan",
+     "evidence": "G",
+     "why": "The ink agrees with the reading as it stands.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  41549,
+  8916,
+  24983
+ ],
+ "usd": 0.4115,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b03: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-80 of the image\n  L3: rows 80-112 of the image; 1 small stroke(s) just off the line\n  L4: rows 112-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-180 of the image\n  L6: rows 180-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-250 of the image\n  L8: rows 250-286 of the image; 1 small stroke(s) just off the line\n  M4: large, at x 213-240, y 147-212 (61% across, 50% down)\n  M5: large, at x 179-211, y 253-311 (51% across, 86% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"12. Conpen / dium. di\", \"why_it_differs\": \"The second seat has two lines above L1. Those lines are not in this region's image; only cut-off ink above 'ſcentes' can be seen. They likely come from the region's lines 15-16, so the line numbering of the two readings is out of step.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"l. Capnē\", \"constrained\": \"l. Capnē\", \"second_seat\": \"l. Capnē\", \"why_it_differs\": \"No difference in the letters. All three readings leave the abbreviation unexpanded, so it is not a disagreement.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"tur. diſcē\", \"constrained\": \"tur. diſcē\", \"second_seat\": \"tur. diſce\", \"why_it_differs\": \"The second seat leaves out the stroke over the final e. Need to check whether the mark is there.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"tes h[...2...]z;\", \"constrained\": \"tes h[...2...]z;\", \"second_seat\": \"tes hrſiz\", \"why_it_differs\": \"The second seat reads 'rſi' (3 glyphs) where I leave 2 glyphs unresolved, and it drops the final ';'. The glyph count and the letters both differ.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"in .x. libr[...1...]\", \"constrained\": \"in .x. libr[...1...]\", \"second_seat\": \"in x. libra\", \"why_it_differs\": \"The second seat settles the final letter as a; I leave it open between i and a. It also leaves out the point before x.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"aunſe[...1...]\", \"constrained\": \"aunſe[...1...]\", \"second_seat\": \"aunſet\", \"why_it_differs\": \"The second seat reads final t; my reading leans to r but is left open.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ſemates\", \"constrained\": \"ſemates\", \"second_seat\": \"ſemates\", \"why_it_differs\": \"Agreement.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"de portan\", \"constrained\": \"de portan\", \"second_seat\": \"de portan\", \"why_it_differs\": \"Agreement.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01XdTdEwL1JL8z8Xs9WuLXv5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_015eqpiN3HsxseospGnBjQtw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01NYf3r2DTwoMPSn4tpEDybS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01SkLMTGbYYp1pBtnTpdgHgT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XdTdEwL1JL8z8Xs9WuLXv5",
+   "content": "line 3: rows 72-120, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015eqpiN3HsxseospGnBjQtw",
+   "content": "line 4: rows 104-156, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NYf3r2DTwoMPSn4tpEDybS",
+   "content": "line 5: rows 140-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SkLMTGbYYp1pBtnTpdgHgT",
+   "content": "line 6: rows 172-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b03__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Each disagreement was checked against the zoomed ink and decided on the ink alone. I used no reference banks, so no decision is marked \"external\". D4 stays unresolved, and so does the last letter in D5.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's 'Conpen / dium. di' is outside this image; only cut-off ink above L1. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"12. Conpen / dium. di\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"l. Capnē\", \"text\": \"l. Capnē\", \"evidence\": \"G\", \"why\": \"All readings agree; the abbreviation is kept as written.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"diſcē\", \"text\": \"diſcē\", \"evidence\": \"G\", \"why\": \"Zoom shows an abbreviation stroke over the final e.\", \"authority\": null, \"rejected_rivals\": [\"diſce\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"h[...2...]z;\", \"text\": \"h[...2...]z;\", \"evidence\": \"unresolved\", \"why\": \"Ink between h and z could be r+ſ or r+ſ+i; letters undetermined. The ';' marks are present.\", \"authority\": null, \"rejected_rivals\": [\"hrſiz\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"in .x. libr[...1...]\", \"text\": \"in x. libr[...1...]\", \"evidence\": \"unresolved\", \"why\": \"No point visible before x. The last letter, under a stroke, could be a or i.\", \"authority\": null, \"rejected_rivals\": [\"libra\", \"libri\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"aunſe[...1...]\", \"text\": \".aunſer\", \"evidence\": \"G\", \"why\": \"Final letter has an r-shaped head with no crossbar, so not t. A leading point is visible.\", \"authority\": null, \"rejected_rivals\": [\"aunſet\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"ſemates\", \"text\": \"ſemates\", \"evidence\": \"G\", \"why\": \"The ink agrees with the reading as it stands.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"de portan\", \"text\": \"de portan\", \"evidence\": \"G\", \"why\": \"The ink agrees with the reading as it stands.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

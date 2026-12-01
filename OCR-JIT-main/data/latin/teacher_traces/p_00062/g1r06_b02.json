@@ -1,0 +1,592 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-74 of the image\n  L3: rows 74-105 of the image\n  L4: rows 105-141 of the image\n  L5: rows 141-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-243 of the image; 1 small stroke(s) just off the line\n  L8: rows 243-278 of the image\n  M1: large, at x 154-352, y -123-170 (22% across, -43% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  permisꝯcit.\n  S\n  .b\n  PRim\n  uiai\n  dul\n  taſti.\n  ut clicis ut.\n  ⁊ decipi ſcopi\n  ⁊ elli .L. cum i\n  clicis ⁊ deſa\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_019JRtoRrvVjhC3uByCb76PG",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de episcopis et clericis\"}"
+     }
+    },
+    {
+     "id": "toolu_01KD9WRJ4DpiTZ3pjV6kQkXf",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cli\"}"
+     }
+    },
+    {
+     "id": "toolu_01Km2tqT5gPG1uguEwmArptn",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"clicis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019JRtoRrvVjhC3uByCb76PG",
+   "content": "{\"query\": \"de episcopis et clericis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"episcopis et clericis\", \"particle\": null, \"jaccard\": 0.75, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"episcopis et clericis\", \"particle\": \"de\", \"jaccard\": 0.75, \"quality\": \"ok\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}, {\"rubric\": \"et de stupro\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 9.9\"]}, {\"rubric\": \"et de munere sitoniae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 10.27\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KD9WRJ4DpiTZ3pjV6kQkXf",
+   "content": "{\"query\": \"cli\", \"n_hits\": 4, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Cli\", \"expansions\": [\"Cleri\"], \"mark_layer\": \"above:3|groundline:6\"}, {\"characters\": \"cli\", \"expansions\": [\"circuli\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"cli\", \"expansions\": [\"clericus\"], \"mark_layer\": \"above:2,3|groundline:6\"}, {\"characters\": \"cli\", \"expansions\": [\"cuiuslibet\"], \"mark_layer\": \"groundline:5,6|below:8,9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Km2tqT5gPG1uguEwmArptn",
+   "content": "{\"query\": \"clicis\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"clicis\", \"expansions\": [\"clericis\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":5,\"word\":\"clicis\",\"mark\":\"stroke through or over the ascender of l (cl-), a sign that letters are left out\",\"position\":\"above letters 2-3\"},{\"line\":5,\"word\":\"ut.\",\"mark\":\"punctus after the word\",\"position\":\"groundline, end of line\"},{\"line\":6,\"word\":\"first glyph\",\"mark\":\"tironian et ⁊ (7-shape), not expanded\",\"position\":\"start of line\"},{\"line\":7,\"word\":\"first glyph\",\"mark\":\"tironian et ⁊\",\"position\":\"start of line\"},{\"line\":7,\"word\":\"cli\",\"mark\":\"stroke through the ascender of l\",\"position\":\"above letters 2-3\"},{\"line\":7,\"word\":\".l.\",\"mark\":\"siglum with a punctus on each side\",\"position\":\"groundline\"},{\"line\":7,\"word\":\"i (end of line)\",\"mark\":\"small stroke just off the line, possibly a nasal bar\",\"position\":\"above or after the final i\"},{\"line\":8,\"word\":\"clicis\",\"mark\":\"stroke through the ascender of l\",\"position\":\"above letters 2-3\"},{\"line\":8,\"word\":\"⁊\",\"mark\":\"tironian et\",\"position\":\"between words\"},{\"line\":4,\"word\":\"taſti.\",\"mark\":\"punctus\",\"position\":\"end of line\"}],\n\"blind\":[{\"line\":1,\"text\":\"RIm\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uiai\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"dul\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"taſti.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ut clicis ut.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"⁊ decpiſcopi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"⁊cli .l. cum i\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"clicis ⁊ deſa\",\"unresolved_spans\":[]}],\n\"context_named\":\"This is the opening of a gloss under a decorated initial P (M1). Lines 1-4 sit to the right of the initial: P + RIm / uiai / dul / taſti. Lines 5-8 refer to the Code title on bishops and clerics (de episcopis et clericis). The title lookup REFUSED a single citation: margin 0.000 between the bare rubric and the form with 'de', so the citation stays unresolved even though both candidates point to C 1.3.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"RIm\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"uiai\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"dul\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"taſti.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ut clicis ut.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"⁊ de epiſcopi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"⁊ cli .l. cum i\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"clicis ⁊ deſa\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":5,\"from\":\"clicis\",\"to\":\"clericis\"},{\"line\":6,\"from\":\"⁊\",\"to\":\"et\"},{\"line\":7,\"from\":\"⁊\",\"to\":\"et\"},{\"line\":7,\"from\":\"cli\",\"to\":\"[unexpanded: clerici / clericus / cleri]\"},{\"line\":7,\"from\":\".l.\",\"to\":\"[unexpanded: lex?]\"},{\"line\":8,\"from\":\"clicis\",\"to\":\"clericis\"},{\"line\":8,\"from\":\"⁊\",\"to\":\"et\"}],\n\"constrained_by_authority\":[{\"line\":5,\"word\":\"clicis\",\"authority\":\"lookup_abbreviation 'clicis'\",\"selected\":\"clericis\",\"rejected_rival\":\"none (only one entry)\"},{\"line\":\"5-8\",\"word\":\"title reference\",\"authority\":\"lookup_titulus\",\"selected\":\"none — REFUSED (margin 0.000)\",\"rejected_rival\":\"'episcopis et clericis' vs 'de episcopis et clericis', both C 1.3\"}],\n\"flags\":[\"Line 1: the P of 'PRIm' is the decorated initial (M1), so it is not in the line text. Whether 'RIm' carries a mark is not determined.\",\"Line 6: the first glyph could be ⁊ or e with a punctus. I read ⁊. In the blind pass 'decpiſcopi' was not word-divided; the diplomatic reading 'de epiſcopi' depends on context.\",\"Line 7: 'cli' has several expansions in the inventory (Cleri, clericus, circuli, cuiuslibet). It is left unexpanded.\",\"Line 7: the small stroke after the final 'i' may be a nasal bar ('in'). It is not expanded.\",\"Line 8: 'deſa' is cut off at the right edge or line end.\",\"Title citation left unresolved because the lookup refused it.\"],\n\"unclassified_marks\":[\"Above row 8 (outside L1), traces near the top edge: painted out or cropped. Not read as part of this region.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"status\":\"read in line 1 as RIm\"},{\"line\":2,\"status\":\"read in line 2 as uiai\"},{\"line\":3,\"status\":\"read in line 3 as dul\"},{\"line\":4,\"status\":\"read in line 4 as taſti.\"},{\"line\":5,\"status\":\"read in line 5 as ut clicis ut.\"},{\"line\":6,\"status\":\"read in line 6 as ⁊ de epiſcopi\"},{\"line\":7,\"status\":\"read in line 7 as ⁊ cli .l. cum i; the small stroke off the line is attached to the final i as a possible nasal bar\"},{\"line\":8,\"status\":\"read in line 8 as clicis ⁊ deſa\"}],\"items\":[{\"item\":\"M1\",\"status\":\"not writing: decorated initial P with a figure inside the bowl. It supplies the letter P of line 1 (PRIm).\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(nothing — above row 8)\",\"constrained\":\"(nothing)\",\"second_seat\":\"permisꝯcit. / S / .b\",\"why_it_differs\":\"The second seat read three lines above the checklist's L1 (rows 8-45). That ink is outside this region (painted out or another region), so it is not part of this reading.\"},{\"id\":\"D2\",\"line\":6,\"blind\":\"⁊ decpiſcopi\",\"constrained\":\"⁊ de epiſcopi\",\"second_seat\":\"⁊ decipi ſcopi\",\"why_it_differs\":\"Word division and the vowel after 'dec': I read 'de' + 'epiſcopi'; the second seat reads 'decipi' + 'ſcopi'. Needs a close look at the letters between c and p.\"},{\"id\":\"D3\",\"line\":7,\"blind\":\"⁊cli .l. cum i\",\"constrained\":\"⁊ cli .l. cum i\",\"second_seat\":\"⁊ elli .L. cum i\",\"why_it_differs\":\"Second letter: I read c, the second seat reads e. The second seat also has a double l and a capital L for the siglum.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"ut clicis ut.\",\"constrained\":\"ut clicis ut.\",\"second_seat\":\"ut clicis ut.\",\"why_it_differs\":\"Agrees. The only open point is whether the first glyph is 'u' or the tail of the initial.\"},{\"id\":\"D5\",\"line\":1,\"blind\":\"RIm\",\"constrained\":\"RIm\",\"second_seat\":\"PRim\",\"why_it_differs\":\"The second seat puts the initial's P and a minuscule 'im' into the line text; I treat the P as the initial (M1).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 1 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-74 of the image\n  L3: rows 74-105 of the image\n  L4: rows 105-141 of the image\n  L5: rows 141-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-243 of the image; 1 small stroke(s) just off the line\n  L8: rows 243-278 of the image\n  M1: large, at x 154-352, y -123-170 (22% across, -43% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing — above row 8)\", \"constrained\": \"(nothing)\", \"second_seat\": \"permisꝯcit. / S / .b\", \"why_it_differs\": \"The second seat read three lines above the checklist's L1 (rows 8-45). That ink is outside this region (painted out or another region), so it is not part of this reading.\"}, {\"id\": \"D2\", \"line\": 6, \"blind\": \"⁊ decpiſcopi\", \"constrained\": \"⁊ de epiſcopi\", \"second_seat\": \"⁊ decipi ſcopi\", \"why_it_differs\": \"Word division and the vowel after 'dec': I read 'de' + 'epiſcopi'; the second seat reads 'decipi' + 'ſcopi'. Needs a close look at the letters between c and p.\"}, {\"id\": \"D3\", \"line\": 7, \"blind\": \"⁊cli .l. cum i\", \"constrained\": \"⁊ cli .l. cum i\", \"second_seat\": \"⁊ elli .L. cum i\", \"why_it_differs\": \"Second letter: I read c, the second seat reads e. The second seat also has a double l and a capital L for the siglum.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"ut clicis ut.\", \"constrained\": \"ut clicis ut.\", \"second_seat\": \"ut clicis ut.\", \"why_it_differs\": \"Agrees. The only open point is whether the first glyph is 'u' or the tail of the initial.\"}, {\"id\": \"D5\", \"line\": 1, \"blind\": \"RIm\", \"constrained\": \"RIm\", \"second_seat\": \"PRim\", \"why_it_differs\": \"The second seat puts the initial's P and a minuscule 'im' into the line text; I treat the P as the initial (M1).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019e6yZnC7BpN4gNj3W7UeGq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_017xTsrE2KDmNB8DynaiFhbR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Ap3rJd1bdtsLFiBfmob7BQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MXVLSmqrCi1Nvoy4uQZFYT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019e6yZnC7BpN4gNj3W7UeGq",
+   "content": "line 6: rows 168-216, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017xTsrE2KDmNB8DynaiFhbR",
+   "content": "line 7: rows 200-251, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ap3rJd1bdtsLFiBfmob7BQ",
+   "content": "line 5: rows 133-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MXVLSmqrCi1Nvoy4uQZFYT",
+   "content": "line 1: rows 0-53, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b02__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013DVSqsVpLdzcx6hhVux9vv",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de episcopis et clericis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013DVSqsVpLdzcx6hhVux9vv",
+   "content": "{\"query\": \"de episcopis et clericis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"episcopis et clericis\", \"particle\": null, \"jaccard\": 0.75, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"episcopis et clericis\", \"particle\": \"de\", \"jaccard\": 0.75, \"quality\": \"ok\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}, {\"rubric\": \"et de stupro\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 9.9\"]}, {\"rubric\": \"et de munere sitoniae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 10.27\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Ink above row 8 lies outside this region's checklist and is painted out. Nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"permisꝯcit. / S / .b\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 6, \"span\": \"⁊ de epiſcopi\", \"text\": \"⁊ de epiſcopi\", \"evidence\": \"external\", \"why\": \"No i between c and p, so 'decipi' fails. Ink allows c or e; the title bank's rubric chooses e.\", \"authority\": \"lookup_titulus: 'de episcopis et clericis' (C 1.3); rubric only, citation left unresolved by margin rule\", \"rejected_rivals\": [\"⁊ decpiſcopi\", \"⁊ decipi ſcopi\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 7, \"span\": \"⁊ cli .l. cum i\", \"text\": \"⁊ cli .l. cum i\", \"evidence\": \"G\", \"why\": \"Zoom shows an open c without an e-loop, a single l plus i, and a lowercase siglum l between points.\", \"authority\": null, \"rejected_rivals\": [\"⁊ elli .L. cum i\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 5, \"span\": \"ut clicis ut.\", \"text\": \"ut clicis ut.\", \"evidence\": \"G\", \"why\": \"The u is in black text ink, separate from the initial's painted tail curling under it.\", \"authority\": null, \"rejected_rivals\": [\"t clicis ut.\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 1, \"span\": \"RIm\", \"text\": \"RIm\", \"evidence\": \"G\", \"why\": \"The P belongs to the painted initial M1. Line text starts with the black R.\", \"authority\": null, \"rejected_rivals\": [\"PRim\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 5,
+     "word": "clicis",
+     "mark": "stroke through or over the ascender of l (cl-), a sign that letters are left out",
+     "position": "above letters 2-3"
+    },
+    {
+     "line": 5,
+     "word": "ut.",
+     "mark": "punctus after the word",
+     "position": "groundline, end of line"
+    },
+    {
+     "line": 6,
+     "word": "first glyph",
+     "mark": "tironian et ⁊ (7-shape), not expanded",
+     "position": "start of line"
+    },
+    {
+     "line": 7,
+     "word": "first glyph",
+     "mark": "tironian et ⁊",
+     "position": "start of line"
+    },
+    {
+     "line": 7,
+     "word": "cli",
+     "mark": "stroke through the ascender of l",
+     "position": "above letters 2-3"
+    },
+    {
+     "line": 7,
+     "word": ".l.",
+     "mark": "siglum with a punctus on each side",
+     "position": "groundline"
+    },
+    {
+     "line": 7,
+     "word": "i (end of line)",
+     "mark": "small stroke just off the line, possibly a nasal bar",
+     "position": "above or after the final i"
+    },
+    {
+     "line": 8,
+     "word": "clicis",
+     "mark": "stroke through the ascender of l",
+     "position": "above letters 2-3"
+    },
+    {
+     "line": 8,
+     "word": "⁊",
+     "mark": "tironian et",
+     "position": "between words"
+    },
+    {
+     "line": 4,
+     "word": "taſti.",
+     "mark": "punctus",
+     "position": "end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "RIm",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uiai",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dul",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "taſti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ut clicis ut.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "⁊ decpiſcopi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊cli .l. cum i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "clicis ⁊ deſa",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is the opening of a gloss under a decorated initial P (M1). Lines 1-4 sit to the right of the initial: P + RIm / uiai / dul / taſti. Lines 5-8 refer to the Code title on bishops and clerics (de episcopis et clericis). The title lookup REFUSED a single citation: margin 0.000 between the bare rubric and the form with 'de', so the citation stays unresolved even though both candidates point to C 1.3.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "RIm",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "uiai",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dul",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "taſti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ut clicis ut.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "⁊ de epiſcopi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊ cli .l. cum i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "clicis ⁊ deſa",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "from": "clicis",
+     "to": "clericis"
+    },
+    {
+     "line": 6,
+     "from": "⁊",
+     "to": "et"
+    },
+    {
+     "line": 7,
+     "from": "⁊",
+     "to": "et"
+    },
+    {
+     "line": 7,
+     "from": "cli",
+     "to": "[unexpanded: clerici / clericus / cleri]"
+    },
+    {
+     "line": 7,
+     "from": ".l.",
+     "to": "[unexpanded: lex?]"
+    },
+    {
+     "line": 8,
+     "from": "clicis",
+     "to": "clericis"
+    },
+    {
+     "line": 8,
+     "from": "⁊",
+     "to": "et"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 5,
+     "word": "clicis",
+     "authority": "lookup_abbreviation 'clicis'",
+     "selected": "clericis",
+     "rejected_rival": "none (only one entry)"
+    },
+    {
+     "line": "5-8",
+     "word": "title reference",
+     "authority": "lookup_titulus",
+     "selected": "none — REFUSED (margin 0.000)",
+     "rejected_rival": "'episcopis et clericis' vs 'de episcopis et clericis', both C 1.3"
+    }
+   ],
+   "flags": [
+    "Line 1: the P of 'PRIm' is the decorated initial (M1), so it is not in the line text. Whether 'RIm' carries a mark is not determined.",
+    "Line 6: the first glyph could be ⁊ or e with a punctus. I read ⁊. In the blind pass 'decpiſcopi' was not word-divided; the diplomatic reading 'de epiſcopi' depends on context.",
+    "Line 7: 'cli' has several expansions in the inventory (Cleri, clericus, circuli, cuiuslibet). It is left unexpanded.",
+    "Line 7: the small stroke after the final 'i' may be a nasal bar ('in'). It is not expanded.",
+    "Line 8: 'deſa' is cut off at the right edge or line end.",
+    "Title citation left unresolved because the lookup refused it."
+   ],
+   "unclassified_marks": [
+    "Above row 8 (outside L1), traces near the top edge: painted out or cropped. Not read as part of this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "status": "read in line 1 as RIm"
+     },
+     {
+      "line": 2,
+      "status": "read in line 2 as uiai"
+     },
+     {
+      "line": 3,
+      "status": "read in line 3 as dul"
+     },
+     {
+      "line": 4,
+      "status": "read in line 4 as taſti."
+     },
+     {
+      "line": 5,
+      "status": "read in line 5 as ut clicis ut."
+     },
+     {
+      "line": 6,
+      "status": "read in line 6 as ⁊ de epiſcopi"
+     },
+     {
+      "line": 7,
+      "status": "read in line 7 as ⁊ cli .l. cum i; the small stroke off the line is attached to the final i as a possible nasal bar"
+     },
+     {
+      "line": 8,
+      "status": "read in line 8 as clicis ⁊ deſa"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "status": "not writing: decorated initial P with a figure inside the bowl. It supplies the letter P of line 1 (PRIm)."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing — above row 8)",
+     "constrained": "(nothing)",
+     "second_seat": "permisꝯcit. / S / .b",
+     "why_it_differs": "The second seat read three lines above the checklist's L1 (rows 8-45). That ink is outside this region (painted out or another region), so it is not part of this reading."
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "blind": "⁊ decpiſcopi",
+     "constrained": "⁊ de epiſcopi",
+     "second_seat": "⁊ decipi ſcopi",
+     "why_it_differs": "Word division and the vowel after 'dec': I read 'de' + 'epiſcopi'; the second seat reads 'decipi' + 'ſcopi'. Needs a close look at the letters between c and p."
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "blind": "⁊cli .l. cum i",
+     "constrained": "⁊ cli .l. cum i",
+     "second_seat": "⁊ elli .L. cum i",
+     "why_it_differs": "Second letter: I read c, the second seat reads e. The second seat also has a double l and a capital L for the siglum."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "ut clicis ut.",
+     "constrained": "ut clicis ut.",
+     "second_seat": "ut clicis ut.",
+     "why_it_differs": "Agrees. The only open point is whether the first glyph is 'u' or the tail of the initial."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "RIm",
+     "constrained": "RIm",
+     "second_seat": "PRim",
+     "why_it_differs": "The second seat puts the initial's P and a minuscule 'im' into the line text; I treat the P as the initial (M1)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Ink above row 8 lies outside this region's checklist and is painted out. Nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "permisꝯcit. / S / .b"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "span": "⁊ de epiſcopi",
+     "text": "⁊ de epiſcopi",
+     "evidence": "external",
+     "why": "No i between c and p, so 'decipi' fails. Ink allows c or e; the title bank's rubric chooses e.",
+     "authority": "lookup_titulus: 'de episcopis et clericis' (C 1.3); rubric only, citation left unresolved by margin rule",
+     "rejected_rivals": [
+      "⁊ decpiſcopi",
+      "⁊ decipi ſcopi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "span": "⁊ cli .l. cum i",
+     "text": "⁊ cli .l. cum i",
+     "evidence": "G",
+     "why": "Zoom shows an open c without an e-loop, a single l plus i, and a lowercase siglum l between points.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ elli .L. cum i"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "ut clicis ut.",
+     "text": "ut clicis ut.",
+     "evidence": "G",
+     "why": "The u is in black text ink, separate from the initial's painted tail curling under it.",
+     "authority": null,
+     "rejected_rivals": [
+      "t clicis ut."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": "RIm",
+     "text": "RIm",
+     "evidence": "G",
+     "why": "The P belongs to the painted initial M1. Line text starts with the black R.",
+     "authority": null,
+     "rejected_rivals": [
+      "PRim"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  8449,
+  8715,
+  21761
+ ],
+ "usd": 0.2168,
+ "protocol": "compact-fresh-adj"
+}

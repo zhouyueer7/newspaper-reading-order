@@ -1,0 +1,469 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r02",
+ "unit": "g1r02_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r02 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r02_b01: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-80 of the image\n  L3: rows 80-114 of the image\n  L4: rows 114-148 of the image\n  L5: rows 148-184 of the image; 1 small stroke(s) just off the line\n  L6: rows 184-216 of the image\n  L7: rows 216-249 of the image; 1 small stroke(s) just off the line\n  L8: rows 249-287 of the image\n  M1: large, at x 78-103, y 15-75 (30% across, 5% down)\n  M2: large, at x 112-192, y 122-244 (44% across, 41% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cacaut\n  ſi uideri\n  D̄. ſciamū\n  putnoꝑ\n  ꝑte. 7ul:q.\n  vm.c.7oꝛ\n  taturmu\n  q.v.c.nōſ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"two medial points dividing three short groups; a possible stroke over the final t\",\"position\":\"after c, after the 2nd group, and over or after the final t\"},{\"line\":2,\"mark\":\"a stroke over the end of the line\",\"position\":\"over the last 1-2 letters\"},{\"line\":3,\"mark\":\"a stroke or point after the opening D; a macron over the m; final point\",\"position\":\"D, then m, then the line end\"},{\"line\":4,\"mark\":\"a p with a stroke through the descender (ꝑ)\",\"position\":\"the last letter group\"},{\"line\":4,\"mark\":\"a possible stroke over the t or n\",\"position\":\"the middle of the line\"},{\"line\":5,\"mark\":\"a p with a stroke through the descender (ꝑ)\",\"position\":\"the start of the line\"},{\"line\":5,\"mark\":\"the tironian et (7); a raised stroke or colon after ul; a point after q\",\"position\":\"the second half of the line\"},{\"line\":6,\"mark\":\"medial points; the tironian et (7); r rotunda (ꝛ) at the end\",\"position\":\"through the line\"},{\"line\":7,\"mark\":\"a possible macron over the final minims\",\"position\":\"the line end\"},{\"line\":8,\"mark\":\"medial points between q, v and c; a macron over the o of no-\",\"position\":\"through the line\"}],\n\"blind\":[{\"line\":1,\"text\":\"c.[...1...]c.aut.\",\"unresolved_spans\":[\"one letter after c.: a or i\"]},{\"line\":2,\"text\":\"ſi ut[...3...]\",\"unresolved_spans\":[\"3 letters after ut: dcr / dce + mark\"]},{\"line\":3,\"text\":\"d. ſ cam ii.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"pu tn oꝑ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ꝑte. 7 ul: q.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"v[...2...].c.7oꝛ\",\"unresolved_spans\":[\"2 minim-like strokes after v: ii / m / ni\"]},{\"line\":7,\"text\":\"tatur[...3...].\",\"unresolved_spans\":[\"3 minim groups after tatur: mu / nui / nii\"]},{\"line\":8,\"text\":\"q.v.c.nōſ[...1...]\",\"unresolved_spans\":[\"a possible final letter: t\"]}],\n\"context_named\":\"A canonist gloss full of allegations: c(apitulum) references, q(uaestio) and c(ausa) numbers (q. v. c. non...). Context does not settle the letter-level ambiguities, so they stay declared.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"c.[...1...]c.aut.\",\"unresolved_spans\":[\"a/i\"]},{\"line\":2,\"text\":\"ſi ut[...3...]\",\"unresolved_spans\":[\"3 glyphs\"]},{\"line\":3,\"text\":\"d. ſ cam ii.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"pu tn oꝑ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ꝑte. 7 ul: q.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"v[...2...].c.7oꝛ\",\"unresolved_spans\":[\"2 glyphs\"]},{\"line\":7,\"text\":\"tatur[...3...].\",\"unresolved_spans\":[\"3 glyphs\"]},{\"line\":8,\"text\":\"q.v.c.nōſ[...1...]\",\"unresolved_spans\":[\"1 glyph\"]}],\n\"expansion\":[{\"line\":4,\"text\":\"pu tn oper\"},{\"line\":5,\"text\":\"parte. et ul(timo?) q.\"},{\"line\":6,\"text\":\"v[..]. c. et or\"},{\"line\":8,\"text\":\"q(uaestio) v. c(apitulum) non s[.]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank lookups were made. The expansions of 'ul:' and 'q.' rest on general abbreviation practice only and are unverified.\",\"The large stroke at the far right of line 7 (x≈240) is shaped like an x. It may be a reference sign, or it may be ink from another region that was not fully painted out.\"],\n\"unclassified_marks\":[\"L7: x-shaped stroke at the far right, off the line, not read as text\",\"L5: small stroke just off the line, taken as the abbreviation stroke after ul/q, attachment uncertain\"],\n\"ink_checklist\":{\"lines\":[\"L1 read in line 1 as c.[.]c.aut.\",\"L2 read in line 2 as ſi ut[...3...]\",\"L3 read in line 3 as d. ſ cam ii.\",\"L4 read in line 4 as pu tn oꝑ\",\"L5 read in line 5 as ꝑte. 7 ul: q.; the small stroke is attached to ul/q as an abbreviation mark (uncertain)\",\"L6 read in line 6 as v[..].c.7oꝛ\",\"L7 read in line 7 as tatur[...3...].; the small stroke is not writing: an x-shaped mark at the margin\",\"L8 read in line 8 as q.v.c.nōſ[.]\"],\"items\":[\"M1: attached to the letters of lines 1-2 (the c/a/u/t of line 1 and the ſi ut of line 2) as the body strokes of those letters\",\"M2: attached to the letter bodies of lines 4-7 (the middle of each line) as ordinary text ink, not a separate mark\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"c.[.]c.aut.\",\"constrained\":\"c.[.]c.aut.\",\"second_seat\":\"cacaut\",\"why_it_differs\":\"The second seat reads the second letter as a definite 'a' and leaves out the points.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"ſi ut[...3...]\",\"constrained\":\"ſi ut[...3...]\",\"second_seat\":\"ſi uideri\",\"why_it_differs\":\"The second seat reads 'ut' plus the following letters as 'uideri'. The letters I see give t, then d/c and r, without that many minims.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"d. ſ cam ii.\",\"constrained\":\"d. ſ cam ii.\",\"second_seat\":\"D̄. ſciamū\",\"why_it_differs\":\"The second seat reads 'ciam' and takes the final minims plus the mark as 'ū'. I see 'cam' followed by the separate numeral ii.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"pu tn oꝑ\",\"constrained\":\"pu tn oꝑ\",\"second_seat\":\"putnoꝑ\",\"why_it_differs\":\"Word division only.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"v[..].c.7oꝛ\",\"constrained\":\"v[..].c.7oꝛ\",\"second_seat\":\"vm.c.7oꝛ\",\"why_it_differs\":\"The second seat settles the minims after v as 'm'. I leave them as an undetermined 2-glyph span.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"tatur[...3...].\",\"constrained\":\"tatur[...3...].\",\"second_seat\":\"taturmu\",\"why_it_differs\":\"The second seat settles the minims after tatur as 'mu'. I leave them undetermined.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"q.v.c.nōſ[.]\",\"constrained\":\"q.v.c.nōſ[.]\",\"second_seat\":\"q.v.c.nōſ\",\"why_it_differs\":\"I see a possible final letter (t?) that the second seat does not record.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "two medial points dividing three short groups; a possible stroke over the final t",
+     "position": "after c, after the 2nd group, and over or after the final t"
+    },
+    {
+     "line": 2,
+     "mark": "a stroke over the end of the line",
+     "position": "over the last 1-2 letters"
+    },
+    {
+     "line": 3,
+     "mark": "a stroke or point after the opening D; a macron over the m; final point",
+     "position": "D, then m, then the line end"
+    },
+    {
+     "line": 4,
+     "mark": "a p with a stroke through the descender (ꝑ)",
+     "position": "the last letter group"
+    },
+    {
+     "line": 4,
+     "mark": "a possible stroke over the t or n",
+     "position": "the middle of the line"
+    },
+    {
+     "line": 5,
+     "mark": "a p with a stroke through the descender (ꝑ)",
+     "position": "the start of the line"
+    },
+    {
+     "line": 5,
+     "mark": "the tironian et (7); a raised stroke or colon after ul; a point after q",
+     "position": "the second half of the line"
+    },
+    {
+     "line": 6,
+     "mark": "medial points; the tironian et (7); r rotunda (ꝛ) at the end",
+     "position": "through the line"
+    },
+    {
+     "line": 7,
+     "mark": "a possible macron over the final minims",
+     "position": "the line end"
+    },
+    {
+     "line": 8,
+     "mark": "medial points between q, v and c; a macron over the o of no-",
+     "position": "through the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "c.[...1...]c.aut.",
+     "unresolved_spans": [
+      "one letter after c.: a or i"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ſi ut[...3...]",
+     "unresolved_spans": [
+      "3 letters after ut: dcr / dce + mark"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "d. ſ cam ii.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "pu tn oꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ꝑte. 7 ul: q.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "v[...2...].c.7oꝛ",
+     "unresolved_spans": [
+      "2 minim-like strokes after v: ii / m / ni"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "tatur[...3...].",
+     "unresolved_spans": [
+      "3 minim groups after tatur: mu / nui / nii"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "q.v.c.nōſ[...1...]",
+     "unresolved_spans": [
+      "a possible final letter: t"
+     ]
+    }
+   ],
+   "context_named": "A canonist gloss full of allegations: c(apitulum) references, q(uaestio) and c(ausa) numbers (q. v. c. non...). Context does not settle the letter-level ambiguities, so they stay declared.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "c.[...1...]c.aut.",
+     "unresolved_spans": [
+      "a/i"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ſi ut[...3...]",
+     "unresolved_spans": [
+      "3 glyphs"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "d. ſ cam ii.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "pu tn oꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ꝑte. 7 ul: q.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "v[...2...].c.7oꝛ",
+     "unresolved_spans": [
+      "2 glyphs"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "tatur[...3...].",
+     "unresolved_spans": [
+      "3 glyphs"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "q.v.c.nōſ[...1...]",
+     "unresolved_spans": [
+      "1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "text": "pu tn oper"
+    },
+    {
+     "line": 5,
+     "text": "parte. et ul(timo?) q."
+    },
+    {
+     "line": 6,
+     "text": "v[..]. c. et or"
+    },
+    {
+     "line": 8,
+     "text": "q(uaestio) v. c(apitulum) non s[.]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank lookups were made. The expansions of 'ul:' and 'q.' rest on general abbreviation practice only and are unverified.",
+    "The large stroke at the far right of line 7 (x≈240) is shaped like an x. It may be a reference sign, or it may be ink from another region that was not fully painted out."
+   ],
+   "unclassified_marks": [
+    "L7: x-shaped stroke at the far right, off the line, not read as text",
+    "L5: small stroke just off the line, taken as the abbreviation stroke after ul/q, attachment uncertain"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read in line 1 as c.[.]c.aut.",
+     "L2 read in line 2 as ſi ut[...3...]",
+     "L3 read in line 3 as d. ſ cam ii.",
+     "L4 read in line 4 as pu tn oꝑ",
+     "L5 read in line 5 as ꝑte. 7 ul: q.; the small stroke is attached to ul/q as an abbreviation mark (uncertain)",
+     "L6 read in line 6 as v[..].c.7oꝛ",
+     "L7 read in line 7 as tatur[...3...].; the small stroke is not writing: an x-shaped mark at the margin",
+     "L8 read in line 8 as q.v.c.nōſ[.]"
+    ],
+    "items": [
+     "M1: attached to the letters of lines 1-2 (the c/a/u/t of line 1 and the ſi ut of line 2) as the body strokes of those letters",
+     "M2: attached to the letter bodies of lines 4-7 (the middle of each line) as ordinary text ink, not a separate mark"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "c.[.]c.aut.",
+     "constrained": "c.[.]c.aut.",
+     "second_seat": "cacaut",
+     "why_it_differs": "The second seat reads the second letter as a definite 'a' and leaves out the points."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ſi ut[...3...]",
+     "constrained": "ſi ut[...3...]",
+     "second_seat": "ſi uideri",
+     "why_it_differs": "The second seat reads 'ut' plus the following letters as 'uideri'. The letters I see give t, then d/c and r, without that many minims."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "d. ſ cam ii.",
+     "constrained": "d. ſ cam ii.",
+     "second_seat": "D̄. ſciamū",
+     "why_it_differs": "The second seat reads 'ciam' and takes the final minims plus the mark as 'ū'. I see 'cam' followed by the separate numeral ii."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "pu tn oꝑ",
+     "constrained": "pu tn oꝑ",
+     "second_seat": "putnoꝑ",
+     "why_it_differs": "Word division only."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "v[..].c.7oꝛ",
+     "constrained": "v[..].c.7oꝛ",
+     "second_seat": "vm.c.7oꝛ",
+     "why_it_differs": "The second seat settles the minims after v as 'm'. I leave them as an undetermined 2-glyph span."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "tatur[...3...].",
+     "constrained": "tatur[...3...].",
+     "second_seat": "taturmu",
+     "why_it_differs": "The second seat settles the minims after tatur as 'mu'. I leave them undetermined."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "q.v.c.nōſ[.]",
+     "constrained": "q.v.c.nōſ[.]",
+     "second_seat": "q.v.c.nōſ",
+     "why_it_differs": "I see a possible final letter (t?) that the second seat does not record."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  40651,
+  5125,
+  20637
+ ],
+ "usd": 0.51,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r02 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r02_b01: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-80 of the image\n  L3: rows 80-114 of the image\n  L4: rows 114-148 of the image\n  L5: rows 148-184 of the image; 1 small stroke(s) just off the line\n  L6: rows 184-216 of the image\n  L7: rows 216-249 of the image; 1 small stroke(s) just off the line\n  L8: rows 249-287 of the image\n  M1: large, at x 78-103, y 15-75 (30% across, 5% down)\n  M2: large, at x 112-192, y 122-244 (44% across, 41% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"c.[.]c.aut.\", \"constrained\": \"c.[.]c.aut.\", \"second_seat\": \"cacaut\", \"why_it_differs\": \"The second seat reads the second letter as a definite 'a' and leaves out the points.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſi ut[...3...]\", \"constrained\": \"ſi ut[...3...]\", \"second_seat\": \"ſi uideri\", \"why_it_differs\": \"The second seat reads 'ut' plus the following letters as 'uideri'. The letters I see give t, then d/c and r, without that many minims.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"d. ſ cam ii.\", \"constrained\": \"d. ſ cam ii.\", \"second_seat\": \"D̄. ſciamū\", \"why_it_differs\": \"The second seat reads 'ciam' and takes the final minims plus the mark as 'ū'. I see 'cam' followed by the separate numeral ii.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"pu tn oꝑ\", \"constrained\": \"pu tn oꝑ\", \"second_seat\": \"putnoꝑ\", \"why_it_differs\": \"Word division only.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"v[..].c.7oꝛ\", \"constrained\": \"v[..].c.7oꝛ\", \"second_seat\": \"vm.c.7oꝛ\", \"why_it_differs\": \"The second seat settles the minims after v as 'm'. I leave them as an undetermined 2-glyph span.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"tatur[...3...].\", \"constrained\": \"tatur[...3...].\", \"second_seat\": \"taturmu\", \"why_it_differs\": \"The second seat settles the minims after tatur as 'mu'. I leave them undetermined.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"q.v.c.nōſ[.]\", \"constrained\": \"q.v.c.nōſ[.]\", \"second_seat\": \"q.v.c.nōſ\", \"why_it_differs\": \"I see a possible final letter (t?) that the second seat does not record.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014U65xGDJakYkF35G6n2AEF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01BA2vdX8UijL9ZLRg57tp9b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01PAhMjj7Q8EHJpkdkhQHzKC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_011TPWbW7WJKAS4J2WYJTTts",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01C1M4abR6kHanzqsca437jd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Mn6mJzUjcn9iTaqoCVNCvm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_012uHQ2rv9S6F5EcuG4RSRxG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014U65xGDJakYkF35G6n2AEF",
+   "content": "line 1: rows 0-55, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BA2vdX8UijL9ZLRg57tp9b",
+   "content": "line 2: rows 39-88, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PAhMjj7Q8EHJpkdkhQHzKC",
+   "content": "line 3: rows 72-122, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011TPWbW7WJKAS4J2WYJTTts",
+   "content": "line 4: rows 106-156, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C1M4abR6kHanzqsca437jd",
+   "content": "line 6: rows 176-224, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Mn6mJzUjcn9iTaqoCVNCvm",
+   "content": "line 7: rows 208-257, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012uHQ2rv9S6F5EcuG4RSRxG",
+   "content": "line 8: rows 241-295, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g1r02_b01__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00067 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 2 line(s), 0 item(s).\n  L1: rows 24-61 of the image; 1 small stroke(s) just off the line\n  L2: rows 61-97 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cum quis\n  lacte sunt\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HiMvqco1SKGxeccmN93VuW",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tr\\u0101s\"}"
+     }
+    },
+    {
+     "id": "toolu_01SwQeoJpUeAzte7ywRNsR6U",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q's\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HiMvqco1SKGxeccmN93VuW",
+   "content": "{\"query\": \"trās\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SwQeoJpUeAzte7ywRNsR6U",
+   "content": "{\"query\": \"q's\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"qs\", \"expansions\": [\"qui supra\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"qs\", \"expansions\": [\"quasi\"], \"mark_layer\": null}, {\"characters\": \"qs\", \"expansions\": [\"qui supra\"], \"mark_layer\": \"above:2|groundline:5\"}, {\"characters\": \"qs\", \"expansions\": [\"ad quaestorem\", \"ad quaestionem\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"qs\", \"expansions\": [\"qui supra\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"qs\", \"expansions\": [\"quibus supra\"], \"mark_layer\": \"above:1,2|groundline:5|below:8\"}, {\"characters\": \"qs\", \"expansions\": [\"quaesumus\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"qs\", \"expansions\": [\"quaesumus\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"word\": 2, \"mark\": \"small stroke just off the line, above or touching the top of the final long s of word 2 (the checklist's 1 off-line stroke); it could be a suspension stroke or the head of the s itself, and it is not expanded\"},\n  {\"line\": 2, \"mark\": \"none seen\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"cum t[...1...]as\", \"unresolved_spans\": [\"glyph 2 of word 2: a single minim-like stroke, which could be r or i\"]},\n  {\"line\": 2, \"text\": \"la[...2...] sunt\", \"unresolved_spans\": [\"glyphs 3-4 of word 1: two c-shaped letters, the second possibly a t with a low crossbar; I can see only 2 glyphs, not 3\"]}\n],\n\"context_named\": \"A gloss-column fragment of two short lines. 'cum' (line 1) and 'sunt' (line 2) are secure. Line 1, word 2: the letters show an ascender-less t-like first glyph and no descender, so they do not admit q. That rules out 'quis'. 'tras' with a mark is absent from the abbreviation inventory, which is a flag. q's/qs entries exist, but the letters do not admit q, so those entries are not the answer. Line 2, word 1: 'lacte' needs 5 glyphs and I see 4 (l, a, c, c/t). The letters do not establish it, so the span stays unresolved.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"cum [...4...]\", \"unresolved_spans\": [\"word 2: 4 glyphs read as t, r|i, a, long s plus an off-line stroke; the inventory does not attest it\"]},\n  {\"line\": 2, \"text\": \"la[...2...] sunt\", \"unresolved_spans\": [\"2 glyphs, c then c|t\"]}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"cum [...4...]\"},\n  {\"line\": 2, \"text\": \"la[...2...] sunt\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L1 w2: 'trās' is absent from the closed inventory (0 hits); the span is left unresolved and nothing was invented\",\n  \"L1 w2: the q's/qs inventory entries (quasi, qui supra, ...) were rejected because the first glyph has no q descender\",\n  \"L2 w1: 'lacte' is not admitted on glyph count (I see 4 glyphs and it needs 5)\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 (rows 24-61): read as 'cum [...4...]'\",\n    \"L2 (rows 61-97): read as 'la[...2...] sunt'\"\n  ],\n  \"items\": [\n    \"L1 off-line small stroke: attached to word 2 (final s) as a possible abbreviation stroke; not expanded\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"t[...1...]as\", \"constrained\": \"[...4...]\", \"second_seat\": \"quis\", \"why_it_differs\": \"The second seat reads q-u-i-s, but the first glyph shows no q descender and looks like t. It is still 4 glyphs either way. Needs zoom_line on word 2, glyphs 1-2, and on the off-line stroke.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"la[...2...]\", \"constrained\": \"la[...2...]\", \"second_seat\": \"lacte\", \"why_it_differs\": \"The second seat supplies 5 glyphs where I count 4. Possible readings are 'lacc', 'latt' or 'lact' with a mark. Needs zoom_line on glyph count and on any final e or mark.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01MDaDwhqcutYF25siD2jRhz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01HDRBwmusULLenzUgGRXd5W",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MDaDwhqcutYF25siD2jRhz",
+   "content": "line 1: rows 16-69, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HDRBwmusULLenzUgGRXd5W",
+   "content": "line 2: rows 53-105, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r09__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r09__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows a q descender, then one bowl (a or u), then long s with a stroke. Nothing selects.\", \"authority\": null, \"rejected_rivals\": [\"quis\", \"quas\", \"quasi\", \"qui supra\"], \"glyph_count\": 3},\n  {\"id\": \"D2\", \"line\": 2, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows two glyphs, c|t then t, and no final e. Ink does not admit 'lacte'.\", \"authority\": null, \"rejected_rivals\": [\"lacte\", \"lact\", \"latt\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "small stroke just off the line, above or touching the top of the final long s of word 2 (the checklist's 1 off-line stroke); it could be a suspension stroke or the head of the s itself, and it is not expanded"
+    },
+    {
+     "line": 2,
+     "mark": "none seen"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "cum t[...1...]as",
+     "unresolved_spans": [
+      "glyph 2 of word 2: a single minim-like stroke, which could be r or i"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "la[...2...] sunt",
+     "unresolved_spans": [
+      "glyphs 3-4 of word 1: two c-shaped letters, the second possibly a t with a low crossbar; I can see only 2 glyphs, not 3"
+     ]
+    }
+   ],
+   "context_named": "A gloss-column fragment of two short lines. 'cum' (line 1) and 'sunt' (line 2) are secure. Line 1, word 2: the letters show an ascender-less t-like first glyph and no descender, so they do not admit q. That rules out 'quis'. 'tras' with a mark is absent from the abbreviation inventory, which is a flag. q's/qs entries exist, but the letters do not admit q, so those entries are not the answer. Line 2, word 1: 'lacte' needs 5 glyphs and I see 4 (l, a, c, c/t). The letters do not establish it, so the span stays unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "cum [...4...]",
+     "unresolved_spans": [
+      "word 2: 4 glyphs read as t, r|i, a, long s plus an off-line stroke; the inventory does not attest it"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "la[...2...] sunt",
+     "unresolved_spans": [
+      "2 glyphs, c then c|t"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "cum [...4...]"
+    },
+    {
+     "line": 2,
+     "text": "la[...2...] sunt"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 w2: 'trās' is absent from the closed inventory (0 hits); the span is left unresolved and nothing was invented",
+    "L1 w2: the q's/qs inventory entries (quasi, qui supra, ...) were rejected because the first glyph has no q descender",
+    "L2 w1: 'lacte' is not admitted on glyph count (I see 4 glyphs and it needs 5)"
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 24-61): read as 'cum [...4...]'",
+     "L2 (rows 61-97): read as 'la[...2...] sunt'"
+    ],
+    "items": [
+     "L1 off-line small stroke: attached to word 2 (final s) as a possible abbreviation stroke; not expanded"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "t[...1...]as",
+     "constrained": "[...4...]",
+     "second_seat": "quis",
+     "why_it_differs": "The second seat reads q-u-i-s, but the first glyph shows no q descender and looks like t. It is still 4 glyphs either way. Needs zoom_line on word 2, glyphs 1-2, and on the off-line stroke."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "la[...2...]",
+     "constrained": "la[...2...]",
+     "second_seat": "lacte",
+     "why_it_differs": "The second seat supplies 5 glyphs where I count 4. Possible readings are 'lacc', 'latt' or 'lact' with a mark. Needs zoom_line on glyph count and on any final e or mark."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows a q descender, then one bowl (a or u), then long s with a stroke. Nothing selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "quis",
+      "quas",
+      "quasi",
+      "qui supra"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows two glyphs, c|t then t, and no final e. Ink does not admit 'lacte'.",
+     "authority": null,
+     "rejected_rivals": [
+      "lacte",
+      "lact",
+      "latt"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  7648,
+  3271,
+  7168
+ ],
+ "usd": 0.0989,
+ "protocol": "compact"
+}

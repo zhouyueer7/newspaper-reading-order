@@ -1,0 +1,619 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b05",
+ "first_line": 33,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b05: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-111 of the image; 2 small stroke(s) just off the line\n  L4: rows 111-151 of the image; 2 small stroke(s) just off the line\n  L5: rows 151-181 of the image; 2 small stroke(s) just off the line\n  L6: rows 181-219 of the image\n  L7: rows 219-249 of the image\n  L8: rows 249-283 of the image\n  M9: large, at x 287-357, y -18-40 (57% across, -6% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  dit de ut\n  suñ fieri\n  ul̾ noꝑ ad\n  .j. aꝯmun\n  .j. desuicl.\n  mutator\n  bꝰ ⁊ .j. dem\n  finti. ex l.\n  fi. ip̃ri ac\n  u͛ ẽlex d̾bꝰ\n  boaonibꝰ\n  9\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"cõ\",\"mark\":\"a macron over the final o\",\"position\":\"above the o at the line-end\"},{\"line\":2,\"word\":\"ditõe\",\"mark\":\"a macron over the o\",\"position\":\"above the medial o\"},{\"line\":3,\"word\":\"fieret\",\"mark\":\"a short hairline or flourish on the final t\",\"position\":\"at the right end of the line; it may be a mark or just the pen trailing off\"},{\"line\":4,\"word\":\"ul'\",\"mark\":\"an apostrophe-shaped stroke after the l\",\"position\":\"above and to the right of the l\"},{\"line\":4,\"word\":\"nõ\",\"mark\":\"a macron over the o\",\"position\":\"above the o\"},{\"line\":4,\"word\":\"ꝑ\",\"mark\":\"a p with a bar through its descender\",\"position\":\"across the descender\"},{\"line\":5,\"word\":\"[a]mun(u)\",\"mark\":\"a macron over the final u or m\",\"position\":\"above the line-end\"},{\"line\":8,\"word\":\"bꝰ\",\"mark\":\"a superscript 9-shaped -us sign\",\"position\":\"after the b\"},{\"line\":8,\"word\":\"⁊\",\"mark\":\"the Tironian et\",\"position\":\"in the line\"}],\n\"blind\":[{\"line\":1,\"text\":\"eos sub cõ\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ditõe . ut [...1...]\",\"unresolved_spans\":[\"one upright stroke at the line-end, either i or a punctus/virgula\"]},{\"line\":3,\"text\":\"sui fieret\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ul' nõ ꝑ ad\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\".j. a[...1...]mun[...1...]\",\"unresolved_spans\":[\"a round letter after a: o or ꝯ\",\"the last minim group: u or ū\"]},{\"line\":6,\"text\":\".j. de suc . l .\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"mutaton\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"bꝰ ⁊ .j. dem\",\"unresolved_spans\":[]}],\n\"context_named\":\"A marginal gloss that runs on from the line above: 'eos sub con|ditione ut ... sui fieret vel non per ad ... i(d est) ... i(d est) de suc(cessione?) l(ex) ... muta... -bus et i(d est) dem...'. The split 'cõ|ditõe' is read as one word, conditione, broken across the line. I did not call the authority banks, so no reading in this region rests on them.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"eos sub cõ\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ditõe . ut [...1...]\",\"unresolved_spans\":[\"final stroke, 1 glyph\"]},{\"line\":3,\"text\":\"sui fieret\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ul' nõ ꝑ ad\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\".j. a[...1...]mun[...1...]\",\"unresolved_spans\":[\"o or ꝯ, 1 glyph\",\"u or ū, 1 glyph\"]},{\"line\":6,\"text\":\".j. de suc . l .\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"mutato[...1...]\",\"unresolved_spans\":[\"final letter n or r, 1 glyph\"]},{\"line\":8,\"text\":\"bꝰ ⁊ .j. dem\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"eos sub con-\"},{\"line\":2,\"text\":\"ditione ut [...1...]\"},{\"line\":3,\"text\":\"sui fieret\"},{\"line\":4,\"text\":\"vel non per ad\"},{\"line\":5,\"text\":\"i(d est) a[...1...]mun[...1...]\"},{\"line\":6,\"text\":\"i(d est) de suc(cessione?) l(ex?)\"},{\"line\":7,\"text\":\"mutato[...1...]\"},{\"line\":8,\"text\":\"(-)bus et i(d est) dem\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"I did not consult the authority banks, so nothing in this region is constrained by doctrine.\",\"Line 6: 'suc . l .' is expanded as suc(cessione) l(ex) only tentatively; this is not checked against the title index.\",\"Line 5: I cannot decide between 'aomun' and 'aꝯmun', so the span is left unresolved.\"],\n\"unclassified_marks\":[\"Left margin, about x 222-245, y 140-185: a small ħ-like sign with a dot. It belongs to no line and may be a nota or reference sign.\",\"Right side, about x 405-420, y 140-155: a '9'-shaped stroke outside the column. It may be a stray mark or a reference sign; I have not read it as text.\",\"Top edge, rows 0-8: part of a line cut off at the top ('q̃ recepti'?). It belongs to the line before L1.\",\"Bottom edge, rows 283+: the top of a line cut off at the bottom ('f...'), which belongs to the next block.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'eos sub cõ'; the stroke off the line is the macron on cõ\",\"L2: read as 'ditõe . ut [...1...]'; the stroke off the line is the macron on ditõe\",\"L3: read as 'sui fieret'; the two strokes off the line are the i-dot and the hairline on the final t\",\"L4: read as 'ul' nõ ꝑ ad'; the two strokes off the line are the apostrophe mark on ul' and the macron on nõ\",\"L5: read as '.j. a[...1...]mun[...1...]'; the two strokes off the line are the macron and the dot of the .j.\",\"L6: read as '.j. de suc . l .'\",\"L7: read as 'mutato[...1...]'\",\"L8: read as 'bꝰ ⁊ .j. dem'\"],\"items\":[\"M9: this is the ink of L1 together with the cut-off line above it (x 287-357, y -18 to 40). It is writing: the top part is not readable and goes to unclassified_marks, and the lower part is read in line 1 as 'eos sub cõ'.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"eos sub cõ\",\"constrained\":\"eos sub cõ\",\"second_seat\":\"(missing)\",\"why_it_differs\":\"The second seat starts one line later, so its line 1 matches my L2. This is an alignment offset, not a disagreement about letters.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"ditõe . ut [...1...]\",\"constrained\":\"ditõe . ut [...1...]\",\"second_seat\":\"dit de ut\",\"why_it_differs\":\"The second seat splits 'ditõe' into 'dit de'. The ink shows one word with a macron over the o, so the zoom needs to check whether there is a word gap.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"sui fieret\",\"constrained\":\"sui fieret\",\"second_seat\":\"suñ fieri\",\"why_it_differs\":\"The second seat reads 'suñ' where I see 'sui' with an i-dot, and drops the final 't' of fieret. The zoom needs to check whether the stroke is a mark or a letter.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"ul' nõ ꝑ ad\",\"constrained\":\"ul' nõ ꝑ ad\",\"second_seat\":\"ul̾ noꝑ ad\",\"why_it_differs\":\"The two readings use different mark shapes (an apostrophe versus a superscript sign) on ul, and the second seat has no macron over the o of nõ and runs 'noꝑ' together. The letters agree.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\".j. a[...1...]mun[...1...]\",\"constrained\":\".j. a[...1...]mun[...1...]\",\"second_seat\":\".j. aꝯmun\",\"why_it_differs\":\"The second seat chose ꝯ for the round letter I left open, and it has no final mark. The zoom needs to settle o versus ꝯ, plus the macron.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\".j. de suc . l .\",\"constrained\":\".j. de suc . l .\",\"second_seat\":\".j. desuicl.\",\"why_it_differs\":\"The second seat reads 'sui' plus 'cl' with no punctus. I see 'suc' with a punctus before the l. The zoom needs to count the minims after 'su'.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"mutaton\",\"constrained\":\"mutato[...1...]\",\"second_seat\":\"mutator\",\"why_it_differs\":\"The last letter could be n or r. The blind pass read n, the context reading leaves it open, and the second seat reads r.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"bꝰ ⁊ .j. dem\",\"constrained\":\"bꝰ ⁊ .j. dem\",\"second_seat\":\"bꝰ ⁊ .j. dem\",\"why_it_differs\":\"Agreement; no work item.\"},{\"id\":\"D9\",\"line\":9,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"finti. ex l. / fi. ip̃ri ac / u͛ ẽlex d̾bꝰ / boaonibꝰ / 9\",\"why_it_differs\":\"The second seat has five more lines that are not in this image (except possibly its '9', which may be the right-side mark). They belong to the next part of the region, so they are out of scope here.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b05: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-111 of the image; 2 small stroke(s) just off the line\n  L4: rows 111-151 of the image; 2 small stroke(s) just off the line\n  L5: rows 151-181 of the image; 2 small stroke(s) just off the line\n  L6: rows 181-219 of the image\n  L7: rows 219-249 of the image\n  L8: rows 249-283 of the image\n  M9: large, at x 287-357, y -18-40 (57% across, -6% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"eos sub cõ\", \"constrained\": \"eos sub cõ\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat starts one line later, so its line 1 matches my L2. This is an alignment offset, not a disagreement about letters.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ditõe . ut [...1...]\", \"constrained\": \"ditõe . ut [...1...]\", \"second_seat\": \"dit de ut\", \"why_it_differs\": \"The second seat splits 'ditõe' into 'dit de'. The ink shows one word with a macron over the o, so the zoom needs to check whether there is a word gap.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"sui fieret\", \"constrained\": \"sui fieret\", \"second_seat\": \"suñ fieri\", \"why_it_differs\": \"The second seat reads 'suñ' where I see 'sui' with an i-dot, and drops the final 't' of fieret. The zoom needs to check whether the stroke is a mark or a letter.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ul' nõ ꝑ ad\", \"constrained\": \"ul' nõ ꝑ ad\", \"second_seat\": \"ul̾ noꝑ ad\", \"why_it_differs\": \"The two readings use different mark shapes (an apostrophe versus a superscript sign) on ul, and the second seat has no macron over the o of nõ and runs 'noꝑ' together. The letters agree.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \".j. a[...1...]mun[...1...]\", \"constrained\": \".j. a[...1...]mun[...1...]\", \"second_seat\": \".j. aꝯmun\", \"why_it_differs\": \"The second seat chose ꝯ for the round letter I left open, and it has no final mark. The zoom needs to settle o versus ꝯ, plus the macron.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \".j. de suc . l .\", \"constrained\": \".j. de suc . l .\", \"second_seat\": \".j. desuicl.\", \"why_it_differs\": \"The second seat reads 'sui' plus 'cl' with no punctus. I see 'suc' with a punctus before the l. The zoom needs to count the minims after 'su'.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"mutaton\", \"constrained\": \"mutato[...1...]\", \"second_seat\": \"mutator\", \"why_it_differs\": \"The last letter could be n or r. The blind pass read n, the context reading leaves it open, and the second seat reads r.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"bꝰ ⁊ .j. dem\", \"constrained\": \"bꝰ ⁊ .j. dem\", \"second_seat\": \"bꝰ ⁊ .j. dem\", \"why_it_differs\": \"Agreement; no work item.\"}, {\"id\": \"D9\", \"line\": 9, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"finti. ex l. / fi. ip̃ri ac / u͛ ẽlex d̾bꝰ / boaonibꝰ / 9\", \"why_it_differs\": \"The second seat has five more lines that are not in this image (except possibly its '9', which may be the right-side mark). They belong to the next part of the region, so they are out of scope here.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013uutmrSQ8ZcpgZvdzUg7VU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_018787FP5e6UdJUaNsKZKZAg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01X6bNJ1CvAb4EWwyNMzzmwF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01STTHtrds7RXVSS7iyHwzLJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_018YN8XaShxRsxnoxytUBTMy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_013VsqnHtziCzcHq2ssgrqVu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013uutmrSQ8ZcpgZvdzUg7VU",
+   "content": "line 2: rows 33-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018787FP5e6UdJUaNsKZKZAg",
+   "content": "line 3: rows 68-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X6bNJ1CvAb4EWwyNMzzmwF",
+   "content": "line 4: rows 103-159, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01STTHtrds7RXVSS7iyHwzLJ",
+   "content": "line 5: rows 143-189, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018YN8XaShxRsxnoxytUBTMy",
+   "content": "line 6: rows 173-227, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013VsqnHtziCzcHq2ssgrqVu",
+   "content": "line 7: rows 211-257, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b05__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NnChQYVcFAPPU8FknyFupj",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76fmu\\u00f1\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NnChQYVcFAPPU8FknyFupj",
+   "content": "{\"query\": \"ꝯmuñ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"eos sub cõ\", \"text\": \"eos sub cõ\", \"evidence\": \"G\", \"why\": \"The second seat's lines are shifted by one. Line 1's ink reads eos sub cõ.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"ditõe . ut [...1...]\", \"text\": \"ditõe . ut [...1...]\", \"evidence\": \"G\", \"why\": \"The zoom shows no gap inside ditõe; the mark sits over the o. The final glyph is still unclear.\", \"authority\": null, \"rejected_rivals\": [\"dit de\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"sui fieret\", \"text\": \"sui fieret\", \"evidence\": \"G\", \"why\": \"Three minims after s, with no tilde. The final t of fieret is clearly in the ink.\", \"authority\": null, \"rejected_rivals\": [\"suñ fieri\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"ul' nõ ꝑ ad\", \"text\": \"ul' nõ ꝑ ad\", \"evidence\": \"G\", \"why\": \"The zoom shows a mark over the o of nõ and an apostrophe-like stroke after ul.\", \"authority\": null, \"rejected_rivals\": [\"ul̾ noꝑ ad\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 5, \"span\": \".j. a[...1...]mun[...1...]\", \"text\": \".j. a[...1...]mu[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The round letter could be o or ꝯ, and the inventory does not attest ꝯmuñ. The last letter carries an unclear mark.\", \"authority\": null, \"rejected_rivals\": [\"aꝯmun\"], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 6, \"span\": \".j. de suc . l .\", \"text\": \".j. de suc . l .\", \"evidence\": \"G\", \"why\": \"Two minims after s, then c. A punctus stands before the l.\", \"authority\": null, \"rejected_rivals\": [\"desuicl.\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 7, \"span\": \"mutato[...1...]\", \"text\": \"mutato[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The last letter is two minims with no r-shoulder, so it could be n or u.\", \"authority\": null, \"rejected_rivals\": [\"mutator\", \"mutaton\"], \"glyph_count\": 1}, {\"id\": \"D8\", \"line\": 8, \"span\": \"bꝰ ⁊ .j. dem\", \"text\": \"bꝰ ⁊ .j. dem\", \"evidence\": \"G\", \"why\": \"All readings agree and the ink is clear.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D9\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The second seat's five extra lines are not in this image's ink. The mark at right is not text here.\", \"authority\": null, \"rejected_rivals\": [\"finti. ex l. / fi. ip̃ri ac / u͛ ẽlex d̾bꝰ / boaonibꝰ / 9\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "cõ",
+     "mark": "a macron over the final o",
+     "position": "above the o at the line-end"
+    },
+    {
+     "line": 2,
+     "word": "ditõe",
+     "mark": "a macron over the o",
+     "position": "above the medial o"
+    },
+    {
+     "line": 3,
+     "word": "fieret",
+     "mark": "a short hairline or flourish on the final t",
+     "position": "at the right end of the line; it may be a mark or just the pen trailing off"
+    },
+    {
+     "line": 4,
+     "word": "ul'",
+     "mark": "an apostrophe-shaped stroke after the l",
+     "position": "above and to the right of the l"
+    },
+    {
+     "line": 4,
+     "word": "nõ",
+     "mark": "a macron over the o",
+     "position": "above the o"
+    },
+    {
+     "line": 4,
+     "word": "ꝑ",
+     "mark": "a p with a bar through its descender",
+     "position": "across the descender"
+    },
+    {
+     "line": 5,
+     "word": "[a]mun(u)",
+     "mark": "a macron over the final u or m",
+     "position": "above the line-end"
+    },
+    {
+     "line": 8,
+     "word": "bꝰ",
+     "mark": "a superscript 9-shaped -us sign",
+     "position": "after the b"
+    },
+    {
+     "line": 8,
+     "word": "⁊",
+     "mark": "the Tironian et",
+     "position": "in the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "eos sub cõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ditõe . ut [...1...]",
+     "unresolved_spans": [
+      "one upright stroke at the line-end, either i or a punctus/virgula"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "sui fieret",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ul' nõ ꝑ ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": ".j. a[...1...]mun[...1...]",
+     "unresolved_spans": [
+      "a round letter after a: o or ꝯ",
+      "the last minim group: u or ū"
+     ]
+    },
+    {
+     "line": 6,
+     "text": ".j. de suc . l .",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mutaton",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "bꝰ ⁊ .j. dem",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal gloss that runs on from the line above: 'eos sub con|ditione ut ... sui fieret vel non per ad ... i(d est) ... i(d est) de suc(cessione?) l(ex) ... muta... -bus et i(d est) dem...'. The split 'cõ|ditõe' is read as one word, conditione, broken across the line. I did not call the authority banks, so no reading in this region rests on them.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "eos sub cõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ditõe . ut [...1...]",
+     "unresolved_spans": [
+      "final stroke, 1 glyph"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "sui fieret",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ul' nõ ꝑ ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": ".j. a[...1...]mun[...1...]",
+     "unresolved_spans": [
+      "o or ꝯ, 1 glyph",
+      "u or ū, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": ".j. de suc . l .",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mutato[...1...]",
+     "unresolved_spans": [
+      "final letter n or r, 1 glyph"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "bꝰ ⁊ .j. dem",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "eos sub con-"
+    },
+    {
+     "line": 2,
+     "text": "ditione ut [...1...]"
+    },
+    {
+     "line": 3,
+     "text": "sui fieret"
+    },
+    {
+     "line": 4,
+     "text": "vel non per ad"
+    },
+    {
+     "line": 5,
+     "text": "i(d est) a[...1...]mun[...1...]"
+    },
+    {
+     "line": 6,
+     "text": "i(d est) de suc(cessione?) l(ex?)"
+    },
+    {
+     "line": 7,
+     "text": "mutato[...1...]"
+    },
+    {
+     "line": 8,
+     "text": "(-)bus et i(d est) dem"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the authority banks, so nothing in this region is constrained by doctrine.",
+    "Line 6: 'suc . l .' is expanded as suc(cessione) l(ex) only tentatively; this is not checked against the title index.",
+    "Line 5: I cannot decide between 'aomun' and 'aꝯmun', so the span is left unresolved."
+   ],
+   "unclassified_marks": [
+    "Left margin, about x 222-245, y 140-185: a small ħ-like sign with a dot. It belongs to no line and may be a nota or reference sign.",
+    "Right side, about x 405-420, y 140-155: a '9'-shaped stroke outside the column. It may be a stray mark or a reference sign; I have not read it as text.",
+    "Top edge, rows 0-8: part of a line cut off at the top ('q̃ recepti'?). It belongs to the line before L1.",
+    "Bottom edge, rows 283+: the top of a line cut off at the bottom ('f...'), which belongs to the next block."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'eos sub cõ'; the stroke off the line is the macron on cõ",
+     "L2: read as 'ditõe . ut [...1...]'; the stroke off the line is the macron on ditõe",
+     "L3: read as 'sui fieret'; the two strokes off the line are the i-dot and the hairline on the final t",
+     "L4: read as 'ul' nõ ꝑ ad'; the two strokes off the line are the apostrophe mark on ul' and the macron on nõ",
+     "L5: read as '.j. a[...1...]mun[...1...]'; the two strokes off the line are the macron and the dot of the .j.",
+     "L6: read as '.j. de suc . l .'",
+     "L7: read as 'mutato[...1...]'",
+     "L8: read as 'bꝰ ⁊ .j. dem'"
+    ],
+    "items": [
+     "M9: this is the ink of L1 together with the cut-off line above it (x 287-357, y -18 to 40). It is writing: the top part is not readable and goes to unclassified_marks, and the lower part is read in line 1 as 'eos sub cõ'."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "eos sub cõ",
+     "constrained": "eos sub cõ",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat starts one line later, so its line 1 matches my L2. This is an alignment offset, not a disagreement about letters."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ditõe . ut [...1...]",
+     "constrained": "ditõe . ut [...1...]",
+     "second_seat": "dit de ut",
+     "why_it_differs": "The second seat splits 'ditõe' into 'dit de'. The ink shows one word with a macron over the o, so the zoom needs to check whether there is a word gap."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "sui fieret",
+     "constrained": "sui fieret",
+     "second_seat": "suñ fieri",
+     "why_it_differs": "The second seat reads 'suñ' where I see 'sui' with an i-dot, and drops the final 't' of fieret. The zoom needs to check whether the stroke is a mark or a letter."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ul' nõ ꝑ ad",
+     "constrained": "ul' nõ ꝑ ad",
+     "second_seat": "ul̾ noꝑ ad",
+     "why_it_differs": "The two readings use different mark shapes (an apostrophe versus a superscript sign) on ul, and the second seat has no macron over the o of nõ and runs 'noꝑ' together. The letters agree."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": ".j. a[...1...]mun[...1...]",
+     "constrained": ".j. a[...1...]mun[...1...]",
+     "second_seat": ".j. aꝯmun",
+     "why_it_differs": "The second seat chose ꝯ for the round letter I left open, and it has no final mark. The zoom needs to settle o versus ꝯ, plus the macron."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": ".j. de suc . l .",
+     "constrained": ".j. de suc . l .",
+     "second_seat": ".j. desuicl.",
+     "why_it_differs": "The second seat reads 'sui' plus 'cl' with no punctus. I see 'suc' with a punctus before the l. The zoom needs to count the minims after 'su'."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "mutaton",
+     "constrained": "mutato[...1...]",
+     "second_seat": "mutator",
+     "why_it_differs": "The last letter could be n or r. The blind pass read n, the context reading leaves it open, and the second seat reads r."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "bꝰ ⁊ .j. dem",
+     "constrained": "bꝰ ⁊ .j. dem",
+     "second_seat": "bꝰ ⁊ .j. dem",
+     "why_it_differs": "Agreement; no work item."
+    },
+    {
+     "id": "D9",
+     "line": 9,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "finti. ex l. / fi. ip̃ri ac / u͛ ẽlex d̾bꝰ / boaonibꝰ / 9",
+     "why_it_differs": "The second seat has five more lines that are not in this image (except possibly its '9', which may be the right-side mark). They belong to the next part of the region, so they are out of scope here."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "eos sub cõ",
+     "text": "eos sub cõ",
+     "evidence": "G",
+     "why": "The second seat's lines are shifted by one. Line 1's ink reads eos sub cõ.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ditõe . ut [...1...]",
+     "text": "ditõe . ut [...1...]",
+     "evidence": "G",
+     "why": "The zoom shows no gap inside ditõe; the mark sits over the o. The final glyph is still unclear.",
+     "authority": null,
+     "rejected_rivals": [
+      "dit de"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "sui fieret",
+     "text": "sui fieret",
+     "evidence": "G",
+     "why": "Three minims after s, with no tilde. The final t of fieret is clearly in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "suñ fieri"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "ul' nõ ꝑ ad",
+     "text": "ul' nõ ꝑ ad",
+     "evidence": "G",
+     "why": "The zoom shows a mark over the o of nõ and an apostrophe-like stroke after ul.",
+     "authority": null,
+     "rejected_rivals": [
+      "ul̾ noꝑ ad"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": ".j. a[...1...]mun[...1...]",
+     "text": ".j. a[...1...]mu[...1...]",
+     "evidence": "unresolved",
+     "why": "The round letter could be o or ꝯ, and the inventory does not attest ꝯmuñ. The last letter carries an unclear mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "aꝯmun"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": ".j. de suc . l .",
+     "text": ".j. de suc . l .",
+     "evidence": "G",
+     "why": "Two minims after s, then c. A punctus stands before the l.",
+     "authority": null,
+     "rejected_rivals": [
+      "desuicl."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "mutato[...1...]",
+     "text": "mutato[...1...]",
+     "evidence": "unresolved",
+     "why": "The last letter is two minims with no r-shoulder, so it could be n or u.",
+     "authority": null,
+     "rejected_rivals": [
+      "mutator",
+      "mutaton"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "bꝰ ⁊ .j. dem",
+     "text": "bꝰ ⁊ .j. dem",
+     "evidence": "G",
+     "why": "All readings agree and the ink is clear.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's five extra lines are not in this image's ink. The mark at right is not text here.",
+     "authority": null,
+     "rejected_rivals": [
+      "finti. ex l. / fi. ip̃ri ac / u͛ ẽlex d̾bꝰ / boaonibꝰ / 9"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6696,
+  9034,
+  20322
+ ],
+ "usd": 0.2156,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,344 @@
+{
+ "leaf": "p_00058",
+ "region": "g0r04",
+ "unit": "g0r04",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r04 of leaf p_00058 (role recorded: marginal-note).\nINK CHECKLIST for g0r04: 2 line(s), 1 item(s).\n  L1: rows 46-100 of the image\n  L2: rows 100-131 of the image\n  M1: isolated, at x 14-26, y 14-20 (6% across, 9% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  -15\n  → 63 hodie\n  1\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Rb4m4JZgFUALHpm7vDWEqt",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff.\"}"
+     }
+    },
+    {
+     "id": "toolu_01TcbFVch6eX24ybaFCRMyXV",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \".h.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Rb4m4JZgFUALHpm7vDWEqt",
+   "content": "{\"query\": \"ff.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TcbFVch6eX24ybaFCRMyXV",
+   "content": "{\"query\": \".h.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"H\", \"expansions\": [\"Hugolinus\"], \"mark_layer\": null}, {\"characters\": \"H\", \"expansions\": [\"Antimonium\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"h\", \"expansions\": [\"hoc\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"h\", \"expansions\": [\"hoc\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"h\", \"expansions\": [\"hic\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"h\", \"expansions\": [\"hic\"], \"mark_layer\": \"above:1|groundline:4|below:7\"}, {\"characters\": \"h\", \"expansions\": [\"autem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"H\", \"expansions\": [\"Aerugo\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"position\":\"before the first letter, on the line\",\"mark\":\"a point (.), possibly marking the letter that follows as a siglum\"},{\"line\":2,\"position\":\"first glyph, x about 30-55\",\"mark\":\"a horizontal stroke ending in a small loop or curl, nothing expanded\"},{\"line\":2,\"position\":\"second group (x about 60-80)\",\"mark\":\"a doubled looped letter with a cross-stroke, of the 'ff' type, nothing expanded\"}],\n\"blind\":[{\"line\":1,\"text\":\". b | 1\",\"unresolved_spans\":[\"the looped letter after the point reads b or h; the ink does not settle it (1 glyph)\",\"the thin vertical stroke at about x 95: may be a leftover stroke or a ruling, not read as a letter\"]},{\"line\":2,\"text\":\"[...1...] ff hodie\",\"unresolved_spans\":[\"[...1...] the first glyph: a horizontal stroke with a loop, letter not determined\"]}],\n\"context_named\":\"A marginal reference sign. The first line looks like a siglum mark: a point, then a looped letter, then a stroke like a numeral 1. The second line is a cross-reference. 'ff' is the siglum for the Digest, and it is followed by the word 'hodie'. I am not reading any text after 'hodie'.\",\n\"diplomatic\":[{\"line\":1,\"text\":\".b [...1...] 1\",\"unresolved_spans\":[\"[...1...] the vertical stroke at about x 95, which may not be writing\"]},{\"line\":2,\"text\":\"[...1...] ff hodie\",\"unresolved_spans\":[\"[...1...] the looped first glyph\"]}],\n\"expansion\":[{\"line\":2,\"text\":\"[...1...] Digestum hodie\",\"note\":\"ff = Digestum/Pandectae. The bank lists this, and the letters already admit it. 'hodie' is written in full.\"}],\n\"constrained_by_authority\":[{\"span\":\"ff (L2)\",\"authority\":\"lookup_abbreviation 'ff.'\",\"chosen\":\"Digestum/Pandectae\",\"rejected_rival\":\"fratres; fiorini. Neither fits a legal cross-reference, and fratres would need marks above the letters that are not visible.\"}],\n\"flags\":[\"L1: the looped letter could be b or h. '.h.' is attested in the bank as hoc/hic, but the bank is not used to choose here, so the letter stays undetermined between b and h.\",\"L1: the second seat reads '-15'. My reading is '.b'. The shape has a high ascender with a bowl, which fits b or h better than '15'.\",\"L2: the second seat reads the glyphs as the digits '63'. I read them as the letters 'ff'. The ink fits the long looped ff siglum with its cross-stroke.\"],\n\"unclassified_marks\":[\"M1 (x 14-26, y 14-20): not writing. It is a small isolated speck or blot in the upper-left corner, above both lines.\"],\n\"ink_checklist\":{\"lines\":[\"L1 (rows 46-100): read in line 1 as '.b [...1...] 1'\",\"L2 (rows 100-131): read in line 2 as '[...1...] ff hodie'\"],\"items\":[\"M1: not writing: an isolated speck or blot at the top left\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\". b\",\"constrained\":\".b\",\"second_seat\":\"-15\",\"why_it_differs\":\"The second seat reads the point as a dash and the looped letter as the digits '15'. I read a point followed by a single looped letter, b or h.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"(vertical stroke, not read)\",\"constrained\":\"[...1...]\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat leaves out the stroke at about x 95. I keep it as an unresolved glyph that may not be writing.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"[...1...]\",\"constrained\":\"[...1...]\",\"second_seat\":\"→\",\"why_it_differs\":\"The second seat reads the looped horizontal stroke as an arrow. I leave the glyph undetermined.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"ff\",\"constrained\":\"ff (Digestum)\",\"second_seat\":\"63\",\"why_it_differs\":\"The question is whether the shapes are the letters ff or the digits 63. The letters admit ff, and in a legal cross-reference ff stands for the Digest.\"},{\"id\":\"D5\",\"line\":1,\"blind\":\"1\",\"constrained\":\"1\",\"second_seat\":\"1 (on its own line 3)\",\"why_it_differs\":\"The second seat puts the '1' on its own line, after 'hodie'. In the image it sits at the right end of L1 (rows 46-100).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01PnzknYZDVkvPZZ5hvxrYQX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01PPrC6dBPd8WhzxUT6cksQ4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PnzknYZDVkvPZZ5hvxrYQX",
+   "content": "line 1: rows 38-108, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PPrC6dBPd8WhzxUT6cksQ4",
+   "content": "line 2: rows 92-139, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r04__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r04__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Five decisions after zooming both lines. Line 1 is now settled as \".b\" followed by \"1\". In line 2 the first glyph and the \"ff\"/\"63\" pair stay unresolved. Only \"hodie\" is read with certainty there.\n\n```json\n{\"decisions\":[\n{\"id\":\"D1\",\"line\":1,\"span\":\".b\",\"text\":\".b\",\"evidence\":\"G\",\"why\":\"Clear point, then a looped ascender over a closed bowl: b, not h; no stroke admits '15'.\",\"authority\":null,\"rejected_rivals\":[\"-15\",\".h\"],\"glyph_count\":null},\n{\"id\":\"D2\",\"line\":1,\"span\":\"[...1...]\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"Faint, broken vertical strokes look like painted-out residue or ruling, not letter ink; not writing.\",\"authority\":null,\"rejected_rivals\":[\"a letter in this position\"],\"glyph_count\":null},\n{\"id\":\"D3\",\"line\":2,\"span\":\"[...1...]\",\"text\":\"[...1...]\",\"evidence\":\"unresolved\",\"why\":\"Horizontal stroke with a loop; the ink allows an arrow, a paragraph mark or a letter, and nothing selects.\",\"authority\":null,\"rejected_rivals\":[\"→\"],\"glyph_count\":1},\n{\"id\":\"D4\",\"line\":2,\"span\":\"ff\",\"text\":\"[...2...]\",\"evidence\":\"unresolved\",\"why\":\"Magnified, the shapes allow either ff or 63; the bank cannot decide between letters and digits.\",\"authority\":null,\"rejected_rivals\":[\"ff (Digestum)\",\"63\"],\"glyph_count\":2},\n{\"id\":\"D5\",\"line\":1,\"span\":\"1\",\"text\":\"1\",\"evidence\":\"G\",\"why\":\"The thick flagged stroke sits inside the line 1 rows, at the right end, not after 'hodie'.\",\"authority\":null,\"rejected_rivals\":[\"1 placed on a separate line 3\"],\"glyph_count\":null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "before the first letter, on the line",
+     "mark": "a point (.), possibly marking the letter that follows as a siglum"
+    },
+    {
+     "line": 2,
+     "position": "first glyph, x about 30-55",
+     "mark": "a horizontal stroke ending in a small loop or curl, nothing expanded"
+    },
+    {
+     "line": 2,
+     "position": "second group (x about 60-80)",
+     "mark": "a doubled looped letter with a cross-stroke, of the 'ff' type, nothing expanded"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ". b | 1",
+     "unresolved_spans": [
+      "the looped letter after the point reads b or h; the ink does not settle it (1 glyph)",
+      "the thin vertical stroke at about x 95: may be a leftover stroke or a ruling, not read as a letter"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] ff hodie",
+     "unresolved_spans": [
+      "[...1...] the first glyph: a horizontal stroke with a loop, letter not determined"
+     ]
+    }
+   ],
+   "context_named": "A marginal reference sign. The first line looks like a siglum mark: a point, then a looped letter, then a stroke like a numeral 1. The second line is a cross-reference. 'ff' is the siglum for the Digest, and it is followed by the word 'hodie'. I am not reading any text after 'hodie'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".b [...1...] 1",
+     "unresolved_spans": [
+      "[...1...] the vertical stroke at about x 95, which may not be writing"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] ff hodie",
+     "unresolved_spans": [
+      "[...1...] the looped first glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "[...1...] Digestum hodie",
+     "note": "ff = Digestum/Pandectae. The bank lists this, and the letters already admit it. 'hodie' is written in full."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "ff (L2)",
+     "authority": "lookup_abbreviation 'ff.'",
+     "chosen": "Digestum/Pandectae",
+     "rejected_rival": "fratres; fiorini. Neither fits a legal cross-reference, and fratres would need marks above the letters that are not visible."
+    }
+   ],
+   "flags": [
+    "L1: the looped letter could be b or h. '.h.' is attested in the bank as hoc/hic, but the bank is not used to choose here, so the letter stays undetermined between b and h.",
+    "L1: the second seat reads '-15'. My reading is '.b'. The shape has a high ascender with a bowl, which fits b or h better than '15'.",
+    "L2: the second seat reads the glyphs as the digits '63'. I read them as the letters 'ff'. The ink fits the long looped ff siglum with its cross-stroke."
+   ],
+   "unclassified_marks": [
+    "M1 (x 14-26, y 14-20): not writing. It is a small isolated speck or blot in the upper-left corner, above both lines."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 46-100): read in line 1 as '.b [...1...] 1'",
+     "L2 (rows 100-131): read in line 2 as '[...1...] ff hodie'"
+    ],
+    "items": [
+     "M1: not writing: an isolated speck or blot at the top left"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": ". b",
+     "constrained": ".b",
+     "second_seat": "-15",
+     "why_it_differs": "The second seat reads the point as a dash and the looped letter as the digits '15'. I read a point followed by a single looped letter, b or h."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "(vertical stroke, not read)",
+     "constrained": "[...1...]",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat leaves out the stroke at about x 95. I keep it as an unresolved glyph that may not be writing."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "[...1...]",
+     "constrained": "[...1...]",
+     "second_seat": "→",
+     "why_it_differs": "The second seat reads the looped horizontal stroke as an arrow. I leave the glyph undetermined."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "ff",
+     "constrained": "ff (Digestum)",
+     "second_seat": "63",
+     "why_it_differs": "The question is whether the shapes are the letters ff or the digits 63. The letters admit ff, and in a legal cross-reference ff stands for the Digest."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "1",
+     "constrained": "1",
+     "second_seat": "1 (on its own line 3)",
+     "why_it_differs": "The second seat puts the '1' on its own line, after 'hodie'. In the image it sits at the right end of L1 (rows 46-100)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": ".b",
+     "text": ".b",
+     "evidence": "G",
+     "why": "Clear point, then a looped ascender over a closed bowl: b, not h; no stroke admits '15'.",
+     "authority": null,
+     "rejected_rivals": [
+      "-15",
+      ".h"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "",
+     "evidence": "G",
+     "why": "Faint, broken vertical strokes look like painted-out residue or ruling, not letter ink; not writing.",
+     "authority": null,
+     "rejected_rivals": [
+      "a letter in this position"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Horizontal stroke with a loop; the ink allows an arrow, a paragraph mark or a letter, and nothing selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "→"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "ff",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Magnified, the shapes allow either ff or 63; the bank cannot decide between letters and digits.",
+     "authority": null,
+     "rejected_rivals": [
+      "ff (Digestum)",
+      "63"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": "1",
+     "text": "1",
+     "evidence": "G",
+     "why": "The thick flagged stroke sits inside the line 1 rows, at the right end, not after 'hodie'.",
+     "authority": null,
+     "rejected_rivals": [
+      "1 placed on a separate line 3"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  12016,
+  4673,
+  13182
+ ],
+ "usd": 0.1468,
+ "protocol": "compact"
+}

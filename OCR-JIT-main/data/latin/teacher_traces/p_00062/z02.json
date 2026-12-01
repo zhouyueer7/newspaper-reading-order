@@ -1,0 +1,180 @@
+{
+ "leaf": "p_00062",
+ "region": "z02",
+ "unit": "z02",
+ "first_line": 1,
+ "role": "residual-zone",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/z02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z02 of leaf p_00062 (role recorded: residual-zone).\nINK CHECKLIST for z02: 1 line(s), 0 item(s).\n  L1: rows 0-77 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  mlijs\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I read this region as one word, **ulijs**, with no abbreviation marks. The other reader has **mlijs**, and the difference is the number of minims in the first letter. I did not call any of the reference banks, because no part of the reading depended on them.\n\n```json\n{\"mark_layer\": [],\n\"blind\": [{\"line\": 1, \"text\": \"ulijs\", \"unresolved_spans\": []}],\n\"context_named\": \"Residual-zone fragment: a single word or the end of one, standing alone with no surrounding text. The ending -ijs looks like an ablative/dative plural (-iis written with long final j). The letters do not tell us what word it belongs to, and with only one word visible there is no context to test against. I did not call any of the reference banks.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"ulijs\", \"unresolved_spans\": []}],\n\"expansion\": [{\"line\": 1, \"text\": \"ulijs\", \"note\": \"There are no abbreviation marks, so nothing to expand.\"}],\n\"constrained_by_authority\": [],\n\"flags\": [\"The first letter has two minims, which reads as u. If you counted three minims it would be m, which is what the other reader has (D1). If the letter has an extra lead-in stroke on the left, it could also be read as iu. Please check this under zoom in pass 5.\", \"The word may be cut off at the start, because the region boundary may have removed earlier letters. I have not reconstructed anything that is not on the page.\"],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\"lines\": [{\"line\": 1, \"rows\": \"0-77\", \"answer\": \"read in line 1 as ulijs\"}, {\"stroke\": \"small stroke 1 just off the line\", \"answer\": \"attached to ulijs as the hairline accent over i\"}, {\"stroke\": \"small stroke 2 just off the line\", \"answer\": \"attached to ulijs as the stroke over j\"}], \"items\": []},\n\"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"ulijs\", \"constrained\": \"ulijs\", \"second_seat\": \"mlijs\", \"why_it_differs\": \"We counted the minims in the first letter differently. I see two, which makes u. The other reader appears to have counted three, perhaps taking the left lead-in stroke as a minim, which makes m. This should be decided under zoom by counting the minim feet and looking for the connecting stroke between them.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/z02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z02 of leaf p_00062 (role recorded: residual-zone).\nINK CHECKLIST for z02: 1 line(s), 0 item(s).\n  L1: rows 0-77 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ulijs\", \"constrained\": \"ulijs\", \"second_seat\": \"mlijs\", \"why_it_differs\": \"We counted the minims in the first letter differently. I see two, which makes u. The other reader appears to have counted three, perhaps taking the left lead-in stroke as a minim, which makes m. This should be decided under zoom by counting the minim feet and looking for the connecting stroke between them.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019xC4AnNNW5Q4e112Wbj7Gg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019xC4AnNNW5Q4e112Wbj7Gg",
+   "content": "line 1: rows 0-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/z02__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ulijs\", \"text\": \"ulijs\", \"evidence\": \"G\", \"why\": \"Zoom shows two minim feet joined at the base before the taller l; the lead-in is a serif, not a minim.\", \"authority\": null, \"rejected_rivals\": [\"mlijs\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ulijs",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Residual-zone fragment: a single word or the end of one, standing alone with no surrounding text. The ending -ijs looks like an ablative/dative plural (-iis written with long final j). The letters do not tell us what word it belongs to, and with only one word visible there is no context to test against. I did not call any of the reference banks.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ulijs",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "ulijs",
+     "note": "There are no abbreviation marks, so nothing to expand."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The first letter has two minims, which reads as u. If you counted three minims it would be m, which is what the other reader has (D1). If the letter has an extra lead-in stroke on the left, it could also be read as iu. Please check this under zoom in pass 5.",
+    "The word may be cut off at the start, because the region boundary may have removed earlier letters. I have not reconstructed anything that is not on the page."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "0-77",
+      "answer": "read in line 1 as ulijs"
+     },
+     {
+      "stroke": "small stroke 1 just off the line",
+      "answer": "attached to ulijs as the hairline accent over i"
+     },
+     {
+      "stroke": "small stroke 2 just off the line",
+      "answer": "attached to ulijs as the stroke over j"
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ulijs",
+     "constrained": "ulijs",
+     "second_seat": "mlijs",
+     "why_it_differs": "We counted the minims in the first letter differently. I see two, which makes u. The other reader appears to have counted three, perhaps taking the left lead-in stroke as a minim, which makes m. This should be decided under zoom by counting the minim feet and looking for the connecting stroke between them."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ulijs",
+     "text": "ulijs",
+     "evidence": "G",
+     "why": "Zoom shows two minim feet joined at the base before the taller l; the lead-in is a serif, not a minim.",
+     "authority": null,
+     "rejected_rivals": [
+      "mlijs"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  1821,
+  2105,
+  7222
+ ],
+ "usd": 0.0523,
+ "protocol": "compact-fresh-adj"
+}

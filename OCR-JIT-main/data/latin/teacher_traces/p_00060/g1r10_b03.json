@@ -1,0 +1,551 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b03",
+ "first_line": 17,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b03: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-73 of the image; 1 small stroke(s) just off the line\n  L3: rows 73-108 of the image\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-180 of the image\n  L6: rows 180-214 of the image; 1 small stroke(s) just off the line\n  L7: rows 214-250 of the image; 1 small stroke(s) just off the line\n  L8: rows 250-284 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 314-373, y -18-104 (63% across, -6% down)\n  M6: large, at x 407-415, y 211-324 (81% across, 72% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tus seclis\n  sico igno\n  rãte ut ꝑd̾\n  infan. ex\n  laan ⁊ fac̾.\n  .j. de bonibꝰ\n  hijs .ff. de\n  libris ag̾a\n  nec ar̾ac\n  .o\n  Colꝗ me\n  ꝯdicẽcer\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011xiG3hPsPxRQYah4QwN5cp",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de libis ag\"}"
+     }
+    },
+    {
+     "id": "toolu_01KQsdLt9VbfDHJjgXH8Y5oB",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de bo lib\"}"
+     }
+    },
+    {
+     "id": "toolu_015maCWQmCqAb6hMwisX8Ec6",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011xiG3hPsPxRQYah4QwN5cp",
+   "content": "{\"query\": \"de libis ag\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE A.CCEPTILATIONE\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"D 46.4\"]}, {\"rubric\": \"Ad legem Corneliam de falsis\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"ok\", \"citations\": [\"C 9.22\"]}, {\"rubric\": \"Ad legem Corneliam de sicariis\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"ok\", \"citations\": [\"C 9.16\"]}, {\"rubric\": \"Ad legem Iuliam de ambitu\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"ok\", \"citations\": [\"C 9.26\"]}, {\"rubric\": \"Ad municipalem et de incolis\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"ok\", \"citations\": [\"D 50.1\"]}], \"decision_rule\": \"margin between best and second best is 0.114. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KQsdLt9VbfDHJjgXH8Y5oB",
+   "content": "{\"query\": \"de bo lib\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015maCWQmCqAb6hMwisX8Ec6",
+   "content": "{\"query\": \"ꝑ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"per\", \"expansions\": [\"parere\"], \"mark_layer\": \"above:3|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"none certain; small stroke just off the line, unassigned\",\"position\":\"edge of line\"},{\"line\":2,\"mark\":\"none certain; small stroke just off the line, unassigned\",\"position\":\"edge of line\"},{\"line\":3,\"mark\":\"tilde/macron\",\"position\":\"over the a of word 1 (rã-)\"},{\"line\":3,\"mark\":\"macron\",\"position\":\"over the final e of word 1\"},{\"line\":3,\"mark\":\"stroke through descender of p (ꝑ)\",\"position\":\"word 3, first letter\"},{\"line\":3,\"mark\":\"superscript stroke\",\"position\":\"after ꝑ, end of line\"},{\"line\":4,\"mark\":\"punctus\",\"position\":\"after infan\"},{\"line\":5,\"mark\":\"tironian et (⁊)\",\"position\":\"mid-line\"},{\"line\":5,\"mark\":\"suspension stroke\",\"position\":\"over/after fac, end of line\"},{\"line\":6,\"mark\":\"puncti around j\",\"position\":\"line start\"},{\"line\":6,\"mark\":\"punctus after bo and after lib\",\"position\":\"mid and end of line\"},{\"line\":7,\"mark\":\"punctus; ff with cross-stroke (Digest siglum)\",\"position\":\"mid-line\"},{\"line\":8,\"mark\":\"suspension stroke over g\",\"position\":\"line end\"}],\n\"blind\":[{\"line\":1,\"text\":\"tus ſeclis\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſico igno\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"rãtē ut ꝑ[...1...]\",\"unresolved_spans\":[\"[...1...] after ꝑ: a letter with a superscript stroke that I cannot pin down\"]},{\"line\":4,\"text\":\"infan. ex\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"laa[...1...] ⁊ fac̃.\",\"unresolved_spans\":[\"[...1...] final letter of laa-: n or a z/ꝝ-like flourish\"]},{\"line\":6,\"text\":\".j. de bo. lib.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"hijs. ff. de\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"libis ag̃\",\"unresolved_spans\":[]}],\n\"context_named\":\"A marginal gloss ending in allegations. Line 6 cites '.j.' and a rubric beginning de bo. lib.; line 7 cites the Digest (ff.) and a rubric beginning de; line 8 continues it with libis ag. The rubric lookups found no title the letters admit, so both citations stay unresolved.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"tus ſeclis\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſico igno\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"rãtē ut ꝑ[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"infan. ex\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"laa[...1...] ⁊ fac̃.\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\".j. de bo. lib.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"hijs. ff. de\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"libis ag̃\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":5,\"text\":\"⁊ → et\"},{\"line\":7,\"text\":\"ff. → Digesta (standard siglum)\"},{\"line\":3,\"text\":\"ꝑ: the bank gives 'per' with the expansion 'parere'; the letters after it are unread, so I have not expanded this\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 6 rubric 'de bo. lib.': lookup_titulus refused (margin 0.000), citation unresolved\",\"Lines 7-8 rubric 'de libis ag̃': the best match (DE ACCEPTILATIONE) is not admitted by the letters, citation unresolved\",\"Line 3: the end of the line after ꝑ is unread\",\"Line 1: a partial line cut off above line 1 at the top of the image was not read because it is outside the 8 listed lines\"],\n\"unclassified_marks\":[\"M5: large ink area at x 314-373, y -18-104, over the text column of lines 1-3 and running above the image; I cannot separate it from the letters of lines 1-3 or the cut-off line above, so it is not classified as a separate mark\",\"M6: not writing: a thin vertical stroke at x 407-415, consistent with the page edge, a ruling line or the gutter shadow to the right of the column\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'tus ſeclis'; the small stroke just off the line is unassigned\",\"L2 read as 'ſico igno'; the small stroke just off the line is unassigned\",\"L3 read as 'rãtē ut ꝑ[...1...]'\",\"L4 read as 'infan. ex'; the small stroke is the punctus after infan\",\"L5 read as 'laa[...1...] ⁊ fac̃.'\",\"L6 read as '.j. de bo. lib.'; the small stroke is a punctus\",\"L7 read as 'hijs. ff. de'; the small stroke is a punctus\",\"L8 read as 'libis ag̃'; the small stroke is the suspension over g\"],\"items\":[\"M5: unclassified, overlaps lines 1-3 (see unclassified_marks)\",\"M6: not writing: page edge or ruling\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":3,\"blind\":\"rãtē ut ꝑ[...1...]\",\"constrained\":\"rãtē ut ꝑ[...1...]\",\"second_seat\":\"rãte ut ꝑd̾\",\"why_it_differs\":\"The second seat reads the letter after ꝑ as d with a superscript, which I left unresolved. It also has no macron on the final e.\"},{\"id\":\"D2\",\"line\":5,\"blind\":\"laa[...1...] ⁊ fac̃.\",\"constrained\":\"laa[...1...] ⁊ fac̃.\",\"second_seat\":\"laan ⁊ fac̾.\",\"why_it_differs\":\"The second seat chose n for the final letter of laa-. The superscript mark over fac is read differently.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\".j. de bo. lib.\",\"constrained\":\".j. de bo. lib.\",\"second_seat\":\".j. de bonibꝰ\",\"why_it_differs\":\"I see a punctus after bo and then lib.; the second seat reads one word, bonibꝰ.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"hijs. ff. de\",\"constrained\":\"hijs. ff. de\",\"second_seat\":\"hijs .ff. de\",\"why_it_differs\":\"Only where the punctus falls differs.\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"libis ag̃\",\"constrained\":\"libis ag̃\",\"second_seat\":\"libris ag̾a\",\"why_it_differs\":\"The second seat adds r in libris and a final a; I do not see either in the ink.\"},{\"id\":\"D6\",\"line\":9,\"blind\":\"\",\"constrained\":\"\",\"second_seat\":\"nec ar̾ac / .o / Colꝗ me / ꝯdicẽcer\",\"why_it_differs\":\"The second seat gives four lines beyond the 8 lines of this block. They fall outside the image rows, so I have no reading for them.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b03: 8 line(s), 2 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-73 of the image; 1 small stroke(s) just off the line\n  L3: rows 73-108 of the image\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-180 of the image\n  L6: rows 180-214 of the image; 1 small stroke(s) just off the line\n  L7: rows 214-250 of the image; 1 small stroke(s) just off the line\n  L8: rows 250-284 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 314-373, y -18-104 (63% across, -6% down)\n  M6: large, at x 407-415, y 211-324 (81% across, 72% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 3, \"blind\": \"rãtē ut ꝑ[...1...]\", \"constrained\": \"rãtē ut ꝑ[...1...]\", \"second_seat\": \"rãte ut ꝑd̾\", \"why_it_differs\": \"The second seat reads the letter after ꝑ as d with a superscript, which I left unresolved. It also has no macron on the final e.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"laa[...1...] ⁊ fac̃.\", \"constrained\": \"laa[...1...] ⁊ fac̃.\", \"second_seat\": \"laan ⁊ fac̾.\", \"why_it_differs\": \"The second seat chose n for the final letter of laa-. The superscript mark over fac is read differently.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \".j. de bo. lib.\", \"constrained\": \".j. de bo. lib.\", \"second_seat\": \".j. de bonibꝰ\", \"why_it_differs\": \"I see a punctus after bo and then lib.; the second seat reads one word, bonibꝰ.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"hijs. ff. de\", \"constrained\": \"hijs. ff. de\", \"second_seat\": \"hijs .ff. de\", \"why_it_differs\": \"Only where the punctus falls differs.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"libis ag̃\", \"constrained\": \"libis ag̃\", \"second_seat\": \"libris ag̾a\", \"why_it_differs\": \"The second seat adds r in libris and a final a; I do not see either in the ink.\"}, {\"id\": \"D6\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"nec ar̾ac / .o / Colꝗ me / ꝯdicẽcer\", \"why_it_differs\": \"The second seat gives four lines beyond the 8 lines of this block. They fall outside the image rows, so I have no reading for them.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EPT1vZ7MJqzLc96Gu1PMNa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WMBwLQYwagLfpP3sP6CDwm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01TdMFqGiMzrcYukpRAfEbV5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01QCueVfzxDRaJ6uudAs78bf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01J56nsSJPQDnuxu6f6XTaKa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EPT1vZ7MJqzLc96Gu1PMNa",
+   "content": "line 3: rows 65-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WMBwLQYwagLfpP3sP6CDwm",
+   "content": "line 5: rows 134-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TdMFqGiMzrcYukpRAfEbV5",
+   "content": "line 6: rows 172-222, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QCueVfzxDRaJ6uudAs78bf",
+   "content": "line 7: rows 206-258, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01J56nsSJPQDnuxu6f6XTaKa",
+   "content": "line 8: rows 242-292, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b03__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the zoomed ink for every item. Five of the six are settled on the ink alone; D1 stays open, along with one sub-question inside D2. None of the decisions relied on a reference bank. One caution: the checklist and the work items number lines differently. The zoom for \"line 3\" shows the rãtē line, not \"sieo igno\". I followed the work items' numbering.\n\n- **D1, line 3:** still unresolved. After ꝑ there is one short minim with a mark above it. It could be i with a stroke or d with a superscript, and the ink doesn't settle it, so it stays [...1...]. I can't see a clear macron on the final e either, but I'm leaving the existing reading there unchanged.\n- **D2, line 5:** the last letter of laa- is two minims with a tail running down, which can only be n, so I read laan. The mark over fac̃ is a wavy stroke that I can't tell apart from the second reader's ̾. That part stays as first read.\n- **D3, line 6:** there is a clear punctus after bo, then a separate lib., so .j. de bo. lib. stands. The ink rules out the single word bonibꝰ.\n- **D4, line 7:** there is a punctus after hijs and another after ff, so hijs. ff. de stands.\n- **D5, line 8:** there is no r between i and s, and no separate final a after ag̃. libis ag̃ stands.\n- **D6:** nothing is added. The four extra lines the second reader gives fall below the image rows and aren't in this region's ink.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"One minim with a mark above after ꝑ; the ink admits i or d with a superscript; nothing decides.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 5, \"span\": \"laa[...1...]\", \"text\": \"laan\", \"evidence\": \"G\", \"why\": \"The final letter is two minims with a descending tail; only n fits. The mark over fac stays as first read.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 6, \"span\": \".j. de bo. lib.\", \"text\": \".j. de bo. lib.\", \"evidence\": \"G\", \"why\": \"Clear punctus after bo, then a separate lib.; the ink excludes the single word bonibꝰ.\", \"authority\": null, \"rejected_rivals\": [\"bonibꝰ\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 7, \"span\": \"hijs. ff. de\", \"text\": \"hijs. ff. de\", \"evidence\": \"G\", \"why\": \"A punctus follows hijs and another follows ff in the zoomed ink.\", \"authority\": null, \"rejected_rivals\": [\"hijs .ff. de\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 8, \"span\": \"libis ag̃\", \"text\": \"libis ag̃\", \"evidence\": \"G\", \"why\": \"No r between i and s and no separate final a in the ink.\", \"authority\": null, \"rejected_rivals\": [\"libris ag̾a\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The proposed lines fall outside this region's image rows; there is no ink here to read.\", \"authority\": null, \"rejected_rivals\": [\"nec ar̾ac / .o / Colꝗ me / ꝯdicẽcer\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "none certain; small stroke just off the line, unassigned",
+     "position": "edge of line"
+    },
+    {
+     "line": 2,
+     "mark": "none certain; small stroke just off the line, unassigned",
+     "position": "edge of line"
+    },
+    {
+     "line": 3,
+     "mark": "tilde/macron",
+     "position": "over the a of word 1 (rã-)"
+    },
+    {
+     "line": 3,
+     "mark": "macron",
+     "position": "over the final e of word 1"
+    },
+    {
+     "line": 3,
+     "mark": "stroke through descender of p (ꝑ)",
+     "position": "word 3, first letter"
+    },
+    {
+     "line": 3,
+     "mark": "superscript stroke",
+     "position": "after ꝑ, end of line"
+    },
+    {
+     "line": 4,
+     "mark": "punctus",
+     "position": "after infan"
+    },
+    {
+     "line": 5,
+     "mark": "tironian et (⁊)",
+     "position": "mid-line"
+    },
+    {
+     "line": 5,
+     "mark": "suspension stroke",
+     "position": "over/after fac, end of line"
+    },
+    {
+     "line": 6,
+     "mark": "puncti around j",
+     "position": "line start"
+    },
+    {
+     "line": 6,
+     "mark": "punctus after bo and after lib",
+     "position": "mid and end of line"
+    },
+    {
+     "line": 7,
+     "mark": "punctus; ff with cross-stroke (Digest siglum)",
+     "position": "mid-line"
+    },
+    {
+     "line": 8,
+     "mark": "suspension stroke over g",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tus ſeclis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſico igno",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "rãtē ut ꝑ[...1...]",
+     "unresolved_spans": [
+      "[...1...] after ꝑ: a letter with a superscript stroke that I cannot pin down"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "infan. ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "laa[...1...] ⁊ fac̃.",
+     "unresolved_spans": [
+      "[...1...] final letter of laa-: n or a z/ꝝ-like flourish"
+     ]
+    },
+    {
+     "line": 6,
+     "text": ".j. de bo. lib.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "hijs. ff. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "libis ag̃",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal gloss ending in allegations. Line 6 cites '.j.' and a rubric beginning de bo. lib.; line 7 cites the Digest (ff.) and a rubric beginning de; line 8 continues it with libis ag. The rubric lookups found no title the letters admit, so both citations stay unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tus ſeclis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſico igno",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "rãtē ut ꝑ[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "infan. ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "laa[...1...] ⁊ fac̃.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": ".j. de bo. lib.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "hijs. ff. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "libis ag̃",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "text": "⁊ → et"
+    },
+    {
+     "line": 7,
+     "text": "ff. → Digesta (standard siglum)"
+    },
+    {
+     "line": 3,
+     "text": "ꝑ: the bank gives 'per' with the expansion 'parere'; the letters after it are unread, so I have not expanded this"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 6 rubric 'de bo. lib.': lookup_titulus refused (margin 0.000), citation unresolved",
+    "Lines 7-8 rubric 'de libis ag̃': the best match (DE ACCEPTILATIONE) is not admitted by the letters, citation unresolved",
+    "Line 3: the end of the line after ꝑ is unread",
+    "Line 1: a partial line cut off above line 1 at the top of the image was not read because it is outside the 8 listed lines"
+   ],
+   "unclassified_marks": [
+    "M5: large ink area at x 314-373, y -18-104, over the text column of lines 1-3 and running above the image; I cannot separate it from the letters of lines 1-3 or the cut-off line above, so it is not classified as a separate mark",
+    "M6: not writing: a thin vertical stroke at x 407-415, consistent with the page edge, a ruling line or the gutter shadow to the right of the column"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'tus ſeclis'; the small stroke just off the line is unassigned",
+     "L2 read as 'ſico igno'; the small stroke just off the line is unassigned",
+     "L3 read as 'rãtē ut ꝑ[...1...]'",
+     "L4 read as 'infan. ex'; the small stroke is the punctus after infan",
+     "L5 read as 'laa[...1...] ⁊ fac̃.'",
+     "L6 read as '.j. de bo. lib.'; the small stroke is a punctus",
+     "L7 read as 'hijs. ff. de'; the small stroke is a punctus",
+     "L8 read as 'libis ag̃'; the small stroke is the suspension over g"
+    ],
+    "items": [
+     "M5: unclassified, overlaps lines 1-3 (see unclassified_marks)",
+     "M6: not writing: page edge or ruling"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 3,
+     "blind": "rãtē ut ꝑ[...1...]",
+     "constrained": "rãtē ut ꝑ[...1...]",
+     "second_seat": "rãte ut ꝑd̾",
+     "why_it_differs": "The second seat reads the letter after ꝑ as d with a superscript, which I left unresolved. It also has no macron on the final e."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "laa[...1...] ⁊ fac̃.",
+     "constrained": "laa[...1...] ⁊ fac̃.",
+     "second_seat": "laan ⁊ fac̾.",
+     "why_it_differs": "The second seat chose n for the final letter of laa-. The superscript mark over fac is read differently."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": ".j. de bo. lib.",
+     "constrained": ".j. de bo. lib.",
+     "second_seat": ".j. de bonibꝰ",
+     "why_it_differs": "I see a punctus after bo and then lib.; the second seat reads one word, bonibꝰ."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "hijs. ff. de",
+     "constrained": "hijs. ff. de",
+     "second_seat": "hijs .ff. de",
+     "why_it_differs": "Only where the punctus falls differs."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "libis ag̃",
+     "constrained": "libis ag̃",
+     "second_seat": "libris ag̾a",
+     "why_it_differs": "The second seat adds r in libris and a final a; I do not see either in the ink."
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "nec ar̾ac / .o / Colꝗ me / ꝯdicẽcer",
+     "why_it_differs": "The second seat gives four lines beyond the 8 lines of this block. They fall outside the image rows, so I have no reading for them."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "One minim with a mark above after ꝑ; the ink admits i or d with a superscript; nothing decides.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "laa[...1...]",
+     "text": "laan",
+     "evidence": "G",
+     "why": "The final letter is two minims with a descending tail; only n fits. The mark over fac stays as first read.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": ".j. de bo. lib.",
+     "text": ".j. de bo. lib.",
+     "evidence": "G",
+     "why": "Clear punctus after bo, then a separate lib.; the ink excludes the single word bonibꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "bonibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "hijs. ff. de",
+     "text": "hijs. ff. de",
+     "evidence": "G",
+     "why": "A punctus follows hijs and another follows ff in the zoomed ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "hijs .ff. de"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "libis ag̃",
+     "text": "libis ag̃",
+     "evidence": "G",
+     "why": "No r between i and s and no separate final a in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "libris ag̾a"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The proposed lines fall outside this region's image rows; there is no ink here to read.",
+     "authority": null,
+     "rejected_rivals": [
+      "nec ar̾ac / .o / Colꝗ me / ꝯdicẽcer"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6937,
+  7368,
+  11734
+ ],
+ "usd": 0.1798,
+ "protocol": "compact-fresh-adj"
+}

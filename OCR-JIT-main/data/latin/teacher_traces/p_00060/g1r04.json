@@ -1,0 +1,352 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r04",
+ "unit": "g1r04",
+ "first_line": 1,
+ "role": "foliation-number",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00060 (role recorded: foliation-number).\nINK CHECKLIST for g1r04: 2 line(s), 8 item(s).\n  L1: rows 79-125 of the image\n  L2: rows 125-152 of the image\n  M1: isolated, at x 60-63, y 45-49 (34% across, 25% down)\n  M2: isolated, at x 70-74, y 59-65 (39% across, 33% down)\n  M3: isolated, at x 51-59, y 60-72 (29% across, 33% down)\n  M4: isolated, at x 38-46, y 62-72 (21% across, 34% down)\n  M5: isolated, at x 56-60, y 66-76 (31% across, 36% down)\n  M6: isolated, at x 65-70, y 68-78 (37% across, 38% down)\n  M7: isolated, at x 74-78, y 71-75 (42% across, 39% down)\n  M8: isolated, at x 151-155, y 160-165 (85% across, 88% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  eſti.\n  ia obli\n  et ſap\n  na obi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"obli (first visible sub-line)\",\"mark\":\"possible suspension stroke over or after 'li'; I can't confirm it at this resolution\",\"position\":\"end of word\"},{\"line\":1,\"word\":\"ſap (second visible sub-line)\",\"mark\":\"possible stroke between 'a' and 'p', or a letter 't'; undetermined\",\"position\":\"word-internal\"},{\"line\":2,\"word\":\"obli\",\"mark\":\"possible suspension stroke after 'li'; I can't confirm it\",\"position\":\"end of word\"},{\"line\":\"above L1 (rows about 45-78)\",\"word\":\"eſti\",\"mark\":\"point after 'i'; this may be punctuation and is not a confirmed abbreviation mark\",\"position\":\"after the word\"}],\"blind\":[{\"line\":1,\"text\":\"ia obli / et ſ[...1...]ap\",\"unresolved_spans\":[\"between 'ſ' and 'a' in the second sub-line: 1 glyph, either 't' or a stroke, undetermined\"]},{\"line\":2,\"text\":\"ia obli [...5...]\",\"unresolved_spans\":[\"word on the right at about x 100-140: 5 glyphs, perhaps 'ſauuo' or 'Jauuo', undetermined\"]}],\"context_named\":\"The region is recorded as a foliation number, but the ink is not a foliation number. It looks like a short column of word fragments, probably catchwords, pen-trials or a list in the margin. The fragments 'obli' (perhaps from oblig-) and 'et ſap' are not a recognisable sentence. The context does not determine any expansion, so I asserted none and did not consult the banks.\",\"diplomatic\":[{\"line\":1,\"text\":\"ia obli / et ſ[...1...]ap\",\"unresolved_spans\":[\"1 glyph between ſ and a\"]},{\"line\":2,\"text\":\"ia obli [...5...]\",\"unresolved_spans\":[\"5-glyph word on the right\"]}],\"expansion\":[],\"constrained_by_authority\":[],\"flags\":[\"ROLE MISMATCH: the region is recorded as a foliation number, but the ink is a column of word fragments, not a leaf number.\",\"LINE-BAND MISMATCH: I see four short lines of writing ('eſti.', 'ia obli', 'et ſ?ap', 'ia obli' plus a right-hand word). The checklist has only two line bands. Rows 79-125 (L1) seem to hold two of the written lines, so L1 is given as two sub-lines separated by '/'.\",\"The writing 'eſti.' sits above both line bands, in the area of M1-M7. It is recorded under those items and not given a line number.\",\"No expansions are asserted: 'obli' may be an abbreviated form of oblig-, but nothing on the page settles this.\"],\"unclassified_marks\":[\"M8: a small isolated dot at the lower right (x 151-155, y 160-165), away from any writing. Probably not writing (a speck or a show-through point).\"],\"ink_checklist\":{\"lines\":[{\"id\":\"L1\",\"answer\":\"read in line 1 as 'ia obli / et ſ[...1...]ap' (two written lines inside one band)\"},{\"id\":\"L2\",\"answer\":\"read in line 2 as 'ia obli [...5...]'\"}],\"items\":[{\"id\":\"M1\",\"answer\":\"not writing: a small speck above the 'eſti' word, at y 45-49; it may also be the top of a tall letter. Uncertain.\"},{\"id\":\"M2\",\"answer\":\"read above L1 as part of 'eſti.'; probably the top of 't' or of 'i'\"},{\"id\":\"M3\",\"answer\":\"read above L1 as part of 'eſti.': long 'ſ'\"},{\"id\":\"M4\",\"answer\":\"read above L1 as part of 'eſti.': 'e'\"},{\"id\":\"M5\",\"answer\":\"read above L1 as part of 'eſti.': lower part of 'ſ' or the start of 't'\"},{\"id\":\"M6\",\"answer\":\"read above L1 as part of 'eſti.': 't'/'i'\"},{\"id\":\"M7\",\"answer\":\"read above L1 as part of 'eſti.': the final point\"},{\"id\":\"M8\",\"answer\":\"not writing: an isolated dot, see unclassified_marks\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ia obli / et ſ[...1...]ap (+ 'eſti.' above, under M-items)\",\"constrained\":\"ia obli / et ſ[...1...]ap\",\"second_seat\":\"eſti. / ia obli / et ſap (three lines)\",\"why_it_differs\":\"The two readers divide the lines differently. The second seat puts 'eſti.' in line 1, but here it sits above the L1 band and is tied to M2-M7. The ink check (pass 5) needs to settle which line band 'eſti.' belongs to.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ſ[...1...]ap\",\"constrained\":\"ſ[...1...]ap\",\"second_seat\":\"ſap\",\"why_it_differs\":\"There may be an extra stroke or a 't' between 'ſ' and 'a'. The second seat reads none; I left 1 glyph unresolved.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"ia\",\"constrained\":\"ia\",\"second_seat\":\"na\",\"why_it_differs\":\"The first letter could be 'i' or 'n'. Minim counting needs a closer look.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"obli\",\"constrained\":\"obli\",\"second_seat\":\"obi\",\"why_it_differs\":\"I read an 'l' before the final 'i', matching the identical word in L1. The second seat leaves it out.\"},{\"id\":\"D5\",\"line\":2,\"blind\":\"[...5...]\",\"constrained\":\"[...5...]\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat does not record the 5-glyph word on the right of L2 at all. Either it treated the word as separate ink or it missed it.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00060 (role recorded: foliation-number).\nINK CHECKLIST for g1r04: 2 line(s), 8 item(s).\n  L1: rows 79-125 of the image\n  L2: rows 125-152 of the image\n  M1: isolated, at x 60-63, y 45-49 (34% across, 25% down)\n  M2: isolated, at x 70-74, y 59-65 (39% across, 33% down)\n  M3: isolated, at x 51-59, y 60-72 (29% across, 33% down)\n  M4: isolated, at x 38-46, y 62-72 (21% across, 34% down)\n  M5: isolated, at x 56-60, y 66-76 (31% across, 36% down)\n  M6: isolated, at x 65-70, y 68-78 (37% across, 38% down)\n  M7: isolated, at x 74-78, y 71-75 (42% across, 39% down)\n  M8: isolated, at x 151-155, y 160-165 (85% across, 88% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ia obli / et ſ[...1...]ap (+ 'eſti.' above, under M-items)\", \"constrained\": \"ia obli / et ſ[...1...]ap\", \"second_seat\": \"eſti. / ia obli / et ſap (three lines)\", \"why_it_differs\": \"The two readers divide the lines differently. The second seat puts 'eſti.' in line 1, but here it sits above the L1 band and is tied to M2-M7. The ink check (pass 5) needs to settle which line band 'eſti.' belongs to.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ſ[...1...]ap\", \"constrained\": \"ſ[...1...]ap\", \"second_seat\": \"ſap\", \"why_it_differs\": \"There may be an extra stroke or a 't' between 'ſ' and 'a'. The second seat reads none; I left 1 glyph unresolved.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"ia\", \"constrained\": \"ia\", \"second_seat\": \"na\", \"why_it_differs\": \"The first letter could be 'i' or 'n'. Minim counting needs a closer look.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"obli\", \"constrained\": \"obli\", \"second_seat\": \"obi\", \"why_it_differs\": \"I read an 'l' before the final 'i', matching the identical word in L1. The second seat leaves it out.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"[...5...]\", \"constrained\": \"[...5...]\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat does not record the 5-glyph word on the right of L2 at all. Either it treated the word as separate ink or it missed it.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01A5UDFA7MLui3tdMr2RAsqC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01RALrdtBDduujjEoBSCSfYb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01A5UDFA7MLui3tdMr2RAsqC",
+   "content": "line 1: rows 71-133, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RALrdtBDduujjEoBSCSfYb",
+   "content": "line 2: rows 117-160, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r04__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at both lines magnified. Only one of the five items is settled by the ink alone (D4, `obli`). D2, D3 and D5 stay unresolved and are written as gaps with their glyph counts. D1 is about which line `eſti.` belongs to, and the ink places it above line 1. I used no reference bank: none of these spans needed one, and an unconfirmed lookup would only have been a guess.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"'eſti.' ink lies at rows ~45-78, above the L1 band (79-125); it is the M2-M7 marks, not line 1.\", \"authority\": null, \"rejected_rivals\": [\"eſti. as line 1 (second seat)\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"ſ[...1...]ap\", \"text\": \"ſ[...1...]ap\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows real ink between ſ and a (t-like upright), so 'ſap' is excluded; letter not determinable.\", \"authority\": null, \"rejected_rivals\": [\"ſap\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"ia\", \"text\": \"[...1...]a\", \"evidence\": \"unresolved\", \"why\": \"First letter shows two minims before a: admits n or u, not single i; ink does not choose.\", \"authority\": null, \"rejected_rivals\": [\"ia\", \"na\", \"ua\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"obli\", \"text\": \"obli\", \"evidence\": \"G\", \"why\": \"Zoom shows tall ascender after b, before final i: o-b-l-i clearly present.\", \"authority\": null, \"rejected_rivals\": [\"obi\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"[...5...]\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"Right-hand word is real ink on line 2 (round d plus minims, final o); minim count is not certain.\", \"authority\": null, \"rejected_rivals\": [\"omission (second seat)\"], \"glyph_count\": 5}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "obli (first visible sub-line)",
+     "mark": "possible suspension stroke over or after 'li'; I can't confirm it at this resolution",
+     "position": "end of word"
+    },
+    {
+     "line": 1,
+     "word": "ſap (second visible sub-line)",
+     "mark": "possible stroke between 'a' and 'p', or a letter 't'; undetermined",
+     "position": "word-internal"
+    },
+    {
+     "line": 2,
+     "word": "obli",
+     "mark": "possible suspension stroke after 'li'; I can't confirm it",
+     "position": "end of word"
+    },
+    {
+     "line": "above L1 (rows about 45-78)",
+     "word": "eſti",
+     "mark": "point after 'i'; this may be punctuation and is not a confirmed abbreviation mark",
+     "position": "after the word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ia obli / et ſ[...1...]ap",
+     "unresolved_spans": [
+      "between 'ſ' and 'a' in the second sub-line: 1 glyph, either 't' or a stroke, undetermined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ia obli [...5...]",
+     "unresolved_spans": [
+      "word on the right at about x 100-140: 5 glyphs, perhaps 'ſauuo' or 'Jauuo', undetermined"
+     ]
+    }
+   ],
+   "context_named": "The region is recorded as a foliation number, but the ink is not a foliation number. It looks like a short column of word fragments, probably catchwords, pen-trials or a list in the margin. The fragments 'obli' (perhaps from oblig-) and 'et ſap' are not a recognisable sentence. The context does not determine any expansion, so I asserted none and did not consult the banks.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ia obli / et ſ[...1...]ap",
+     "unresolved_spans": [
+      "1 glyph between ſ and a"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ia obli [...5...]",
+     "unresolved_spans": [
+      "5-glyph word on the right"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "ROLE MISMATCH: the region is recorded as a foliation number, but the ink is a column of word fragments, not a leaf number.",
+    "LINE-BAND MISMATCH: I see four short lines of writing ('eſti.', 'ia obli', 'et ſ?ap', 'ia obli' plus a right-hand word). The checklist has only two line bands. Rows 79-125 (L1) seem to hold two of the written lines, so L1 is given as two sub-lines separated by '/'.",
+    "The writing 'eſti.' sits above both line bands, in the area of M1-M7. It is recorded under those items and not given a line number.",
+    "No expansions are asserted: 'obli' may be an abbreviated form of oblig-, but nothing on the page settles this."
+   ],
+   "unclassified_marks": [
+    "M8: a small isolated dot at the lower right (x 151-155, y 160-165), away from any writing. Probably not writing (a speck or a show-through point)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "id": "L1",
+      "answer": "read in line 1 as 'ia obli / et ſ[...1...]ap' (two written lines inside one band)"
+     },
+     {
+      "id": "L2",
+      "answer": "read in line 2 as 'ia obli [...5...]'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: a small speck above the 'eſti' word, at y 45-49; it may also be the top of a tall letter. Uncertain."
+     },
+     {
+      "id": "M2",
+      "answer": "read above L1 as part of 'eſti.'; probably the top of 't' or of 'i'"
+     },
+     {
+      "id": "M3",
+      "answer": "read above L1 as part of 'eſti.': long 'ſ'"
+     },
+     {
+      "id": "M4",
+      "answer": "read above L1 as part of 'eſti.': 'e'"
+     },
+     {
+      "id": "M5",
+      "answer": "read above L1 as part of 'eſti.': lower part of 'ſ' or the start of 't'"
+     },
+     {
+      "id": "M6",
+      "answer": "read above L1 as part of 'eſti.': 't'/'i'"
+     },
+     {
+      "id": "M7",
+      "answer": "read above L1 as part of 'eſti.': the final point"
+     },
+     {
+      "id": "M8",
+      "answer": "not writing: an isolated dot, see unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ia obli / et ſ[...1...]ap (+ 'eſti.' above, under M-items)",
+     "constrained": "ia obli / et ſ[...1...]ap",
+     "second_seat": "eſti. / ia obli / et ſap (three lines)",
+     "why_it_differs": "The two readers divide the lines differently. The second seat puts 'eſti.' in line 1, but here it sits above the L1 band and is tied to M2-M7. The ink check (pass 5) needs to settle which line band 'eſti.' belongs to."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ſ[...1...]ap",
+     "constrained": "ſ[...1...]ap",
+     "second_seat": "ſap",
+     "why_it_differs": "There may be an extra stroke or a 't' between 'ſ' and 'a'. The second seat reads none; I left 1 glyph unresolved."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "ia",
+     "constrained": "ia",
+     "second_seat": "na",
+     "why_it_differs": "The first letter could be 'i' or 'n'. Minim counting needs a closer look."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "obli",
+     "constrained": "obli",
+     "second_seat": "obi",
+     "why_it_differs": "I read an 'l' before the final 'i', matching the identical word in L1. The second seat leaves it out."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "[...5...]",
+     "constrained": "[...5...]",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat does not record the 5-glyph word on the right of L2 at all. Either it treated the word as separate ink or it missed it."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "'eſti.' ink lies at rows ~45-78, above the L1 band (79-125); it is the M2-M7 marks, not line 1.",
+     "authority": null,
+     "rejected_rivals": [
+      "eſti. as line 1 (second seat)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ſ[...1...]ap",
+     "text": "ſ[...1...]ap",
+     "evidence": "unresolved",
+     "why": "Zoom shows real ink between ſ and a (t-like upright), so 'ſap' is excluded; letter not determinable.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſap"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "ia",
+     "text": "[...1...]a",
+     "evidence": "unresolved",
+     "why": "First letter shows two minims before a: admits n or u, not single i; ink does not choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "ia",
+      "na",
+      "ua"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "obli",
+     "text": "obli",
+     "evidence": "G",
+     "why": "Zoom shows tall ascender after b, before final i: o-b-l-i clearly present.",
+     "authority": null,
+     "rejected_rivals": [
+      "obi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "[...5...]",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Right-hand word is real ink on line 2 (round d plus minims, final o); minim count is not certain.",
+     "authority": null,
+     "rejected_rivals": [
+      "omission (second seat)"
+     ],
+     "glyph_count": 5
+    }
+   ]
+  }
+ },
+ "usage": [
+  3183,
+  5653,
+  8658
+ ],
+ "usd": 0.1293,
+ "protocol": "compact-fresh-adj"
+}

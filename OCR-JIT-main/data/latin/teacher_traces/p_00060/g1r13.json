@@ -1,0 +1,422 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r13",
+ "unit": "g1r13",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 4 line(s), 1 item(s).\n  L1: rows 22-54 of the image; 1 small stroke(s) just off the line\n  L2: rows 54-73 of the image\n  L3: rows 73-93 of the image\n  L4: rows 93-111 of the image\n  M1: isolated, at x 113-129, y 117-134 (55% across, 51% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  in iurisprudencioł\n  testamen̄ iiij\n  d̄sūs .exē\n  .iijt\n  ꝫ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01AcCYmJRvianuXi7iCjEu7D",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"quibus modis testamenta infirmantur\"}"
+     }
+    },
+    {
+     "id": "toolu_017bNQ5G6DE1ZKsfPatrL7Ry",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"testam\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AcCYmJRvianuXi7iCjEu7D",
+   "content": "{\"query\": \"quibus modis testamenta infirmantur\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Quibus modis testamenta infirmantur (v=infirmentur )\", \"particle\": null, \"jaccard\": 0.667, \"quality\": \"ok\", \"citations\": [\"I 2.17\"]}, {\"rubric\": \"quibus modis pignus\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"derived-from-legum\", \"citations\": [\"D 20.6\"]}, {\"rubric\": \"quibus modis naturales\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"derived-from-legum-SINGLE-VOTE\", \"citations\": [\"N 89.3\"]}, {\"rubric\": \"Quibus modis obligatio tollitur\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"I 3.29\"]}, {\"rubric\": \"Quibus modis tutela finitur\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"I 1.22\"]}], \"decision_rule\": \"margin between best and second best is 0.267. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017bNQ5G6DE1ZKsfPatrL7Ry",
+   "content": "{\"query\": \"testam̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"mark\": \"horizontal stroke above the 3rd letter (the f/ſ). It is the small stroke just off the line.\", \"position\": \"word 1, over the 3rd glyph\"}, {\"line\": 1, \"mark\": \"final glyph shaped like ꝯ or like a hooked f. It may be the con-/-us sign or a letter.\", \"position\": \"end of the line\"}, {\"line\": 2, \"mark\": \"possible stroke over the m of the first word\", \"position\": \"word 1, over the 7th glyph\"}, {\"line\": 3, \"mark\": \"stroke over the initial d\", \"position\": \"word 1, over the 1st glyph\"}, {\"line\": 3, \"mark\": \"punctus before exe\", \"position\": \"between word 1 and word 2\"}, {\"line\": 4, \"mark\": \"punctus before and after iii, which marks off a numeral\", \"position\": \"around the numeral\"}], \"blind\": [{\"line\": 1, \"text\": \"inſ̄ [...4...] [...1...]\", \"unresolved_spans\": [\"after inſ̄: 4 glyphs, possibly ſiuo/ſmo\", \"the final glyph: ꝯ or f\"]}, {\"line\": 2, \"text\": \"teſtam̄ iiij\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"d̄[...3...] .exe\", \"unresolved_spans\": [\"after d̄: 3 glyphs, sua/sus\"]}, {\"line\": 4, \"text\": \".iii.\", \"unresolved_spans\": []}], \"context_named\": \"A marginal cross-reference note with numerals. The words 'testam' and 'exe' suggest a reference to testaments. I do not name any Corpus title because the letters of line 1 do not determine one.\", \"diplomatic\": [{\"line\": 1, \"text\": \"inſ̄ [...4...] [...1...]\", \"unresolved_spans\": [\"4 glyphs\", \"1 glyph (ꝯ/f)\"]}, {\"line\": 2, \"text\": \"teſtam̄ iiij\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"d̄[...3...] .exe\", \"unresolved_spans\": [\"3 glyphs\"]}, {\"line\": 4, \"text\": \".iii.\", \"unresolved_spans\": []}], \"expansion\": [{\"line\": 2, \"text\": \"testam[...] iiij\", \"note\": \"The inventory does not attest testam̄, so I have not expanded it.\"}, {\"line\": 4, \"text\": \"iii\", \"note\": \"a numeral\"}], \"constrained_by_authority\": [], \"flags\": [\"L2: the inventory does not have testam̄, so I left the expansion open.\", \"Process flag: I ran lookup_titulus on 'quibus modis testamenta infirmantur' before the letters supported that reading. That was generating, not filtering. I did not use the result: line 1 does not admit 'infirmantur' as read, so no I 2.17 citation is given.\"], \"unclassified_marks\": [\"M1 (x113-129, y117-134): a single 4-shaped or ꝫ-shaped sign standing alone. It might be a paragraph mark or a reference sign (ꝫ). Its function is undetermined, so I have not classified it as writing.\"], \"ink_checklist\": {\"lines\": [\"L1: read as 'inſ̄ [...4...] [...1...]'. The small stroke off the line is the macron over ſ.\", \"L2: read as 'teſtam̄ iiij'\", \"L3: read as 'd̄[...3...] .exe'\", \"L4: read as '.iii.'\"], \"items\": [\"M1: isolated ꝫ/4-shaped sign. Its function is unresolved; see unclassified_marks.\"]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"inſ̄ [...4...] [...1...]\", \"constrained\": \"inſ̄ [...4...] [...1...]\", \"second_seat\": \"in iurisprudencioł\", \"why_it_differs\": \"The second seat reads a much longer word than the ink shows (about 8 glyphs). It reads 'iuris', but I see a ſ/f with a macron. Needs a zoom on the line.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"teſtam̄ iiij\", \"constrained\": \"teſtam̄ iiij\", \"second_seat\": \"testamen̄ iiij\", \"why_it_differs\": \"The second seat reads -men̄ where I read -m̄. The difference is the number of minims after a.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"d̄[...3...] .exe\", \"constrained\": \"d̄[...3...] .exe\", \"second_seat\": \"d̄sūs .exē\", \"why_it_differs\": \"I left 3 glyphs open where the second seat reads sūs. The second seat also reads a mark over the final e of exe that I did not see.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \".iii.\", \"constrained\": \".iii.\", \"second_seat\": \".iijt\", \"why_it_differs\": \"The second seat reads a final j and t where I read a closing punctus. This depends on the last strokes.\"}, {\"id\": \"D5\", \"line\": \"M1\", \"blind\": \"unclassified sign\", \"constrained\": \"unclassified sign\", \"second_seat\": \"ꝫ\", \"why_it_differs\": \"The second seat reads M1 as text (ꝫ). I left it as a sign whose function is undetermined.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 4 line(s), 1 item(s).\n  L1: rows 22-54 of the image; 1 small stroke(s) just off the line\n  L2: rows 54-73 of the image\n  L3: rows 73-93 of the image\n  L4: rows 93-111 of the image\n  M1: isolated, at x 113-129, y 117-134 (55% across, 51% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"inſ̄ [...4...] [...1...]\", \"constrained\": \"inſ̄ [...4...] [...1...]\", \"second_seat\": \"in iurisprudencioł\", \"why_it_differs\": \"The second seat reads a much longer word than the ink shows (about 8 glyphs). It reads 'iuris', but I see a ſ/f with a macron. Needs a zoom on the line.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"teſtam̄ iiij\", \"constrained\": \"teſtam̄ iiij\", \"second_seat\": \"testamen̄ iiij\", \"why_it_differs\": \"The second seat reads -men̄ where I read -m̄. The difference is the number of minims after a.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"d̄[...3...] .exe\", \"constrained\": \"d̄[...3...] .exe\", \"second_seat\": \"d̄sūs .exē\", \"why_it_differs\": \"I left 3 glyphs open where the second seat reads sūs. The second seat also reads a mark over the final e of exe that I did not see.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \".iii.\", \"constrained\": \".iii.\", \"second_seat\": \".iijt\", \"why_it_differs\": \"The second seat reads a final j and t where I read a closing punctus. This depends on the last strokes.\"}, {\"id\": \"D5\", \"line\": \"M1\", \"blind\": \"unclassified sign\", \"constrained\": \"unclassified sign\", \"second_seat\": \"ꝫ\", \"why_it_differs\": \"The second seat reads M1 as text (ꝫ). I left it as a sign whose function is undetermined.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WiF67ctmiynzmDhv3Ks74c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01B44EHqWKWDhcEBtrRriomJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01H4x2ry3r5oSKn4WhhNTE8d",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_012tA6q1eQNYUBVn7ErhHqGM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WiF67ctmiynzmDhv3Ks74c",
+   "content": "line 1: rows 14-62, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B44EHqWKWDhcEBtrRriomJ",
+   "content": "line 2: rows 46-81, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H4x2ry3r5oSKn4WhhNTE8d",
+   "content": "line 3: rows 65-101, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012tA6q1eQNYUBVn7ErhHqGM",
+   "content": "line 4: rows 85-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r13__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've ruled on all 5 differences. One is settled by the ink alone and four stay open, because the ink either fits more than one letter or the zoom doesn't show what the second seat read. I didn't use the reference banks, since no rival reading was clear enough to need one.\n\n- **D1 (line 1): stays open.** The second seat's \"iurisprudencioł\" needs about twice the letters the line holds. The ink shows \"inſ̄\" with a bar, then about 4 letters (they could be \"suo\" or \"nuo\", but I can't tell), then one final letter.\n- **D2 (line 2): settled by the ink as \"teſtam̄\".** No \"e\" between the \"a\" and the bar mark, so the second seat's \"-men̄\" doesn't fit what's there.\n- **D3 (line 3): partly open.**\n  - The 3 letters after \"d̄\" stay open. There's a barred \"ſ\" followed by what could be \"na\" or \"ua\". The word ends in \"a\", not \"s\", so the second seat's \"sūs\" is out.\n  - I saw no mark over \"exe\", so \".exe\" stands as written.\n- **D4 (line 4): partly open.** The dot and two strokes \".ii\" are clear. The last letter has a flat top stroke that could be a flourished \"i\" or a \"t\", so I left it open. I couldn't see a closing dot in the zoom.\n- **D5 (M1): left as an unclassified sign.** The ink alone can't confirm the second seat's \"ꝫ\", and I couldn't zoom M1 because the zoom only works by line number.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"inſ̄ [...4...] [...1...]\", \"text\": \"inſ̄ [...4...] [...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows barred ſ, ~4 glyphs (suo/nuo?), final sign; 'iurisprudencioł' far exceeds the ink.\", \"authority\": null, \"rejected_rivals\": [\"in iurisprudencioł\"], \"glyph_count\": 5},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"teſtam̄\", \"text\": \"teſtam̄\", \"evidence\": \"G\", \"why\": \"No e between a and abbreviation bar; only minims follow a, so -men̄ excluded.\", \"authority\": null, \"rejected_rivals\": [\"testamen̄\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"d̄[...3...] .exe\", \"text\": \"d̄[...3...] .exe\", \"evidence\": \"unresolved\", \"why\": \"Barred ſ then n/u + a; final s absent, so sūs excluded; no mark over exe.\", \"authority\": null, \"rejected_rivals\": [\"d̄sūs .exē\"], \"glyph_count\": 3},\n{\"id\": \"D4\", \"line\": 4, \"span\": \".iii.\", \"text\": \".ii[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Punctus and two minims clear; last glyph has flat top, i-flourish or t; no closing punctus seen.\", \"authority\": null, \"rejected_rivals\": [\".iii.\", \".iijt\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": \"M1\", \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Isolated z-like sign; ink alone does not establish ꝫ or any function.\", \"authority\": null, \"rejected_rivals\": [\"ꝫ\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "horizontal stroke above the 3rd letter (the f/ſ). It is the small stroke just off the line.",
+     "position": "word 1, over the 3rd glyph"
+    },
+    {
+     "line": 1,
+     "mark": "final glyph shaped like ꝯ or like a hooked f. It may be the con-/-us sign or a letter.",
+     "position": "end of the line"
+    },
+    {
+     "line": 2,
+     "mark": "possible stroke over the m of the first word",
+     "position": "word 1, over the 7th glyph"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over the initial d",
+     "position": "word 1, over the 1st glyph"
+    },
+    {
+     "line": 3,
+     "mark": "punctus before exe",
+     "position": "between word 1 and word 2"
+    },
+    {
+     "line": 4,
+     "mark": "punctus before and after iii, which marks off a numeral",
+     "position": "around the numeral"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "inſ̄ [...4...] [...1...]",
+     "unresolved_spans": [
+      "after inſ̄: 4 glyphs, possibly ſiuo/ſmo",
+      "the final glyph: ꝯ or f"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "teſtam̄ iiij",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "d̄[...3...] .exe",
+     "unresolved_spans": [
+      "after d̄: 3 glyphs, sua/sus"
+     ]
+    },
+    {
+     "line": 4,
+     "text": ".iii.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal cross-reference note with numerals. The words 'testam' and 'exe' suggest a reference to testaments. I do not name any Corpus title because the letters of line 1 do not determine one.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "inſ̄ [...4...] [...1...]",
+     "unresolved_spans": [
+      "4 glyphs",
+      "1 glyph (ꝯ/f)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "teſtam̄ iiij",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "d̄[...3...] .exe",
+     "unresolved_spans": [
+      "3 glyphs"
+     ]
+    },
+    {
+     "line": 4,
+     "text": ".iii.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "testam[...] iiij",
+     "note": "The inventory does not attest testam̄, so I have not expanded it."
+    },
+    {
+     "line": 4,
+     "text": "iii",
+     "note": "a numeral"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2: the inventory does not have testam̄, so I left the expansion open.",
+    "Process flag: I ran lookup_titulus on 'quibus modis testamenta infirmantur' before the letters supported that reading. That was generating, not filtering. I did not use the result: line 1 does not admit 'infirmantur' as read, so no I 2.17 citation is given."
+   ],
+   "unclassified_marks": [
+    "M1 (x113-129, y117-134): a single 4-shaped or ꝫ-shaped sign standing alone. It might be a paragraph mark or a reference sign (ꝫ). Its function is undetermined, so I have not classified it as writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'inſ̄ [...4...] [...1...]'. The small stroke off the line is the macron over ſ.",
+     "L2: read as 'teſtam̄ iiij'",
+     "L3: read as 'd̄[...3...] .exe'",
+     "L4: read as '.iii.'"
+    ],
+    "items": [
+     "M1: isolated ꝫ/4-shaped sign. Its function is unresolved; see unclassified_marks."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "inſ̄ [...4...] [...1...]",
+     "constrained": "inſ̄ [...4...] [...1...]",
+     "second_seat": "in iurisprudencioł",
+     "why_it_differs": "The second seat reads a much longer word than the ink shows (about 8 glyphs). It reads 'iuris', but I see a ſ/f with a macron. Needs a zoom on the line."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "teſtam̄ iiij",
+     "constrained": "teſtam̄ iiij",
+     "second_seat": "testamen̄ iiij",
+     "why_it_differs": "The second seat reads -men̄ where I read -m̄. The difference is the number of minims after a."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "d̄[...3...] .exe",
+     "constrained": "d̄[...3...] .exe",
+     "second_seat": "d̄sūs .exē",
+     "why_it_differs": "I left 3 glyphs open where the second seat reads sūs. The second seat also reads a mark over the final e of exe that I did not see."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": ".iii.",
+     "constrained": ".iii.",
+     "second_seat": ".iijt",
+     "why_it_differs": "The second seat reads a final j and t where I read a closing punctus. This depends on the last strokes."
+    },
+    {
+     "id": "D5",
+     "line": "M1",
+     "blind": "unclassified sign",
+     "constrained": "unclassified sign",
+     "second_seat": "ꝫ",
+     "why_it_differs": "The second seat reads M1 as text (ꝫ). I left it as a sign whose function is undetermined."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "inſ̄ [...4...] [...1...]",
+     "text": "inſ̄ [...4...] [...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows barred ſ, ~4 glyphs (suo/nuo?), final sign; 'iurisprudencioł' far exceeds the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "in iurisprudencioł"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "teſtam̄",
+     "text": "teſtam̄",
+     "evidence": "G",
+     "why": "No e between a and abbreviation bar; only minims follow a, so -men̄ excluded.",
+     "authority": null,
+     "rejected_rivals": [
+      "testamen̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "d̄[...3...] .exe",
+     "text": "d̄[...3...] .exe",
+     "evidence": "unresolved",
+     "why": "Barred ſ then n/u + a; final s absent, so sūs excluded; no mark over exe.",
+     "authority": null,
+     "rejected_rivals": [
+      "d̄sūs .exē"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": ".iii.",
+     "text": ".ii[...1...]",
+     "evidence": "unresolved",
+     "why": "Punctus and two minims clear; last glyph has flat top, i-flourish or t; no closing punctus seen.",
+     "authority": null,
+     "rejected_rivals": [
+      ".iii.",
+      ".iijt"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": "M1",
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Isolated z-like sign; ink alone does not establish ꝫ or any function.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝫ"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  7033,
+  7397,
+  21456
+ ],
+ "usd": 0.1847,
+ "protocol": "compact-fresh-adj"
+}

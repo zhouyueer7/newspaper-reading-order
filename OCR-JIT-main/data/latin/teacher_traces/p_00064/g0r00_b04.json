@@ -1,0 +1,789 @@
+{
+ "leaf": "p_00064",
+ "region": "g0r00",
+ "unit": "g0r00_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r00 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b04: 8 line(s), 2 item(s).\n  L1: rows 8-54 of the image; 1 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 3 small stroke(s) just off the line\n  L3: rows 96-142 of the image; 8 small stroke(s) just off the line\n  L4: rows 142-184 of the image; 3 small stroke(s) just off the line\n  L5: rows 184-227 of the image; 3 small stroke(s) just off the line\n  L6: rows 227-272 of the image\n  L7: rows 272-316 of the image; 3 small stroke(s) just off the line\n  L8: rows 316-361 of the image; 1 small stroke(s) just off the line\n  M6: interlinear, at x 206-230, y 140-152 (22% across, 38% down)\n  M7: large, at x 406-477, y 319-407 (43% across, 86% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  quilibet calium fuit exco\n  municatus ſatiſfacere\n  contempſit. I. anum exte\n  ipso uir eſt feiſſas infamis\n  nec ad publica officia ul\n  eccelia uel ad eligendum\n  aliquos uel ad teſtimonia\n  adita curſit etiam in teſta\n  bilis ut neceſſiter liberam her\n  at fictionem nec ad herditatis\n  ſuccendem accedat nul\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"postqua-\",\"mark\":\"a 3-shaped (z-like) sign after final 'a', for -m\",\"position\":\"line end\"},{\"line\":3,\"word\":\"mune\",\"mark\":\"stroke above the 'e' (or 'n')\",\"position\":\"suspension over the word, after the first word\"},{\"line\":3,\"word\":\"satisface\",\"mark\":\"stroke above the final 'e'\",\"position\":\"line end\"},{\"line\":4,\"word\":\"j.\",\"mark\":\"single letter 'j' with a point before and after it\",\"position\":\"middle of the line\"},{\"line\":4,\"word\":\"anum\",\"mark\":\"possible stroke above, faint\",\"position\":\"after j.\"},{\"line\":4,\"word\":\"extc\",\"mark\":\"stroke above 'tc'\",\"position\":\"line end\"},{\"line\":5,\"word\":\"ipo\",\"mark\":\"stroke above 'po'\",\"position\":\"start of the line\"},{\"line\":5,\"word\":\"fctis\",\"mark\":\"possible stroke above 'ct'\",\"position\":\"middle of the line\"},{\"line\":6,\"word\":\"ul'\",\"mark\":\"apostrophe-shaped sign after 'l'\",\"position\":\"line end\"},{\"line\":7,\"word\":\"cctilia\",\"mark\":\"stroke above the first letters\",\"position\":\"start of the line\"},{\"line\":8,\"word\":\"testimoia\",\"mark\":\"stroke above 'oi'\",\"position\":\"line end\"}],\n\"blind\":[{\"line\":1,\"text\":\"ſtatuentes ut ſi poſtqua3\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"quilibet talium fuit exco\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"mune notatus ſatiſface\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"contempſit . j . anum extc\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ipo iure ſit fctis infamis\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nec ad publica officia ul'\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"cctilia uel ad eligendum\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"aliquos uel ad teſtimoia\",\"unresolved_spans\":[]}],\n\"context_named\":\"A statute or decretal-style clause on infamy for contumacious excommunicates. Anyone who stays excommunicate and refuses to make satisfaction for a year becomes infamous by operation of law (ipso iure) from that point. He is then barred from public offices, councils, elections and giving testimony. I read each word against what the letters allow, without using any edition.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſtatuentes ut ſi poſtquā\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"quilibet talium fuit exco\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"munĩe notatus ſatiſfacẽ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"contempſit . j . anum ext̃c\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ip̃o iure ſit fc̃us infamis\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nec ad publica officia ul'\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"c͞ſilia uel ad eligendum\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"aliquos uel ad teſtimoĩa\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"statuentes ut si postquam\"},{\"line\":2,\"text\":\"quilibet talium fuit exco-\"},{\"line\":3,\"text\":\"municatione notatus satisfacere\"},{\"line\":4,\"text\":\"contempsit per annum ex tunc\"},{\"line\":5,\"text\":\"ipso iure sit factus infamis\"},{\"line\":6,\"text\":\"nec ad publica officia uel\"},{\"line\":7,\"text\":\"consilia uel ad eligendum\"},{\"line\":8,\"text\":\"aliquos uel ad testimonia\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was called, so no reading rests on an authority bank.\",\"L3: I am not sure of the 'municatione' expansion. The letters show 'mune' with a stroke above, and 'municatus' (the second seat's reading) is the rival. 'notatus' follows it, so the ablative fits better, but this is contextual.\",\"L4: I read 'j.' as 'per' from context only. The letter shape is just 'j' with points around it, so 'I' (a numeral) is the rival.\",\"L4: I read 'extc' as 'ex tunc' from context and letter shape. 'extra' (the second seat has 'exte') is the rival.\",\"L5: I expanded 'fctis' as 'factus'. The minim group could be 'is' or 'us'.\",\"L7: The first letters of 'cctilia' are uncertain. I read 'c' with a stroke above, then long s, giving 'consilia'. 'cautela' is not admitted by the letters.\"],\n\"unclassified_marks\":[\"Faint ink above L3, around x 355-430, between L2 and L3. It looks like 'ic&ii' and may be an interlinear signe de renvoi or a gloss reference. It is not part of the text of the column.\",\"Left-margin annotations at about x 215-250, y 65-170 (strings like 'aure / sunet / recie / tenius / lib'). Ink from another region, left as unread.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"read in line 1 as 'ſtatuentes ut ſi poſtquā'; the stroke just off the line is the 3-shaped -m sign on 'postqua'\"},{\"line\":2,\"answer\":\"read in line 2; the 3 strokes just off the line are ascenders of l/b/f and the 'ff' loops, plus the interlinear mark above L3\"},{\"line\":3,\"answer\":\"read in line 3; the 8 strokes are the abbreviation strokes over 'mune' and 'satisface', the interlinear 'ic&ii' and the long-s ascenders\"},{\"line\":4,\"answer\":\"read in line 4; the strokes are the points around 'j', the stroke over 'extc' and the right-edge ruling dots\"},{\"line\":5,\"answer\":\"read in line 5; the strokes are the stroke over 'ipo', the stroke over 'fctis' and the right-edge dots\"},{\"line\":6,\"answer\":\"read in line 6 as 'nec ad publica officia ul''\"},{\"line\":7,\"answer\":\"read in line 7; the strokes are the left bracket before 'nec', the stroke over 'c' and the right-edge dots\"},{\"line\":8,\"answer\":\"read in line 8; the stroke is the descender/flourish below 'uel'\"}],\"items\":[{\"id\":\"M6\",\"answer\":\"not writing of this region: a fragment of the left-margin annotation (the 'tenius' row), no letters read\"},{\"id\":\"M7\",\"answer\":\"attached to 'uel' in line 8 as an underline flourish that runs past the bottom of the image\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ſtatuentes ut ſi poſtqua3\",\"constrained\":\"ſtatuentes ut ſi poſtquā\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat leaves out line 1. All its lines are shifted up by one.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"quilibet talium fuit exco\",\"constrained\":\"quilibet talium fuit exco\",\"second_seat\":\"quilibet calium fuit exco\",\"why_it_differs\":\"The second seat reads 't' as 'c' in 'talium'.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"mune notatus ſatiſface\",\"constrained\":\"munĩe notatus ſatiſfacẽ\",\"second_seat\":\"municatus ſatiſfacere\",\"why_it_differs\":\"The second seat merges 'mune notatus' into 'municatus' and leaves out 'notatus'.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"contempſit . j . anum extc\",\"constrained\":\"contempſit . j . anum ext̃c\",\"second_seat\":\"contempſit. I. anum exte\",\"why_it_differs\":\"'j' versus 'I', and 'extc' versus 'exte' at the end of the line.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"ipo iure ſit fctis infamis\",\"constrained\":\"ip̃o iure ſit fc̃us infamis\",\"second_seat\":\"ipso uir eſt feiſſas infamis\",\"why_it_differs\":\"The second seat reads 'uir' for 'iure', 'eſt' for 'ſit' and 'feiſſas' for 'fctis'. Those misread the minims and long s.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"nec ad publica officia ul'\",\"constrained\":\"same\",\"second_seat\":\"nec ad publica officia ul\",\"why_it_differs\":\"The second seat leaves out the apostrophe-shaped abbreviation sign.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"cctilia uel ad eligendum\",\"constrained\":\"c͞ſilia uel ad eligendum\",\"second_seat\":\"eccelia uel ad eligendum\",\"why_it_differs\":\"The first letters of the line are read differently: abbreviated 'consilia' versus 'eccelia'.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"aliquos uel ad teſtimoia\",\"constrained\":\"aliquos uel ad teſtimoĩa\",\"second_seat\":\"aliquos uel ad teſtimonia\",\"why_it_differs\":\"The second seat silently expands the mark into 'n'.\"},{\"id\":\"D9\",\"line\":\"9-11\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"adita curſit etiam in teſta / bilis ut neceſſiter ... / ſuccendem accedat nul\",\"why_it_differs\":\"The second seat gives three lines that are not in this 8-line region. That text cannot be checked here and is not part of the reading.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r00 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b04: 8 line(s), 2 item(s).\n  L1: rows 8-54 of the image; 1 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 3 small stroke(s) just off the line\n  L3: rows 96-142 of the image; 8 small stroke(s) just off the line\n  L4: rows 142-184 of the image; 3 small stroke(s) just off the line\n  L5: rows 184-227 of the image; 3 small stroke(s) just off the line\n  L6: rows 227-272 of the image\n  L7: rows 272-316 of the image; 3 small stroke(s) just off the line\n  L8: rows 316-361 of the image; 1 small stroke(s) just off the line\n  M6: interlinear, at x 206-230, y 140-152 (22% across, 38% down)\n  M7: large, at x 406-477, y 319-407 (43% across, 86% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſtatuentes ut ſi poſtqua3\", \"constrained\": \"ſtatuentes ut ſi poſtquā\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat leaves out line 1. All its lines are shifted up by one.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"quilibet talium fuit exco\", \"constrained\": \"quilibet talium fuit exco\", \"second_seat\": \"quilibet calium fuit exco\", \"why_it_differs\": \"The second seat reads 't' as 'c' in 'talium'.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"mune notatus ſatiſface\", \"constrained\": \"munĩe notatus ſatiſfacẽ\", \"second_seat\": \"municatus ſatiſfacere\", \"why_it_differs\": \"The second seat merges 'mune notatus' into 'municatus' and leaves out 'notatus'.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"contempſit . j . anum extc\", \"constrained\": \"contempſit . j . anum ext̃c\", \"second_seat\": \"contempſit. I. anum exte\", \"why_it_differs\": \"'j' versus 'I', and 'extc' versus 'exte' at the end of the line.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"ipo iure ſit fctis infamis\", \"constrained\": \"ip̃o iure ſit fc̃us infamis\", \"second_seat\": \"ipso uir eſt feiſſas infamis\", \"why_it_differs\": \"The second seat reads 'uir' for 'iure', 'eſt' for 'ſit' and 'feiſſas' for 'fctis'. Those misread the minims and long s.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"nec ad publica officia ul'\", \"constrained\": \"same\", \"second_seat\": \"nec ad publica officia ul\", \"why_it_differs\": \"The second seat leaves out the apostrophe-shaped abbreviation sign.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"cctilia uel ad eligendum\", \"constrained\": \"c͞ſilia uel ad eligendum\", \"second_seat\": \"eccelia uel ad eligendum\", \"why_it_differs\": \"The first letters of the line are read differently: abbreviated 'consilia' versus 'eccelia'.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"aliquos uel ad teſtimoia\", \"constrained\": \"aliquos uel ad teſtimoĩa\", \"second_seat\": \"aliquos uel ad teſtimonia\", \"why_it_differs\": \"The second seat silently expands the mark into 'n'.\"}, {\"id\": \"D9\", \"line\": \"9-11\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"adita curſit etiam in teſta / bilis ut neceſſiter ... / ſuccendem accedat nul\", \"why_it_differs\": \"The second seat gives three lines that are not in this 8-line region. That text cannot be checked here and is not part of the reading.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016cz9Dz7NP7BZikhFEZnGLx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01UEm7MR6FYgABPVRXusXBRi",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01FS2xV151N51Qi2SEbkgbvp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01YR3dkkzGS1ZmANDNXQBGox",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01PuphALoHS6UHK24qoruVQg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01WrHmyWvZEzhdid4Cn7cFfE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01RtjfcUnWxVuf3bfmgZ6yBd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_013hP4uPaRpPks5xACVCsLnU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016cz9Dz7NP7BZikhFEZnGLx",
+   "content": "line 1: rows 0-62, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UEm7MR6FYgABPVRXusXBRi",
+   "content": "line 2: rows 46-104, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FS2xV151N51Qi2SEbkgbvp",
+   "content": "line 3: rows 88-150, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YR3dkkzGS1ZmANDNXQBGox",
+   "content": "line 4: rows 134-192, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PuphALoHS6UHK24qoruVQg",
+   "content": "line 5: rows 176-235, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WrHmyWvZEzhdid4Cn7cFfE",
+   "content": "line 6: rows 219-280, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RtjfcUnWxVuf3bfmgZ6yBd",
+   "content": "line 7: rows 264-324, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013hP4uPaRpPks5xACVCsLnU",
+   "content": "line 8: rows 308-369, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b04__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 6,
+   "tool_calls": [
+    {
+     "id": "toolu_01MDydnCQW6o432bkQGaUcfj",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"po\\u017ftqua3\"}"
+     }
+    },
+    {
+     "id": "toolu_01KzAo1sBbq7AgVJBcCoyoXn",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"qua3\"}"
+     }
+    },
+    {
+     "id": "toolu_014599wdvNy6pbNrC2FLpwju",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ext\\u0303c\"}"
+     }
+    },
+    {
+     "id": "toolu_013HFwmctam4eWdnGorAhteo",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"fc\\u0303us\"}"
+     }
+    },
+    {
+     "id": "toolu_01VGX8UCdqzsSXfAdXo2JY68",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cc\\u0303ilia\"}"
+     }
+    },
+    {
+     "id": "toolu_01W75XjQipjxU3jMZnnc98MK",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ul'\"}"
+     }
+    },
+    {
+     "id": "toolu_014oEA564CCr5EqRWjX1bhJa",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"te\\u017ftimo\\u0129a\"}"
+     }
+    },
+    {
+     "id": "toolu_012j7ErzFjKUuXg4oGwFo54x",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"nec ad publica officia uel ad c...ilia\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MDydnCQW6o432bkQGaUcfj",
+   "content": "{\"query\": \"poſtqua3\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KzAo1sBbq7AgVJBcCoyoXn",
+   "content": "{\"query\": \"qua3\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014599wdvNy6pbNrC2FLpwju",
+   "content": "{\"query\": \"ext̃c\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"extc\", \"expansions\": [\"extunc\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013HFwmctam4eWdnGorAhteo",
+   "content": "{\"query\": \"fc̃us\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VGX8UCdqzsSXfAdXo2JY68",
+   "content": "{\"query\": \"cc̃ilia\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01W75XjQipjxU3jMZnnc98MK",
+   "content": "{\"query\": \"ul'\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"u.l.\", \"expansions\": [\"vir laudabilis\"], \"mark_layer\": \"above:3|groundline:5,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014oEA564CCr5EqRWjX1bhJa",
+   "content": "{\"query\": \"teſtimoĩa\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012j7ErzFjKUuXg4oGwFo54x",
+   "content": "{\"query\": \"nec ad publica officia uel ad c...ilia\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"officio adsessorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Officio adsessorum\"]}, {\"form\": \"administratione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Administratione rerum ad civitates pertinentium\", \"Administratione rerum publicarum\", \"administratione tutorum\"]}, {\"form\": \"advocatis fisci\", \"source\": \"title rubric\", \"in_rubrics\": [\"Advocatis fisci\", \"DE ADVOCATIS FISCI\"]}, {\"form\": \"quadrimenstruis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quadrimenstruis tarn civilibus quam militaribus brevibus\"]}, {\"form\": \"adlegationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Si falsis adlegationibus excusatus sit\"]}, {\"form\": \"adiectionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"FISCALIS ET DE ADIECTIONIBUS\", \"adiectionibus\"]}, {\"form\": \"gladiatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Gladiatoribus penitus tollendis\"]}, {\"form\": \"adspirantibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"et de servis ad militiam vel dignitatem adspirantibus et ut nemo duplici militia vel dignitate et militia simul utatur\"]}, {\"form\": \"uel\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 26}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"nec\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 16}, {\"form\": \"aꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ne\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"ſtatuentes ut ſi poſtqua3\", \"text\": \"ſtatuentes ut ſi poſtqua3\", \"evidence\": \"G\", \"why\": \"Line 1 is present. The final 3-shaped mark is plain; the bank has no 'qua3', so it is transcribed, not expanded.\", \"authority\": null, \"rejected_rivals\": [\"ſtatuentes ut ſi poſtquā\", \"(absent)\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"talium\", \"text\": \"talium\", \"evidence\": \"G\", \"why\": \"The first letter's stem rises above the crossbar like the t in 'fuit', not like c.\", \"authority\": null, \"rejected_rivals\": [\"calium\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"munĩe notatus ſatiſfacẽ\", \"text\": \"munē notatus ſatiſfacẽ\", \"evidence\": \"G\", \"why\": \"Two separate words with a space before 'no'. The bar sits over e, not i. A mark is over the final e.\", \"authority\": null, \"rejected_rivals\": [\"municatus ſatiſfacere\", \"munĩe\", \"mune\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"j . anum ext̃c\", \"text\": \"j . anum extc\", \"evidence\": \"G\", \"why\": \"The letter between the points drops below the line, so j. The last letter is c with no e-tongue. No clear mark over t.\", \"authority\": null, \"rejected_rivals\": [\"I\", \"exte\", \"ext̃c\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"fc̃us\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"The minims after fc allow 'tis' or 'us', and no mark is clear. The bank has no 'fc̃us'. 'ſit' is clearly long-s i t, not eſt.\", \"authority\": null, \"rejected_rivals\": [\"fc̃us\", \"fctis\", \"feiſſas\"], \"glyph_count\": 5},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"ul'\", \"text\": \"ul'\", \"evidence\": \"G\", \"why\": \"The apostrophe-shaped sign after ul is plainly visible in the ink.\", \"authority\": null, \"rejected_rivals\": [\"ul\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"c͞ſilia\", \"text\": \"[...7...]\", \"evidence\": \"unresolved\", \"why\": \"The third letter is short like t, not a tall ſ. The first letter is c, not e. The bank does not attest the form. Nothing selects.\", \"authority\": null, \"rejected_rivals\": [\"c͞ſilia\", \"cctilia\", \"eccelia\"], \"glyph_count\": 7},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"teſtimoĩa\", \"text\": \"teſtimoia\", \"evidence\": \"G\", \"why\": \"No suspension mark is visible over the i. The bank has no 'teſtimoĩa'. Silently adding n is refused.\", \"authority\": null, \"rejected_rivals\": [\"teſtimoĩa\", \"teſtimonia\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": \"9-11\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region has eight lines only. The second seat's lines 9-11 have no ink here.\", \"authority\": null, \"rejected_rivals\": [\"adita curſit etiam in teſta / bilis ut neceſſiter ... / ſuccendem accedat nul\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "postqua-",
+     "mark": "a 3-shaped (z-like) sign after final 'a', for -m",
+     "position": "line end"
+    },
+    {
+     "line": 3,
+     "word": "mune",
+     "mark": "stroke above the 'e' (or 'n')",
+     "position": "suspension over the word, after the first word"
+    },
+    {
+     "line": 3,
+     "word": "satisface",
+     "mark": "stroke above the final 'e'",
+     "position": "line end"
+    },
+    {
+     "line": 4,
+     "word": "j.",
+     "mark": "single letter 'j' with a point before and after it",
+     "position": "middle of the line"
+    },
+    {
+     "line": 4,
+     "word": "anum",
+     "mark": "possible stroke above, faint",
+     "position": "after j."
+    },
+    {
+     "line": 4,
+     "word": "extc",
+     "mark": "stroke above 'tc'",
+     "position": "line end"
+    },
+    {
+     "line": 5,
+     "word": "ipo",
+     "mark": "stroke above 'po'",
+     "position": "start of the line"
+    },
+    {
+     "line": 5,
+     "word": "fctis",
+     "mark": "possible stroke above 'ct'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 6,
+     "word": "ul'",
+     "mark": "apostrophe-shaped sign after 'l'",
+     "position": "line end"
+    },
+    {
+     "line": 7,
+     "word": "cctilia",
+     "mark": "stroke above the first letters",
+     "position": "start of the line"
+    },
+    {
+     "line": 8,
+     "word": "testimoia",
+     "mark": "stroke above 'oi'",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſtatuentes ut ſi poſtqua3",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "quilibet talium fuit exco",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "mune notatus ſatiſface",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "contempſit . j . anum extc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ipo iure ſit fctis infamis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nec ad publica officia ul'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "cctilia uel ad eligendum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "aliquos uel ad teſtimoia",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A statute or decretal-style clause on infamy for contumacious excommunicates. Anyone who stays excommunicate and refuses to make satisfaction for a year becomes infamous by operation of law (ipso iure) from that point. He is then barred from public offices, councils, elections and giving testimony. I read each word against what the letters allow, without using any edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſtatuentes ut ſi poſtquā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "quilibet talium fuit exco",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "munĩe notatus ſatiſfacẽ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "contempſit . j . anum ext̃c",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ip̃o iure ſit fc̃us infamis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nec ad publica officia ul'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "c͞ſilia uel ad eligendum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "aliquos uel ad teſtimoĩa",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "statuentes ut si postquam"
+    },
+    {
+     "line": 2,
+     "text": "quilibet talium fuit exco-"
+    },
+    {
+     "line": 3,
+     "text": "municatione notatus satisfacere"
+    },
+    {
+     "line": 4,
+     "text": "contempsit per annum ex tunc"
+    },
+    {
+     "line": 5,
+     "text": "ipso iure sit factus infamis"
+    },
+    {
+     "line": 6,
+     "text": "nec ad publica officia uel"
+    },
+    {
+     "line": 7,
+     "text": "consilia uel ad eligendum"
+    },
+    {
+     "line": 8,
+     "text": "aliquos uel ad testimonia"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was called, so no reading rests on an authority bank.",
+    "L3: I am not sure of the 'municatione' expansion. The letters show 'mune' with a stroke above, and 'municatus' (the second seat's reading) is the rival. 'notatus' follows it, so the ablative fits better, but this is contextual.",
+    "L4: I read 'j.' as 'per' from context only. The letter shape is just 'j' with points around it, so 'I' (a numeral) is the rival.",
+    "L4: I read 'extc' as 'ex tunc' from context and letter shape. 'extra' (the second seat has 'exte') is the rival.",
+    "L5: I expanded 'fctis' as 'factus'. The minim group could be 'is' or 'us'.",
+    "L7: The first letters of 'cctilia' are uncertain. I read 'c' with a stroke above, then long s, giving 'consilia'. 'cautela' is not admitted by the letters."
+   ],
+   "unclassified_marks": [
+    "Faint ink above L3, around x 355-430, between L2 and L3. It looks like 'ic&ii' and may be an interlinear signe de renvoi or a gloss reference. It is not part of the text of the column.",
+    "Left-margin annotations at about x 215-250, y 65-170 (strings like 'aure / sunet / recie / tenius / lib'). Ink from another region, left as unread."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'ſtatuentes ut ſi poſtquā'; the stroke just off the line is the 3-shaped -m sign on 'postqua'"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2; the 3 strokes just off the line are ascenders of l/b/f and the 'ff' loops, plus the interlinear mark above L3"
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3; the 8 strokes are the abbreviation strokes over 'mune' and 'satisface', the interlinear 'ic&ii' and the long-s ascenders"
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4; the strokes are the points around 'j', the stroke over 'extc' and the right-edge ruling dots"
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5; the strokes are the stroke over 'ipo', the stroke over 'fctis' and the right-edge dots"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6 as 'nec ad publica officia ul''"
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7; the strokes are the left bracket before 'nec', the stroke over 'c' and the right-edge dots"
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8; the stroke is the descender/flourish below 'uel'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M6",
+      "answer": "not writing of this region: a fragment of the left-margin annotation (the 'tenius' row), no letters read"
+     },
+     {
+      "id": "M7",
+      "answer": "attached to 'uel' in line 8 as an underline flourish that runs past the bottom of the image"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ſtatuentes ut ſi poſtqua3",
+     "constrained": "ſtatuentes ut ſi poſtquā",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat leaves out line 1. All its lines are shifted up by one."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "quilibet talium fuit exco",
+     "constrained": "quilibet talium fuit exco",
+     "second_seat": "quilibet calium fuit exco",
+     "why_it_differs": "The second seat reads 't' as 'c' in 'talium'."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "mune notatus ſatiſface",
+     "constrained": "munĩe notatus ſatiſfacẽ",
+     "second_seat": "municatus ſatiſfacere",
+     "why_it_differs": "The second seat merges 'mune notatus' into 'municatus' and leaves out 'notatus'."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "contempſit . j . anum extc",
+     "constrained": "contempſit . j . anum ext̃c",
+     "second_seat": "contempſit. I. anum exte",
+     "why_it_differs": "'j' versus 'I', and 'extc' versus 'exte' at the end of the line."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "ipo iure ſit fctis infamis",
+     "constrained": "ip̃o iure ſit fc̃us infamis",
+     "second_seat": "ipso uir eſt feiſſas infamis",
+     "why_it_differs": "The second seat reads 'uir' for 'iure', 'eſt' for 'ſit' and 'feiſſas' for 'fctis'. Those misread the minims and long s."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "nec ad publica officia ul'",
+     "constrained": "same",
+     "second_seat": "nec ad publica officia ul",
+     "why_it_differs": "The second seat leaves out the apostrophe-shaped abbreviation sign."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "cctilia uel ad eligendum",
+     "constrained": "c͞ſilia uel ad eligendum",
+     "second_seat": "eccelia uel ad eligendum",
+     "why_it_differs": "The first letters of the line are read differently: abbreviated 'consilia' versus 'eccelia'."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "aliquos uel ad teſtimoia",
+     "constrained": "aliquos uel ad teſtimoĩa",
+     "second_seat": "aliquos uel ad teſtimonia",
+     "why_it_differs": "The second seat silently expands the mark into 'n'."
+    },
+    {
+     "id": "D9",
+     "line": "9-11",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "adita curſit etiam in teſta / bilis ut neceſſiter ... / ſuccendem accedat nul",
+     "why_it_differs": "The second seat gives three lines that are not in this 8-line region. That text cannot be checked here and is not part of the reading."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ſtatuentes ut ſi poſtqua3",
+     "text": "ſtatuentes ut ſi poſtqua3",
+     "evidence": "G",
+     "why": "Line 1 is present. The final 3-shaped mark is plain; the bank has no 'qua3', so it is transcribed, not expanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſtatuentes ut ſi poſtquā",
+      "(absent)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "talium",
+     "text": "talium",
+     "evidence": "G",
+     "why": "The first letter's stem rises above the crossbar like the t in 'fuit', not like c.",
+     "authority": null,
+     "rejected_rivals": [
+      "calium"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "munĩe notatus ſatiſfacẽ",
+     "text": "munē notatus ſatiſfacẽ",
+     "evidence": "G",
+     "why": "Two separate words with a space before 'no'. The bar sits over e, not i. A mark is over the final e.",
+     "authority": null,
+     "rejected_rivals": [
+      "municatus ſatiſfacere",
+      "munĩe",
+      "mune"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "j . anum ext̃c",
+     "text": "j . anum extc",
+     "evidence": "G",
+     "why": "The letter between the points drops below the line, so j. The last letter is c with no e-tongue. No clear mark over t.",
+     "authority": null,
+     "rejected_rivals": [
+      "I",
+      "exte",
+      "ext̃c"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "fc̃us",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "The minims after fc allow 'tis' or 'us', and no mark is clear. The bank has no 'fc̃us'. 'ſit' is clearly long-s i t, not eſt.",
+     "authority": null,
+     "rejected_rivals": [
+      "fc̃us",
+      "fctis",
+      "feiſſas"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "ul'",
+     "text": "ul'",
+     "evidence": "G",
+     "why": "The apostrophe-shaped sign after ul is plainly visible in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "ul"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "c͞ſilia",
+     "text": "[...7...]",
+     "evidence": "unresolved",
+     "why": "The third letter is short like t, not a tall ſ. The first letter is c, not e. The bank does not attest the form. Nothing selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "c͞ſilia",
+      "cctilia",
+      "eccelia"
+     ],
+     "glyph_count": 7
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "teſtimoĩa",
+     "text": "teſtimoia",
+     "evidence": "G",
+     "why": "No suspension mark is visible over the i. The bank has no 'teſtimoĩa'. Silently adding n is refused.",
+     "authority": null,
+     "rejected_rivals": [
+      "teſtimoĩa",
+      "teſtimonia"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": "9-11",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region has eight lines only. The second seat's lines 9-11 have no ink here.",
+     "authority": null,
+     "rejected_rivals": [
+      "adita curſit etiam in teſta / bilis ut neceſſiter ... / ſuccendem accedat nul"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  31318,
+  18926,
+  39882
+ ],
+ "usd": 0.5197,
+ "protocol": "compact-fresh-adj"
+}

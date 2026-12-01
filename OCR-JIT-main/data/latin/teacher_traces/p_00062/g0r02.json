@@ -1,0 +1,274 @@
+{
+ "leaf": "p_00062",
+ "region": "g0r02",
+ "unit": "g0r02",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r02 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g0r02: 1 line(s), 1 item(s).\n  L1: rows 96-137 of the image\n  M1: isolated, at x 165-172, y 56-62 (49% across, 33% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  m dromibꝰ entoliꝰdiꝰ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01PHVX3L51hBiJGVbrZMxgCx",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"in dromibus\"}"
+     }
+    },
+    {
+     "id": "toolu_01EhtQDUW6C9npaxHTngNoLu",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ib\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PHVX3L51hBiJGVbrZMxgCx",
+   "content": "{\"query\": \"in dromibus\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"extraordinariis criminibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Extraordinariis criminibus\"]}, {\"form\": \"minoribus viginti quinque\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE MINORIBUS VIGINTI QUINQUE ANNIS\", \"Minoribus viginti quinque annis\"]}, {\"form\": \"dominicam pertinentibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"AD DIVERSA OPERA DEPUTATIS ET AD REM PRIVATAM VEL DOMINICAM PERTINENTIBUS\", \"dominicam pertinentibus\", \"et ad rem privatam vel dominicam pertinentibus\"]}, {\"form\": \"minorum viginti quinque\", \"source\": \"title rubric\", \"in_rubrics\": [\"In integrum restitutione minorum viginti quinque annis\"]}, {\"form\": \"nomine relinquunpatrem\", \"source\": \"title rubric\", \"in_rubrics\": [\"His quae poenae causa ( v = nomine) relinquunpatrem et filium et de intervallis\"]}, {\"form\": \"inofficiosis dotibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Inofficiosis dotibus\"]}, {\"form\": \"constantinopolitanae\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE STUDIIS LIBERALIBUS URBIS ROMAE ET CONSTANTINOPOLITANAE\", \"Studiis liberalibus urbis Romae et Constantinopolitanae\"]}, {\"form\": \"ordinato ministrante\", \"source\": \"title rubric\", \"in_rubrics\": [\"Clerico non ordinato ministrante\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"bꝫ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"omnıbꝫ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EhtQDUW6C9npaxHTngNoLu",
+   "content": "{\"query\": \"ibꝰ\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"IB\", \"expansions\": [\"in brevi\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"IB\", \"expansions\": [\"Ioannes Baptista\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"ib\", \"expansions\": [\"ibidem\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"word\": 2, \"mark\": \"ꝰ (us-hook) raised after the final b of word 2\", \"position\": \"superscript, word-final\"},\n  {\"line\": 1, \"word\": 3, \"mark\": \"possible ꝰ-shaped hook at the end of word 3; I can't tell it apart from a letter stroke\", \"position\": \"superscript or ascender, word-final, uncertain\"}\n],\n\"blind\": [{\"line\": 1, \"text\": \"ın ꝺꝛomıbꝰ entol[...4...]\", \"unresolved_spans\": [\"word 3, last 4 glyphs: after 'entol' I see a minim, a looped ascender (ꝺ or ꝛ) and a final hook. These glyphs are not certain enough to transcribe.\"]}],\n\"context_named\": \"A marginal note on a 13th-14th century glossed legal leaf. Word 1 is the preposition 'in' followed by an ablative plural ending in -ibus. The letters ꝺ-ꝛ-o-m-ı-b-ꝰ fit 'dromibus', but that word is not attested in the term-of-art bank. The bank's -ibus hits ('extraordinariis criminibus', 'minoribus', 'inofficiosis dotibus') do not fit these letters. Word 3 begins 'entol', and no title or term in the banks fits it.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"ın ꝺꝛomıbꝰ entol[...4...]\", \"unresolved_spans\": [\"word 3: 4 glyphs not determined\"]}],\n\"expansion\": [{\"line\": 1, \"text\": \"in dromibus entol[...4...]\", \"notes\": \"The only expansion is ꝰ→us in word 2. The ending of word 3 is not expanded because its letters are not determined.\"}],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The term-of-art bank does not attest 'dromibus'. It is kept as the reading the letters admit, flagged and not normalized. No rival from the bank was adopted because none fits the letters.\",\n  \"The abbreviation bank has no entry for the -ibꝰ ending (the 'ibꝰ' query returned only IB/ib sigla). The ꝰ→us expansion is the standard reading, but the inventory does not confirm it here.\",\n  \"Word 1: 'ın' is preferred to 'm' because there are two separate minim units with a gap. This is not certain.\"\n],\n\"unclassified_marks\": [\n  \"M1 (x 165-172, y 56-62): an isolated dot. It is not writing; most likely a speck or point left over from painted-out ink or the parchment.\",\n  \"Faint grey strokes in the upper half and at the far left of L1 (around x 30-60): too faint and formless to read. Treated as show-through or residue from erasure, not as writing.\"\n],\n\"ink_checklist\": {\n  \"lines\": [{\"line\": \"L1\", \"answer\": \"read in line 1 as 'ın ꝺꝛomıbꝰ entol[...4...]'\"}],\n  \"items\": [{\"item\": \"M1\", \"answer\": \"not writing: isolated dot or speck, no letter form\"}]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"ın\", \"constrained\": \"ın\", \"second_seat\": \"m\", \"why_it_differs\": \"The question is how to split the opening minims: I read two separate units (i + n), the second seat reads one three-minim m. Decide at zoom.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"ꝺꝛomıbꝰ\", \"constrained\": \"ꝺꝛomıbꝰ\", \"second_seat\": \"dromibꝰ\", \"why_it_differs\": \"Only the letterforms differ (r rotunda versus a plain r). The text is the same, so this is not a real disagreement in reading.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"entol[...4...]\", \"constrained\": \"entol[...4...]\", \"second_seat\": \"entoliꝰdiꝰ\", \"why_it_differs\": \"The second seat reads the ending as 'iꝰdiꝰ', which has two us-hooks. I see only one possible final hook and leave 4 glyphs unresolved. The disputed points are whether there is an ꝰ after 'entoli' and whether the looped ascender is ꝺ or ꝛ. Decide at zoom.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r02 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g0r02: 1 line(s), 1 item(s).\n  L1: rows 96-137 of the image\n  M1: isolated, at x 165-172, y 56-62 (49% across, 33% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ın\", \"constrained\": \"ın\", \"second_seat\": \"m\", \"why_it_differs\": \"The question is how to split the opening minims: I read two separate units (i + n), the second seat reads one three-minim m. Decide at zoom.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ꝺꝛomıbꝰ\", \"constrained\": \"ꝺꝛomıbꝰ\", \"second_seat\": \"dromibꝰ\", \"why_it_differs\": \"Only the letterforms differ (r rotunda versus a plain r). The text is the same, so this is not a real disagreement in reading.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"entol[...4...]\", \"constrained\": \"entol[...4...]\", \"second_seat\": \"entoliꝰdiꝰ\", \"why_it_differs\": \"The second seat reads the ending as 'iꝰdiꝰ', which has two us-hooks. I see only one possible final hook and leave 4 glyphs unresolved. The disputed points are whether there is an ꝰ after 'entoli' and whether the looped ascender is ꝺ or ꝛ. Decide at zoom.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0112rKS5UKGY611nT81vsAo1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0112rKS5UKGY611nT81vsAo1",
+   "content": "line 1: rows 88-145, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r02__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I adjudicated the three work items against the 2× zoom of line 1. Only D2 is settled on the letters; D1 is close and D3 stays open.\n\n- **D1 (opening minims):** I'm taking the second seat's single m, though it's a close call. At zoom the three minims look joined across the top with no visible break after the first, so I've read the span as \"m\". I can't fully rule out an undotted i followed by n.\n- **D2:** This is only a difference in how the r is drawn, not in the reading. The text stays \"ꝺꝛomıbꝰ\" and I made no lookups.\n- **D3 (ending):** Unresolved, 4 glyphs. The zoom shows an ascender with a loop and a mark that could be a us-hook, but I can't tell whether the ascender is ꝺ or ꝛ. I can't confirm the second seat's two us-hooks. I didn't call `lookup_term_of_art` on this span.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ın\", \"text\": \"m\", \"evidence\": \"G\", \"why\": \"At zoom the three minims look joined at the top with no break after the first, so one m.\", \"authority\": null, \"rejected_rivals\": [\"ın\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"ꝺꝛomıbꝰ\", \"text\": \"ꝺꝛomıbꝰ\", \"evidence\": \"G\", \"why\": \"Only the r shape differs; the letters are the same. The ink shows r rotunda.\", \"authority\": null, \"rejected_rivals\": [\"dromibꝰ\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Ink fits the looped ascender as either ꝺ or ꝛ; can't confirm a us-hook after entoli.\", \"authority\": null, \"rejected_rivals\": [\"iꝰdiꝰ\"], \"glyph_count\": 4}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "ꝰ (us-hook) raised after the final b of word 2",
+     "position": "superscript, word-final"
+    },
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "possible ꝰ-shaped hook at the end of word 3; I can't tell it apart from a letter stroke",
+     "position": "superscript or ascender, word-final, uncertain"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ın ꝺꝛomıbꝰ entol[...4...]",
+     "unresolved_spans": [
+      "word 3, last 4 glyphs: after 'entol' I see a minim, a looped ascender (ꝺ or ꝛ) and a final hook. These glyphs are not certain enough to transcribe."
+     ]
+    }
+   ],
+   "context_named": "A marginal note on a 13th-14th century glossed legal leaf. Word 1 is the preposition 'in' followed by an ablative plural ending in -ibus. The letters ꝺ-ꝛ-o-m-ı-b-ꝰ fit 'dromibus', but that word is not attested in the term-of-art bank. The bank's -ibus hits ('extraordinariis criminibus', 'minoribus', 'inofficiosis dotibus') do not fit these letters. Word 3 begins 'entol', and no title or term in the banks fits it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ın ꝺꝛomıbꝰ entol[...4...]",
+     "unresolved_spans": [
+      "word 3: 4 glyphs not determined"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "in dromibus entol[...4...]",
+     "notes": "The only expansion is ꝰ→us in word 2. The ending of word 3 is not expanded because its letters are not determined."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The term-of-art bank does not attest 'dromibus'. It is kept as the reading the letters admit, flagged and not normalized. No rival from the bank was adopted because none fits the letters.",
+    "The abbreviation bank has no entry for the -ibꝰ ending (the 'ibꝰ' query returned only IB/ib sigla). The ꝰ→us expansion is the standard reading, but the inventory does not confirm it here.",
+    "Word 1: 'ın' is preferred to 'm' because there are two separate minim units with a gap. This is not certain."
+   ],
+   "unclassified_marks": [
+    "M1 (x 165-172, y 56-62): an isolated dot. It is not writing; most likely a speck or point left over from painted-out ink or the parchment.",
+    "Faint grey strokes in the upper half and at the far left of L1 (around x 30-60): too faint and formless to read. Treated as show-through or residue from erasure, not as writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as 'ın ꝺꝛomıbꝰ entol[...4...]'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: isolated dot or speck, no letter form"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ın",
+     "constrained": "ın",
+     "second_seat": "m",
+     "why_it_differs": "The question is how to split the opening minims: I read two separate units (i + n), the second seat reads one three-minim m. Decide at zoom."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ꝺꝛomıbꝰ",
+     "constrained": "ꝺꝛomıbꝰ",
+     "second_seat": "dromibꝰ",
+     "why_it_differs": "Only the letterforms differ (r rotunda versus a plain r). The text is the same, so this is not a real disagreement in reading."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "entol[...4...]",
+     "constrained": "entol[...4...]",
+     "second_seat": "entoliꝰdiꝰ",
+     "why_it_differs": "The second seat reads the ending as 'iꝰdiꝰ', which has two us-hooks. I see only one possible final hook and leave 4 glyphs unresolved. The disputed points are whether there is an ꝰ after 'entoli' and whether the looped ascender is ꝺ or ꝛ. Decide at zoom."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ın",
+     "text": "m",
+     "evidence": "G",
+     "why": "At zoom the three minims look joined at the top with no break after the first, so one m.",
+     "authority": null,
+     "rejected_rivals": [
+      "ın"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ꝺꝛomıbꝰ",
+     "text": "ꝺꝛomıbꝰ",
+     "evidence": "G",
+     "why": "Only the r shape differs; the letters are the same. The ink shows r rotunda.",
+     "authority": null,
+     "rejected_rivals": [
+      "dromibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Ink fits the looped ascender as either ꝺ or ꝛ; can't confirm a us-hook after entoli.",
+     "authority": null,
+     "rejected_rivals": [
+      "iꝰdiꝰ"
+     ],
+     "glyph_count": 4
+    }
+   ]
+  }
+ },
+ "usage": [
+  3695,
+  3458,
+  7533
+ ],
+ "usd": 0.087,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,568 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b02: 8 line(s), 1 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-80 of the image\n  L3: rows 80-114 of the image\n  L4: rows 114-148 of the image; 2 small stroke(s) just off the line\n  L5: rows 148-181 of the image\n  L6: rows 181-218 of the image\n  L7: rows 218-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-285 of the image; 2 small stroke(s) just off the line\n  M2: large, at x 78-168, y 39-111 (17% across, 13% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  k.\n  ꝯſcripto\n  ſ. mox. ut\n  j. deadmi.\n  tul. l. tutōeˢ\n  iff. de ad\n  mi. tu. l. ꝙ\n  tor qui rē\n  iprim̃ ⁊c̄.\n  31c pl̓e\n  hoc hic hoc\n  ꝯē. ut j. at.\n  ut hu quj\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014SmycPjNhEqQq3kuH87VcM",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de admi. tu.\"}"
+     }
+    },
+    {
+     "id": "toolu_017siCXswMWehyGMzreLRdRv",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76f\\u017fcripto\"}"
+     }
+    },
+    {
+     "id": "toolu_01X6Hgt1SZ2NAcipeZUk7God",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tuto\\u0113\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014SmycPjNhEqQq3kuH87VcM",
+   "content": "{\"query\": \"de admi. tu.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"TE DEGUNT\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"C 10.40\"]}, {\"rubric\": \"tum petetur et de condictione\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 12.1\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.6\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.9\"]}], \"decision_rule\": \"margin between best and second best is 0.114. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017siCXswMWehyGMzreLRdRv",
+   "content": "{\"query\": \"ꝯſcripto\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X6Hgt1SZ2NAcipeZUk7God",
+   "content": "{\"query\": \"tutoē\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"macron over e at the start of the line\",\"sits_on\":\"ē\"},{\"line\":1,\"mark\":\"macron over the second minim group\",\"sits_on\":\"ſcūd\"},{\"line\":1,\"mark\":\"final point\",\"sits_on\":\"after d\"},{\"line\":2,\"mark\":\"con- sign ꝯ (a 9-shape)\",\"sits_on\":\"first letter of ꝯſcripto\"},{\"line\":2,\"mark\":\"point after k\",\"sits_on\":\"k.\"},{\"line\":3,\"mark\":\"suspension points\",\"sits_on\":\"ſ. and mox.\"},{\"line\":4,\"mark\":\"suspension point\",\"sits_on\":\"j. and admi.\"},{\"line\":4,\"mark\":\"two hairline strokes just off the line, to the right\",\"sits_on\":\"they belong to the end of line 5, tutoē: a rising stroke and the tail of the macron\"},{\"line\":5,\"mark\":\"suspension points\",\"sits_on\":\"ni. and l.\"},{\"line\":5,\"mark\":\"macron over e\",\"sits_on\":\"toē\"},{\"line\":6,\"mark\":\"ff with a crossbar, the Digest sign\",\"sits_on\":\"iff\"},{\"line\":6,\"mark\":\"comma-like point\",\"sits_on\":\"after iff\"},{\"line\":7,\"mark\":\"suspension points\",\"sits_on\":\"mi. tu. l.\"},{\"line\":7,\"mark\":\"q with a stroke through the descender (ꝗ)\",\"sits_on\":\"last letter of the line\"},{\"line\":8,\"mark\":\"macron over e\",\"sits_on\":\"rē\"},{\"line\":8,\"mark\":\"interlinear addition with a macron over E and a point\",\"sits_on\":\"above the end of line 8: Ē dic. plē\"}],\n\"blind\":[{\"line\":1,\"text\":\"ē ſcūd.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"k. ꝯſcripto\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſ. mox. ut\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"j. de admi.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ni. l. tutoē\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"iff, de ad\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"mi. tu. l. ꝗ\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tor qui rē  [interlinear: Ē dic. plē]\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss with a cross-reference: 'k(apitulum?) conscripto, s(upra) mox, ut i(nfra) de admi|ni(stratione) tu(torum), l. tutore ... ff. de ad|mi(nistratione) tu(torum), l. quo|tor? qui rem'. The titulus bank returned nothing usable for 'de admi. tu.' (best match 'TE DEGUNT', which the letters do not support), so the citation stays unresolved. The ꝯſcripto and tutoē forms are not in the abbreviation inventory and are flagged.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ē ſcūd.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"k. ꝯſcripto\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſ. mox. ut\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"j. de admi.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ni. l. tutoē\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"iff, de ad\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"mi. tu. l. ꝗ\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tor qui rē  [interl.: Ē dic. plē]\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"e[st] s[e]c[un]d(um)? — expansion uncertain\"},{\"line\":2,\"text\":\"k. con[s]cripto\"},{\"line\":3,\"text\":\"s(upra) mox, ut\"},{\"line\":4,\"text\":\"i(nfra) de admi-\"},{\"line\":5,\"text\":\"ni(stratione) [...] l. tutore[m?]\"},{\"line\":6,\"text\":\"ff. de ad-\"},{\"line\":7,\"text\":\"mi(nistratione) tu(torum) l. q[...]\"},{\"line\":8,\"text\":\"tor qui re[m]; interl. [...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"ꝯſcripto: not in the abbreviation inventory. The letters are clear, so I kept the diplomatic form and left the expansion tentative.\",\"tutoē: not in the inventory. The ending is left unexpanded.\",\"Titulus 'de admi(nistratione) tu(torum)': no index candidate fits the letters, so the citation is unresolved.\",\"Line 5, first group: read as 'ni' (continuing 'admi-'), but 'tu' cannot be excluded.\",\"Line 7, last letter: q with a stroke through the descender; the expansion (quod/quo-) is undecided.\"],\n\"unclassified_marks\":[\"Line 1: one small stroke just off the line, at the top edge: the bottom of a letter from the line above, cut off at the crop. Not this region's writing.\",\"M2: the large grey hairline curve around ꝯſcripto (lines 2-3): not writing. It is a pale paraph or flourish, possibly offset or faded rubric.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ē ſcūd.'; its off-line stroke is not writing (cropped bottom of a letter from the line above)\",\"L2 read as 'k. ꝯſcripto'\",\"L3 read as 'ſ. mox. ut'\",\"L4 read as 'j. de admi.'; its 2 off-line strokes are attached to tutoē (line 5) as the rising stroke and the tail of the macron\",\"L5 read as 'ni. l. tutoē'\",\"L6 read as 'iff, de ad'\",\"L7 read as 'mi. tu. l. ꝗ'; its off-line stroke is the top of the interlinear Ē (line 8)\",\"L8 read as 'tor qui rē'; its 2 off-line strokes are the interlinear 'Ē dic. plē'\"],\"items\":[\"M2: not writing; a grey paraph or flourish stroke\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ē ſcūd.\",\"constrained\":\"ē ſcūd.\",\"second_seat\":\"(missing)\",\"why_it_differs\":\"The second seat leaves out line 1, so every later line is shifted up by one.\"},{\"id\":\"D2\",\"line\":5,\"blind\":\"ni.\",\"constrained\":\"ni.\",\"second_seat\":\"tul.\",\"why_it_differs\":\"Minim count is ambiguous: ni or tu, and whether a final l stroke is present.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"tutoē\",\"constrained\":\"tutoē\",\"second_seat\":\"tutōeˢ\",\"why_it_differs\":\"Where the macron sits (over o or over e) and whether the trailing stroke is a superscript s.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"ꝗ\",\"constrained\":\"ꝗ\",\"second_seat\":\"ꝙ\",\"why_it_differs\":\"Which stroked-q sign this is: a straight bar through the descender or a looped one.\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"interl. Ē dic. plē\",\"constrained\":\"interl. Ē dic. plē\",\"second_seat\":\"31c pl̓e (on a separate line 10)\",\"why_it_differs\":\"The second seat read the interlinear addition as its own line and took Ē dic as '31c'.\"},{\"id\":\"D6\",\"line\":0,\"blind\":\"(beyond region)\",\"constrained\":\"(beyond region)\",\"second_seat\":\"iprim̃ ⁊c̄. / hoc hic hoc / ꝯē. ut j. at. / ut hu quj\",\"why_it_differs\":\"These second-seat lines lie below row 285, outside this region's 8 lines.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b02: 8 line(s), 1 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-80 of the image\n  L3: rows 80-114 of the image\n  L4: rows 114-148 of the image; 2 small stroke(s) just off the line\n  L5: rows 148-181 of the image\n  L6: rows 181-218 of the image\n  L7: rows 218-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-285 of the image; 2 small stroke(s) just off the line\n  M2: large, at x 78-168, y 39-111 (17% across, 13% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ē ſcūd.\", \"constrained\": \"ē ſcūd.\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out line 1, so every later line is shifted up by one.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"ni.\", \"constrained\": \"ni.\", \"second_seat\": \"tul.\", \"why_it_differs\": \"Minim count is ambiguous: ni or tu, and whether a final l stroke is present.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"tutoē\", \"constrained\": \"tutoē\", \"second_seat\": \"tutōeˢ\", \"why_it_differs\": \"Where the macron sits (over o or over e) and whether the trailing stroke is a superscript s.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"ꝗ\", \"constrained\": \"ꝗ\", \"second_seat\": \"ꝙ\", \"why_it_differs\": \"Which stroked-q sign this is: a straight bar through the descender or a looped one.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"interl. Ē dic. plē\", \"constrained\": \"interl. Ē dic. plē\", \"second_seat\": \"31c pl̓e (on a separate line 10)\", \"why_it_differs\": \"The second seat read the interlinear addition as its own line and took Ē dic as '31c'.\"}, {\"id\": \"D6\", \"line\": 0, \"blind\": \"(beyond region)\", \"constrained\": \"(beyond region)\", \"second_seat\": \"iprim̃ ⁊c̄. / hoc hic hoc / ꝯē. ut j. at. / ut hu quj\", \"why_it_differs\": \"These second-seat lines lie below row 285, outside this region's 8 lines.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01BrTLMCwC6XzXrJsM4PuUmo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0196UawWJiWwTpARCeuFFPwg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_0176HuoQzcQ3uqejvEicgq7f",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01735t4VREQMpSDDMWw7PjJ8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BrTLMCwC6XzXrJsM4PuUmo",
+   "content": "line 1: rows 0-54, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0196UawWJiWwTpARCeuFFPwg",
+   "content": "line 5: rows 140-189, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0176HuoQzcQ3uqejvEicgq7f",
+   "content": "line 7: rows 210-256, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01735t4VREQMpSDDMWw7PjJ8",
+   "content": "line 8: rows 240-293, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b02__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at lines 1, 5, 7 and 8 in close-up. Lines 1, 5 and 8 settle on the ink alone. Two spans stay unresolved because neither proposed reading matches the ink and no reference list could choose between them. Item D6 lies outside this region. I didn't look up the reference lists here because none could have settled anything: for D3 and D4 the ink rules out both proposed readings.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"ē ſcūd.\", \"text\": \"ē ſcūd.\", \"evidence\": \"G\", \"why\": \"The close-up shows a full line of writing at rows 8-46; the second seat skipped it, which shifted every later line.\", \"authority\": null, \"rejected_rivals\": [\"(missing)\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 5, \"span\": \"ni.\", \"text\": \"tu.\", \"evidence\": \"G\", \"why\": \"The first letter has a t-crossbar, the same shape as 'tu' in line 7. A point separates it from the following 'l.'.\", \"authority\": null, \"rejected_rivals\": [\"ni.\", \"tul.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"tutoē\", \"text\": \"tuto[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The ink shows one stroke trailing up from the end. It cannot fix the macron's position or show a superscript s.\", \"authority\": null, \"rejected_rivals\": [\"tutoē\", \"tutōeˢ\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"ꝗ\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The q has a curl at its top right and nothing through the descender. That fits neither ꝗ nor ꝙ.\", \"authority\": null, \"rejected_rivals\": [\"ꝗ\", \"ꝙ\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"interl. Ē dic. plē\", \"text\": \"interl. Ē dic. plē\", \"evidence\": \"G\", \"why\": \"The addition sits above line 8, not on its own line. The letters clearly read d-i-c, not the numerals '31c'.\", \"authority\": null, \"rejected_rivals\": [\"31c pl̓e (on a separate line 10)\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"These lines are below row 285, outside this region's eight lines, so they are left out of the reading.\", \"authority\": null, \"rejected_rivals\": [\"iprim̃ ⁊c̄. / hoc hic hoc / ꝯē. ut j. at. / ut hu quj\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "macron over e at the start of the line",
+     "sits_on": "ē"
+    },
+    {
+     "line": 1,
+     "mark": "macron over the second minim group",
+     "sits_on": "ſcūd"
+    },
+    {
+     "line": 1,
+     "mark": "final point",
+     "sits_on": "after d"
+    },
+    {
+     "line": 2,
+     "mark": "con- sign ꝯ (a 9-shape)",
+     "sits_on": "first letter of ꝯſcripto"
+    },
+    {
+     "line": 2,
+     "mark": "point after k",
+     "sits_on": "k."
+    },
+    {
+     "line": 3,
+     "mark": "suspension points",
+     "sits_on": "ſ. and mox."
+    },
+    {
+     "line": 4,
+     "mark": "suspension point",
+     "sits_on": "j. and admi."
+    },
+    {
+     "line": 4,
+     "mark": "two hairline strokes just off the line, to the right",
+     "sits_on": "they belong to the end of line 5, tutoē: a rising stroke and the tail of the macron"
+    },
+    {
+     "line": 5,
+     "mark": "suspension points",
+     "sits_on": "ni. and l."
+    },
+    {
+     "line": 5,
+     "mark": "macron over e",
+     "sits_on": "toē"
+    },
+    {
+     "line": 6,
+     "mark": "ff with a crossbar, the Digest sign",
+     "sits_on": "iff"
+    },
+    {
+     "line": 6,
+     "mark": "comma-like point",
+     "sits_on": "after iff"
+    },
+    {
+     "line": 7,
+     "mark": "suspension points",
+     "sits_on": "mi. tu. l."
+    },
+    {
+     "line": 7,
+     "mark": "q with a stroke through the descender (ꝗ)",
+     "sits_on": "last letter of the line"
+    },
+    {
+     "line": 8,
+     "mark": "macron over e",
+     "sits_on": "rē"
+    },
+    {
+     "line": 8,
+     "mark": "interlinear addition with a macron over E and a point",
+     "sits_on": "above the end of line 8: Ē dic. plē"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ē ſcūd.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "k. ꝯſcripto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſ. mox. ut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "j. de admi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ni. l. tutoē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "iff, de ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mi. tu. l. ꝗ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tor qui rē  [interlinear: Ē dic. plē]",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss with a cross-reference: 'k(apitulum?) conscripto, s(upra) mox, ut i(nfra) de admi|ni(stratione) tu(torum), l. tutore ... ff. de ad|mi(nistratione) tu(torum), l. quo|tor? qui rem'. The titulus bank returned nothing usable for 'de admi. tu.' (best match 'TE DEGUNT', which the letters do not support), so the citation stays unresolved. The ꝯſcripto and tutoē forms are not in the abbreviation inventory and are flagged.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ē ſcūd.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "k. ꝯſcripto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſ. mox. ut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "j. de admi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ni. l. tutoē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "iff, de ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mi. tu. l. ꝗ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tor qui rē  [interl.: Ē dic. plē]",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "e[st] s[e]c[un]d(um)? — expansion uncertain"
+    },
+    {
+     "line": 2,
+     "text": "k. con[s]cripto"
+    },
+    {
+     "line": 3,
+     "text": "s(upra) mox, ut"
+    },
+    {
+     "line": 4,
+     "text": "i(nfra) de admi-"
+    },
+    {
+     "line": 5,
+     "text": "ni(stratione) [...] l. tutore[m?]"
+    },
+    {
+     "line": 6,
+     "text": "ff. de ad-"
+    },
+    {
+     "line": 7,
+     "text": "mi(nistratione) tu(torum) l. q[...]"
+    },
+    {
+     "line": 8,
+     "text": "tor qui re[m]; interl. [...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "ꝯſcripto: not in the abbreviation inventory. The letters are clear, so I kept the diplomatic form and left the expansion tentative.",
+    "tutoē: not in the inventory. The ending is left unexpanded.",
+    "Titulus 'de admi(nistratione) tu(torum)': no index candidate fits the letters, so the citation is unresolved.",
+    "Line 5, first group: read as 'ni' (continuing 'admi-'), but 'tu' cannot be excluded.",
+    "Line 7, last letter: q with a stroke through the descender; the expansion (quod/quo-) is undecided."
+   ],
+   "unclassified_marks": [
+    "Line 1: one small stroke just off the line, at the top edge: the bottom of a letter from the line above, cut off at the crop. Not this region's writing.",
+    "M2: the large grey hairline curve around ꝯſcripto (lines 2-3): not writing. It is a pale paraph or flourish, possibly offset or faded rubric."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ē ſcūd.'; its off-line stroke is not writing (cropped bottom of a letter from the line above)",
+     "L2 read as 'k. ꝯſcripto'",
+     "L3 read as 'ſ. mox. ut'",
+     "L4 read as 'j. de admi.'; its 2 off-line strokes are attached to tutoē (line 5) as the rising stroke and the tail of the macron",
+     "L5 read as 'ni. l. tutoē'",
+     "L6 read as 'iff, de ad'",
+     "L7 read as 'mi. tu. l. ꝗ'; its off-line stroke is the top of the interlinear Ē (line 8)",
+     "L8 read as 'tor qui rē'; its 2 off-line strokes are the interlinear 'Ē dic. plē'"
+    ],
+    "items": [
+     "M2: not writing; a grey paraph or flourish stroke"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ē ſcūd.",
+     "constrained": "ē ſcūd.",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat leaves out line 1, so every later line is shifted up by one."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "ni.",
+     "constrained": "ni.",
+     "second_seat": "tul.",
+     "why_it_differs": "Minim count is ambiguous: ni or tu, and whether a final l stroke is present."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "tutoē",
+     "constrained": "tutoē",
+     "second_seat": "tutōeˢ",
+     "why_it_differs": "Where the macron sits (over o or over e) and whether the trailing stroke is a superscript s."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "ꝗ",
+     "constrained": "ꝗ",
+     "second_seat": "ꝙ",
+     "why_it_differs": "Which stroked-q sign this is: a straight bar through the descender or a looped one."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "interl. Ē dic. plē",
+     "constrained": "interl. Ē dic. plē",
+     "second_seat": "31c pl̓e (on a separate line 10)",
+     "why_it_differs": "The second seat read the interlinear addition as its own line and took Ē dic as '31c'."
+    },
+    {
+     "id": "D6",
+     "line": 0,
+     "blind": "(beyond region)",
+     "constrained": "(beyond region)",
+     "second_seat": "iprim̃ ⁊c̄. / hoc hic hoc / ꝯē. ut j. at. / ut hu quj",
+     "why_it_differs": "These second-seat lines lie below row 285, outside this region's 8 lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ē ſcūd.",
+     "text": "ē ſcūd.",
+     "evidence": "G",
+     "why": "The close-up shows a full line of writing at rows 8-46; the second seat skipped it, which shifted every later line.",
+     "authority": null,
+     "rejected_rivals": [
+      "(missing)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "ni.",
+     "text": "tu.",
+     "evidence": "G",
+     "why": "The first letter has a t-crossbar, the same shape as 'tu' in line 7. A point separates it from the following 'l.'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ni.",
+      "tul."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "tutoē",
+     "text": "tuto[...1...]",
+     "evidence": "unresolved",
+     "why": "The ink shows one stroke trailing up from the end. It cannot fix the macron's position or show a superscript s.",
+     "authority": null,
+     "rejected_rivals": [
+      "tutoē",
+      "tutōeˢ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "ꝗ",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The q has a curl at its top right and nothing through the descender. That fits neither ꝗ nor ꝙ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝗ",
+      "ꝙ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "interl. Ē dic. plē",
+     "text": "interl. Ē dic. plē",
+     "evidence": "G",
+     "why": "The addition sits above line 8, not on its own line. The letters clearly read d-i-c, not the numerals '31c'.",
+     "authority": null,
+     "rejected_rivals": [
+      "31c pl̓e (on a separate line 10)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "These lines are below row 285, outside this region's eight lines, so they are left out of the reading.",
+     "authority": null,
+     "rejected_rivals": [
+      "iprim̃ ⁊c̄. / hoc hic hoc / ꝯē. ut j. at. / ut hu quj"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  13397,
+  8648,
+  27904
+ ],
+ "usd": 0.3298,
+ "protocol": "compact-fresh-adj"
+}

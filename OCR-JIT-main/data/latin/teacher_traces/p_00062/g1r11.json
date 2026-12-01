@@ -1,0 +1,361 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r11",
+ "unit": "g1r11",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 50-77 of the image\n  L2: rows 77-111 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 186-192, y 34-48 (56% across, 20% down)\n  M2: isolated, at x 174-180, y 36-41 (52% across, 22% down)\n  M3: interlinear, at x 161-170, y 54-62 (48% across, 33% down)\n  M4: interlinear, at x 145-150, y 80-84 (44% across, 48% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  1\n  തെ. എ. മരി\n  .വല്ല.ഈ.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014cDbTD6gko56kinJXAZZ5T",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"coll.\"}"
+     }
+    },
+    {
+     "id": "toolu_01HyG1zAtEgfRsVcKvhrVmo8",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u014di\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014cDbTD6gko56kinJXAZZ5T",
+   "content": "{\"query\": \"coll.\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Coll[a]\", \"expansions\": [\"Collegiata\"], \"mark_layer\": \"above:3|groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HyG1zAtEgfRsVcKvhrVmo8",
+   "content": "{\"query\": \"cōi\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"c[oi]\", \"expansions\": [\"cuiusmodi\"], \"mark_layer\": \"above:2,3|groundline:5|below:8\"}, {\"characters\": \"coi\", \"expansions\": [\"communi\"], \"mark_layer\": \"above:1,2,3|groundline:6\"}, {\"characters\": \"coi\", \"expansions\": [\"communi\"], \"mark_layer\": \"above:1,2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"where\": \"L1, above glyph 1 (M3, x161-170 y54-62)\", \"mark\": \"short superscript stroke or loop over the first letter. Its shape fits a suspension sign, but I can't tell which one\", \"expanded\": false},\n    {\"where\": \"L1, between the units\", \"mark\": \"medial points (·) after glyph 1 and after 'ex'\", \"expanded\": false},\n    {\"where\": \"L1, final unit 'coi'\", \"mark\": \"I can't confirm a general-abbreviation stroke over 'coi' at this resolution. If one is there, it is faint\", \"expanded\": false},\n    {\"where\": \"L2, around the units\", \"mark\": \"medial points before 'coll', between 'coll' and 'iij', and after 'iij'\", \"expanded\": false},\n    {\"where\": \"L2, after 'coll'\", \"mark\": \"no suspension stroke visible. The word is shortened only by being cut off after the letters, with a point\", \"expanded\": false},\n    {\"where\": \"above L1 (M1, M2)\", \"mark\": \"a standing stroke with a point to its left: '·1' or 'ı' with a dot\", \"expanded\": false}\n  ],\n  \"blind\": [\n    {\"line\": 0, \"text\": \"·1\", \"unresolved_spans\": []},\n    {\"line\": 1, \"text\": \"[...1...]·ex·coi\", \"unresolved_spans\": [\"glyph 1: a tall letter with a crossbar and a stroke above. It could be 't', 'f' or a 'ꝟ'-type sign; the ink doesn't settle it\"]},\n    {\"line\": 2, \"text\": \"·coll·iij·\", \"unresolved_spans\": []}\n  ],\n  \"context_named\": \"A two-line marginal allegation with a numeral above it. In this kind of glossed manuscript, 'coll(atione) iij' fits a reference to the third collatio of the Authenticum. 'ex co(mmun)i' could belong to a rubric or a legal phrase, but I can't read the first glyph, so I'm not resolving the citation. I did not call lookup_titulus because I can't read a rubric with confidence.\",\n  \"diplomatic\": [\n    {\"line\": 0, \"text\": \"·1\", \"unresolved_spans\": []},\n    {\"line\": 1, \"text\": \"[...1...]·ex·coi\", \"unresolved_spans\": [\"glyph 1 undetermined: t / f / ꝟ-type sign\"]},\n    {\"line\": 2, \"text\": \"·coll·iij·\", \"unresolved_spans\": []}\n  ],\n  \"expansion\": [\n    {\"line\": 1, \"text\": \"[...1...] ex co(mmun)i ?\", \"note\": \"The expansion 'communi' is admitted by the abbreviation bank entry 'coi' → communi (mark layer: above). It is tentative because I can't confirm the abbreviation mark.\"},\n    {\"line\": 2, \"text\": \"coll(atione) iij\", \"note\": \"I'm expanding this from context, not from the bank. The bank's only 'Coll.' entry is 'Collegiata', which doesn't fit a legal allegation, so I rejected it.\"}\n  ],\n  \"constrained_by_authority\": [\n    {\"span\": \"L1 'coi'\", \"authority\": \"lookup_abbreviation 'cōi' → communi\", \"rejected_rival\": \"c[oi] → cuiusmodi (that entry needs a mark below glyph 8, and there is none)\"},\n    {\"span\": \"L2 'coll'\", \"authority\": \"lookup_abbreviation 'coll.'\", \"rejected_rival\": \"Collegiata, the only hit, rejected as out of context. The reading collatione is NOT attested in the bank.\"}\n  ],\n  \"flags\": [\n    \"The 'communi' expansion depends on an abbreviation stroke I couldn't confirm.\",\n    \"The bank doesn't attest 'coll(atione)'. That expansion comes from context only.\",\n    \"The second seat's transcription is in Malayalam script. It isn't a reading of a Latin hand in any way I can compare letter by letter. I treat it as a failed reading and compare it only for the shape of its line structure.\",\n    \"I didn't resolve any titulus (citation title).\"\n  ],\n  \"unclassified_marks\": [],\n  \"ink_checklist\": {\n    \"lines\": [\n      \"L1 (rows 50-77): read as '[...1...]·ex·coi'\",\n      \"L2 (rows 77-111): read as '·coll·iij·'. The small stroke just off the line is M4.\"\n    ],\n    \"items\": [\n      \"M1 (x186-192, y34-48): read above L1 as the numeral/stroke '1'\",\n      \"M2 (x174-180, y36-41): read as the point before that '1'\",\n      \"M3 (x161-170, y54-62): attached to L1 glyph 1 as a superscript stroke, kind not determined\",\n      \"M4 (x145-150, y80-84): attached to 'iij' in L2 as its closing point or the raised tail of the last minim\"\n    ]\n  },\n  \"disagreements\": [\n    {\"id\": \"D1\", \"line\": 0, \"blind\": \"·1\", \"constrained\": \"·1\", \"second_seat\": \"1\", \"why_it_differs\": \"The second seat leaves out the point (M2). Otherwise it agrees.\"},\n    {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...]·ex·coi\", \"constrained\": \"[...1...]·ex·coi\", \"second_seat\": \"തെ. എ. മരി\", \"why_it_differs\": \"The second seat wrote non-Latin script. Its three point-separated units match the layout but can't be mapped to letters. The first glyph is still undetermined in all readings.\"},\n    {\"id\": \"D3\", \"line\": 2, \"blind\": \"·coll·iij·\", \"constrained\": \"·coll·iij·\", \"second_seat\": \".വല്ല.ഈ.\", \"why_it_differs\": \"Non-Latin script again. The two units and their points match the structure. The letters can't be compared.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r11: 2 line(s), 4 item(s).\n  L1: rows 50-77 of the image\n  L2: rows 77-111 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 186-192, y 34-48 (56% across, 20% down)\n  M2: isolated, at x 174-180, y 36-41 (52% across, 22% down)\n  M3: interlinear, at x 161-170, y 54-62 (48% across, 33% down)\n  M4: interlinear, at x 145-150, y 80-84 (44% across, 48% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"·1\", \"constrained\": \"·1\", \"second_seat\": \"1\", \"why_it_differs\": \"The second seat leaves out the point (M2). Otherwise it agrees.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...]·ex·coi\", \"constrained\": \"[...1...]·ex·coi\", \"second_seat\": \"തെ. എ. മരി\", \"why_it_differs\": \"The second seat wrote non-Latin script. Its three point-separated units match the layout but can't be mapped to letters. The first glyph is still undetermined in all readings.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"·coll·iij·\", \"constrained\": \"·coll·iij·\", \"second_seat\": \".വല്ല.ഈ.\", \"why_it_differs\": \"Non-Latin script again. The two units and their points match the structure. The letters can't be compared.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Sxpe6fmJFZauApebvbyLKm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01PWwV4VCGm4M2id5Uc3PAUS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Sxpe6fmJFZauApebvbyLKm",
+   "content": "line 1: rows 42-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PWwV4VCGm4M2id5Uc3PAUS",
+   "content": "line 2: rows 69-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r11__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r11__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01JptcXxTtYmZca8bznnyCP5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 0}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JptcXxTtYmZca8bznnyCP5",
+   "content": "no checklist line 0; the region has lines 1-2"
+  },
+  {
+   "role": "assistant",
+   "content": "I checked all three disagreements against the ink and kept the earlier readings. Lines 1 and 2 are settled from the ink. One glyph in line 1 can't be read and stays as a declared gap.\n\n- **D1 (the marks above line 1):** There's no line 0 to zoom into, so I used the full image and the top of the line 1 crop. A separate point (M2) sits to the left of the upright stroke (M1), so I'm keeping \"·1\".\n- **D2 (line 1):** The rest of the line, \"·ex·coi\", reads clearly. The first glyph has a mark written above it (M3), and its shape could be more than one letter. No bank was used to choose, so it stays unresolved.\n- **D3 (line 2):** \"·coll·iij·\" reads clearly, including the final point (M4).\n\nThe second seat's readings in non-Latin script count as no evidence either way.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"·1\", \"text\": \"·1\", \"evidence\": \"G\", \"why\": \"Isolated point M2 is visible left of upright stroke M1; the point is real ink.\", \"authority\": null, \"rejected_rivals\": [\"1\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...1...]·ex·coi\", \"text\": \"[...1...]·ex·coi\", \"evidence\": \"unresolved\", \"why\": \"Rest of line reads clearly; first glyph has mark M3 above it and its shape fits more than one letter.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 2, \"span\": \"·coll·iij·\", \"text\": \"·coll·iij·\", \"evidence\": \"G\", \"why\": \"The zoom clearly shows point, coll, point, iij and a final point (M4).\", \"authority\": null, \"rejected_rivals\": [\".വല്ല.ഈ.\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "where": "L1, above glyph 1 (M3, x161-170 y54-62)",
+     "mark": "short superscript stroke or loop over the first letter. Its shape fits a suspension sign, but I can't tell which one",
+     "expanded": false
+    },
+    {
+     "where": "L1, between the units",
+     "mark": "medial points (·) after glyph 1 and after 'ex'",
+     "expanded": false
+    },
+    {
+     "where": "L1, final unit 'coi'",
+     "mark": "I can't confirm a general-abbreviation stroke over 'coi' at this resolution. If one is there, it is faint",
+     "expanded": false
+    },
+    {
+     "where": "L2, around the units",
+     "mark": "medial points before 'coll', between 'coll' and 'iij', and after 'iij'",
+     "expanded": false
+    },
+    {
+     "where": "L2, after 'coll'",
+     "mark": "no suspension stroke visible. The word is shortened only by being cut off after the letters, with a point",
+     "expanded": false
+    },
+    {
+     "where": "above L1 (M1, M2)",
+     "mark": "a standing stroke with a point to its left: '·1' or 'ı' with a dot",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 0,
+     "text": "·1",
+     "unresolved_spans": []
+    },
+    {
+     "line": 1,
+     "text": "[...1...]·ex·coi",
+     "unresolved_spans": [
+      "glyph 1: a tall letter with a crossbar and a stroke above. It could be 't', 'f' or a 'ꝟ'-type sign; the ink doesn't settle it"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "·coll·iij·",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A two-line marginal allegation with a numeral above it. In this kind of glossed manuscript, 'coll(atione) iij' fits a reference to the third collatio of the Authenticum. 'ex co(mmun)i' could belong to a rubric or a legal phrase, but I can't read the first glyph, so I'm not resolving the citation. I did not call lookup_titulus because I can't read a rubric with confidence.",
+   "diplomatic": [
+    {
+     "line": 0,
+     "text": "·1",
+     "unresolved_spans": []
+    },
+    {
+     "line": 1,
+     "text": "[...1...]·ex·coi",
+     "unresolved_spans": [
+      "glyph 1 undetermined: t / f / ꝟ-type sign"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "·coll·iij·",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...1...] ex co(mmun)i ?",
+     "note": "The expansion 'communi' is admitted by the abbreviation bank entry 'coi' → communi (mark layer: above). It is tentative because I can't confirm the abbreviation mark."
+    },
+    {
+     "line": 2,
+     "text": "coll(atione) iij",
+     "note": "I'm expanding this from context, not from the bank. The bank's only 'Coll.' entry is 'Collegiata', which doesn't fit a legal allegation, so I rejected it."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "L1 'coi'",
+     "authority": "lookup_abbreviation 'cōi' → communi",
+     "rejected_rival": "c[oi] → cuiusmodi (that entry needs a mark below glyph 8, and there is none)"
+    },
+    {
+     "span": "L2 'coll'",
+     "authority": "lookup_abbreviation 'coll.'",
+     "rejected_rival": "Collegiata, the only hit, rejected as out of context. The reading collatione is NOT attested in the bank."
+    }
+   ],
+   "flags": [
+    "The 'communi' expansion depends on an abbreviation stroke I couldn't confirm.",
+    "The bank doesn't attest 'coll(atione)'. That expansion comes from context only.",
+    "The second seat's transcription is in Malayalam script. It isn't a reading of a Latin hand in any way I can compare letter by letter. I treat it as a failed reading and compare it only for the shape of its line structure.",
+    "I didn't resolve any titulus (citation title)."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 50-77): read as '[...1...]·ex·coi'",
+     "L2 (rows 77-111): read as '·coll·iij·'. The small stroke just off the line is M4."
+    ],
+    "items": [
+     "M1 (x186-192, y34-48): read above L1 as the numeral/stroke '1'",
+     "M2 (x174-180, y36-41): read as the point before that '1'",
+     "M3 (x161-170, y54-62): attached to L1 glyph 1 as a superscript stroke, kind not determined",
+     "M4 (x145-150, y80-84): attached to 'iij' in L2 as its closing point or the raised tail of the last minim"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "·1",
+     "constrained": "·1",
+     "second_seat": "1",
+     "why_it_differs": "The second seat leaves out the point (M2). Otherwise it agrees."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...1...]·ex·coi",
+     "constrained": "[...1...]·ex·coi",
+     "second_seat": "തെ. എ. മരി",
+     "why_it_differs": "The second seat wrote non-Latin script. Its three point-separated units match the layout but can't be mapped to letters. The first glyph is still undetermined in all readings."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "·coll·iij·",
+     "constrained": "·coll·iij·",
+     "second_seat": ".വല്ല.ഈ.",
+     "why_it_differs": "Non-Latin script again. The two units and their points match the structure. The letters can't be compared."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "·1",
+     "text": "·1",
+     "evidence": "G",
+     "why": "Isolated point M2 is visible left of upright stroke M1; the point is real ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "1"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...1...]·ex·coi",
+     "text": "[...1...]·ex·coi",
+     "evidence": "unresolved",
+     "why": "Rest of line reads clearly; first glyph has mark M3 above it and its shape fits more than one letter.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "·coll·iij·",
+     "text": "·coll·iij·",
+     "evidence": "G",
+     "why": "The zoom clearly shows point, coll, point, iij and a final point (M4).",
+     "authority": null,
+     "rejected_rivals": [
+      ".വല്ല.ഈ."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3639,
+  5024,
+  10221
+ ],
+ "usd": 0.1191,
+ "protocol": "compact-fresh-adj"
+}

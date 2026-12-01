@@ -1,0 +1,157 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r05",
+ "unit": "g1r05",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r05 of leaf p_00064 (role recorded: gloss-column).\nINK CHECKLIST for g1r05: 0 line(s), 1 item(s).\n  M1: isolated, at x 73-96, y 19-33 (36% across, 18% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  20\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"id\": \"M1\", \"position\": \"isolated, x 73-96, y 19-33 (36% across, 18% down)\", \"description\": \"One dark connected stroke about 23 by 14 px. A small hook or loop on the left leads into a curve that looks like a 2 or a z, closed by a short flat stroke underneath. Nothing sits above or below it and nothing is attached to it. The ink does not show whether it is an abbreviation mark, a reference mark, a numeral or a letter. Nothing is expanded.\"}], \"blind\": [], \"context_named\": \"The checklist lists no lines of text in this region, and the only ink is the isolated mark M1, so there are no words for context to test. In a gloss column a mark like this, standing alone, is often a reference sign linking the gloss to the main text, or a number. Those are possibilities, not a reading. The letter shapes do not single out any one form, so I did not use the banks: a bank hit would be supplying the answer rather than filtering one the letters already allow.\", \"diplomatic\": [], \"expansion\": [], \"constrained_by_authority\": [], \"flags\": [\"M1 is left unread. It is one connected stroke that could be read as a single glyph or as two (hook + 2-shape). I am not putting a glyph count on it as text, because I cannot tell that it is text. If a reader does treat it as writing, the span should be written [...1-2...], with the count itself uncertain.\", \"No authority bank was used, so no reading here depends on the banks.\"], \"unclassified_marks\": [{\"id\": \"M1\", \"bbox\": \"x 73-96, y 19-33\", \"note\": \"Isolated ink mark shaped like a hook followed by a 2. The likeliest options are a reference sign, a numeral (for example 2 or 20) or a single abbreviation mark, but the ink does not let me choose between them. It is not read as text.\"}, {\"id\": \"extra-1\", \"bbox\": \"about x 130-150, y 8-30\", \"note\": \"Not on the checklist. A faint grey blotch with no stroke structure. Not writing: a stain, ink showing through from the other side, or leftover from painting out another region.\"}], \"ink_checklist\": {\"lines\": [], \"items\": [{\"id\": \"M1\", \"answer\": \"not read as writing: a single isolated mark (hook + 2-shape) whose kind cannot be determined. Recorded in unclassified_marks and left unresolved.\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty; M1 left unread)\", \"constrained\": \"(empty; no bank used)\", \"second_seat\": \"20\", \"why_it_differs\": \"The second reader took M1 as two glyphs, the numeral '20'. I see one connected stroke and can make out no separate 0: the left part looks like a lead-in hook, not a closed loop. Pass 5 needs to zoom in on x 73-80 and settle two things: (a) whether the left part is a closed circle (pointing to a numeral 0 or an o) or an open hook (pointing to a reference sign or an abbreviation mark), and (b) whether the 2-shape stands on its own.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r05 of leaf p_00064 (role recorded: gloss-column).\nINK CHECKLIST for g1r05: 0 line(s), 1 item(s).\n  M1: isolated, at x 73-96, y 19-33 (36% across, 18% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty; M1 left unread)\", \"constrained\": \"(empty; no bank used)\", \"second_seat\": \"20\", \"why_it_differs\": \"The second reader took M1 as two glyphs, the numeral '20'. I see one connected stroke and can make out no separate 0: the left part looks like a lead-in hook, not a closed loop. Pass 5 needs to zoom in on x 73-80 and settle two things: (a) whether the left part is a closed circle (pointing to a numeral 0 or an o) or an open hook (pointing to a reference sign or an abbreviation mark), and (b) whether the 2-shape stands on its own.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018hDSCRhVwddQHXfkDB3mfy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 0}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018hDSCRhVwddQHXfkDB3mfy",
+   "content": "no checklist line 0; the region has lines 1-0"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom failed: region has no lines. One connected stroke visible; hook versus closed loop not determinable.\", \"authority\": null, \"rejected_rivals\": [\"20\"], \"glyph_count\": 1}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "M1",
+     "position": "isolated, x 73-96, y 19-33 (36% across, 18% down)",
+     "description": "One dark connected stroke about 23 by 14 px. A small hook or loop on the left leads into a curve that looks like a 2 or a z, closed by a short flat stroke underneath. Nothing sits above or below it and nothing is attached to it. The ink does not show whether it is an abbreviation mark, a reference mark, a numeral or a letter. Nothing is expanded."
+    }
+   ],
+   "blind": [],
+   "context_named": "The checklist lists no lines of text in this region, and the only ink is the isolated mark M1, so there are no words for context to test. In a gloss column a mark like this, standing alone, is often a reference sign linking the gloss to the main text, or a number. Those are possibilities, not a reading. The letter shapes do not single out any one form, so I did not use the banks: a bank hit would be supplying the answer rather than filtering one the letters already allow.",
+   "diplomatic": [],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "M1 is left unread. It is one connected stroke that could be read as a single glyph or as two (hook + 2-shape). I am not putting a glyph count on it as text, because I cannot tell that it is text. If a reader does treat it as writing, the span should be written [...1-2...], with the count itself uncertain.",
+    "No authority bank was used, so no reading here depends on the banks."
+   ],
+   "unclassified_marks": [
+    {
+     "id": "M1",
+     "bbox": "x 73-96, y 19-33",
+     "note": "Isolated ink mark shaped like a hook followed by a 2. The likeliest options are a reference sign, a numeral (for example 2 or 20) or a single abbreviation mark, but the ink does not let me choose between them. It is not read as text."
+    },
+    {
+     "id": "extra-1",
+     "bbox": "about x 130-150, y 8-30",
+     "note": "Not on the checklist. A faint grey blotch with no stroke structure. Not writing: a stain, ink showing through from the other side, or leftover from painting out another region."
+    }
+   ],
+   "ink_checklist": {
+    "lines": [],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not read as writing: a single isolated mark (hook + 2-shape) whose kind cannot be determined. Recorded in unclassified_marks and left unresolved."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(empty; M1 left unread)",
+     "constrained": "(empty; no bank used)",
+     "second_seat": "20",
+     "why_it_differs": "The second reader took M1 as two glyphs, the numeral '20'. I see one connected stroke and can make out no separate 0: the left part looks like a lead-in hook, not a closed loop. Pass 5 needs to zoom in on x 73-80 and settle two things: (a) whether the left part is a closed circle (pointing to a numeral 0 or an o) or an open hook (pointing to a reference sign or an abbreviation mark), and (b) whether the 2-shape stands on its own."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom failed: region has no lines. One connected stroke visible; hook versus closed loop not determinable.",
+     "authority": null,
+     "rejected_rivals": [
+      "20"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  1614,
+  2185,
+  5129
+ ],
+ "usd": 0.0522,
+ "protocol": "compact-fresh-adj"
+}

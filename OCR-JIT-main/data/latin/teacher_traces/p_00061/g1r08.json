@@ -1,0 +1,442 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 6 line(s), 0 item(s).\n  L1: rows 28-66 of the image\n  L2: rows 66-100 of the image; 1 small stroke(s) just off the line\n  L3: rows 100-132 of the image\n  L4: rows 132-168 of the image\n  L5: rows 168-192 of the image\n  L6: rows 192-227 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cimus pponé\n  cſes j. denon\n  nali. ex. l. u\n  lum. pro\n  ſufficiēs af\n  dabat afl.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01WDixQsMUD4oS4vqgSMvF5u",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ppon \\u1ebd\"}"
+     }
+    },
+    {
+     "id": "toolu_01C7pgK2xVczcaFpTkkba4pD",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"denon'\"}"
+     }
+    },
+    {
+     "id": "toolu_017bWRobsmLBJwPQ32t5eJgU",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"l. ullum\"}"
+     }
+    },
+    {
+     "id": "toolu_01KqAFytYvnkJB2xy8DpeviM",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"denon[]nali\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WDixQsMUD4oS4vqgSMvF5u",
+   "content": "{\"query\": \"ppon ẽ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C7pgK2xVczcaFpTkkba4pD",
+   "content": "{\"query\": \"denon'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017bWRobsmLBJwPQ32t5eJgU",
+   "content": "{\"query\": \"l. ullum\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"v<;nditionem\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 8.28\"]}, {\"rubric\": \"RUN T\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 48.21\"]}, {\"rubric\": \"residuis (v = et residuis)\", \"particle\": \"de\", \"jaccard\": 0.2, \"quality\": \"ok\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"comparavit (v=comparaverit)\", \"particle\": null, \"jaccard\": 0.2, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 5.73\"]}, {\"rubric\": \"et a parentibus\", \"particle\": null, \"jaccard\": 0.2, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 5.16\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KqAFytYvnkJB2xy8DpeviM",
+   "content": "{\"query\": \"denon[]nali\", \"n_hits\": 11, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"annali\", \"source\": \"title rubric\", \"in_rubrics\": [\"annali exceptione\"]}, {\"form\": \"non a\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI NON A COMPETENTI IUDlCE IUDICATUM ESSE DICATUR\", \"Si non a competenti iudice iudicatum esse dicatur\"]}, {\"form\": \"a non\", \"source\": \"title rubric\", \"in_rubrics\": [\"his qui a non domino\"]}, {\"form\": \"ꝺe\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 22}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"non\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"de\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":2,\"mark\":\"stroke through the descender of the first p in 'pp' (the p-with-crossbar sign, which can stand for pro or prae)\",\"position\":\"letter 1 of word 2\"},{\"line\":1,\"word\":2,\"mark\":\"accent-like stroke above the final e ('é')\",\"position\":\"word end\"},{\"line\":2,\"word\":2,\"mark\":\"'j' followed by a point; it looks like a sign standing alone\",\"position\":\"after word 1\"},{\"line\":2,\"word\":3,\"mark\":\"apostrophe-like stroke above and after the final n ('non'')\",\"position\":\"word end, raised; this is the small stroke just off the line\"},{\"line\":3,\"mark\":\"points after 'nali', 'ex' and 'l'\",\"position\":\"between words\"},{\"line\":4,\"mark\":\"point after 'lum'\",\"position\":\"word end\"},{\"line\":5,\"word\":1,\"mark\":\"macron above e ('ē') before the final s\",\"position\":\"letter 9 of word 1\"},{\"line\":5,\"word\":2,\"mark\":\"possible raised stroke on 'af'\",\"position\":\"word end; uncertain\"},{\"line\":6,\"word\":2,\"mark\":\"possible stroke or point after 'afl'\",\"position\":\"word end; uncertain\"}],\n\"blind\":[{\"line\":1,\"text\":\"[...1...]mus ppone\",\"unresolved_spans\":[\"the first glyph could be 'a' or a joined 'ci'; the ink does not decide which\"]},{\"line\":2,\"text\":\"cses j. denon'\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"nali. ex. l. u\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"lum. pro\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"sufficiēs af\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"dabat afl\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss-column note on a procedural point. It seems to concern proposing ('ppone...') something, 'de non...' running into 'nali' across the line break, and a cross-reference 'ex l. ullum' ('ex. l. u' + 'lum'). Lines 5-6 are an addition in a smaller, more cursive hand. Bank checks: the abbreviation inventory does not contain 'ppon é' or 'denon''. The titles index gives no usable match for 'l. ullum' (the top two candidates tie at margin 0.000), so the citation stays unresolved. The term-of-art bank offered 'annali' as a rubric word, but the letters 'denon'+'nali' do not support it, so I did not adopt it.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"[...1...]mus ꝑponé\",\"unresolved_spans\":[\"the first glyph is 'a' or 'ci'\"]},{\"line\":2,\"text\":\"cſes j. denon'\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"nali. ex. l. u\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"lum. pro\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſufficiēs af\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"dabat afl\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"[...1...]mus p[...]ponere\",\"note\":\"the crossed p could be pro or prae, so its expansion is left open. The inventory does not attest the form; the final 'é' is read tentatively as -ere, an expansion not attested by the bank, so it is flagged\"},{\"line\":2,\"text\":\"cses j. de non[...]\",\"note\":\"'denon'' plus 'nali' in L3 make one word broken across the line. The expansion is unresolved: the bank does not attest the mark, so I supply nothing\"},{\"line\":\"3-4\",\"text\":\"nali. ex l(ege) ullum. pro\",\"note\":\"'l.' expanded as lex/lege, the usual citation form. The title of 'ullum' is not resolved because the lookup refused\"},{\"line\":5,\"text\":\"sufficien(te)s af[...]\",\"note\":\"the macron marks a missing nasal, giving sufficien-; the ending is not certain\"},{\"line\":6,\"text\":\"dabat afl[...]\",\"note\":\"not expanded\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1 'ppon é' is not in the abbreviation inventory, so the expansion is tentative\",\"L2-3 'denon'…nali' is not in the abbreviation inventory and is left unresolved\",\"L3-4 'l. ullum': the titles lookup refused (margin 0.000), so the citation is unresolved\",\"I did not select 'annali' from the term-of-art bank because the letters do not support it\",\"L5-6 are in a different, smaller hand, probably a later addition\",\"L1: the first glyph could be 'a' or 'ci'\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1 read as '[...1...]mus ꝑponé'\",\"L2 read as 'cſes j. denon''. The small stroke off the line is attached to 'denon' as an abbreviation stroke (apostrophe-like) after the n\",\"L3 read as 'nali. ex. l. u'\",\"L4 read as 'lum. pro'\",\"L5 read as 'ſufficiēs af' (second hand)\",\"L6 read as 'dabat afl' (second hand)\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"[...1...]mus\",\"constrained\":\"[...1...]mus\",\"second_seat\":\"cimus\",\"why_it_differs\":\"The second reader reads the first glyph as 'ci'. I read it as 'a' or 'ci' and leave it open.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ppone\",\"constrained\":\"ꝑponé\",\"second_seat\":\"pponé\",\"why_it_differs\":\"In the blind pass I left out the mark over the final e and the bar on the first p. Neither reader expands the crossed p.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"cses\",\"constrained\":\"cſes\",\"second_seat\":\"cſes\",\"why_it_differs\":\"Only the s-form differs: round s in the blind pass, long ſ in the diplomatic reading and the second reader's.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"denon'\",\"constrained\":\"denon'\",\"second_seat\":\"denon\",\"why_it_differs\":\"The second reader leaves out the apostrophe-like stroke after the n (the small stroke off the line).\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"sufficiēs\",\"constrained\":\"ſufficiēs\",\"second_seat\":\"ſufficiēs\",\"why_it_differs\":\"Only the s-form differs: round s in the blind pass, long ſ in the other two.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"afl\",\"constrained\":\"afl\",\"second_seat\":\"afl.\",\"why_it_differs\":\"The second reader puts a point after 'afl'. I see only a possible stroke there.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 6 line(s), 0 item(s).\n  L1: rows 28-66 of the image\n  L2: rows 66-100 of the image; 1 small stroke(s) just off the line\n  L3: rows 100-132 of the image\n  L4: rows 132-168 of the image\n  L5: rows 168-192 of the image\n  L6: rows 192-227 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]mus\", \"constrained\": \"[...1...]mus\", \"second_seat\": \"cimus\", \"why_it_differs\": \"The second reader reads the first glyph as 'ci'. I read it as 'a' or 'ci' and leave it open.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ppone\", \"constrained\": \"ꝑponé\", \"second_seat\": \"pponé\", \"why_it_differs\": \"In the blind pass I left out the mark over the final e and the bar on the first p. Neither reader expands the crossed p.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"cses\", \"constrained\": \"cſes\", \"second_seat\": \"cſes\", \"why_it_differs\": \"Only the s-form differs: round s in the blind pass, long ſ in the diplomatic reading and the second reader's.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"denon'\", \"constrained\": \"denon'\", \"second_seat\": \"denon\", \"why_it_differs\": \"The second reader leaves out the apostrophe-like stroke after the n (the small stroke off the line).\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"sufficiēs\", \"constrained\": \"ſufficiēs\", \"second_seat\": \"ſufficiēs\", \"why_it_differs\": \"Only the s-form differs: round s in the blind pass, long ſ in the other two.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"afl\", \"constrained\": \"afl\", \"second_seat\": \"afl.\", \"why_it_differs\": \"The second reader puts a point after 'afl'. I see only a possible stroke there.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018N13hzWWi5Db4N6zcDETTa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_015GzoGYEC9CWwv8r9wLZG1w",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01DwHPcL4Fr7C2GWu9rZub8g",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01J5pxHPbhBeqEZtyaveFdU4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018N13hzWWi5Db4N6zcDETTa",
+   "content": "line 1: rows 20-74, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015GzoGYEC9CWwv8r9wLZG1w",
+   "content": "line 2: rows 58-108, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DwHPcL4Fr7C2GWu9rZub8g",
+   "content": "line 5: rows 160-200, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01J5pxHPbhBeqEZtyaveFdU4",
+   "content": "line 6: rows 184-235, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r08__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "stroke through the descender of the first p in 'pp' (the p-with-crossbar sign, which can stand for pro or prae)",
+     "position": "letter 1 of word 2"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "accent-like stroke above the final e ('é')",
+     "position": "word end"
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "'j' followed by a point; it looks like a sign standing alone",
+     "position": "after word 1"
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "apostrophe-like stroke above and after the final n ('non'')",
+     "position": "word end, raised; this is the small stroke just off the line"
+    },
+    {
+     "line": 3,
+     "mark": "points after 'nali', 'ex' and 'l'",
+     "position": "between words"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'lum'",
+     "position": "word end"
+    },
+    {
+     "line": 5,
+     "word": 1,
+     "mark": "macron above e ('ē') before the final s",
+     "position": "letter 9 of word 1"
+    },
+    {
+     "line": 5,
+     "word": 2,
+     "mark": "possible raised stroke on 'af'",
+     "position": "word end; uncertain"
+    },
+    {
+     "line": 6,
+     "word": 2,
+     "mark": "possible stroke or point after 'afl'",
+     "position": "word end; uncertain"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...]mus ppone",
+     "unresolved_spans": [
+      "the first glyph could be 'a' or a joined 'ci'; the ink does not decide which"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "cses j. denon'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nali. ex. l. u",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lum. pro",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "sufficiēs af",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "dabat afl",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss-column note on a procedural point. It seems to concern proposing ('ppone...') something, 'de non...' running into 'nali' across the line break, and a cross-reference 'ex l. ullum' ('ex. l. u' + 'lum'). Lines 5-6 are an addition in a smaller, more cursive hand. Bank checks: the abbreviation inventory does not contain 'ppon é' or 'denon''. The titles index gives no usable match for 'l. ullum' (the top two candidates tie at margin 0.000), so the citation stays unresolved. The term-of-art bank offered 'annali' as a rubric word, but the letters 'denon'+'nali' do not support it, so I did not adopt it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...]mus ꝑponé",
+     "unresolved_spans": [
+      "the first glyph is 'a' or 'ci'"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "cſes j. denon'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nali. ex. l. u",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lum. pro",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſufficiēs af",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "dabat afl",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...1...]mus p[...]ponere",
+     "note": "the crossed p could be pro or prae, so its expansion is left open. The inventory does not attest the form; the final 'é' is read tentatively as -ere, an expansion not attested by the bank, so it is flagged"
+    },
+    {
+     "line": 2,
+     "text": "cses j. de non[...]",
+     "note": "'denon'' plus 'nali' in L3 make one word broken across the line. The expansion is unresolved: the bank does not attest the mark, so I supply nothing"
+    },
+    {
+     "line": "3-4",
+     "text": "nali. ex l(ege) ullum. pro",
+     "note": "'l.' expanded as lex/lege, the usual citation form. The title of 'ullum' is not resolved because the lookup refused"
+    },
+    {
+     "line": 5,
+     "text": "sufficien(te)s af[...]",
+     "note": "the macron marks a missing nasal, giving sufficien-; the ending is not certain"
+    },
+    {
+     "line": 6,
+     "text": "dabat afl[...]",
+     "note": "not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 'ppon é' is not in the abbreviation inventory, so the expansion is tentative",
+    "L2-3 'denon'…nali' is not in the abbreviation inventory and is left unresolved",
+    "L3-4 'l. ullum': the titles lookup refused (margin 0.000), so the citation is unresolved",
+    "I did not select 'annali' from the term-of-art bank because the letters do not support it",
+    "L5-6 are in a different, smaller hand, probably a later addition",
+    "L1: the first glyph could be 'a' or 'ci'"
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as '[...1...]mus ꝑponé'",
+     "L2 read as 'cſes j. denon''. The small stroke off the line is attached to 'denon' as an abbreviation stroke (apostrophe-like) after the n",
+     "L3 read as 'nali. ex. l. u'",
+     "L4 read as 'lum. pro'",
+     "L5 read as 'ſufficiēs af' (second hand)",
+     "L6 read as 'dabat afl' (second hand)"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]mus",
+     "constrained": "[...1...]mus",
+     "second_seat": "cimus",
+     "why_it_differs": "The second reader reads the first glyph as 'ci'. I read it as 'a' or 'ci' and leave it open."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ppone",
+     "constrained": "ꝑponé",
+     "second_seat": "pponé",
+     "why_it_differs": "In the blind pass I left out the mark over the final e and the bar on the first p. Neither reader expands the crossed p."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "cses",
+     "constrained": "cſes",
+     "second_seat": "cſes",
+     "why_it_differs": "Only the s-form differs: round s in the blind pass, long ſ in the diplomatic reading and the second reader's."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "denon'",
+     "constrained": "denon'",
+     "second_seat": "denon",
+     "why_it_differs": "The second reader leaves out the apostrophe-like stroke after the n (the small stroke off the line)."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "sufficiēs",
+     "constrained": "ſufficiēs",
+     "second_seat": "ſufficiēs",
+     "why_it_differs": "Only the s-form differs: round s in the blind pass, long ſ in the other two."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "afl",
+     "constrained": "afl",
+     "second_seat": "afl.",
+     "why_it_differs": "The second reader puts a point after 'afl'. I see only a possible stroke there."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  11823,
+  7336,
+  32701
+ ],
+ "usd": 0.3836,
+ "protocol": "compact-fresh-adj"
+}

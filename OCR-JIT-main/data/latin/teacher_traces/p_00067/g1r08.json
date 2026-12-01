@@ -1,0 +1,380 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00067 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 4 line(s), 2 item(s).\n  L1: rows 28-75 of the image\n  L2: rows 75-110 of the image\n  L3: rows 110-146 of the image\n  L4: rows 146-184 of the image\n  M1: large, at x 198-249, y 82-143 (63% across, 39% down)\n  M2: interlinear, at x 266-284, y 141-156 (85% across, 67% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Privanat\n  pereſuper h\n  dubitan po\n  teſt accuſi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01G9jDSGE729dPtj7Zar9f1Y",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"accu\\u017fi'\"}"
+     }
+    },
+    {
+     "id": "toolu_01S91eCZDY7cYpsSqvseZ46Y",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"h'\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01G9jDSGE729dPtj7Zar9f1Y",
+   "content": "{\"query\": \"accuſi'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S91eCZDY7cYpsSqvseZ46Y",
+   "content": "{\"query\": \"h'\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"H\", \"expansions\": [\"Hugolinus\"], \"mark_layer\": null}, {\"characters\": \"H\", \"expansions\": [\"Antimonium\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"h\", \"expansions\": [\"hoc\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"h\", \"expansions\": [\"hoc\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"h\", \"expansions\": [\"hic\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"h\", \"expansions\": [\"hic\"], \"mark_layer\": \"above:1|groundline:4|below:7\"}, {\"characters\": \"h\", \"expansions\": [\"autem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"H\", \"expansions\": [\"Aerugo\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"start of the line\", \"mark\": \"Large shaded initial P sits to the left of lines 1-2. It is a decorated letter, not an abbreviation mark.\"},\n  {\"line\": 2, \"position\": \"after the final h, on its ascender\", \"mark\": \"A possible short stroke at the top of h. It is not certain that this is a mark rather than the letter's own flourish.\"},\n  {\"line\": 4, \"position\": \"above and after the final 'ſi' (the M2 position)\", \"mark\": \"A small hooked stroke above the line, read as a superscript abbreviation sign written as an apostrophe (').\"},\n  {\"line\": 4, \"position\": \"after 'teſt'\", \"mark\": \"A point on the baseline, read as punctuation (punctus), not an abbreviation.\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"Pr[...1...]uanat\", \"unresolved_spans\": [\"[...1...]: one minim-sized glyph after r. Its shape fits either i or u; the letter after it fits u or n.\"]},\n  {\"line\": 2, \"text\": \"pete ſuper h\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"dubitan po\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"teſt. accuſi'\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss fragment. It seems to say that someone may bring a claim on this matter (petere super hoc) and can be accused (potest accus-). The first word reads like a form of privare ('to deprive'), but the letters do not settle which form.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"Pr[...1...]uanat\", \"unresolved_spans\": [\"[...1...]: the minim group admits i or u, and the next letter admits u or n. The second seat's 'Privanat' is one possible reading but is not confirmed.\"]},\n  {\"line\": 2, \"text\": \"pete ſuper h\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"dubitan po\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"teſt. accuſ[...2...]\", \"unresolved_spans\": [\"[...2...]: 'i' plus the superscript sign. The abbreviation bank has no 'accuſi'' form, so this stays unexpanded.\"]}\n],\n\"expansion\": [\n  {\"line\": 2, \"diplomatic\": \"h\", \"expanded\": \"h[...]\", \"note\": \"Without a certain mark the bank's readings (hoc / hic / autem) cannot be chosen between. Left unexpanded.\"},\n  {\"line\": 3, \"diplomatic\": \"dubitan\", \"expanded\": \"dubitan\", \"note\": \"No mark visible. The word continues into the next line only if 'po' + 'teſt' are joined: po|test = potest.\"},\n  {\"line\": 3, \"diplomatic\": \"po / teſt\", \"expanded\": \"potest\", \"note\": \"The word is split across lines 3-4, with no abbreviation.\"},\n  {\"line\": 4, \"diplomatic\": \"accuſi'\", \"expanded\": \"accuſ[...2...]\", \"note\": \"Not in the inventory. Left unresolved.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The abbreviation bank has no 'accuſi'' form. The line-4 ending is left as an unresolved span; no expansion was invented.\",\n  \"For 'h' the bank offers hoc / hic / autem, and these depend on the mark. Because the mark on the line-2 h is uncertain, no expansion was chosen.\",\n  \"In line 1 the minim group after 'Pr' is uncertain; the second seat's 'Privanat' is not confirmed by the ink.\"\n],\n\"unclassified_marks\": [\n  \"Left margin, about x 30-70, level with line 1: a dash and a figure like '6' ('-6'). It is probably a gloss reference or paragraph sign. It is outside the checklist and was not read as text.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 read as 'Pr[...1...]uanat'\",\n    \"L2 read as 'pete ſuper h'\",\n    \"L3 read as 'dubitan po'\",\n    \"L4 read as 'teſt. accuſ[...2...]'\"\n  ],\n  \"items\": [\n    \"M1: not a separate mark. Its box (x 198-249, y 82-143) covers only the main text letters 'per' (line 2) and 'an po' (line 3), so it is counted inside lines 2-3.\",\n    \"M2: attached to 'accuſi' in line 4 as the superscript abbreviation stroke after 'ſi'. Not expanded (not in the inventory).\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"Pr[...1...]uanat\", \"constrained\": \"Pr[...1...]uanat\", \"second_seat\": \"Privanat\", \"why_it_differs\": \"The second seat settles the minim group as 'iv'. The ink admits i/u followed by u/n, so the span is left unresolved.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"pete\", \"constrained\": \"pete\", \"second_seat\": \"pere\", \"why_it_differs\": \"The second seat reads r for the fourth letter. This hand shows a c/e-shaped letter there, not r.\"},\n  {\"id\": \"D3\", \"line\": 2, \"blind\": \"h\", \"constrained\": \"h\", \"second_seat\": \"h\", \"why_it_differs\": \"No difference in letters. The open question is whether h carries an abbreviation mark; this decides between hoc and hic.\"},\n  {\"id\": \"D4\", \"line\": 4, \"blind\": \"teſt. accuſi'\", \"constrained\": \"teſt. accuſ[...2...]\", \"second_seat\": \"teſt accuſi\", \"why_it_differs\": \"The second seat leaves out both the point after teſt and the M2 superscript stroke. The constrained reading turns the ending into a gap because the abbreviation bank has no 'accuſi''.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013EXryPVt1JbBQzaXKtWvb9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01UwPXVSeZVLS5S6btRapEs6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_016pZGgfwi3XUtxqzfzrwSgo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013EXryPVt1JbBQzaXKtWvb9",
+   "content": "line 1: rows 20-83, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UwPXVSeZVLS5S6btRapEs6",
+   "content": "line 2: rows 67-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016pZGgfwi3XUtxqzfzrwSgo",
+   "content": "line 4: rows 138-192, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r08__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r08__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r08__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "The decisions are below. In most cases zooming in on the lines shows the letters are less certain than either reading claimed, so most decisions are gaps marked with their glyph count rather than corrections.\n\n- **D1 (line 1):** the minim strokes after \"pr\" could be i or u, and no reference list chooses between them. \"Privanat\" stays unconfirmed.\n- **D2 (line 2):** the fourth letter has a crossbar, so it is not the second seat's r. It could be t, c or e, so I've reopened my own \"pete\" as a one-glyph gap.\n- **D3 (line 2):** the h has no clear abbreviation mark, so it stays a bare \"h\". That means I can't choose between \"hoc\" and \"hic\".\n- **D4 (line 4):** the point after \"teſt\" is visible, so I keep it. At this zoom the middle of the next word could be \"ccu\" or \"car\". Since my earlier \"accuſ\" is not supported, that is now a three-glyph gap.\n\n```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Minims after r read equally as i or u; no bank selects.\", \"authority\": null, \"rejected_rivals\": [\"i (Privanat)\", \"u\"], \"glyph_count\": 1},\n  {\"id\": \"D2\", \"line\": 2, \"span\": \"pete\", \"text\": \"pe[...1...]e\", \"evidence\": \"unresolved\", \"why\": \"Fourth letter has a crossbar, so not r; admits t, c or e.\", \"authority\": null, \"rejected_rivals\": [\"pere\", \"pete\", \"pett\"], \"glyph_count\": 1},\n  {\"id\": \"D3\", \"line\": 2, \"span\": \"h\", \"text\": \"h\", \"evidence\": \"G\", \"why\": \"Bare h; the top stroke is the letter's own form, not a mark. Not expanded.\", \"authority\": null, \"rejected_rivals\": [\"hoc\", \"hic\"], \"glyph_count\": null},\n  {\"id\": \"D4\", \"line\": 4, \"span\": \"accuſ[...2...]\", \"text\": \"a[...3...]ſ[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Point after teſt visible. Middle letters admit ccu or car; ending not in the inventory.\", \"authority\": null, \"rejected_rivals\": [\"accuſi\", \"acarſi\"], \"glyph_count\": 3}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "start of the line",
+     "mark": "Large shaded initial P sits to the left of lines 1-2. It is a decorated letter, not an abbreviation mark."
+    },
+    {
+     "line": 2,
+     "position": "after the final h, on its ascender",
+     "mark": "A possible short stroke at the top of h. It is not certain that this is a mark rather than the letter's own flourish."
+    },
+    {
+     "line": 4,
+     "position": "above and after the final 'ſi' (the M2 position)",
+     "mark": "A small hooked stroke above the line, read as a superscript abbreviation sign written as an apostrophe (')."
+    },
+    {
+     "line": 4,
+     "position": "after 'teſt'",
+     "mark": "A point on the baseline, read as punctuation (punctus), not an abbreviation."
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "Pr[...1...]uanat",
+     "unresolved_spans": [
+      "[...1...]: one minim-sized glyph after r. Its shape fits either i or u; the letter after it fits u or n."
+     ]
+    },
+    {
+     "line": 2,
+     "text": "pete ſuper h",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dubitan po",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "teſt. accuſi'",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss fragment. It seems to say that someone may bring a claim on this matter (petere super hoc) and can be accused (potest accus-). The first word reads like a form of privare ('to deprive'), but the letters do not settle which form.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Pr[...1...]uanat",
+     "unresolved_spans": [
+      "[...1...]: the minim group admits i or u, and the next letter admits u or n. The second seat's 'Privanat' is one possible reading but is not confirmed."
+     ]
+    },
+    {
+     "line": 2,
+     "text": "pete ſuper h",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dubitan po",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "teſt. accuſ[...2...]",
+     "unresolved_spans": [
+      "[...2...]: 'i' plus the superscript sign. The abbreviation bank has no 'accuſi'' form, so this stays unexpanded."
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "diplomatic": "h",
+     "expanded": "h[...]",
+     "note": "Without a certain mark the bank's readings (hoc / hic / autem) cannot be chosen between. Left unexpanded."
+    },
+    {
+     "line": 3,
+     "diplomatic": "dubitan",
+     "expanded": "dubitan",
+     "note": "No mark visible. The word continues into the next line only if 'po' + 'teſt' are joined: po|test = potest."
+    },
+    {
+     "line": 3,
+     "diplomatic": "po / teſt",
+     "expanded": "potest",
+     "note": "The word is split across lines 3-4, with no abbreviation."
+    },
+    {
+     "line": 4,
+     "diplomatic": "accuſi'",
+     "expanded": "accuſ[...2...]",
+     "note": "Not in the inventory. Left unresolved."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The abbreviation bank has no 'accuſi'' form. The line-4 ending is left as an unresolved span; no expansion was invented.",
+    "For 'h' the bank offers hoc / hic / autem, and these depend on the mark. Because the mark on the line-2 h is uncertain, no expansion was chosen.",
+    "In line 1 the minim group after 'Pr' is uncertain; the second seat's 'Privanat' is not confirmed by the ink."
+   ],
+   "unclassified_marks": [
+    "Left margin, about x 30-70, level with line 1: a dash and a figure like '6' ('-6'). It is probably a gloss reference or paragraph sign. It is outside the checklist and was not read as text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'Pr[...1...]uanat'",
+     "L2 read as 'pete ſuper h'",
+     "L3 read as 'dubitan po'",
+     "L4 read as 'teſt. accuſ[...2...]'"
+    ],
+    "items": [
+     "M1: not a separate mark. Its box (x 198-249, y 82-143) covers only the main text letters 'per' (line 2) and 'an po' (line 3), so it is counted inside lines 2-3.",
+     "M2: attached to 'accuſi' in line 4 as the superscript abbreviation stroke after 'ſi'. Not expanded (not in the inventory)."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "Pr[...1...]uanat",
+     "constrained": "Pr[...1...]uanat",
+     "second_seat": "Privanat",
+     "why_it_differs": "The second seat settles the minim group as 'iv'. The ink admits i/u followed by u/n, so the span is left unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "pete",
+     "constrained": "pete",
+     "second_seat": "pere",
+     "why_it_differs": "The second seat reads r for the fourth letter. This hand shows a c/e-shaped letter there, not r."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "h",
+     "constrained": "h",
+     "second_seat": "h",
+     "why_it_differs": "No difference in letters. The open question is whether h carries an abbreviation mark; this decides between hoc and hic."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "teſt. accuſi'",
+     "constrained": "teſt. accuſ[...2...]",
+     "second_seat": "teſt accuſi",
+     "why_it_differs": "The second seat leaves out both the point after teſt and the M2 superscript stroke. The constrained reading turns the ending into a gap because the abbreviation bank has no 'accuſi''."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Minims after r read equally as i or u; no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "i (Privanat)",
+      "u"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "pete",
+     "text": "pe[...1...]e",
+     "evidence": "unresolved",
+     "why": "Fourth letter has a crossbar, so not r; admits t, c or e.",
+     "authority": null,
+     "rejected_rivals": [
+      "pere",
+      "pete",
+      "pett"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "h",
+     "text": "h",
+     "evidence": "G",
+     "why": "Bare h; the top stroke is the letter's own form, not a mark. Not expanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "hoc",
+      "hic"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "accuſ[...2...]",
+     "text": "a[...3...]ſ[...2...]",
+     "evidence": "unresolved",
+     "why": "Point after teſt visible. Middle letters admit ccu or car; ending not in the inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "accuſi",
+      "acarſi"
+     ],
+     "glyph_count": 3
+    }
+   ]
+  }
+ },
+ "usage": [
+  9616,
+  5122,
+  7478
+ ],
+ "usd": 0.1439,
+ "protocol": "compact"
+}

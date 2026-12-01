@@ -1,0 +1,553 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r10",
+ "unit": "g1r10",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r10 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r10: 6 line(s), 0 item(s).\n  L1: rows 14-59 of the image\n  L2: rows 59-91 of the image\n  L3: rows 91-124 of the image; 1 small stroke(s) just off the line\n  L4: rows 124-156 of the image\n  L5: rows 156-191 of the image\n  L6: rows 191-226 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  innum\n  tatem.\n  ut.ff.de\n  intclcis\n  71e.l.re\n  legatoꝛ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01Ls75Ffid3A52jueJmits1a",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de interdictis et rel\"}"
+     }
+    },
+    {
+     "id": "toolu_01JRTQBaUNnUJp3ZcAkkXNBe",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"intdcis\"}"
+     }
+    },
+    {
+     "id": "toolu_01CYHS6dEmYSqvpwUx4vTVE1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"legato\\ua75b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ls75Ffid3A52jueJmits1a",
+   "content": "{\"query\": \"de interdictis et rel\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE INTERDICTIS\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"running-head\", \"citations\": [\"C 8.1\"]}, {\"rubric\": \"Precario et de Salviano interdicto\", \"particle\": \"de\", \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"C 8.9\"]}, {\"rubric\": \"rem haberi et de ratihabitione\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 46.8\"]}, {\"rubric\": \"Sententia et re iudicata\", \"particle\": \"de\", \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"X 2.27\", \"VI 2.14\", \"Clem 2.11\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}], \"decision_rule\": \"margin between best and second best is 0.071. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JRTQBaUNnUJp3ZcAkkXNBe",
+   "content": "{\"query\": \"intdcis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CYHS6dEmYSqvpwUx4vTVE1",
+   "content": "{\"query\": \"legatoꝛ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_017cZYNyrtPuPDz7ohP8JEGQ",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de interdictis et relegatis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017cZYNyrtPuPDz7ohP8JEGQ",
+   "content": "{\"query\": \"de interdictis et relegatis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Interdictis et relegatis et deportatis\", \"particle\": \"de\", \"jaccard\": 0.6, \"quality\": \"ok\", \"citations\": [\"D 48.22\"]}, {\"rubric\": \"DE INTERDICTIS\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"running-head\", \"citations\": [\"C 8.1\"]}, {\"rubric\": \"Precario et de Salviano interdicto\", \"particle\": \"de\", \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"C 8.9\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}, {\"rubric\": \"et de stupro\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 9.9\"]}], \"decision_rule\": \"margin between best and second best is 0.100. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"none seen; the line is a run of minims with no suspension stroke\"},{\"line\":2,\"mark\":\"a point after 'tatem', followed by a short stroke that looks like a minim, possibly with a dot (could be 'i' for id est, unconfirmed)\"},{\"line\":3,\"mark\":\"point after 'ut'; 'ff' with points before and after (the sign for the Digest); a small stroke just off the line, probably the crossbar or flourish of the ff\"},{\"line\":4,\"mark\":\"a stroke over the t in 'intdcis', likely the 'inter' or 'er' mark; the cis ending is written without a mark\"},{\"line\":5,\"mark\":\"a Tironian sign shaped like 7 (et); 're' followed by a point (suspension); 'l' with points before and after (lex)\"},{\"line\":6,\"mark\":\"a hooked final r after 'o' (the -orum sign)\"}],\n\"blind\":[{\"line\":1,\"text\":\"inmum\",\"unresolved_spans\":[\"the minims could also be grouped as 'inmuni' (11 minims either way)\"]},{\"line\":2,\"text\":\"tatem.ı\",\"unresolved_spans\":[\"the last glyph is a single minim, possibly i\"]},{\"line\":3,\"text\":\"ut.ff.de\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"intdcis\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"7re.l.re\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"legatoꝛ\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss with a cross-reference: '...inmunitatem, i(d est?) ut ff. de interdictis et re(legatis) l. relegatorum'. This points to the Digest title D 48.22, which the titulus bank matched with a margin of 0.100 over C 8.1. In line 1 the letters admit 'inmuni': its 11 minims fit 'inmum' as well, and the word runs on into 'tatem' in line 2.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"inmuni\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"tatem.ı\",\"unresolved_spans\":[\"the final minim (1 glyph) is unclear: i or a stroke\"]},{\"line\":3,\"text\":\"ut.ff.de\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"int̄dcis\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"7re.l.re\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"legatoꝝ\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":\"1-2\",\"text\":\"inmunitatem\"},{\"line\":2,\"text\":\"i(d est)? left uncertain\"},{\"line\":3,\"text\":\"ut ff. (Digesta) de\"},{\"line\":4,\"text\":\"interdictis\"},{\"line\":5,\"text\":\"et re(legatis) l(ege) re-\"},{\"line\":6,\"text\":\"-legatorum\"}],\n\"constrained_by_authority\":[{\"span\":\"ff. de intdcis 7 re.\",\"authority\":\"lookup_titulus: 'Interdictis et relegatis et deportatis', D 48.22\",\"rejected_rival\":\"DE INTERDICTIS, C 8.1: it does not account for '7 re.', and the 'ff' sign points to the Digest\"}],\n\"flags\":[\"The abbreviation bank has no entry for 'intdcis' or 'legatoꝛ'. The letters are clear and the expansions rest on the titulus match, but the abbreviation forms themselves are unattested in the bank\",\"'inmuni' and 'inmum' are both possible minim groupings in line 1; I chose 'inmuni' from context\",\"The glyph after 'tatem.' in line 2 is unresolved\",\"I did not check the citation 'l. relegatorum' against any edition\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1 read as inmuni\",\"L2 read as tatem.ı\",\"L3 read as ut.ff.de; the small stroke off the line is attached to 'ff' as part of the Digest sign\",\"L4 read as int̄dcis\",\"L5 read as 7re.l.re\",\"L6 read as legatoꝝ\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"inmum\",\"constrained\":\"inmuni\",\"second_seat\":\"innum\",\"why_it_differs\":\"How the minims are grouped and counted: the second seat counts fewer minims (9 against my 11)\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"tatem.ı\",\"constrained\":\"tatem.ı\",\"second_seat\":\"tatem.\",\"why_it_differs\":\"The second seat leaves out the minim after the point\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"intdcis\",\"constrained\":\"int̄dcis\",\"second_seat\":\"intclcis\",\"why_it_differs\":\"The second seat reads d as 'cl' and does not record the mark over the t\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"7re.l.re\",\"constrained\":\"7re.l.re\",\"second_seat\":\"71e.l.re\",\"why_it_differs\":\"The second seat reads r as 1\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"legatoꝛ\",\"constrained\":\"legatoꝝ\",\"second_seat\":\"legatoꝛ\",\"why_it_differs\":\"Different transcription of the final -orum sign (ꝛ against ꝝ)\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r10 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r10: 6 line(s), 0 item(s).\n  L1: rows 14-59 of the image\n  L2: rows 59-91 of the image\n  L3: rows 91-124 of the image; 1 small stroke(s) just off the line\n  L4: rows 124-156 of the image\n  L5: rows 156-191 of the image\n  L6: rows 191-226 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"inmum\", \"constrained\": \"inmuni\", \"second_seat\": \"innum\", \"why_it_differs\": \"How the minims are grouped and counted: the second seat counts fewer minims (9 against my 11)\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"tatem.ı\", \"constrained\": \"tatem.ı\", \"second_seat\": \"tatem.\", \"why_it_differs\": \"The second seat leaves out the minim after the point\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"intdcis\", \"constrained\": \"int̄dcis\", \"second_seat\": \"intclcis\", \"why_it_differs\": \"The second seat reads d as 'cl' and does not record the mark over the t\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"7re.l.re\", \"constrained\": \"7re.l.re\", \"second_seat\": \"71e.l.re\", \"why_it_differs\": \"The second seat reads r as 1\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"legatoꝛ\", \"constrained\": \"legatoꝝ\", \"second_seat\": \"legatoꝛ\", \"why_it_differs\": \"Different transcription of the final -orum sign (ꝛ against ꝝ)\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01PzgV1WHMrdcuaYYp3rhnzf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01MdDEMaNXnwBKVBr66gm5ds",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01JgVZrBQuFFCiQgQ9GLJeGt",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_017zwNhVVPcF6qL7Vty7PNrt",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MDkKoDMGcLMEQQYMnt9nZP",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PzgV1WHMrdcuaYYp3rhnzf",
+   "content": "line 1: rows 6-67, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MdDEMaNXnwBKVBr66gm5ds",
+   "content": "line 2: rows 51-99, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JgVZrBQuFFCiQgQ9GLJeGt",
+   "content": "line 4: rows 116-164, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017zwNhVVPcF6qL7Vty7PNrt",
+   "content": "line 5: rows 148-199, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MDkKoDMGcLMEQQYMnt9nZP",
+   "content": "line 6: rows 183-234, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r10__adj__zoom105.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 5,
+   "tool_calls": [
+    {
+     "id": "toolu_01GLJVCe55VHu7xj9ksNrwmy",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"inmuni tatem\"}"
+     }
+    },
+    {
+     "id": "toolu_01VSFBd1Q6de8aP51SsKtyRc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"legato\\ua75d\"}"
+     }
+    },
+    {
+     "id": "toolu_018ah2zMbyn92vf5fkG5jq3D",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"legato\\ua75b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GLJVCe55VHu7xj9ksNrwmy",
+   "content": "{\"query\": \"inmuni tatem\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"consanguinitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Consanguinitate et affinitate\", \"consanguinitate et affin\"]}, {\"form\": \"auctoritatern\", \"source\": \"title rubric\", \"in_rubrics\": [\"subscnptiones auctoritatern rei iudicatae non habere\"]}, {\"form\": \"universitatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"SE R V 1 S AD UNIVERSITATEM PERTINENTIBUS IMPONUNTUR\"]}, {\"form\": \"in civitatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"DOS IN CIVITATEM ROMANAM TRANSFUSA\", \"in civitatem romanam transfusa\"]}, {\"form\": \"indemninatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"si mater indemninatem\"]}, {\"form\": \"auctoritate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Auctoritate et usu pallii\", \"Auctoritate praestanda\", \"Bonis auctoritate iudicis possidendis seu venumdandis et de separationibus (v=separatianibus bonarum)\"]}, {\"form\": \"hereditatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"HEREDITATEM\", \"Si ut omissam hereditatem vel bonoruro possessionem vel quid aliud adquirat\", \"aditam hereditatem subripuisse aut corrupisse quid dicetur\"]}, {\"form\": \"immunitatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE JURE IMMUNITATIS\", \"Iure immunitatis\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"nı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VSFBd1Q6de8aP51SsKtyRc",
+   "content": "{\"query\": \"legatoꝝ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018ah2zMbyn92vf5fkG5jq3D",
+   "content": "{\"query\": \"legatoꝛ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Pass 5: two disputed spans are left unresolved. In line 1 the minim count is clear but the grouping isn't. In line 6 the abbreviation inventory has neither form of the final sign. The other three are decided from the ink.\n\n- **D1:** The ink shows 11 minims, so the second seat's count of 9 is wrong. The last 3 minims could be read as one letter, \"m\", or as two, \"ni\". There's no i-stroke and nothing else to tell them apart, so the gap is either 1 or 2 letters long. I've used the 3 minims as the count (the most I can say for certain) and left `glyph_count` empty. The term bank didn't decide it: its nearest entry is \"immunitatis\", not the form written here.\n- **D3:** The hairline I can see sits over the c/i, not over the t. So I'm removing the mark from the constrained reading.\n- **D5:** The inventory has neither the ꝝ nor the ꝛ form. Its rule for an unattested form is to leave the span unresolved, so I haven't chosen between the two transcriptions.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"inmum\", \"text\": \"inmu[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Eleven minims, so 9 is rejected; last three could be m or ni, no i-stroke visible.\", \"authority\": null, \"rejected_rivals\": [\"innum\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"tatem.ı\", \"text\": \"tatem.ı\", \"evidence\": \"G\", \"why\": \"A descending minim stroke after the point is plainly inked.\", \"authority\": null, \"rejected_rivals\": [\"tatem.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"int̄dcis\", \"text\": \"intdcis\", \"evidence\": \"G\", \"why\": \"One round d with a looped ascender, not cl. No mark over t; hairline sits over c/i.\", \"authority\": null, \"rejected_rivals\": [\"intclcis\", \"int̄dcis\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"7re.l.re\", \"text\": \"7re.l.re\", \"evidence\": \"G\", \"why\": \"First letter after 7 has a clear r shoulder, not a plain 1 stroke.\", \"authority\": null, \"rejected_rivals\": [\"71e.l.re\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"legatoꝝ\", \"text\": \"legato[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Final r rotunda with a descending tail; the inventory has neither ꝝ nor ꝛ.\", \"authority\": null, \"rejected_rivals\": [\"legatoꝝ\", \"legatoꝛ\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "none seen; the line is a run of minims with no suspension stroke"
+    },
+    {
+     "line": 2,
+     "mark": "a point after 'tatem', followed by a short stroke that looks like a minim, possibly with a dot (could be 'i' for id est, unconfirmed)"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'ut'; 'ff' with points before and after (the sign for the Digest); a small stroke just off the line, probably the crossbar or flourish of the ff"
+    },
+    {
+     "line": 4,
+     "mark": "a stroke over the t in 'intdcis', likely the 'inter' or 'er' mark; the cis ending is written without a mark"
+    },
+    {
+     "line": 5,
+     "mark": "a Tironian sign shaped like 7 (et); 're' followed by a point (suspension); 'l' with points before and after (lex)"
+    },
+    {
+     "line": 6,
+     "mark": "a hooked final r after 'o' (the -orum sign)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "inmum",
+     "unresolved_spans": [
+      "the minims could also be grouped as 'inmuni' (11 minims either way)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tatem.ı",
+     "unresolved_spans": [
+      "the last glyph is a single minim, possibly i"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ut.ff.de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "intdcis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "7re.l.re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "legatoꝛ",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss with a cross-reference: '...inmunitatem, i(d est?) ut ff. de interdictis et re(legatis) l. relegatorum'. This points to the Digest title D 48.22, which the titulus bank matched with a margin of 0.100 over C 8.1. In line 1 the letters admit 'inmuni': its 11 minims fit 'inmum' as well, and the word runs on into 'tatem' in line 2.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "inmuni",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tatem.ı",
+     "unresolved_spans": [
+      "the final minim (1 glyph) is unclear: i or a stroke"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ut.ff.de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "int̄dcis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "7re.l.re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "legatoꝝ",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": "1-2",
+     "text": "inmunitatem"
+    },
+    {
+     "line": 2,
+     "text": "i(d est)? left uncertain"
+    },
+    {
+     "line": 3,
+     "text": "ut ff. (Digesta) de"
+    },
+    {
+     "line": 4,
+     "text": "interdictis"
+    },
+    {
+     "line": 5,
+     "text": "et re(legatis) l(ege) re-"
+    },
+    {
+     "line": 6,
+     "text": "-legatorum"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "ff. de intdcis 7 re.",
+     "authority": "lookup_titulus: 'Interdictis et relegatis et deportatis', D 48.22",
+     "rejected_rival": "DE INTERDICTIS, C 8.1: it does not account for '7 re.', and the 'ff' sign points to the Digest"
+    }
+   ],
+   "flags": [
+    "The abbreviation bank has no entry for 'intdcis' or 'legatoꝛ'. The letters are clear and the expansions rest on the titulus match, but the abbreviation forms themselves are unattested in the bank",
+    "'inmuni' and 'inmum' are both possible minim groupings in line 1; I chose 'inmuni' from context",
+    "The glyph after 'tatem.' in line 2 is unresolved",
+    "I did not check the citation 'l. relegatorum' against any edition"
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as inmuni",
+     "L2 read as tatem.ı",
+     "L3 read as ut.ff.de; the small stroke off the line is attached to 'ff' as part of the Digest sign",
+     "L4 read as int̄dcis",
+     "L5 read as 7re.l.re",
+     "L6 read as legatoꝝ"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "inmum",
+     "constrained": "inmuni",
+     "second_seat": "innum",
+     "why_it_differs": "How the minims are grouped and counted: the second seat counts fewer minims (9 against my 11)"
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "tatem.ı",
+     "constrained": "tatem.ı",
+     "second_seat": "tatem.",
+     "why_it_differs": "The second seat leaves out the minim after the point"
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "intdcis",
+     "constrained": "int̄dcis",
+     "second_seat": "intclcis",
+     "why_it_differs": "The second seat reads d as 'cl' and does not record the mark over the t"
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "7re.l.re",
+     "constrained": "7re.l.re",
+     "second_seat": "71e.l.re",
+     "why_it_differs": "The second seat reads r as 1"
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "legatoꝛ",
+     "constrained": "legatoꝝ",
+     "second_seat": "legatoꝛ",
+     "why_it_differs": "Different transcription of the final -orum sign (ꝛ against ꝝ)"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "inmum",
+     "text": "inmu[...3...]",
+     "evidence": "unresolved",
+     "why": "Eleven minims, so 9 is rejected; last three could be m or ni, no i-stroke visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "innum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "tatem.ı",
+     "text": "tatem.ı",
+     "evidence": "G",
+     "why": "A descending minim stroke after the point is plainly inked.",
+     "authority": null,
+     "rejected_rivals": [
+      "tatem."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "int̄dcis",
+     "text": "intdcis",
+     "evidence": "G",
+     "why": "One round d with a looped ascender, not cl. No mark over t; hairline sits over c/i.",
+     "authority": null,
+     "rejected_rivals": [
+      "intclcis",
+      "int̄dcis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "7re.l.re",
+     "text": "7re.l.re",
+     "evidence": "G",
+     "why": "First letter after 7 has a clear r shoulder, not a plain 1 stroke.",
+     "authority": null,
+     "rejected_rivals": [
+      "71e.l.re"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "legatoꝝ",
+     "text": "legato[...1...]",
+     "evidence": "unresolved",
+     "why": "Final r rotunda with a descending tail; the inventory has neither ꝝ nor ꝛ.",
+     "authority": null,
+     "rejected_rivals": [
+      "legatoꝝ",
+      "legatoꝛ"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  17774,
+  8253,
+  35669
+ ],
+ "usd": 0.4091,
+ "protocol": "compact-fresh-adj"
+}

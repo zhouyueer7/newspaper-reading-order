@@ -1,0 +1,175 @@
+{
+ "leaf": "p_00066",
+ "region": "i00",
+ "unit": "i00",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/i00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i00 of leaf p_00066 (role recorded: display).\nINK CHECKLIST for i00: 0 line(s), 2 item(s).\n  M1: large, at x 14-119, y 16-84 (10% across, 16% down)\n  M2: isolated, at x 14-119, y 16-84 (10% across, 16% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  II\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"mark\": \"none identified\", \"where\": \"No suspension stroke, tittle or other abbreviation sign can be told apart. The long horizontal strokes above and below the stem run past the letter width, so they are more likely ruling or frame lines than marks of abbreviation.\"}],\n\"blind\": [{\"line\": 1, \"text\": \"I[...1...]\", \"unresolved_spans\": [\"[...1...]: a small hooked stroke shaped like a '4', joined to the right of the base of the stem; the ink does not settle which letter it is (thin second minim, l, or a decorative flourish)\"]}],\n\"context_named\": \"Region i00 is recorded as display and the checklist lists no text lines. The ink is one large initial-sized upright stroke between two long horizontal rules, with a small hooked stroke at its lower right. This is not running text, so the reference lists have nothing to filter: no title heading, no term of art, no abbreviation mark. I did not call them, because any match would come from the lists rather than from the letters.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"I[...1...]\", \"unresolved_spans\": [\"[...1...]: hooked stroke at the lower right of the stem, letter not determined\"]}],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\"Display region: an upright stroke with serifs, read as capital I. It could also be a T whose crossbar has merged with the top rule; the ink does not exclude this.\", \"The second glyph is left undeclared. The second seat reads it as I ('II'), but the stroke is shaped like a hook or '4', not a clean second minim.\", \"The checklist gives 0 lines, yet one provisional line of reading is recorded here.\"],\n\"unclassified_marks\": [\"Long horizontal rules above and below the letter, running past its width. Probably ruling or the frame of the display field, not writing.\"],\n\"ink_checklist\": {\"lines\": [], \"items\": [\"M1: read in line 1 as 'I' (large display stroke with top and base serifs; T not excluded)\", \"M2: attached to M1 as the hooked stroke at its lower right, written [...1...]; letter undetermined (possibly a second minim, an l, or a flourish)\"]},\n\"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"I[...1...]\", \"constrained\": \"I[...1...]\", \"second_seat\": \"II\", \"why_it_differs\": \"The second seat reads the hooked stroke at the lower right as a second I. My blind reading and my reading in context leave it undetermined, because it is joined at an angle and shaped like a '4', not a free-standing minim. A close look at the line is needed to tell whether it is a second minim, an l, or a flourish.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"I\", \"constrained\": \"I\", \"second_seat\": \"I\", \"why_it_differs\": \"All three readings agree on the first glyph. The open question is whether the top rule is really the crossbar of a T; if it is, the letter would be T, not I.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01H6AGc1ebeEqxHehvKXJezx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H6AGc1ebeEqxHehvKXJezx",
+   "content": "no checklist line 1; the region has lines 1-0"
+  },
+  {
+   "role": "assistant",
+   "content": "I couldn't zoom in on either item, so both decisions come from the original image only. The zoom refused because this region has no text lines (it lists them as 1-0), and neither item could be settled.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom unavailable. The hooked stroke could be a minim, an l or a flourish; no list can choose.\", \"authority\": null, \"rejected_rivals\": [\"I (second seat)\", \"l\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 1, \"span\": \"I\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom unavailable. The top rule may be a T crossbar; the ink allows both I and T.\", \"authority\": null, \"rejected_rivals\": [\"I\", \"T\"], \"glyph_count\": 1}]}\n```\n\n- **Overall:** with both decisions applied, the diplomatic line becomes `[...1...][...1...]`, which I'm keeping as a declared gap rather than a guess.\n- **The second seat:** it reads `II`, but agreeing with my first reading doesn't count as evidence.\n- **Whether this is writing at all:** M1 might not be writing either. It could be a display or frame device, such as a paragraph mark set in rulings. If someone who can see the region more closely judges it not to be letters, the right result is an empty reading, with the mark noted under `unclassified_marks`.",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "mark": "none identified",
+     "where": "No suspension stroke, tittle or other abbreviation sign can be told apart. The long horizontal strokes above and below the stem run past the letter width, so they are more likely ruling or frame lines than marks of abbreviation."
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "I[...1...]",
+     "unresolved_spans": [
+      "[...1...]: a small hooked stroke shaped like a '4', joined to the right of the base of the stem; the ink does not settle which letter it is (thin second minim, l, or a decorative flourish)"
+     ]
+    }
+   ],
+   "context_named": "Region i00 is recorded as display and the checklist lists no text lines. The ink is one large initial-sized upright stroke between two long horizontal rules, with a small hooked stroke at its lower right. This is not running text, so the reference lists have nothing to filter: no title heading, no term of art, no abbreviation mark. I did not call them, because any match would come from the lists rather than from the letters.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "I[...1...]",
+     "unresolved_spans": [
+      "[...1...]: hooked stroke at the lower right of the stem, letter not determined"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "Display region: an upright stroke with serifs, read as capital I. It could also be a T whose crossbar has merged with the top rule; the ink does not exclude this.",
+    "The second glyph is left undeclared. The second seat reads it as I ('II'), but the stroke is shaped like a hook or '4', not a clean second minim.",
+    "The checklist gives 0 lines, yet one provisional line of reading is recorded here."
+   ],
+   "unclassified_marks": [
+    "Long horizontal rules above and below the letter, running past its width. Probably ruling or the frame of the display field, not writing."
+   ],
+   "ink_checklist": {
+    "lines": [],
+    "items": [
+     "M1: read in line 1 as 'I' (large display stroke with top and base serifs; T not excluded)",
+     "M2: attached to M1 as the hooked stroke at its lower right, written [...1...]; letter undetermined (possibly a second minim, an l, or a flourish)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "I[...1...]",
+     "constrained": "I[...1...]",
+     "second_seat": "II",
+     "why_it_differs": "The second seat reads the hooked stroke at the lower right as a second I. My blind reading and my reading in context leave it undetermined, because it is joined at an angle and shaped like a '4', not a free-standing minim. A close look at the line is needed to tell whether it is a second minim, an l, or a flourish."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "I",
+     "constrained": "I",
+     "second_seat": "I",
+     "why_it_differs": "All three readings agree on the first glyph. The open question is whether the top rule is really the crossbar of a T; if it is, the letter would be T, not I."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom unavailable. The hooked stroke could be a minim, an l or a flourish; no list can choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "I (second seat)",
+      "l"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "I",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom unavailable. The top rule may be a T crossbar; the ink allows both I and T.",
+     "authority": null,
+     "rejected_rivals": [
+      "I",
+      "T"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  4183,
+  2362,
+  5044
+ ],
+ "usd": 0.066,
+ "protocol": "compact"
+}

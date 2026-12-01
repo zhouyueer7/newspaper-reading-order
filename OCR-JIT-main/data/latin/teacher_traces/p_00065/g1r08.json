@@ -1,0 +1,588 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 8 line(s), 2 item(s).\n  L1: rows 108-167 of the image\n  L2: rows 167-197 of the image\n  L3: rows 197-231 of the image\n  L4: rows 231-268 of the image\n  L5: rows 268-303 of the image; 1 small stroke(s) just off the line\n  L6: rows 303-332 of the image\n  L7: rows 332-366 of the image\n  L8: rows 366-401 of the image\n  M1: large, at x 64-150, y 121-163 (23% across, 28% down)\n  M2: large, at x 61-113, y 339-397 (22% across, 79% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  f. Tambi\n  cu. i. ꝯtu\n  mclioſi\n  petitione.\n  G. Aucto\n  ntate. nō\n  penna nō\n  tibuit.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01F8BcRK8uETvbx5WoxyoA2D",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76ftu\"}"
+     }
+    },
+    {
+     "id": "toolu_01RTHLGUVdFyYkLNbAsFhEjT",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"n\\u014d\"}"
+     }
+    },
+    {
+     "id": "toolu_01KSJTMTPYrBH7dLr18gWiQh",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"ambiti i. contumeliosi petitione\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F8BcRK8uETvbx5WoxyoA2D",
+   "content": "{\"query\": \"ꝯtu\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"TU\", \"expansions\": [\"Tullo\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RTHLGUVdFyYkLNbAsFhEjT",
+   "content": "{\"query\": \"nō\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nocturno\"], \"mark_layer\": \"above:2|groundline:4,5\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nonas\"], \"mark_layer\": \"above:1|groundline:4,5\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nullo\", \"numero\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nostro\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"numero\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"No\", \"expansions\": [\"Nota\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KSJTMTPYrBH7dLr18gWiQh",
+   "content": "{\"query\": \"ambiti i. contumeliosi petitione\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"cohortalibus principibus corniculariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Cohortalibus principibus corniculariis et prirnipilaribus\", \"DE COHORTALIBUS PRINCIPIBUS CORNICULARIIS ET PRIMIPILARIBUS\"]}, {\"form\": \"fideicommissaria hereditatis petitione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fideicommissaria hereditatis petitione\"]}, {\"form\": \"diversis temporalibus praescriptwnibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"diversis temporalibus praescriptwnibus et de accessionibus\"]}, {\"form\": \"universitatem pertinentibus imponuntur\", \"source\": \"title rubric\", \"in_rubrics\": [\"SE R V 1 S AD UNIVERSITATEM PERTINENTIBUS IMPONUNTUR\"]}, {\"form\": \"stipulade ecclesiasticarum immobilium\", \"source\": \"title rubric\", \"in_rubrics\": [\"Evictionibus et duplae stipulatione (v=stipulade Ecclesiasticarum immobilium rerum alienatiotionibus)\"]}, {\"form\": \"appellationibus et consultationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Appellationibus et consultationibus\"]}, {\"form\": \"prohibitis illicitisque pactionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"balneatorum prohibitis illicitisque pactionibus\"]}, {\"form\": \"servitutibus praediorum rusticorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Servitutibus praediorum rusticorum\"]}, {\"form\": \"et\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 49}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ne\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":2,\"mark\":\"ꝯ (con-sign, 9-shaped, on the groundline)\",\"position\":\"start of the third word, before 'tu'\"},{\"line\":2,\"mark\":\"two points of the 'i.' sign\",\"position\":\"either side of 'i' between 'tu' and 'ꝯtu'\"},{\"line\":6,\"mark\":\"macron over 'o'\",\"position\":\"over the final 'o' of 'nō'\"},{\"line\":7,\"mark\":\"macron over 'o'\",\"position\":\"over the final 'o' of 'nō'\"}],\"blind\":[{\"line\":1,\"text\":\"f. [C]ambi\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"tu. i. ꝯtu\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"melioſi\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"petitione.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"G. [A]ucto\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nitate. nō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"pena nō\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tibuit.\",\"unresolved_spans\":[]}],\"context_named\":\"Two short interlinear or marginal glosses keyed by the letters f. and G. Gloss f explains the lemma 'ambitu' as 'id est contumeliosi petitione', with ambitus meaning wrongful canvassing. Gloss G reads 'auctoritate non pena non tribuit'. None of the banks contains this running text. The term bank returned no matching term. The abbreviation bank only confirms the macron on 'nō'. It gave 'Tullo' for 'ꝯtu', which the letters do not support, so I rejected it.\",\"diplomatic\":[{\"line\":1,\"text\":\"f. [...1...]ambi\",\"unresolved_spans\":[\"[...1...] = the large initial M1: its shape is closest to C, but C and T cannot be told apart in the ink\"]},{\"line\":2,\"text\":\"tu. i. ꝯtu\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"melioſi\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"petitione.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"G. [A]ucto\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ritate. nō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"pena nō\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tibuit.\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":2,\"from\":\"i.\",\"to\":\"id est\"},{\"line\":2,\"from\":\"ꝯtu|melioſi\",\"to\":\"contumeliosi\"},{\"line\":6,\"from\":\"nō\",\"to\":\"non\"},{\"line\":7,\"from\":\"nō\",\"to\":\"non\"}],\"constrained_by_authority\":[],\"flags\":[\"L1: the initial M1 is left unresolved. Its form is closest to C, while the second seat reads T. If the gloss lemma is 'ambitu', the initial may just be decoration.\",\"L2: I read 't' in 'tu', but c and t look almost the same in this hand. My choice comes from the shape of the letter plus the sense 'ambi|tu'. No bank was used.\",\"L3: the last letter of 'melioſi' is read as 'i'. Grammar would expect 'contumeliosa ... petitione', but the ink shows i. I have not changed it.\",\"L6: in the blind pass I read 'nitate'. In context I read 'ritate' (auctoritate). Here the r has a shoulder, but r and n look very similar in minims. This choice rests on context, not on a bank.\",\"L8: I see 'tibuit' with no r and no abbreviation mark for r. 'tribuit' is what the context expects, but I have not supplied it.\",\"The abbreviation bank's entry 'ꝯtu = Tullo' was rejected because the letters do not admit it.\"],\"unclassified_marks\":[\"L5: one small stroke just off the line. It is not writing: it looks like the hairline of the grey initial A (M2), or a stray pen-touch.\"],\"ink_checklist\":{\"lines\":[\"L1: read as 'f. [...1...]ambi'\",\"L2: read as 'tu. i. ꝯtu'\",\"L3: read as 'melioſi'\",\"L4: read as 'petitione.'\",\"L5: read as 'G. [A]ucto'; the stray stroke is not writing (see unclassified_marks)\",\"L6: read as 'ritate. nō'\",\"L7: read as 'pena nō'\",\"L8: read as 'tibuit.'\"],\"items\":[\"M1: attached to 'ambi' in line 1 as its initial; the letter cannot be decided between C and T\",\"M2: attached to 'ucto' in line 5 as the grey initial A\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"[C]ambi\",\"constrained\":\"[...1...]ambi\",\"second_seat\":\"Tambi\",\"why_it_differs\":\"How to identify the initial: C or T.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"tu.\",\"constrained\":\"tu.\",\"second_seat\":\"cu.\",\"why_it_differs\":\"c and t look alike in this hand.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"melioſi\",\"constrained\":\"melioſi\",\"second_seat\":\"mclioſi\",\"why_it_differs\":\"Whether the second letter is e or c.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"nitate\",\"constrained\":\"ritate\",\"second_seat\":\"ntate\",\"why_it_differs\":\"r vs n, and how many minims there are, at the start of the line.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"pena\",\"constrained\":\"pena\",\"second_seat\":\"penna\",\"why_it_differs\":\"Whether there is one n or two (minim count).\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"tibuit.\",\"constrained\":\"tibuit.\",\"second_seat\":\"tibuit.\",\"why_it_differs\":\"No difference, but all readers agree on 'tibuit' where the sense expects 'tribuit'. This needs a zoom to look for an r-mark.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 8 line(s), 2 item(s).\n  L1: rows 108-167 of the image\n  L2: rows 167-197 of the image\n  L3: rows 197-231 of the image\n  L4: rows 231-268 of the image\n  L5: rows 268-303 of the image; 1 small stroke(s) just off the line\n  L6: rows 303-332 of the image\n  L7: rows 332-366 of the image\n  L8: rows 366-401 of the image\n  M1: large, at x 64-150, y 121-163 (23% across, 28% down)\n  M2: large, at x 61-113, y 339-397 (22% across, 79% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[C]ambi\", \"constrained\": \"[...1...]ambi\", \"second_seat\": \"Tambi\", \"why_it_differs\": \"How to identify the initial: C or T.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"tu.\", \"constrained\": \"tu.\", \"second_seat\": \"cu.\", \"why_it_differs\": \"c and t look alike in this hand.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"melioſi\", \"constrained\": \"melioſi\", \"second_seat\": \"mclioſi\", \"why_it_differs\": \"Whether the second letter is e or c.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"nitate\", \"constrained\": \"ritate\", \"second_seat\": \"ntate\", \"why_it_differs\": \"r vs n, and how many minims there are, at the start of the line.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"pena\", \"constrained\": \"pena\", \"second_seat\": \"penna\", \"why_it_differs\": \"Whether there is one n or two (minim count).\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"tibuit.\", \"constrained\": \"tibuit.\", \"second_seat\": \"tibuit.\", \"why_it_differs\": \"No difference, but all readers agree on 'tibuit' where the sense expects 'tribuit'. This needs a zoom to look for an r-mark.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018MHsNvRoZdBy8BmNHEayir",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01YRsiebyoHjtM13FCKrJJrX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_014axAfZRKiuTaABxA2nRnZj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01CWUJGcJJsdMCzKNXapz6F4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01PoNkkb9nnNa4BKGYbebww8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01TTD84Fdi1xPJwsQYnbGdms",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018MHsNvRoZdBy8BmNHEayir",
+   "content": "line 1: rows 100-175, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YRsiebyoHjtM13FCKrJJrX",
+   "content": "line 2: rows 159-205, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014axAfZRKiuTaABxA2nRnZj",
+   "content": "line 3: rows 189-239, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CWUJGcJJsdMCzKNXapz6F4",
+   "content": "line 6: rows 295-340, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PoNkkb9nnNa4BKGYbebww8",
+   "content": "line 7: rows 324-374, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TTD84Fdi1xPJwsQYnbGdms",
+   "content": "line 8: rows 358-409, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r08__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 7,
+   "tool_calls": [
+    {
+     "id": "toolu_01JEzGe4E5WXe6J14RYQVK9Q",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"cambiatu\"}"
+     }
+    },
+    {
+     "id": "toolu_01P9ZCdfMaYrbaegd3P1wqX7",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"aucto ritate\"}"
+     }
+    },
+    {
+     "id": "toolu_0197jXZQpppciGfjgHmYvRRf",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"in meliori petitione\"}"
+     }
+    },
+    {
+     "id": "toolu_01QrzeJL3X1rnsJYo9MeuMoP",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"pena non tribuit\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JEzGe4E5WXe6J14RYQVK9Q",
+   "content": "{\"query\": \"cambiatu\", \"n_hits\": 12, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"vocabitur\", \"source\": \"title rubric\", \"in_rubrics\": [\"NE QUIS EUM QUI IN IUS VOCABITUR VI EXIMAT\", \"quis eum qui in ius vocabitur (v=ius vocatus est) vi eximat\"]}, {\"form\": \"ambitus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Lege Iulia ambitus\"]}, {\"form\": \"ambitu\", \"source\": \"title rubric\", \"in_rubrics\": [\"Ad legem Iuliam de ambitu\"]}, {\"form\": \"iactu\", \"source\": \"title rubric\", \"in_rubrics\": [\"Lege Rhodia de iactu\", \"iactu\"]}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"am\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"a.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"m\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"b\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01P9ZCdfMaYrbaegd3P1wqX7",
+   "content": "{\"query\": \"aucto ritate\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"consanguinitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Consanguinitate et affinitate\", \"consanguinitate et affin\"]}, {\"form\": \"auctoritatern\", \"source\": \"title rubric\", \"in_rubrics\": [\"subscnptiones auctoritatern rei iudicatae non habere\"]}, {\"form\": \"conductoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"CONDUCTORIBUS\", \"Conductoribus vectigalium fisci\", \"DE CONDUCTORIBUS VECTIGALIUM FISCI\"]}, {\"form\": \"effractoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Dl;<: EFFRACTORIBUS ET EXPILATORIBUS\"]}, {\"form\": \"universitatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"SE R V 1 S AD UNIVERSITATEM PERTINENTIBUS IMPONUNTUR\"]}, {\"form\": \"auctoritate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Auctoritate et usu pallii\", \"Auctoritate praestanda\", \"Bonis auctoritate iudicis possidendis seu venumdandis et de separationibus (v=separatianibus bonarum)\"]}, {\"form\": \"exactoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE EXSECUTORIBUS ET EXACTORIBUS\", \"Executoribus et exactoribus\", \"Exsecutoribus et exactoribus\"]}, {\"form\": \"hereditatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"HEREDITATEM\", \"Si ut omissam hereditatem vel bonoruro possessionem vel quid aliud adquirat\", \"aditam hereditatem subripuisse aut corrupisse quid dicetur\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ıta\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"te\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0197jXZQpppciGfjgHmYvRRf",
+   "content": "{\"query\": \"in meliori petitione\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"consanguinitate et affinitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Consanguinitate et affinitate\"]}, {\"form\": \"extraordinariis criminibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Extraordinariis criminibus\"]}, {\"form\": \"nomine relinquunpatrem et\", \"source\": \"title rubric\", \"in_rubrics\": [\"His quae poenae causa ( v = nomine) relinquunpatrem et filium et de intervallis\"]}, {\"form\": \"minoribus viginti quinque\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE MINORIBUS VIGINTI QUINQUE ANNIS\", \"Minoribus viginti quinque annis\"]}, {\"form\": \"consanguinitate et affin\", \"source\": \"title rubric\", \"in_rubrics\": [\"consanguinitate et affin\"]}, {\"form\": \"dominicam pertinentibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"AD DIVERSA OPERA DEPUTATIS ET AD REM PRIVATAM VEL DOMINICAM PERTINENTIBUS\", \"dominicam pertinentibus\", \"et ad rem privatam vel dominicam pertinentibus\"]}, {\"form\": \"minorum viginti quinque\", \"source\": \"title rubric\", \"in_rubrics\": [\"In integrum restitutione minorum viginti quinque annis\"]}, {\"form\": \"et constantinopolitanae\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE STUDIIS LIBERALIBUS URBIS ROMAE ET CONSTANTINOPOLITANAE\", \"Studiis liberalibus urbis Romae et Constantinopolitanae\"]}, {\"form\": \"et\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 49}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ne\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QrzeJL3X1rnsJYo9MeuMoP",
+   "content": "{\"query\": \"pena non tribuit\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"non obtemperaverit\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI QUIS IUS DICENTI NON OBTEMPERAVERIT\", \"Si quis ius dicenti non obtemperaverit\"]}, {\"form\": \"alienatiotionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Evictionibus et duplae stipulatione (v=stipulade Ecclesiasticarum immobilium rerum alienatiotionibus)\"]}, {\"form\": \"compensatianibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"In rem suain..:..de compensatianibus\"]}, {\"form\": \"compensationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"compensationibus\"]}, {\"form\": \"peraequatoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"censibus et censitoribus et peraequatoribus\"]}, {\"form\": \"non alienandis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE PRAEDIIS CURIALIUM SINE DECRETO NON ALIENANDIS\", \"Praediis curialium ( v = decurionum) sine decreto non alienandis\", \"Rebus Ecclesiae non alienandis\"]}, {\"form\": \"obtemperaverit\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI QUIS IUS DICENTI NON OBTEMPERAVERIT\", \"Si quis ius dicenti non obtemperaverit\"]}, {\"form\": \"distributionis\", \"source\": \"title rubric\", \"in_rubrics\": [\"MODO DISTRIBUTIONIS EORUM\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"non\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"C\", \"evidence\": \"G\", \"why\": \"Zoom shows an open left bowl with its top stroke running right only, not a centred crossbar. The shape is C, not T.\", \"authority\": null, \"rejected_rivals\": [\"T\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"t\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The first glyph's short top could be a t-stem or a c-curve. In this hand the ink cannot decide, and no bank chooses.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 3, \"span\": \"e\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The second glyph looks c-like in the zoom, but e and c are not clearly told apart in this hand. No bank chooses.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D4\", \"line\": 6, \"span\": \"ritate\", \"text\": \"ritate\", \"evidence\": \"external\", \"why\": \"There are only two minims before t, so the ink allows ri or n. The 'auctoritate' entry picks ri; 'nitate' would need three minims.\", \"authority\": \"lookup_term_of_art (rubric form 'auctoritate')\", \"rejected_rivals\": [\"ntate\", \"nitate\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 7, \"span\": \"pena\", \"text\": \"pena\", \"evidence\": \"G\", \"why\": \"The zoom shows only two minims, one n, between e and a. There is no ink for a second n.\", \"authority\": null, \"rejected_rivals\": [\"penna\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"tibuit.\", \"text\": \"tibuit.\", \"evidence\": \"G\", \"why\": \"The zoom shows no r and no r-mark or superscript after t. The text keeps what the ink shows; the expected 'tribuit' is not supplied.\", \"authority\": null, \"rejected_rivals\": [\"tribuit.\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "mark": "ꝯ (con-sign, 9-shaped, on the groundline)",
+     "position": "start of the third word, before 'tu'"
+    },
+    {
+     "line": 2,
+     "mark": "two points of the 'i.' sign",
+     "position": "either side of 'i' between 'tu' and 'ꝯtu'"
+    },
+    {
+     "line": 6,
+     "mark": "macron over 'o'",
+     "position": "over the final 'o' of 'nō'"
+    },
+    {
+     "line": 7,
+     "mark": "macron over 'o'",
+     "position": "over the final 'o' of 'nō'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "f. [C]ambi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tu. i. ꝯtu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "melioſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "petitione.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "G. [A]ucto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nitate. nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pena nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tibuit.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Two short interlinear or marginal glosses keyed by the letters f. and G. Gloss f explains the lemma 'ambitu' as 'id est contumeliosi petitione', with ambitus meaning wrongful canvassing. Gloss G reads 'auctoritate non pena non tribuit'. None of the banks contains this running text. The term bank returned no matching term. The abbreviation bank only confirms the macron on 'nō'. It gave 'Tullo' for 'ꝯtu', which the letters do not support, so I rejected it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "f. [...1...]ambi",
+     "unresolved_spans": [
+      "[...1...] = the large initial M1: its shape is closest to C, but C and T cannot be told apart in the ink"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tu. i. ꝯtu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "melioſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "petitione.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "G. [A]ucto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ritate. nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pena nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tibuit.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "from": "i.",
+     "to": "id est"
+    },
+    {
+     "line": 2,
+     "from": "ꝯtu|melioſi",
+     "to": "contumeliosi"
+    },
+    {
+     "line": 6,
+     "from": "nō",
+     "to": "non"
+    },
+    {
+     "line": 7,
+     "from": "nō",
+     "to": "non"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the initial M1 is left unresolved. Its form is closest to C, while the second seat reads T. If the gloss lemma is 'ambitu', the initial may just be decoration.",
+    "L2: I read 't' in 'tu', but c and t look almost the same in this hand. My choice comes from the shape of the letter plus the sense 'ambi|tu'. No bank was used.",
+    "L3: the last letter of 'melioſi' is read as 'i'. Grammar would expect 'contumeliosa ... petitione', but the ink shows i. I have not changed it.",
+    "L6: in the blind pass I read 'nitate'. In context I read 'ritate' (auctoritate). Here the r has a shoulder, but r and n look very similar in minims. This choice rests on context, not on a bank.",
+    "L8: I see 'tibuit' with no r and no abbreviation mark for r. 'tribuit' is what the context expects, but I have not supplied it.",
+    "The abbreviation bank's entry 'ꝯtu = Tullo' was rejected because the letters do not admit it."
+   ],
+   "unclassified_marks": [
+    "L5: one small stroke just off the line. It is not writing: it looks like the hairline of the grey initial A (M2), or a stray pen-touch."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'f. [...1...]ambi'",
+     "L2: read as 'tu. i. ꝯtu'",
+     "L3: read as 'melioſi'",
+     "L4: read as 'petitione.'",
+     "L5: read as 'G. [A]ucto'; the stray stroke is not writing (see unclassified_marks)",
+     "L6: read as 'ritate. nō'",
+     "L7: read as 'pena nō'",
+     "L8: read as 'tibuit.'"
+    ],
+    "items": [
+     "M1: attached to 'ambi' in line 1 as its initial; the letter cannot be decided between C and T",
+     "M2: attached to 'ucto' in line 5 as the grey initial A"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[C]ambi",
+     "constrained": "[...1...]ambi",
+     "second_seat": "Tambi",
+     "why_it_differs": "How to identify the initial: C or T."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "tu.",
+     "constrained": "tu.",
+     "second_seat": "cu.",
+     "why_it_differs": "c and t look alike in this hand."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "melioſi",
+     "constrained": "melioſi",
+     "second_seat": "mclioſi",
+     "why_it_differs": "Whether the second letter is e or c."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "nitate",
+     "constrained": "ritate",
+     "second_seat": "ntate",
+     "why_it_differs": "r vs n, and how many minims there are, at the start of the line."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "pena",
+     "constrained": "pena",
+     "second_seat": "penna",
+     "why_it_differs": "Whether there is one n or two (minim count)."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "tibuit.",
+     "constrained": "tibuit.",
+     "second_seat": "tibuit.",
+     "why_it_differs": "No difference, but all readers agree on 'tibuit' where the sense expects 'tribuit'. This needs a zoom to look for an r-mark."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "C",
+     "evidence": "G",
+     "why": "Zoom shows an open left bowl with its top stroke running right only, not a centred crossbar. The shape is C, not T.",
+     "authority": null,
+     "rejected_rivals": [
+      "T"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "t",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The first glyph's short top could be a t-stem or a c-curve. In this hand the ink cannot decide, and no bank chooses.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "e",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The second glyph looks c-like in the zoom, but e and c are not clearly told apart in this hand. No bank chooses.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "ritate",
+     "text": "ritate",
+     "evidence": "external",
+     "why": "There are only two minims before t, so the ink allows ri or n. The 'auctoritate' entry picks ri; 'nitate' would need three minims.",
+     "authority": "lookup_term_of_art (rubric form 'auctoritate')",
+     "rejected_rivals": [
+      "ntate",
+      "nitate"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "pena",
+     "text": "pena",
+     "evidence": "G",
+     "why": "The zoom shows only two minims, one n, between e and a. There is no ink for a second n.",
+     "authority": null,
+     "rejected_rivals": [
+      "penna"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "tibuit.",
+     "text": "tibuit.",
+     "evidence": "G",
+     "why": "The zoom shows no r and no r-mark or superscript after t. The text keeps what the ink shows; the expected 'tribuit' is not supplied.",
+     "authority": null,
+     "rejected_rivals": [
+      "tribuit."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  15574,
+  9137,
+  31422
+ ],
+ "usd": 0.5202,
+ "protocol": "compact-fresh-adj"
+}

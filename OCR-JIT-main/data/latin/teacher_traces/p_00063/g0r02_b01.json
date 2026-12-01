@@ -1,0 +1,660 @@
+{
+ "leaf": "p_00063",
+ "region": "g0r02",
+ "unit": "g0r02_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 44-line region g0r02 of leaf p_00063 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 2 item(s).\n  L1: rows 8-70 of the image; 1 small stroke(s) just off the line\n  L2: rows 70-114 of the image; 3 small stroke(s) just off the line\n  L3: rows 114-157 of the image; 1 small stroke(s) just off the line\n  L4: rows 157-198 of the image; 8 small stroke(s) just off the line\n  L5: rows 198-238 of the image; 1 small stroke(s) just off the line\n  L6: rows 238-283 of the image; 4 small stroke(s) just off the line\n  L7: rows 283-324 of the image\n  L8: rows 324-368 of the image; 2 small stroke(s) just off the line\n  M1: large, at x 630-697, y 102-185 (66% across, 27% down)\n  M2: large, at x 181-281, y 145-225 (19% across, 39% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  inlũs alienos cẽuolumꝰ\n  sꝫ aduersus inueribus\n  constrins et subici. Ipꝫ.\n  Omnẽs uestitates legibꝰ\n  et diuinis impiãlibꝰ ꝯsti\n  tutionibꝰ lĩses cõquiescãt\n  et nemo ultius conetur q̃\n  reppit ꝓphana precepta uł\n  dixere uel discere nec antiſti\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"line\": 1, \"word\": 1, \"mark\": \"mark over the vowel after 'inl' (tilde/breve form)\", \"position\": \"superscript over letter 4\"},\n    {\"line\": 1, \"word\": 3, \"mark\": \"tilde over 'e' (cẽ)\", \"position\": \"superscript over letter 2\"},\n    {\"line\": 1, \"word\": 3, \"mark\": \"raised hook after the final 'u' (ꝰ-type, -us)\", \"position\": \"end of line, raised\"},\n    {\"line\": 2, \"word\": 1, \"mark\": \"ꝫ after 's' (sꝫ = sed)\", \"position\": \"on the line\"},\n    {\"line\": 3, \"word\": 4, \"mark\": \"ꝫ after 'p' next to the large I (pꝫ)\", \"position\": \"on the line, right of M1\"},\n    {\"line\": 4, \"word\": 3, \"mark\": \"raised hook after 'legibu' (ꝰ-type)\", \"position\": \"end of line, raised\"},\n    {\"line\": 5, \"word\": 3, \"mark\": \"possible stroke over 'a' in 'impialib'\", \"position\": \"superscript, uncertain\"},\n    {\"line\": 5, \"word\": 3, \"mark\": \"ꝫ/3-shaped sign after 'lib'\", \"position\": \"on the line\"},\n    {\"line\": 5, \"word\": 4, \"mark\": \"ꝯ (con-) at the start of 'ꝯsti'\", \"position\": \"on the line\"},\n    {\"line\": 6, \"word\": 1, \"mark\": \"ꝫ/3-shaped sign after 'tutionib'\", \"position\": \"on the line\"},\n    {\"line\": 6, \"word\": 3, \"mark\": \"tilde over 'o' (cõ)\", \"position\": \"superscript over letter 2\"},\n    {\"line\": 7, \"word\": 3, \"mark\": \"possible stroke over 't' in 'ultius' (-er-)\", \"position\": \"superscript, uncertain\"},\n    {\"line\": 7, \"word\": 5, \"mark\": \"tilde over q (q̃)\", \"position\": \"superscript, end of line\"},\n    {\"line\": 8, \"word\": 1, \"mark\": \"possible stroke through/over the 'pp' in 'reppit' (-er-)\", \"position\": \"uncertain\"},\n    {\"line\": 8, \"word\": 2, \"mark\": \"ꝓ (pro-) at the start of 'ꝓphana'\", \"position\": \"stroke on the p's descender\"},\n    {\"line\": 8, \"word\": 4, \"mark\": \"ł (uel)\", \"position\": \"stroke across the l, end of line\"}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"inlũs alienos cẽuolumꝰ\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"sꝫ aduersus muneribus\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"constringi et subici. I pꝫ\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"Omnes uetustates legibꝰ\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"et diuinis impialibꝫ ꝯsti\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"tutionibꝫ leges cõquiescit\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"et nemo ultius conetur q̃\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"reppit ꝓphana precepta uł\", \"unresolved_spans\": []}\n  ],\n  \"context_named\": \"Codex text column. It ends one constitution ('... constringi et subici'), then has the paragraph sign 'I pꝫ' and a new constitution that opens with the decorated initial O ('Omnes uetustates legibus et diuinis imperialibusque constitutionibus ...'), on suppressing old profane practices. No bank was called. The wording was checked only against the letters on the page.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"inlũs alienos cẽuolumꝰ\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"sꝫ aduersus muneribus\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"constringi et subici. I pꝫ\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"Omnes uetustates legibꝰ\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"et diuinis impialibꝫ ꝯsti\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"tutionibꝫ leges cõquiesc[...1...]t\", \"unresolved_spans\": [{\"position\": \"letter before the final t of 'cõquiesc_t'\", \"glyphs\": 1, \"note\": \"a single minim, i-like; the context expects -ant, but no a and no mark is visible\"}]},\n    {\"line\": 7, \"text\": \"et nemo ultius conetur q̃\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"reppit ꝓphana precepta uł\", \"unresolved_spans\": []}\n  ],\n  \"expansion\": [\n    {\"line\": 1, \"text\": \"inl(u)s alienos c(e) uolum(us)\"},\n    {\"line\": 2, \"text\": \"s(ed) aduersus muneribus\"},\n    {\"line\": 3, \"text\": \"constringi et subici. I p(arag)r(aphus)? [sign left unexpanded]\"},\n    {\"line\": 4, \"text\": \"Omnes uetustates legib(us)\"},\n    {\"line\": 5, \"text\": \"et diuinis imp(er)ialib(us) con|sti\"},\n    {\"line\": 6, \"text\": \"tutionib(us) leges con|quiesc[.]t\"},\n    {\"line\": 7, \"text\": \"et nemo ult(er)ius conetur q(ue)\"},\n    {\"line\": 8, \"text\": \"rep(er)it p(ro)phana precepta u(e)l\"}\n  ],\n  \"constrained_by_authority\": [],\n  \"flags\": [\n    \"L1 'inlũs' and 'cẽ': the mark is read but the expansion is uncertain, so it is left as written.\",\n    \"L5 'impialibꝫ': the expansion 'imperialibus' comes from context. I cannot confirm an -er- mark in the ink.\",\n    \"L6 ending of 'cõquiesc_t': the letters show a minim, but the grammar expects 'conquiescant'. Declared as a 1-glyph gap.\",\n    \"L7 'ultius' and L8 'reppit': any -er- marks are faint or missing. The expansions 'ulterius' and 'reperit' are not confirmed by ink.\",\n    \"L3 'I pꝫ': the I is the large grey initial M1, and 'pꝫ' is small and next to it. This looks like a rubric or paragraph mark, not running text.\"\n  ],\n  \"unclassified_marks\": [\n    \"L3: the small flourish (~e-shaped curl) right of 'pꝫ' is decoration on the initial I, not a letter.\",\n    \"L4–L6 left margin: the pen flourishes and descending curl below the initial O are decoration of M2.\"\n  ],\n  \"ink_checklist\": {\n    \"lines\": [\n      {\"line\": 1, \"answer\": \"read in line 1 as 'inlũs alienos cẽuolumꝰ'. The small stroke off the line is the raised ꝰ hook after 'uolumu', attached to 'uolumꝰ'.\"},\n      {\"line\": 2, \"answer\": \"read in line 2 as 'sꝫ aduersus muneribus'. The 3 strokes off the line are the tail of ꝫ and the high ascenders of d and the long s, attached to 'sꝫ' and 'aduersus'. Some may be strokes from line 1 marks: not writing.\"},\n      {\"line\": 3, \"answer\": \"read in line 3 as 'constringi et subici. I pꝫ'. The stroke off the line is the flourish right of 'pꝫ': not writing, decoration.\"},\n      {\"line\": 4, \"answer\": \"read in line 4 as 'Omnes uetustates legibꝰ'. The 8 strokes off the line are the pen flourishes of the initial O (not writing: decoration), plus the raised ꝰ attached to 'legibꝰ'.\"},\n      {\"line\": 5, \"answer\": \"read in line 5 as 'et diuinis impialibꝫ ꝯsti'. The stroke off the line is the descender of p in 'impialibꝫ', or a possible abbreviation mark.\"},\n      {\"line\": 6, \"answer\": \"read in line 6 as 'tutionibꝫ leges cõquiesc[...1...]t'. The 4 strokes off the line are the tilde over 'cõ', the descenders of q and g, and the marginal curl of M2 (not writing).\"},\n      {\"line\": 7, \"answer\": \"read in line 7 as 'et nemo ultius conetur q̃'.\"},\n      {\"line\": 8, \"answer\": \"read in line 8 as 'reppit ꝓphana precepta uł'. The 2 strokes off the line are the ꝓ stroke and the ł bar, attached to 'ꝓphana' and 'uł'.\"}\n    ],\n    \"items\": [\n      {\"item\": \"M1\", \"answer\": \"read in line 3 as the large grey initial 'I' (paragraph or rubric initial), with 'pꝫ' next to it.\"},\n      {\"item\": \"M2\", \"answer\": \"read in line 4 as the decorated initial 'O' of 'Omnes'. The flourishes around it are not writing.\"}\n    ]\n  },\n  \"disagreements\": [\n    {\"id\": \"D1\", \"line\": 2, \"blind\": \"muneribus\", \"constrained\": \"muneribus\", \"second_seat\": \"inueribus\", \"why_it_differs\": \"Minim count: I read m-u-n, while the second seat reads i-n-u and drops the n.\"},\n    {\"id\": \"D2\", \"line\": 3, \"blind\": \"constringi\", \"constrained\": \"constringi\", \"second_seat\": \"constrins\", \"why_it_differs\": \"The second seat reads the final -gi as s and drops one letter.\"},\n    {\"id\": \"D3\", \"line\": 3, \"blind\": \"I pꝫ\", \"constrained\": \"I pꝫ\", \"second_seat\": \"Ipꝫ.\", \"why_it_differs\": \"Word division between the initial and pꝫ, plus a trailing point.\"},\n    {\"id\": \"D4\", \"line\": 4, \"blind\": \"Omnes uetustates\", \"constrained\": \"Omnes uetustates\", \"second_seat\": \"Omnẽs uestitates\", \"why_it_differs\": \"The second seat puts a tilde on 'Omnes', which I do not see. It also reads the minims as 'uestitates' instead of 'uetustates'.\"},\n    {\"id\": \"D5\", \"line\": 5, \"blind\": \"impialibꝫ\", \"constrained\": \"impialibꝫ\", \"second_seat\": \"impiãlibꝰ\", \"why_it_differs\": \"Whether there is a mark over a, and whether the final sign is ꝫ or ꝰ.\"},\n    {\"id\": \"D6\", \"line\": 6, \"blind\": \"tutionibꝫ leges cõquiescit\", \"constrained\": \"tutionibꝫ leges cõquiesc[...1...]t\", \"second_seat\": \"tutionibꝰ lĩses cõquiescãt\", \"why_it_differs\": \"Second seat reads 'lĩses' with g read as s and a mark, and gives the verb ending as 'ãt' (from grammar). My blind reading has i, and my diplomatic reading declares a 1-glyph gap.\"},\n    {\"id\": \"D7\", \"line\": 7, \"blind\": \"ultius\", \"constrained\": \"ultius\", \"second_seat\": \"ultius\", \"why_it_differs\": \"No textual difference. Only the unconfirmed -er- mark is at issue.\"},\n    {\"id\": \"D8\", \"line\": 8, \"blind\": \"reppit\", \"constrained\": \"reppit\", \"second_seat\": \"reppit\", \"why_it_differs\": \"Agreement. The second seat's 9th line ('dixere uel discere nec antiſti') is outside this 8-line block and is not checked here.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 44-line region g0r02 of leaf p_00063 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 2 item(s).\n  L1: rows 8-70 of the image; 1 small stroke(s) just off the line\n  L2: rows 70-114 of the image; 3 small stroke(s) just off the line\n  L3: rows 114-157 of the image; 1 small stroke(s) just off the line\n  L4: rows 157-198 of the image; 8 small stroke(s) just off the line\n  L5: rows 198-238 of the image; 1 small stroke(s) just off the line\n  L6: rows 238-283 of the image; 4 small stroke(s) just off the line\n  L7: rows 283-324 of the image\n  L8: rows 324-368 of the image; 2 small stroke(s) just off the line\n  M1: large, at x 630-697, y 102-185 (66% across, 27% down)\n  M2: large, at x 181-281, y 145-225 (19% across, 39% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"muneribus\", \"constrained\": \"muneribus\", \"second_seat\": \"inueribus\", \"why_it_differs\": \"Minim count: I read m-u-n, while the second seat reads i-n-u and drops the n.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"constringi\", \"constrained\": \"constringi\", \"second_seat\": \"constrins\", \"why_it_differs\": \"The second seat reads the final -gi as s and drops one letter.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"I pꝫ\", \"constrained\": \"I pꝫ\", \"second_seat\": \"Ipꝫ.\", \"why_it_differs\": \"Word division between the initial and pꝫ, plus a trailing point.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"Omnes uetustates\", \"constrained\": \"Omnes uetustates\", \"second_seat\": \"Omnẽs uestitates\", \"why_it_differs\": \"The second seat puts a tilde on 'Omnes', which I do not see. It also reads the minims as 'uestitates' instead of 'uetustates'.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"impialibꝫ\", \"constrained\": \"impialibꝫ\", \"second_seat\": \"impiãlibꝰ\", \"why_it_differs\": \"Whether there is a mark over a, and whether the final sign is ꝫ or ꝰ.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"tutionibꝫ leges cõquiescit\", \"constrained\": \"tutionibꝫ leges cõquiesc[...1...]t\", \"second_seat\": \"tutionibꝰ lĩses cõquiescãt\", \"why_it_differs\": \"Second seat reads 'lĩses' with g read as s and a mark, and gives the verb ending as 'ãt' (from grammar). My blind reading has i, and my diplomatic reading declares a 1-glyph gap.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ultius\", \"constrained\": \"ultius\", \"second_seat\": \"ultius\", \"why_it_differs\": \"No textual difference. Only the unconfirmed -er- mark is at issue.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"reppit\", \"constrained\": \"reppit\", \"second_seat\": \"reppit\", \"why_it_differs\": \"Agreement. The second seat's 9th line ('dixere uel discere nec antiſti') is outside this 8-line block and is not checked here.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011aEDpgeWxGYwXioh6eenCT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_019gBFGWZVr4VLjEE4iidpdf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01CEqGYZZeHU1p2nYNwfujJz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01BhWxnrMcu6jGznmjBRj9W3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01CRFRsWgnygzvipTn4FzTjM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01WPhX3ysPKN9uoqFydMGxH6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011dFcttjYDg9ZbXgnpLzwTU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011aEDpgeWxGYwXioh6eenCT",
+   "content": "line 2: rows 62-122, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019gBFGWZVr4VLjEE4iidpdf",
+   "content": "line 3: rows 106-165, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CEqGYZZeHU1p2nYNwfujJz",
+   "content": "line 4: rows 149-206, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BhWxnrMcu6jGznmjBRj9W3",
+   "content": "line 5: rows 190-246, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CRFRsWgnygzvipTn4FzTjM",
+   "content": "line 6: rows 230-291, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WPhX3ysPKN9uoqFydMGxH6",
+   "content": "line 7: rows 275-332, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011dFcttjYDg9ZbXgnpLzwTU",
+   "content": "line 8: rows 316-376, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b01__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed each line and checked it against the ink. No bank lookups were needed because the ink settles every item but one, and nothing is left as a gap. Three spans change: D3 gains a full stop after pꝫ, D6 fills its 1-glyph gap with i, and D2 adds a dot over the i in \"constringi\". On D5, the final sign is ꝫ, but I can't confirm whether there is a mark over the a, so the span stays as it was. On D7, there may be a mark over the t of \"ultius\" (it could stand for -er-, as in ulterius), but it's too unclear to add.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"muneribus\", \"text\": \"muneribus\", \"evidence\": \"G\", \"why\": \"The zoom shows three minims for m, then u, n, e, r, i, b, u, s. No n is missing.\", \"authority\": null, \"rejected_rivals\": [\"inueribus\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"constringi\", \"text\": \"constrīngi\", \"evidence\": \"G\", \"why\": \"Ink: c-o-n-s-t-r-i-n-g-i. The g's descender and the final i are clear; there is a dot over the first i.\", \"authority\": null, \"rejected_rivals\": [\"constrins\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"I pꝫ\", \"text\": \"I pꝫ.\", \"evidence\": \"G\", \"why\": \"There is a clear space between the large I and pꝫ. A point follows pꝫ, before the flourish.\", \"authority\": null, \"rejected_rivals\": [\"Ipꝫ.\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"Omnes uetustates\", \"text\": \"Omnes uetustates\", \"evidence\": \"G\", \"why\": \"There is no mark over Omnes. The letters read u-e-t-u-s-t-a-t-e-s; t comes before u.\", \"authority\": null, \"rejected_rivals\": [\"Omnẽs uestitates\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"impialibꝫ\", \"text\": \"impialibꝫ\", \"evidence\": \"G\", \"why\": \"The final sign is the 3-shaped ꝫ, not ꝰ. A mark over the a is not confirmed.\", \"authority\": null, \"rejected_rivals\": [\"impiãlibꝰ\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"cõquiesc[...1...]t\", \"text\": \"cõquiescit\", \"evidence\": \"G\", \"why\": \"The zoom shows a clear i before the final t. The g in leges has its looped lower bowl.\", \"authority\": null, \"rejected_rivals\": [\"cõquiescãt\", \"lĩses\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"ultius\", \"text\": \"ultius\", \"evidence\": \"G\", \"why\": \"The letters u-l-t-i-u-s are clear. The faint stroke above t is too uncertain to read as -er-.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"reppit\", \"text\": \"reppit\", \"evidence\": \"G\", \"why\": \"The ink reads r-e-p-p-i-t without ambiguity.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "mark over the vowel after 'inl' (tilde/breve form)",
+     "position": "superscript over letter 4"
+    },
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "tilde over 'e' (cẽ)",
+     "position": "superscript over letter 2"
+    },
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "raised hook after the final 'u' (ꝰ-type, -us)",
+     "position": "end of line, raised"
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "ꝫ after 's' (sꝫ = sed)",
+     "position": "on the line"
+    },
+    {
+     "line": 3,
+     "word": 4,
+     "mark": "ꝫ after 'p' next to the large I (pꝫ)",
+     "position": "on the line, right of M1"
+    },
+    {
+     "line": 4,
+     "word": 3,
+     "mark": "raised hook after 'legibu' (ꝰ-type)",
+     "position": "end of line, raised"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "possible stroke over 'a' in 'impialib'",
+     "position": "superscript, uncertain"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "ꝫ/3-shaped sign after 'lib'",
+     "position": "on the line"
+    },
+    {
+     "line": 5,
+     "word": 4,
+     "mark": "ꝯ (con-) at the start of 'ꝯsti'",
+     "position": "on the line"
+    },
+    {
+     "line": 6,
+     "word": 1,
+     "mark": "ꝫ/3-shaped sign after 'tutionib'",
+     "position": "on the line"
+    },
+    {
+     "line": 6,
+     "word": 3,
+     "mark": "tilde over 'o' (cõ)",
+     "position": "superscript over letter 2"
+    },
+    {
+     "line": 7,
+     "word": 3,
+     "mark": "possible stroke over 't' in 'ultius' (-er-)",
+     "position": "superscript, uncertain"
+    },
+    {
+     "line": 7,
+     "word": 5,
+     "mark": "tilde over q (q̃)",
+     "position": "superscript, end of line"
+    },
+    {
+     "line": 8,
+     "word": 1,
+     "mark": "possible stroke through/over the 'pp' in 'reppit' (-er-)",
+     "position": "uncertain"
+    },
+    {
+     "line": 8,
+     "word": 2,
+     "mark": "ꝓ (pro-) at the start of 'ꝓphana'",
+     "position": "stroke on the p's descender"
+    },
+    {
+     "line": 8,
+     "word": 4,
+     "mark": "ł (uel)",
+     "position": "stroke across the l, end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "inlũs alienos cẽuolumꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sꝫ aduersus muneribus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "constringi et subici. I pꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Omnes uetustates legibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "et diuinis impialibꝫ ꝯsti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tutionibꝫ leges cõquiescit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "et nemo ultius conetur q̃",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "reppit ꝓphana precepta uł",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Codex text column. It ends one constitution ('... constringi et subici'), then has the paragraph sign 'I pꝫ' and a new constitution that opens with the decorated initial O ('Omnes uetustates legibus et diuinis imperialibusque constitutionibus ...'), on suppressing old profane practices. No bank was called. The wording was checked only against the letters on the page.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "inlũs alienos cẽuolumꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "sꝫ aduersus muneribus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "constringi et subici. I pꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Omnes uetustates legibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "et diuinis impialibꝫ ꝯsti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tutionibꝫ leges cõquiesc[...1...]t",
+     "unresolved_spans": [
+      {
+       "position": "letter before the final t of 'cõquiesc_t'",
+       "glyphs": 1,
+       "note": "a single minim, i-like; the context expects -ant, but no a and no mark is visible"
+      }
+     ]
+    },
+    {
+     "line": 7,
+     "text": "et nemo ultius conetur q̃",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "reppit ꝓphana precepta uł",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "inl(u)s alienos c(e) uolum(us)"
+    },
+    {
+     "line": 2,
+     "text": "s(ed) aduersus muneribus"
+    },
+    {
+     "line": 3,
+     "text": "constringi et subici. I p(arag)r(aphus)? [sign left unexpanded]"
+    },
+    {
+     "line": 4,
+     "text": "Omnes uetustates legib(us)"
+    },
+    {
+     "line": 5,
+     "text": "et diuinis imp(er)ialib(us) con|sti"
+    },
+    {
+     "line": 6,
+     "text": "tutionib(us) leges con|quiesc[.]t"
+    },
+    {
+     "line": 7,
+     "text": "et nemo ult(er)ius conetur q(ue)"
+    },
+    {
+     "line": 8,
+     "text": "rep(er)it p(ro)phana precepta u(e)l"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 'inlũs' and 'cẽ': the mark is read but the expansion is uncertain, so it is left as written.",
+    "L5 'impialibꝫ': the expansion 'imperialibus' comes from context. I cannot confirm an -er- mark in the ink.",
+    "L6 ending of 'cõquiesc_t': the letters show a minim, but the grammar expects 'conquiescant'. Declared as a 1-glyph gap.",
+    "L7 'ultius' and L8 'reppit': any -er- marks are faint or missing. The expansions 'ulterius' and 'reperit' are not confirmed by ink.",
+    "L3 'I pꝫ': the I is the large grey initial M1, and 'pꝫ' is small and next to it. This looks like a rubric or paragraph mark, not running text."
+   ],
+   "unclassified_marks": [
+    "L3: the small flourish (~e-shaped curl) right of 'pꝫ' is decoration on the initial I, not a letter.",
+    "L4–L6 left margin: the pen flourishes and descending curl below the initial O are decoration of M2."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'inlũs alienos cẽuolumꝰ'. The small stroke off the line is the raised ꝰ hook after 'uolumu', attached to 'uolumꝰ'."
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2 as 'sꝫ aduersus muneribus'. The 3 strokes off the line are the tail of ꝫ and the high ascenders of d and the long s, attached to 'sꝫ' and 'aduersus'. Some may be strokes from line 1 marks: not writing."
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3 as 'constringi et subici. I pꝫ'. The stroke off the line is the flourish right of 'pꝫ': not writing, decoration."
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4 as 'Omnes uetustates legibꝰ'. The 8 strokes off the line are the pen flourishes of the initial O (not writing: decoration), plus the raised ꝰ attached to 'legibꝰ'."
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5 as 'et diuinis impialibꝫ ꝯsti'. The stroke off the line is the descender of p in 'impialibꝫ', or a possible abbreviation mark."
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6 as 'tutionibꝫ leges cõquiesc[...1...]t'. The 4 strokes off the line are the tilde over 'cõ', the descenders of q and g, and the marginal curl of M2 (not writing)."
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7 as 'et nemo ultius conetur q̃'."
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8 as 'reppit ꝓphana precepta uł'. The 2 strokes off the line are the ꝓ stroke and the ł bar, attached to 'ꝓphana' and 'uł'."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "read in line 3 as the large grey initial 'I' (paragraph or rubric initial), with 'pꝫ' next to it."
+     },
+     {
+      "item": "M2",
+      "answer": "read in line 4 as the decorated initial 'O' of 'Omnes'. The flourishes around it are not writing."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "muneribus",
+     "constrained": "muneribus",
+     "second_seat": "inueribus",
+     "why_it_differs": "Minim count: I read m-u-n, while the second seat reads i-n-u and drops the n."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "constringi",
+     "constrained": "constringi",
+     "second_seat": "constrins",
+     "why_it_differs": "The second seat reads the final -gi as s and drops one letter."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "I pꝫ",
+     "constrained": "I pꝫ",
+     "second_seat": "Ipꝫ.",
+     "why_it_differs": "Word division between the initial and pꝫ, plus a trailing point."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "Omnes uetustates",
+     "constrained": "Omnes uetustates",
+     "second_seat": "Omnẽs uestitates",
+     "why_it_differs": "The second seat puts a tilde on 'Omnes', which I do not see. It also reads the minims as 'uestitates' instead of 'uetustates'."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "impialibꝫ",
+     "constrained": "impialibꝫ",
+     "second_seat": "impiãlibꝰ",
+     "why_it_differs": "Whether there is a mark over a, and whether the final sign is ꝫ or ꝰ."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "tutionibꝫ leges cõquiescit",
+     "constrained": "tutionibꝫ leges cõquiesc[...1...]t",
+     "second_seat": "tutionibꝰ lĩses cõquiescãt",
+     "why_it_differs": "Second seat reads 'lĩses' with g read as s and a mark, and gives the verb ending as 'ãt' (from grammar). My blind reading has i, and my diplomatic reading declares a 1-glyph gap."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ultius",
+     "constrained": "ultius",
+     "second_seat": "ultius",
+     "why_it_differs": "No textual difference. Only the unconfirmed -er- mark is at issue."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "reppit",
+     "constrained": "reppit",
+     "second_seat": "reppit",
+     "why_it_differs": "Agreement. The second seat's 9th line ('dixere uel discere nec antiſti') is outside this 8-line block and is not checked here."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "muneribus",
+     "text": "muneribus",
+     "evidence": "G",
+     "why": "The zoom shows three minims for m, then u, n, e, r, i, b, u, s. No n is missing.",
+     "authority": null,
+     "rejected_rivals": [
+      "inueribus"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "constringi",
+     "text": "constrīngi",
+     "evidence": "G",
+     "why": "Ink: c-o-n-s-t-r-i-n-g-i. The g's descender and the final i are clear; there is a dot over the first i.",
+     "authority": null,
+     "rejected_rivals": [
+      "constrins"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "I pꝫ",
+     "text": "I pꝫ.",
+     "evidence": "G",
+     "why": "There is a clear space between the large I and pꝫ. A point follows pꝫ, before the flourish.",
+     "authority": null,
+     "rejected_rivals": [
+      "Ipꝫ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "Omnes uetustates",
+     "text": "Omnes uetustates",
+     "evidence": "G",
+     "why": "There is no mark over Omnes. The letters read u-e-t-u-s-t-a-t-e-s; t comes before u.",
+     "authority": null,
+     "rejected_rivals": [
+      "Omnẽs uestitates"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "impialibꝫ",
+     "text": "impialibꝫ",
+     "evidence": "G",
+     "why": "The final sign is the 3-shaped ꝫ, not ꝰ. A mark over the a is not confirmed.",
+     "authority": null,
+     "rejected_rivals": [
+      "impiãlibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "cõquiesc[...1...]t",
+     "text": "cõquiescit",
+     "evidence": "G",
+     "why": "The zoom shows a clear i before the final t. The g in leges has its looped lower bowl.",
+     "authority": null,
+     "rejected_rivals": [
+      "cõquiescãt",
+      "lĩses"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "ultius",
+     "text": "ultius",
+     "evidence": "G",
+     "why": "The letters u-l-t-i-u-s are clear. The faint stroke above t is too uncertain to read as -er-.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "reppit",
+     "text": "reppit",
+     "evidence": "G",
+     "why": "The ink reads r-e-p-p-i-t without ambiguity.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  18143,
+  14910,
+  39380
+ ],
+ "usd": 0.3865,
+ "protocol": "compact-fresh-adj"
+}

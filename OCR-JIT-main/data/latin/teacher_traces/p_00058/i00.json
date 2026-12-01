@@ -1,0 +1,138 @@
+{
+ "leaf": "p_00058",
+ "region": "i00",
+ "unit": "i00",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/i00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i00 of leaf p_00058 (role recorded: display).\nINK CHECKLIST for i00: 0 line(s), 0 item(s).\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Mary. I am sorry, Mr. Brown. I did not mean to be rude.\n  I was just so excited about the prospect of seeing you again.\n  It's been such a long time since we last spoke.\n  Mr. Brown. I understand, Mary. It's good to see you too.\n  What brings you here? Have you been looking for me?\n  Mary. No, no, I'm just here to say hello and catch up on old times.\n  Mr. Brown. That's very nice of you, Mary. I appreciate it.\n  But tell me, what have you been up to these past few years?\n  Mary. Oh, many things! I've been working hard at my studies.\n  I've also been helping out with some local charities.\n  And I've been trying to make a name for myself in the arts.\n  Mr. Brown. Those are all commendable pursuits, Mary.\n  And how is your father? I haven't seen him in a while.\n  Mary. He's doing well, thank you. He's been busy with his own affairs.\n  But he always sends his regards when he writes.\n  Mr. Brown. I will make sure to pass them along.\n  Now, if you don't mind, I need to get going. I have a meeting in the morning.\n  Mary. Of course, Mr. Brown. It was nice talking to you.\n  Mr. Brown. Likewise, Mary. I'll see you around.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [], \"blind\": [], \"context_named\": \"No context. The region has no medieval writing. All that shows is a strip of uneven grey tone along the left edge, which looks like the edge of the leaf or gutter shadow, against blank parchment or a painted-out area. Nothing can be named as text, rubric or gloss. No authority bank was consulted because there are no letters to filter.\", \"diplomatic\": [], \"expansion\": [], \"constrained_by_authority\": [], \"flags\": [\"EMPTY READING: region i00 has no letters, so blind and diplomatic are deliberately empty.\", \"SECOND SEAT REJECTED IN FULL: the second seat gives 19 lines of modern English dialogue between 'Mary' and 'Mr. Brown'. That text has no basis in the image, which shows no ink strokes. It cannot be a 13th-14th century Italian legal hand, and it does not match the checklist, which has 0 lines. Treat it as generated text, not a reading.\"], \"unclassified_marks\": [\"Not writing: an uneven grey vertical band along the left edge, from top to bottom. It looks like the edge of the leaf, gutter shadow or the boundary of the painted-out area. It has no pen strokes, minims, ascenders or abbreviation marks.\", \"Not writing: faint speckled grey texture across the rest of the region. This looks like parchment surface or scan noise, with no ink pattern.\"], \"ink_checklist\": {\"lines\": [], \"items\": []}, \"disagreements\": [{\"id\": \"D1\", \"line\": null, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"Mary. I am sorry, Mr. Brown. I did not mean to be rude. ... Mr. Brown. Likewise, Mary. I'll see you around. (19 lines)\", \"why_it_differs\": \"Blind and diplomatic agree that the region has no writing. The second seat's 19 lines of English prose do not match any ink in the image, conflict with the checklist of 0 lines, and are in the wrong language and period. In pass 5 the second seat should be zoomed only to confirm there are no strokes, then rejected. The empty reading stands.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/i00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i00 of leaf p_00058 (role recorded: display).\nINK CHECKLIST for i00: 0 line(s), 0 item(s).\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": null, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"Mary. I am sorry, Mr. Brown. I did not mean to be rude. ... Mr. Brown. Likewise, Mary. I'll see you around. (19 lines)\", \"why_it_differs\": \"Blind and diplomatic agree that the region has no writing. The second seat's 19 lines of English prose do not match any ink in the image, conflict with the checklist of 0 lines, and are in the wrong language and period. In pass 5 the second seat should be zoomed only to confirm there are no strokes, then rejected. The empty reading stands.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016ZLDKejWmq7BiFmeR4yicv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ZLDKejWmq7BiFmeR4yicv",
+   "content": "no checklist line 1; the region has lines 1-0"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": null, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Zoom shows the region has no lines. The image holds only the page edge and gutter shading, with no strokes. Empty reading stands.\", \"authority\": null, \"rejected_rivals\": [\"Mary. I am sorry, Mr. Brown. I did not mean to be rude. ... Mr. Brown. Likewise, Mary. I'll see you around. (19 lines)\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [],
+   "blind": [],
+   "context_named": "No context. The region has no medieval writing. All that shows is a strip of uneven grey tone along the left edge, which looks like the edge of the leaf or gutter shadow, against blank parchment or a painted-out area. Nothing can be named as text, rubric or gloss. No authority bank was consulted because there are no letters to filter.",
+   "diplomatic": [],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "EMPTY READING: region i00 has no letters, so blind and diplomatic are deliberately empty.",
+    "SECOND SEAT REJECTED IN FULL: the second seat gives 19 lines of modern English dialogue between 'Mary' and 'Mr. Brown'. That text has no basis in the image, which shows no ink strokes. It cannot be a 13th-14th century Italian legal hand, and it does not match the checklist, which has 0 lines. Treat it as generated text, not a reading."
+   ],
+   "unclassified_marks": [
+    "Not writing: an uneven grey vertical band along the left edge, from top to bottom. It looks like the edge of the leaf, gutter shadow or the boundary of the painted-out area. It has no pen strokes, minims, ascenders or abbreviation marks.",
+    "Not writing: faint speckled grey texture across the rest of the region. This looks like parchment surface or scan noise, with no ink pattern."
+   ],
+   "ink_checklist": {
+    "lines": [],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": null,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "Mary. I am sorry, Mr. Brown. I did not mean to be rude. ... Mr. Brown. Likewise, Mary. I'll see you around. (19 lines)",
+     "why_it_differs": "Blind and diplomatic agree that the region has no writing. The second seat's 19 lines of English prose do not match any ink in the image, conflict with the checklist of 0 lines, and are in the wrong language and period. In pass 5 the second seat should be zoomed only to confirm there are no strokes, then rejected. The empty reading stands."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": null,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Zoom shows the region has no lines. The image holds only the page edge and gutter shading, with no strokes. Empty reading stands.",
+     "authority": null,
+     "rejected_rivals": [
+      "Mary. I am sorry, Mr. Brown. I did not mean to be rude. ... Mr. Brown. Likewise, Mary. I'll see you around. (19 lines)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  1917,
+  1312,
+  5059
+ ],
+ "usd": 0.0359,
+ "protocol": "compact-fresh-adj"
+}

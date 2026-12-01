@@ -1,0 +1,628 @@
+{
+ "leaf": "p_00061",
+ "region": "g0r02",
+ "unit": "g0r02_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00061 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 5 item(s).\n  L1: rows 8-121 of the image; 1 small stroke(s) just off the line\n  L2: rows 121-167 of the image\n  L3: rows 167-201 of the image\n  L4: rows 201-236 of the image\n  L5: rows 236-277 of the image\n  L6: rows 277-325 of the image\n  L7: rows 325-367 of the image\n  L8: rows 367-402 of the image\n  M2: isolated, at x 384-402, y -7-16 (35% across, -2% down)\n  M3: isolated, at x 403-410, y 1-10 (36% across, 0% down)\n  M4: isolated, at x 411-421, y 2-12 (37% across, 0% down)\n  M5: interlinear, at x 417-425, y 34-38 (38% across, 8% down)\n  M6: large, at x 674-713, y 95-169 (61% across, 23% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  princē pſone quam mod̓a\n  tice docis ꝙt. in nuptias doī\n  tionis ſtatuenda p̄ntibꝰ tā\n  maroribꝰ de n̄tis nec n̄bꝰ\n  qui ex genere corum nobili\n  ores ſunt itatī ut nulla ex\n  hacca oratur ul̓ in hac re\n  gia urbe uel in punicis iae\n  cura ſb̓e furioſi uel demētis\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"word\": 1, \"mark\": \"possible abbreviation marks over the minims and over the final e of the first word ('p?nic? ')\", \"position\": \"above the letters, but hard to tell from the minims\"}, {\"line\": 1, \"word\": 2, \"mark\": \"p with a stroke through the descender, before 'one'\", \"position\": \"on the descender of p\"}, {\"line\": 1, \"word\": 4, \"mark\": \"possible mark at the end of 'mod?a'\", \"position\": \"after the final letter\"}, {\"line\": 2, \"word\": 1, \"mark\": \"bar over o in 'tio?e'\", \"position\": \"above o\"}, {\"line\": 2, \"word\": 3, \"mark\": \"a sign shaped like 'ꝙ' or '⁊' followed by t and a point\", \"position\": \"on the line\"}, {\"line\": 2, \"word\": 4, \"mark\": \"tilde over n in 'an'\", \"position\": \"above n\"}, {\"line\": 3, \"word\": 3, \"mark\": \"bar over p in 'pntib'; the tall stroke M6 also sits over this word\", \"position\": \"above p\"}, {\"line\": 3, \"word\": 3, \"mark\": \"ꝰ (-us) after b\", \"position\": \"raised, at the end of the word\"}, {\"line\": 4, \"word\": 1, \"mark\": \"ꝰ after b in 'maiorib'\", \"position\": \"raised, at the end of the word\"}, {\"line\": 4, \"word\": 2, \"mark\": \"possible mark over the letters after d\", \"position\": \"above\"}, {\"line\": 4, \"word\": 4, \"mark\": \"bar over n\", \"position\": \"above n\"}, {\"line\": 4, \"word\": 5, \"mark\": \"mark after 'hi'\", \"position\": \"raised, at the end of the word\"}, {\"line\": 5, \"word\": 3, \"mark\": \"superscript stroke over 'gen?e' (r left out)\", \"position\": \"interlinear, above the middle of the word\"}, {\"line\": 6, \"word\": 4, \"mark\": \"bar over n in 'tn'\", \"position\": \"above n\"}, {\"line\": 7, \"word\": 4, \"mark\": \"stroke through l in 'ul' (u + l with a cross-stroke)\", \"position\": \"on the ascender\"}, {\"line\": 8, \"word\": 5, \"mark\": \"possible bar over u in 'pu?ncis'\", \"position\": \"above\"}], \"blind\": [{\"line\": 1, \"text\": \"p[...4...] pſone quam mod[...1...]a\", \"unresolved_spans\": [\"[...4...] word 1: minims and c/e; ink admits 'nice' or 'mice'\", \"[...1...] word 4: a single letter or mark before the final a\"]}, {\"line\": 2, \"text\": \"tioe dotis [...1...]t. an nuptias do[...1...]i\", \"unresolved_spans\": [\"[...1...] sign before t: ꝙ or ⁊\", \"[...1...] word 6: a or nothing between o and i\"]}, {\"line\": 3, \"text\": \"tionis ſtatuenda pntibꝰ ta\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"maioribꝰ d[...2...]nitis nec n hi\", \"unresolved_spans\": [\"[...2...] after d: e/c + i/g; ink admits 'ec' or 'ig'\"]}, {\"line\": 5, \"text\": \"qui ex gene eorum nobili\", \"unresolved_spans\": []}, {\"line\": 6, \"text\": \"ores ſunt ita tn ut nulla ex\", \"unresolved_spans\": []}, {\"line\": 7, \"text\": \"hac ea oriatur ul in hac re\", \"unresolved_spans\": []}, {\"line\": 8, \"text\": \"gia urbe uel in pu[...4...]s iac\", \"unresolved_spans\": [\"[...4...] minims + c/a + i/y: 'incij' or 'inaij'\"]}], \"context_named\": \"This is a Code constitution on the dowry and gift before marriage ('dotis et ante nuptias donationis') to be set, with a contrast between higher ranks ('maioribus dignitatibus'?) and the provinces. I checked each word only against what its letters admit. I did not call the authority banks, so nothing below is constrained by them.\", \"diplomatic\": [{\"line\": 1, \"text\": \"p[...4...] pſone quam mod[...1...]a\", \"unresolved_spans\": [\"word 1 [...4...]\", \"word 4 [...1...]\"]}, {\"line\": 2, \"text\": \"tiōe dotis [...1...]t. an̄ nuptias do[...1...]i\", \"unresolved_spans\": [\"sign before t\", \"word 6\"]}, {\"line\": 3, \"text\": \"tionis ſtatuenda p̄ntibꝰ ta\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"maioribꝰ d[...2...]nitis nec n̄ hi̓\", \"unresolved_spans\": [\"word 2 [...2...]\"]}, {\"line\": 5, \"text\": \"qui ex gen̄e eorum nobili\", \"unresolved_spans\": []}, {\"line\": 6, \"text\": \"ores ſunt ita tn̄ ut nulla ex\", \"unresolved_spans\": []}, {\"line\": 7, \"text\": \"hac ea oriatur ul̓ in hac re\", \"unresolved_spans\": []}, {\"line\": 8, \"text\": \"gia urbe uel in pu[...4...]s iac\", \"unresolved_spans\": [\"word 5 [...4...]\"]}], \"expansion\": [{\"line\": 1, \"form\": \"pſone\", \"expanded\": \"personae\"}, {\"line\": 2, \"form\": \"tiōe\", \"expanded\": \"tione (end of the word broken from the line before)\"}, {\"line\": 2, \"form\": \"an̄\", \"expanded\": \"ante\"}, {\"line\": 3, \"form\": \"p̄ntibꝰ\", \"expanded\": \"praesentibus\"}, {\"line\": 4, \"form\": \"maioribꝰ\", \"expanded\": \"maioribus\"}, {\"line\": 4, \"form\": \"nec n̄\", \"expanded\": \"nec non\"}, {\"line\": 4, \"form\": \"hi̓\", \"expanded\": \"his\"}, {\"line\": 5, \"form\": \"gen̄e\", \"expanded\": \"genere\"}, {\"line\": 6, \"form\": \"tn̄\", \"expanded\": \"tamen\"}, {\"line\": 7, \"form\": \"ul̓\", \"expanded\": \"uel\"}], \"constrained_by_authority\": [], \"flags\": [\"I did not call any bank, so no expansion has been checked against the abbreviation inventory. Treat them as palaeographic readings only.\", \"Line 2: the sign before 't.' is unresolved. The ink admits either 'ꝙ' or '⁊'. Context points to 'et', but I have not chosen.\", \"Line 4, d[...2...]nitis: context suggests 'dignitatibus' (dignit-), but the ink is ambiguous. Left open.\", \"Line 8, pu[...4...]s: probably the provinces ('prouinciis'), but the letters are not certain.\", \"Line 8, 'iac': the line ends in the margin and the word carries on into the next line, which is outside this block.\"], \"unclassified_marks\": [\"M2-M4: small isolated strokes above the column at x 384-421. Not readable; they may be a cropped marginal note or pen trial (they look like 'pu').\", \"M5: a short stroke between the lines at x 417-425, y 34-38. Not writing: a stray pen stroke or the tip of an ascender.\"], \"ink_checklist\": {\"lines\": [\"L1 read; the small stroke just off the line = M5\", \"L2 read\", \"L3 read\", \"L4 read\", \"L5 read\", \"L6 read\", \"L7 read\", \"L8 read\"], \"items\": [\"M2: not writing that I can read: isolated stroke above the column (possibly a cropped note)\", \"M3: not writing that I can read: isolated stroke, same group as M2\", \"M4: not writing that I can read: isolated stroke, same group as M2\", \"M5: not writing: stray interlinear stroke above line 1 'pſone'\", \"M6: attached to 'p̄ntibꝰ' (line 3) as the tall abbreviation/ascender stroke rising from line 2 into line 3\"]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"p[...4...]\", \"constrained\": \"p[...4...]\", \"second_seat\": \"princē\", \"why_it_differs\": \"The second seat reads 'princē'. My ink shows minims and c/e but no clear r. Left open.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"mod[...1...]a\", \"constrained\": \"mod[...1...]a\", \"second_seat\": \"mod̓a\", \"why_it_differs\": \"We agree there is a mark before the final a. The second seat calls it a hook; I left it unresolved.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"tioe\", \"constrained\": \"tiōe\", \"second_seat\": \"tice\", \"why_it_differs\": \"Second letter group: I read o with a bar; the second seat reads c+e.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"dotis\", \"constrained\": \"dotis\", \"second_seat\": \"docis\", \"why_it_differs\": \"t against c: the cross-stroke is visible to me.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"[...1...]t. an\", \"constrained\": \"[...1...]t. an̄\", \"second_seat\": \"ꝙt. in\", \"why_it_differs\": \"The sign before t is open in my reading. I also read 'an̄' where the second seat reads 'in'; the bowl of a is visible.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"do[...1...]i\", \"constrained\": \"do[...1...]i\", \"second_seat\": \"doī\", \"why_it_differs\": \"The second seat sees a mark over i; I see a possible extra letter.\"}, {\"id\": \"D7\", \"line\": 3, \"blind\": \"ta\", \"constrained\": \"ta\", \"second_seat\": \"tā\", \"why_it_differs\": \"The second seat reads a bar over a at the end of the line; I did not see one clearly.\"}, {\"id\": \"D8\", \"line\": 4, \"blind\": \"maioribꝰ d[...2...]nitis\", \"constrained\": \"maioribꝰ d[...2...]nitis\", \"second_seat\": \"maroribꝰ de n̄tis\", \"why_it_differs\": \"The second seat reads r for i in 'maior-', splits 'de n̄tis' into two words, and reads 'e'. I read one word with 2 letters undetermined.\"}, {\"id\": \"D9\", \"line\": 4, \"blind\": \"n hi\", \"constrained\": \"n̄ hi̓\", \"second_seat\": \"n̄bꝰ\", \"why_it_differs\": \"The second seat reads 'n̄bꝰ' as one word; I read 'n̄' followed by a separate word 'hi' with a raised mark.\"}, {\"id\": \"D10\", \"line\": 5, \"blind\": \"gene eorum\", \"constrained\": \"gen̄e eorum\", \"second_seat\": \"genere corum\", \"why_it_differs\": \"The second seat writes 'genere' in full where I see an interlinear mark for the left-out r. It also reads 'corum' for 'eorum' (c against e).\"}, {\"id\": \"D11\", \"line\": 6, \"blind\": \"tn\", \"constrained\": \"tn̄\", \"second_seat\": \"itatī\", \"why_it_differs\": \"The second seat joins 'ita' and 'tn̄' and reads 'tī' for 'tn̄'.\"}, {\"id\": \"D12\", \"line\": 7, \"blind\": \"hac ea\", \"constrained\": \"hac ea\", \"second_seat\": \"hacca\", \"why_it_differs\": \"Word division, and e against c.\"}, {\"id\": \"D13\", \"line\": 8, \"blind\": \"pu[...4...]s iac\", \"constrained\": \"pu[...4...]s iac\", \"second_seat\": \"punicis iae\", \"why_it_differs\": \"The second seat reads 'punicis' and a final e. I leave the middle open and read a final c.\"}, {\"id\": \"D14\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"cura ſb̓e furioſi uel demētis\", \"why_it_differs\": \"The second seat reads a ninth line. It falls outside this block's 8 lines and belongs to the next block.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00061 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 5 item(s).\n  L1: rows 8-121 of the image; 1 small stroke(s) just off the line\n  L2: rows 121-167 of the image\n  L3: rows 167-201 of the image\n  L4: rows 201-236 of the image\n  L5: rows 236-277 of the image\n  L6: rows 277-325 of the image\n  L7: rows 325-367 of the image\n  L8: rows 367-402 of the image\n  M2: isolated, at x 384-402, y -7-16 (35% across, -2% down)\n  M3: isolated, at x 403-410, y 1-10 (36% across, 0% down)\n  M4: isolated, at x 411-421, y 2-12 (37% across, 0% down)\n  M5: interlinear, at x 417-425, y 34-38 (38% across, 8% down)\n  M6: large, at x 674-713, y 95-169 (61% across, 23% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"p[...4...]\", \"constrained\": \"p[...4...]\", \"second_seat\": \"princē\", \"why_it_differs\": \"The second seat reads 'princē'. My ink shows minims and c/e but no clear r. Left open.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"mod[...1...]a\", \"constrained\": \"mod[...1...]a\", \"second_seat\": \"mod̓a\", \"why_it_differs\": \"We agree there is a mark before the final a. The second seat calls it a hook; I left it unresolved.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"tioe\", \"constrained\": \"tiōe\", \"second_seat\": \"tice\", \"why_it_differs\": \"Second letter group: I read o with a bar; the second seat reads c+e.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"dotis\", \"constrained\": \"dotis\", \"second_seat\": \"docis\", \"why_it_differs\": \"t against c: the cross-stroke is visible to me.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"[...1...]t. an\", \"constrained\": \"[...1...]t. an̄\", \"second_seat\": \"ꝙt. in\", \"why_it_differs\": \"The sign before t is open in my reading. I also read 'an̄' where the second seat reads 'in'; the bowl of a is visible.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"do[...1...]i\", \"constrained\": \"do[...1...]i\", \"second_seat\": \"doī\", \"why_it_differs\": \"The second seat sees a mark over i; I see a possible extra letter.\"}, {\"id\": \"D7\", \"line\": 3, \"blind\": \"ta\", \"constrained\": \"ta\", \"second_seat\": \"tā\", \"why_it_differs\": \"The second seat reads a bar over a at the end of the line; I did not see one clearly.\"}, {\"id\": \"D8\", \"line\": 4, \"blind\": \"maioribꝰ d[...2...]nitis\", \"constrained\": \"maioribꝰ d[...2...]nitis\", \"second_seat\": \"maroribꝰ de n̄tis\", \"why_it_differs\": \"The second seat reads r for i in 'maior-', splits 'de n̄tis' into two words, and reads 'e'. I read one word with 2 letters undetermined.\"}, {\"id\": \"D9\", \"line\": 4, \"blind\": \"n hi\", \"constrained\": \"n̄ hi̓\", \"second_seat\": \"n̄bꝰ\", \"why_it_differs\": \"The second seat reads 'n̄bꝰ' as one word; I read 'n̄' followed by a separate word 'hi' with a raised mark.\"}, {\"id\": \"D10\", \"line\": 5, \"blind\": \"gene eorum\", \"constrained\": \"gen̄e eorum\", \"second_seat\": \"genere corum\", \"why_it_differs\": \"The second seat writes 'genere' in full where I see an interlinear mark for the left-out r. It also reads 'corum' for 'eorum' (c against e).\"}, {\"id\": \"D11\", \"line\": 6, \"blind\": \"tn\", \"constrained\": \"tn̄\", \"second_seat\": \"itatī\", \"why_it_differs\": \"The second seat joins 'ita' and 'tn̄' and reads 'tī' for 'tn̄'.\"}, {\"id\": \"D12\", \"line\": 7, \"blind\": \"hac ea\", \"constrained\": \"hac ea\", \"second_seat\": \"hacca\", \"why_it_differs\": \"Word division, and e against c.\"}, {\"id\": \"D13\", \"line\": 8, \"blind\": \"pu[...4...]s iac\", \"constrained\": \"pu[...4...]s iac\", \"second_seat\": \"punicis iae\", \"why_it_differs\": \"The second seat reads 'punicis' and a final e. I leave the middle open and read a final c.\"}, {\"id\": \"D14\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"cura ſb̓e furioſi uel demētis\", \"why_it_differs\": \"The second seat reads a ninth line. It falls outside this block's 8 lines and belongs to the next block.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01XL4JKV96E3papGcoNo8X5n",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01QLkJhp3yheSXaqckamqpT2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_014amJXEqvU4tAzNR3wvgMjB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Etb2QH1rMidkbQoq1AAKcF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01CohU4WKwugkkcJYes3NP4z",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01K3SgETFUbwJrbueibD88aj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Fz3AJtRZFJ7XePfAR6nSoP",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01C4VjeY1ZjHW12857u3fg5b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XL4JKV96E3papGcoNo8X5n",
+   "content": "line 1: rows 0-129, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QLkJhp3yheSXaqckamqpT2",
+   "content": "line 2: rows 113-175, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014amJXEqvU4tAzNR3wvgMjB",
+   "content": "line 3: rows 159-209, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Etb2QH1rMidkbQoq1AAKcF",
+   "content": "line 4: rows 193-244, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CohU4WKwugkkcJYes3NP4z",
+   "content": "line 5: rows 228-285, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01K3SgETFUbwJrbueibD88aj",
+   "content": "line 6: rows 269-333, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Fz3AJtRZFJ7XePfAR6nSoP",
+   "content": "line 7: rows 317-375, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C4VjeY1ZjHW12857u3fg5b",
+   "content": "line 8: rows 359-410, magnified x1.44; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r02_b01__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "possible abbreviation marks over the minims and over the final e of the first word ('p?nic? ')",
+     "position": "above the letters, but hard to tell from the minims"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "p with a stroke through the descender, before 'one'",
+     "position": "on the descender of p"
+    },
+    {
+     "line": 1,
+     "word": 4,
+     "mark": "possible mark at the end of 'mod?a'",
+     "position": "after the final letter"
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "bar over o in 'tio?e'",
+     "position": "above o"
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "a sign shaped like 'ꝙ' or '⁊' followed by t and a point",
+     "position": "on the line"
+    },
+    {
+     "line": 2,
+     "word": 4,
+     "mark": "tilde over n in 'an'",
+     "position": "above n"
+    },
+    {
+     "line": 3,
+     "word": 3,
+     "mark": "bar over p in 'pntib'; the tall stroke M6 also sits over this word",
+     "position": "above p"
+    },
+    {
+     "line": 3,
+     "word": 3,
+     "mark": "ꝰ (-us) after b",
+     "position": "raised, at the end of the word"
+    },
+    {
+     "line": 4,
+     "word": 1,
+     "mark": "ꝰ after b in 'maiorib'",
+     "position": "raised, at the end of the word"
+    },
+    {
+     "line": 4,
+     "word": 2,
+     "mark": "possible mark over the letters after d",
+     "position": "above"
+    },
+    {
+     "line": 4,
+     "word": 4,
+     "mark": "bar over n",
+     "position": "above n"
+    },
+    {
+     "line": 4,
+     "word": 5,
+     "mark": "mark after 'hi'",
+     "position": "raised, at the end of the word"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "superscript stroke over 'gen?e' (r left out)",
+     "position": "interlinear, above the middle of the word"
+    },
+    {
+     "line": 6,
+     "word": 4,
+     "mark": "bar over n in 'tn'",
+     "position": "above n"
+    },
+    {
+     "line": 7,
+     "word": 4,
+     "mark": "stroke through l in 'ul' (u + l with a cross-stroke)",
+     "position": "on the ascender"
+    },
+    {
+     "line": 8,
+     "word": 5,
+     "mark": "possible bar over u in 'pu?ncis'",
+     "position": "above"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "p[...4...] pſone quam mod[...1...]a",
+     "unresolved_spans": [
+      "[...4...] word 1: minims and c/e; ink admits 'nice' or 'mice'",
+      "[...1...] word 4: a single letter or mark before the final a"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tioe dotis [...1...]t. an nuptias do[...1...]i",
+     "unresolved_spans": [
+      "[...1...] sign before t: ꝙ or ⁊",
+      "[...1...] word 6: a or nothing between o and i"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "tionis ſtatuenda pntibꝰ ta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "maioribꝰ d[...2...]nitis nec n hi",
+     "unresolved_spans": [
+      "[...2...] after d: e/c + i/g; ink admits 'ec' or 'ig'"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "qui ex gene eorum nobili",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ores ſunt ita tn ut nulla ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "hac ea oriatur ul in hac re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gia urbe uel in pu[...4...]s iac",
+     "unresolved_spans": [
+      "[...4...] minims + c/a + i/y: 'incij' or 'inaij'"
+     ]
+    }
+   ],
+   "context_named": "This is a Code constitution on the dowry and gift before marriage ('dotis et ante nuptias donationis') to be set, with a contrast between higher ranks ('maioribus dignitatibus'?) and the provinces. I checked each word only against what its letters admit. I did not call the authority banks, so nothing below is constrained by them.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "p[...4...] pſone quam mod[...1...]a",
+     "unresolved_spans": [
+      "word 1 [...4...]",
+      "word 4 [...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tiōe dotis [...1...]t. an̄ nuptias do[...1...]i",
+     "unresolved_spans": [
+      "sign before t",
+      "word 6"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "tionis ſtatuenda p̄ntibꝰ ta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "maioribꝰ d[...2...]nitis nec n̄ hi̓",
+     "unresolved_spans": [
+      "word 2 [...2...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "qui ex gen̄e eorum nobili",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ores ſunt ita tn̄ ut nulla ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "hac ea oriatur ul̓ in hac re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gia urbe uel in pu[...4...]s iac",
+     "unresolved_spans": [
+      "word 5 [...4...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "form": "pſone",
+     "expanded": "personae"
+    },
+    {
+     "line": 2,
+     "form": "tiōe",
+     "expanded": "tione (end of the word broken from the line before)"
+    },
+    {
+     "line": 2,
+     "form": "an̄",
+     "expanded": "ante"
+    },
+    {
+     "line": 3,
+     "form": "p̄ntibꝰ",
+     "expanded": "praesentibus"
+    },
+    {
+     "line": 4,
+     "form": "maioribꝰ",
+     "expanded": "maioribus"
+    },
+    {
+     "line": 4,
+     "form": "nec n̄",
+     "expanded": "nec non"
+    },
+    {
+     "line": 4,
+     "form": "hi̓",
+     "expanded": "his"
+    },
+    {
+     "line": 5,
+     "form": "gen̄e",
+     "expanded": "genere"
+    },
+    {
+     "line": 6,
+     "form": "tn̄",
+     "expanded": "tamen"
+    },
+    {
+     "line": 7,
+     "form": "ul̓",
+     "expanded": "uel"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not call any bank, so no expansion has been checked against the abbreviation inventory. Treat them as palaeographic readings only.",
+    "Line 2: the sign before 't.' is unresolved. The ink admits either 'ꝙ' or '⁊'. Context points to 'et', but I have not chosen.",
+    "Line 4, d[...2...]nitis: context suggests 'dignitatibus' (dignit-), but the ink is ambiguous. Left open.",
+    "Line 8, pu[...4...]s: probably the provinces ('prouinciis'), but the letters are not certain.",
+    "Line 8, 'iac': the line ends in the margin and the word carries on into the next line, which is outside this block."
+   ],
+   "unclassified_marks": [
+    "M2-M4: small isolated strokes above the column at x 384-421. Not readable; they may be a cropped marginal note or pen trial (they look like 'pu').",
+    "M5: a short stroke between the lines at x 417-425, y 34-38. Not writing: a stray pen stroke or the tip of an ascender."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read; the small stroke just off the line = M5",
+     "L2 read",
+     "L3 read",
+     "L4 read",
+     "L5 read",
+     "L6 read",
+     "L7 read",
+     "L8 read"
+    ],
+    "items": [
+     "M2: not writing that I can read: isolated stroke above the column (possibly a cropped note)",
+     "M3: not writing that I can read: isolated stroke, same group as M2",
+     "M4: not writing that I can read: isolated stroke, same group as M2",
+     "M5: not writing: stray interlinear stroke above line 1 'pſone'",
+     "M6: attached to 'p̄ntibꝰ' (line 3) as the tall abbreviation/ascender stroke rising from line 2 into line 3"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "p[...4...]",
+     "constrained": "p[...4...]",
+     "second_seat": "princē",
+     "why_it_differs": "The second seat reads 'princē'. My ink shows minims and c/e but no clear r. Left open."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "mod[...1...]a",
+     "constrained": "mod[...1...]a",
+     "second_seat": "mod̓a",
+     "why_it_differs": "We agree there is a mark before the final a. The second seat calls it a hook; I left it unresolved."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "tioe",
+     "constrained": "tiōe",
+     "second_seat": "tice",
+     "why_it_differs": "Second letter group: I read o with a bar; the second seat reads c+e."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "dotis",
+     "constrained": "dotis",
+     "second_seat": "docis",
+     "why_it_differs": "t against c: the cross-stroke is visible to me."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "[...1...]t. an",
+     "constrained": "[...1...]t. an̄",
+     "second_seat": "ꝙt. in",
+     "why_it_differs": "The sign before t is open in my reading. I also read 'an̄' where the second seat reads 'in'; the bowl of a is visible."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "do[...1...]i",
+     "constrained": "do[...1...]i",
+     "second_seat": "doī",
+     "why_it_differs": "The second seat sees a mark over i; I see a possible extra letter."
+    },
+    {
+     "id": "D7",
+     "line": 3,
+     "blind": "ta",
+     "constrained": "ta",
+     "second_seat": "tā",
+     "why_it_differs": "The second seat reads a bar over a at the end of the line; I did not see one clearly."
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "blind": "maioribꝰ d[...2...]nitis",
+     "constrained": "maioribꝰ d[...2...]nitis",
+     "second_seat": "maroribꝰ de n̄tis",
+     "why_it_differs": "The second seat reads r for i in 'maior-', splits 'de n̄tis' into two words, and reads 'e'. I read one word with 2 letters undetermined."
+    },
+    {
+     "id": "D9",
+     "line": 4,
+     "blind": "n hi",
+     "constrained": "n̄ hi̓",
+     "second_seat": "n̄bꝰ",
+     "why_it_differs": "The second seat reads 'n̄bꝰ' as one word; I read 'n̄' followed by a separate word 'hi' with a raised mark."
+    },
+    {
+     "id": "D10",
+     "line": 5,
+     "blind": "gene eorum",
+     "constrained": "gen̄e eorum",
+     "second_seat": "genere corum",
+     "why_it_differs": "The second seat writes 'genere' in full where I see an interlinear mark for the left-out r. It also reads 'corum' for 'eorum' (c against e)."
+    },
+    {
+     "id": "D11",
+     "line": 6,
+     "blind": "tn",
+     "constrained": "tn̄",
+     "second_seat": "itatī",
+     "why_it_differs": "The second seat joins 'ita' and 'tn̄' and reads 'tī' for 'tn̄'."
+    },
+    {
+     "id": "D12",
+     "line": 7,
+     "blind": "hac ea",
+     "constrained": "hac ea",
+     "second_seat": "hacca",
+     "why_it_differs": "Word division, and e against c."
+    },
+    {
+     "id": "D13",
+     "line": 8,
+     "blind": "pu[...4...]s iac",
+     "constrained": "pu[...4...]s iac",
+     "second_seat": "punicis iae",
+     "why_it_differs": "The second seat reads 'punicis' and a final e. I leave the middle open and read a final c."
+    },
+    {
+     "id": "D14",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "cura ſb̓e furioſi uel demētis",
+     "why_it_differs": "The second seat reads a ninth line. It falls outside this block's 8 lines and belongs to the next block."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  29683,
+  12814,
+  41879
+ ],
+ "usd": 0.7599,
+ "protocol": "compact-fresh-adj"
+}

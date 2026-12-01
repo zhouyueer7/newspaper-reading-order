@@ -1,0 +1,499 @@
+{
+ "leaf": "p_00058",
+ "region": "g0r01",
+ "unit": "g0r01",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r01 of leaf p_00058 (role recorded: marginal-note).\nINK CHECKLIST for g0r01: 2 line(s), 11 item(s).\n  L1: rows 36-79 of the image\n  L2: rows 79-139 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 161-166, y 24-26 (33% across, 9% down)\n  M2: isolated, at x 321-339, y 24-29 (67% across, 9% down)\n  M3: isolated, at x 233-243, y 25-26 (48% across, 10% down)\n  M4: isolated, at x 255-263, y 25-26 (53% across, 10% down)\n  M5: isolated, at x 272-290, y 25-27 (56% across, 10% down)\n  M6: isolated, at x 346-369, y 25-27 (72% across, 10% down)\n  M7: isolated, at x 386-392, y 25-27 (80% across, 10% down)\n  M8: interlinear, at x 149-155, y 58-63 (31% across, 23% down)\n  M9: interlinear, at x 319-332, y 97-104 (66% across, 38% down)\n  M10: interlinear, at x 267-272, y 99-104 (55% across, 39% down)\n  M11: large, at x 354-468, y 122-201 (73% across, 47% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  q̄nto dñi - Acto -\n  F. d̄ ap. j. ex ꝯstͣs n. o idēꝰ\n  .p. i. c̄r̄ v̄bo i e t̄sp̄sijt̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01KRtz2sdHtBiRMVXjkzzk3j",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"ff. d ap.\"}"
+     }
+    },
+    {
+     "id": "toolu_01CnSoRaR1a8q7BrpytwEdF3",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76fst\\u0363s\"}"
+     }
+    },
+    {
+     "id": "toolu_01WWo9wZVXtqc7D1u5n9DdPS",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0304to\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KRtz2sdHtBiRMVXjkzzk3j",
+   "content": "{\"query\": \"ff. d ap.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"ad exhibendum\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"derived-from-legum\", \"citations\": [\"C 3.42\"]}, {\"rubric\": \"Ad legem Aquiliam\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"D 9.2\"]}, {\"rubric\": \"Ad legem Fabiam\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"C 9.20\"]}, {\"rubric\": \"Ad legem Viselliam\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"C 9.21\"]}, {\"rubric\": \"ad extraneum transferre\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 11.56\"]}], \"decision_rule\": \"margin between best and second best is 0.067. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CnSoRaR1a8q7BrpytwEdF3",
+   "content": "{\"query\": \"ꝯstͣs\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"sts\", \"expansions\": [\"suprascriptis\"], \"mark_layer\": \"above:2|groundline:5|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WWo9wZVXtqc7D1u5n9DdPS",
+   "content": "{\"query\": \"q̄to\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Qto\", \"expansions\": [\"Quanto\"], \"mark_layer\": \"above:1,2|groundline:4|below:7,8\"}, {\"characters\": \"qto\", \"expansions\": [\"quaestio\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"Q[to]\", \"expansions\": [\"Quanto\"], \"mark_layer\": \"above:2,3|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GNzcxRYbKem4sFhi6pdZDa",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de appellationibus\"}"
+     }
+    },
+    {
+     "id": "toolu_016ghcna1eBz3LeNfLpqhWbE",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"verbo respondit\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GNzcxRYbKem4sFhi6pdZDa",
+   "content": "{\"query\": \"de appellationibus\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE APPELLATIONIBUS ET RELATIONIBUS\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"running-head\", \"citations\": [\"D 49.1\"]}, {\"rubric\": \"Appellationibus\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"ok\", \"citations\": [\"VI 2.15\", \"Clem 2.12\"]}, {\"rubric\": \"appellationibus\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"derived-from-legum-SINGLE-VOTE\", \"citations\": [\"C 49.1\"]}, {\"rubric\": \"appellationibus\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"derived-from-legum\", \"citations\": [\"X 2.28\"]}, {\"rubric\": \"Iarn trigesirna (g) de appellationibus\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"ok\", \"citations\": [\"C 7.62\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ghcna1eBz3LeNfLpqhWbE",
+   "content": "{\"query\": \"verbo respondit\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"diversorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Advocatis diversorum iudiciorum\", \"Officio diversorum iudicum\", \"advocatis diversorum iudiciorum\"]}, {\"form\": \"rescindi\", \"source\": \"title rubric\", \"in_rubrics\": [\"Sententiam rescindi non posse\", \"rescindi\"]}, {\"form\": \"verborum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Verborum et rerum significatione\", \"Verborum et rerum significatione=de Verborum significatione\", \"Verborum obligatione\"]}, {\"form\": \"verbarum\", \"source\": \"title rubric\", \"in_rubrics\": [\"verbarum significatiane\"]}, {\"form\": \"verbis\", \"source\": \"title rubric\", \"in_rubrics\": [\"actione (v=praescriptis verbis.)\", \"praescriptis verbis\"]}, {\"form\": \"r es t\", \"source\": \"title rubric\", \"in_rubrics\": [\"Sententiam passis et r es t i tut i s\"]}, {\"form\": \"es t i\", \"source\": \"title rubric\", \"in_rubrics\": [\"Sententiam passis et r es t i tut i s\"]}, {\"form\": \"r i b\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fideiussoribus et man dato r i b u s\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺı.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"ꝺı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":1,\"mark\":\"general abbreviation stroke over q, the start of word 1 (M8 area, x149-155)\",\"expanded\":false},{\"line\":1,\"word\":2,\"mark\":\"tilde over n in 'dn'\",\"expanded\":false},{\"line\":2,\"word\":1,\"mark\":\"double-f ligature with a crossing stroke ('ff.')\",\"expanded\":false},{\"line\":2,\"word\":2,\"mark\":\"stroke through or over d\",\"expanded\":false},{\"line\":2,\"word\":3,\"mark\":\"point after 'ap'\",\"expanded\":false},{\"line\":2,\"word\":4,\"mark\":\"'l' crossed, followed by a point\",\"expanded\":false},{\"line\":2,\"word\":6,\"mark\":\"con- sign (ꝯ) at the start; superscript a over t (M10 sits near this word, at x267-272)\",\"expanded\":false},{\"line\":2,\"word\":8,\"mark\":\"superscript stroke or flourish at the end of the word (M9, x319-332)\",\"expanded\":false},{\"line\":3,\"word\":1,\"mark\":\"points on both sides; p with a stroke through the stem\",\"expanded\":false},{\"line\":3,\"word\":2,\"mark\":\"bar over c and r\",\"expanded\":false},{\"line\":3,\"word\":3,\"mark\":\"bar over v\",\"expanded\":false},{\"line\":3,\"word\":4,\"mark\":\"ending stroke or flourish on the last word\",\"expanded\":false}],\n\"blind\":[{\"line\":1,\"text\":\"q̄nto dñi·[...2...] acto –\",\"unresolved_spans\":[\"[...2...] after dñi\"]},{\"line\":2,\"text\":\"ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]\",\"unresolved_spans\":[\"[...3...] final word after 'o'\"]},{\"line\":3,\"text\":\"·ꝑi· c̄r· v̄bo [...8...]\",\"unresolved_spans\":[\"[...8...] final word, read as r-e-s-p-i-... with minims that cannot be counted\"]}],\n\"context_named\":\"Marginal note: a short heading or catchword ('quanto ... acto') above a legal allegation that cites the Digest (ff.), probably title d[e] ap[pellationibus], l. ex constitutionibus or similar, followed by a cross-reference with 'verbo'. The letters do not settle the law number or the final words.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"q̄nto dñi·[...2...] acto –\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":2,\"text\":\"ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]\",\"unresolved_spans\":[\"[...3...]\"]},{\"line\":3,\"text\":\"·ꝑi· c̄r· v̄bo [...8...]\",\"unresolved_spans\":[\"[...8...]\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"quanto domini [...2...] acto –\"},{\"line\":2,\"text\":\"ff. de ap(pellationibus) l(ege) ex [...] n(on) o[...3...]\"},{\"line\":3,\"text\":\"[...] verbo [...8...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"lookup_titulus 'de appellationibus' REFUSED: the margin was 0.000 (D 49.1 against VI 2.15, Clem 2.12, X 2.28). The citation is left unresolved and the rubric is reported only as read: 'd̄ ap·'.\",\"The abbreviation bank expands 'ꝯstͣs' only as 'suprascriptis'. The letters show the con- sign (ꝯ), which does not match that entry, so I did not take it. The word stays unexpanded and I did not supply 'constitutionibus'.\",\"The term-of-art bank gave no fitting form for the last word of line 3 (it offered verborum, verbis and rescindi). I selected nothing and left the gap.\",\"The checklist gives 2 lines, but the ink shows 3 baselines: the heading at about y62 and two allegation lines at about y118 and y128. I treated checklist L2 as covering my lines 2 and 3.\"],\n\"unclassified_marks\":[\"M1–M7: specks along the top edge (y24-27), not writing: edge dirt or trimming, or ruling remains.\",\"M11: a large dark T-shaped figure at the right (x354-468, y122-201), not writing: a drawn sign, a ruling cross or show-through. It is not letters.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as line 1, 'q̄nto dñi·[...2...] acto –'\",\"L2: read as lines 2 and 3 (two baselines), 'ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]' / '·ꝑi· c̄r· v̄bo [...8...]'; the 2 small strokes just off the line are M9 and M10\"],\"items\":[\"M1: not writing (edge speck)\",\"M2: not writing (edge speck)\",\"M3: not writing (edge speck)\",\"M4: not writing (edge speck)\",\"M5: not writing (edge speck)\",\"M6: not writing (edge speck)\",\"M7: not writing (edge speck)\",\"M8: attached to the first word of line 1, q̄nto, as its abbreviation stroke\",\"M9: attached to the last word of line 2 (o[...3...]) as a superscript stroke\",\"M10: attached to 'ꝯstͣs' in line 2 as a superscript mark\",\"M11: not writing (large drawn T-figure)\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"dñi·[...2...]\",\"constrained\":\"dñi·[...2...]\",\"second_seat\":\"dñi\",\"why_it_differs\":\"The second seat leaves out the 2 letters after the point, which I see as ink.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"l·\",\"constrained\":\"l·\",\"second_seat\":\"j.\",\"why_it_differs\":\"Same stroke read as a crossed l (lex) by me and as j by the second seat.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"n· o[...3...]\",\"constrained\":\"n· o[...3...]\",\"second_seat\":\"n. o idēꝰ\",\"why_it_differs\":\"The second seat supplies 'idēꝰ'. I cannot settle the last letters.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"·ꝑi·\",\"constrained\":\"·ꝑi·\",\"second_seat\":\".p. i.\",\"why_it_differs\":\"Whether the stroke through p's stem is there, and whether 'p' and 'i' are one word or two.\"},{\"id\":\"D5\",\"line\":3,\"blind\":\"[...8...]\",\"constrained\":\"[...8...]\",\"second_seat\":\"i e t̄sp̄sijt̄\",\"why_it_differs\":\"The second seat splits this into 'i e' plus a word. I see one word starting r-e-s-p-i and leave it as a gap.\"},{\"id\":\"D6\",\"line\":\"L1/L2\",\"blind\":\"3 baselines\",\"constrained\":\"3 baselines\",\"second_seat\":\"3 lines\",\"why_it_differs\":\"We agree on 3 lines. The checklist's count of 2 is the mismatch.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011gcm9BkckciGRTe9k2nm7f",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Cg3kxMEUu7aJpKegSuqWZr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011gcm9BkckciGRTe9k2nm7f",
+   "content": "line 1: rows 28-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Cg3kxMEUu7aJpKegSuqWZr",
+   "content": "line 2: rows 71-147, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r01__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r01__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\":[{\"id\":\"D1\",\"line\":1,\"span\":\"[...2...]\",\"text\":\"[...2...]\",\"evidence\":\"unresolved\",\"why\":\"Zoom shows two glyphs after a stroke following dñi, perhaps 'ci' or 'et'. Neither is certain, but the ink is present.\",\"authority\":null,\"rejected_rivals\":[\"omission (second seat)\",\"ci\",\"et\"],\"glyph_count\":2},{\"id\":\"D2\",\"line\":2,\"span\":\"l·\",\"text\":\"[...1...]·\",\"evidence\":\"unresolved\",\"why\":\"One upright between points could be a crossed l or a j. No bank selects between them.\",\"authority\":null,\"rejected_rivals\":[\"l\",\"j\"],\"glyph_count\":1},{\"id\":\"D3\",\"line\":2,\"span\":\"o[...3...]\",\"text\":\"o[...3...]\",\"evidence\":\"unresolved\",\"why\":\"After o there is an upright, d with a superscript, and a final flourish. The first letter could be l or i, so 'idēꝰ' is not settled.\",\"authority\":null,\"rejected_rivals\":[\"idēꝰ\",\"ldēꝰ\"],\"glyph_count\":3},{\"id\":\"D4\",\"line\":3,\"span\":\"·ꝑi·\",\"text\":\"·[...1...]·i·\",\"evidence\":\"unresolved\",\"why\":\"A point clearly separates p from i. I cannot tell whether the stroke through the p stem is there.\",\"authority\":null,\"rejected_rivals\":[\"ꝑ\",\"p\"],\"glyph_count\":1},{\"id\":\"D5\",\"line\":3,\"span\":\"[...8...]\",\"text\":\"[...9...]\",\"evidence\":\"unresolved\",\"why\":\"Zoom shows i, a stroke, then c/e-e-s-p-i and minims I cannot count. No reading is settled.\",\"authority\":null,\"rejected_rivals\":[\"i e t̄sp̄sijt̄\",\"respi...\"],\"glyph_count\":9},{\"id\":\"D6\",\"line\":2,\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"The zoom crop shows two separate baselines inside checklist L2, so the text has three lines in all.\",\"authority\":null,\"rejected_rivals\":[\"2 lines (checklist)\"],\"glyph_count\":null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "general abbreviation stroke over q, the start of word 1 (M8 area, x149-155)",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "tilde over n in 'dn'",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "double-f ligature with a crossing stroke ('ff.')",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "stroke through or over d",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "point after 'ap'",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 4,
+     "mark": "'l' crossed, followed by a point",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 6,
+     "mark": "con- sign (ꝯ) at the start; superscript a over t (M10 sits near this word, at x267-272)",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "word": 8,
+     "mark": "superscript stroke or flourish at the end of the word (M9, x319-332)",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "word": 1,
+     "mark": "points on both sides; p with a stroke through the stem",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "word": 2,
+     "mark": "bar over c and r",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "word": 3,
+     "mark": "bar over v",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "word": 4,
+     "mark": "ending stroke or flourish on the last word",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "q̄nto dñi·[...2...] acto –",
+     "unresolved_spans": [
+      "[...2...] after dñi"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]",
+     "unresolved_spans": [
+      "[...3...] final word after 'o'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "·ꝑi· c̄r· v̄bo [...8...]",
+     "unresolved_spans": [
+      "[...8...] final word, read as r-e-s-p-i-... with minims that cannot be counted"
+     ]
+    }
+   ],
+   "context_named": "Marginal note: a short heading or catchword ('quanto ... acto') above a legal allegation that cites the Digest (ff.), probably title d[e] ap[pellationibus], l. ex constitutionibus or similar, followed by a cross-reference with 'verbo'. The letters do not settle the law number or the final words.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "q̄nto dñi·[...2...] acto –",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "·ꝑi· c̄r· v̄bo [...8...]",
+     "unresolved_spans": [
+      "[...8...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "quanto domini [...2...] acto –"
+    },
+    {
+     "line": 2,
+     "text": "ff. de ap(pellationibus) l(ege) ex [...] n(on) o[...3...]"
+    },
+    {
+     "line": 3,
+     "text": "[...] verbo [...8...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_titulus 'de appellationibus' REFUSED: the margin was 0.000 (D 49.1 against VI 2.15, Clem 2.12, X 2.28). The citation is left unresolved and the rubric is reported only as read: 'd̄ ap·'.",
+    "The abbreviation bank expands 'ꝯstͣs' only as 'suprascriptis'. The letters show the con- sign (ꝯ), which does not match that entry, so I did not take it. The word stays unexpanded and I did not supply 'constitutionibus'.",
+    "The term-of-art bank gave no fitting form for the last word of line 3 (it offered verborum, verbis and rescindi). I selected nothing and left the gap.",
+    "The checklist gives 2 lines, but the ink shows 3 baselines: the heading at about y62 and two allegation lines at about y118 and y128. I treated checklist L2 as covering my lines 2 and 3."
+   ],
+   "unclassified_marks": [
+    "M1–M7: specks along the top edge (y24-27), not writing: edge dirt or trimming, or ruling remains.",
+    "M11: a large dark T-shaped figure at the right (x354-468, y122-201), not writing: a drawn sign, a ruling cross or show-through. It is not letters."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as line 1, 'q̄nto dñi·[...2...] acto –'",
+     "L2: read as lines 2 and 3 (two baselines), 'ff. d̄ ap· l· ex ꝯstͣs n· o[...3...]' / '·ꝑi· c̄r· v̄bo [...8...]'; the 2 small strokes just off the line are M9 and M10"
+    ],
+    "items": [
+     "M1: not writing (edge speck)",
+     "M2: not writing (edge speck)",
+     "M3: not writing (edge speck)",
+     "M4: not writing (edge speck)",
+     "M5: not writing (edge speck)",
+     "M6: not writing (edge speck)",
+     "M7: not writing (edge speck)",
+     "M8: attached to the first word of line 1, q̄nto, as its abbreviation stroke",
+     "M9: attached to the last word of line 2 (o[...3...]) as a superscript stroke",
+     "M10: attached to 'ꝯstͣs' in line 2 as a superscript mark",
+     "M11: not writing (large drawn T-figure)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "dñi·[...2...]",
+     "constrained": "dñi·[...2...]",
+     "second_seat": "dñi",
+     "why_it_differs": "The second seat leaves out the 2 letters after the point, which I see as ink."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "l·",
+     "constrained": "l·",
+     "second_seat": "j.",
+     "why_it_differs": "Same stroke read as a crossed l (lex) by me and as j by the second seat."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "n· o[...3...]",
+     "constrained": "n· o[...3...]",
+     "second_seat": "n. o idēꝰ",
+     "why_it_differs": "The second seat supplies 'idēꝰ'. I cannot settle the last letters."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "·ꝑi·",
+     "constrained": "·ꝑi·",
+     "second_seat": ".p. i.",
+     "why_it_differs": "Whether the stroke through p's stem is there, and whether 'p' and 'i' are one word or two."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "[...8...]",
+     "constrained": "[...8...]",
+     "second_seat": "i e t̄sp̄sijt̄",
+     "why_it_differs": "The second seat splits this into 'i e' plus a word. I see one word starting r-e-s-p-i and leave it as a gap."
+    },
+    {
+     "id": "D6",
+     "line": "L1/L2",
+     "blind": "3 baselines",
+     "constrained": "3 baselines",
+     "second_seat": "3 lines",
+     "why_it_differs": "We agree on 3 lines. The checklist's count of 2 is the mismatch."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows two glyphs after a stroke following dñi, perhaps 'ci' or 'et'. Neither is certain, but the ink is present.",
+     "authority": null,
+     "rejected_rivals": [
+      "omission (second seat)",
+      "ci",
+      "et"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "l·",
+     "text": "[...1...]·",
+     "evidence": "unresolved",
+     "why": "One upright between points could be a crossed l or a j. No bank selects between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "l",
+      "j"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "o[...3...]",
+     "text": "o[...3...]",
+     "evidence": "unresolved",
+     "why": "After o there is an upright, d with a superscript, and a final flourish. The first letter could be l or i, so 'idēꝰ' is not settled.",
+     "authority": null,
+     "rejected_rivals": [
+      "idēꝰ",
+      "ldēꝰ"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "·ꝑi·",
+     "text": "·[...1...]·i·",
+     "evidence": "unresolved",
+     "why": "A point clearly separates p from i. I cannot tell whether the stroke through the p stem is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑ",
+      "p"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "[...8...]",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows i, a stroke, then c/e-e-s-p-i and minims I cannot count. No reading is settled.",
+     "authority": null,
+     "rejected_rivals": [
+      "i e t̄sp̄sijt̄",
+      "respi..."
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The zoom crop shows two separate baselines inside checklist L2, so the text has three lines in all.",
+     "authority": null,
+     "rejected_rivals": [
+      "2 lines (checklist)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  25141,
+  6697,
+  13742
+ ],
+ "usd": 0.24,
+ "protocol": "compact"
+}

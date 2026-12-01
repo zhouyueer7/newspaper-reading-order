@@ -1,0 +1,458 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b04",
+ "first_line": 25,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b04: 8 line(s), 2 item(s).\n  L1: rows 8-40 of the image\n  L2: rows 40-72 of the image; 1 small stroke(s) just off the line\n  L3: rows 72-106 of the image; 2 small stroke(s) just off the line\n  L4: rows 106-142 of the image\n  L5: rows 142-178 of the image\n  L6: rows 178-210 of the image; 1 small stroke(s) just off the line\n  L7: rows 210-246 of the image\n  L8: rows 246-280 of the image\n  M5: large, at x 179-211, y -25-33 (51% across, -9% down)\n  M6: large, at x 165-207, y 219-274 (47% across, 76% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſemates\n  de portan\n  tur. docer\n  tes mor\n  untur ꝯt̄\n  ſi ad ſacri\n  ficium l\n  intemp\n  lum c̄iſa\n  en ficantꝰ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"mark\":\"oblique virgula between 'tur' and 'docer'\",\"position\":\"x≈175, on the line\"},\n {\"line\":3,\"mark\":\"oblique virgula between 'untur' and 'ꝯ'\",\"position\":\"mid-line\"},\n {\"line\":3,\"mark\":\"ꝯ (con/contra sign)\",\"position\":\"after the virgula\"},\n {\"line\":3,\"mark\":\"superscript horizontal stroke over the letter after ꝯ (t̄)\",\"position\":\"above line end; one of the 2 small strokes off the line\"},\n {\"line\":7,\"mark\":\"stroke over c (c̄)\",\"position\":\"above the 'c' of the second word\"},\n {\"line\":8,\"mark\":\"final sign after 'fican', with a descender that looks like g/ꝰ\",\"position\":\"line end\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\"tur / docer\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"tes mor\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"untur / ꝯt̄\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ſi ad ſacri\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"ficium l\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"in temp\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"lum c̄iſa\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"en fican[...1...]\",\"unresolved_spans\":[\"final glyph after 'fican': g-shaped, could be ꝰ, g or q with a mark; 1 glyph\"]}\n],\n\"context_named\":\"A marginal gloss on a constitution against pagan sacrifice (Codex, title de paganis et sacrificiis). The running sense: '...[de]portantur. docentes moriuntur; contra si ad sacrificium in templum ... sacrificantes'. The letters admit 'tur', 'mor|iuntur' (with n/ri minims), 'ſi ad ſacri|ficium', 'in temp|lum'. For 'docer|tes' the letters show r, not n with a mark, so 'docentes' is not admitted without emending. For 'c̄iſa' and the final glyph of L8 the letters stay ambiguous.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"tur / docer\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"tes mor\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"untur / ꝯt̄\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ſi ad ſacri\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"ficium l\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"in temp\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"lum c̄iſa\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"en fican[...1...]\",\"unresolved_spans\":[\"final glyph; 1\"]}\n],\n\"expansion\":[\n {\"line\":3,\"form\":\"ꝯt̄\",\"expanded\":\"[...1...] (con-/contra; not expanded, 1 word)\",\"note\":\"ꝯ + t̄ admits 'contra' or 'constat'; neither chosen\"},\n {\"line\":7,\"form\":\"c̄iſa\",\"expanded\":\"[...5...]\",\"note\":\"mark over c is not resolved\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"L1-2 'docer|tes': the ink shows r. 'docentes' is what the context expects but is not admitted. Kept as written.\",\n \"L2-3 'mor|untur': minims read as 'un'; 'moriuntur' would need 'ri' in the minims. Not forced.\",\n \"L3 ꝯt̄ left unexpanded: 'contra' and 'constat' both fit.\",\n \"L7 'c̄iſa' is not a word I can place; mark over c unresolved.\",\n \"L8 final glyph unresolved (g / ꝰ).\"\n],\n\"unclassified_marks\":[\n \"Line fragments above L1 (rows <8): cropped ink from the line above, outside this region's checklist.\"\n],\n\"ink_checklist\":{\n \"lines\":[\n  {\"line\":1,\"answer\":\"read as 'tur / docer'\"},\n  {\"line\":2,\"answer\":\"read as 'tes mor'; small stroke just off the line: attached to 'mor' as the top of r/serif; not a separate mark\"},\n  {\"line\":3,\"answer\":\"read as 'untur / ꝯt̄'; the 2 small strokes: the superscript bar over t and the head of the virgula\"},\n  {\"line\":4,\"answer\":\"read as 'ſi ad ſacri'\"},\n  {\"line\":5,\"answer\":\"read as 'ficium l'\"},\n  {\"line\":6,\"answer\":\"read as 'in temp'; small stroke just off the line: attached to 'temp' as the p descender/serif; no abbreviation read\"},\n  {\"line\":7,\"answer\":\"read as 'lum c̄iſa'\"},\n  {\"line\":8,\"answer\":\"read as 'en fican[...1...]'\"}\n ],\n \"items\":[\n  {\"item\":\"M5\",\"answer\":\"attached to L1 as the oblique virgula after 'tur', running up into cropped ink from the line above\"},\n  {\"item\":\"M6\",\"answer\":\"attached to L7-L8 as the c̄ mark and the long ſ of 'c̄iſa' plus the f of 'fican' in L8\"}\n ]\n},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"ſemates / de portan\",\"why_it_differs\":\"The second seat reads two lines above L1. This region's image shows only cropped fragments there, so these lines are outside the checklist.\"},\n {\"id\":\"D2\",\"line\":1,\"blind\":\"tur / docer\",\"constrained\":\"tur / docer\",\"second_seat\":\"tur. docer\",\"why_it_differs\":\"I read the separator as a virgula; the second seat has it as a point.\"},\n {\"id\":\"D3\",\"line\":3,\"blind\":\"untur / ꝯt̄\",\"constrained\":\"untur / ꝯt̄\",\"second_seat\":\"untur ꝯt̄\",\"why_it_differs\":\"The second seat leaves out the virgula. The letters agree.\"},\n {\"id\":\"D4\",\"line\":7,\"blind\":\"c̄iſa\",\"constrained\":\"c̄iſa\",\"second_seat\":\"c̄iſa\",\"why_it_differs\":\"The readings agree, but the word is not understood. It needs zoom_line to check the c-mark.\"},\n {\"id\":\"D5\",\"line\":8,\"blind\":\"en fican[...1...]\",\"constrained\":\"en fican[...1...]\",\"second_seat\":\"en ficantꝰ\",\"why_it_differs\":\"The second seat adds 't' and settles the final sign as ꝰ. I see 'fican' plus one g-shaped glyph that I cannot decide on.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "oblique virgula between 'tur' and 'docer'",
+     "position": "x≈175, on the line"
+    },
+    {
+     "line": 3,
+     "mark": "oblique virgula between 'untur' and 'ꝯ'",
+     "position": "mid-line"
+    },
+    {
+     "line": 3,
+     "mark": "ꝯ (con/contra sign)",
+     "position": "after the virgula"
+    },
+    {
+     "line": 3,
+     "mark": "superscript horizontal stroke over the letter after ꝯ (t̄)",
+     "position": "above line end; one of the 2 small strokes off the line"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over c (c̄)",
+     "position": "above the 'c' of the second word"
+    },
+    {
+     "line": 8,
+     "mark": "final sign after 'fican', with a descender that looks like g/ꝰ",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tur / docer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tes mor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "untur / ꝯt̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſi ad ſacri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ficium l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "in temp",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "lum c̄iſa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "en fican[...1...]",
+     "unresolved_spans": [
+      "final glyph after 'fican': g-shaped, could be ꝰ, g or q with a mark; 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss on a constitution against pagan sacrifice (Codex, title de paganis et sacrificiis). The running sense: '...[de]portantur. docentes moriuntur; contra si ad sacrificium in templum ... sacrificantes'. The letters admit 'tur', 'mor|iuntur' (with n/ri minims), 'ſi ad ſacri|ficium', 'in temp|lum'. For 'docer|tes' the letters show r, not n with a mark, so 'docentes' is not admitted without emending. For 'c̄iſa' and the final glyph of L8 the letters stay ambiguous.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tur / docer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tes mor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "untur / ꝯt̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſi ad ſacri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ficium l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "in temp",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "lum c̄iſa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "en fican[...1...]",
+     "unresolved_spans": [
+      "final glyph; 1"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "ꝯt̄",
+     "expanded": "[...1...] (con-/contra; not expanded, 1 word)",
+     "note": "ꝯ + t̄ admits 'contra' or 'constat'; neither chosen"
+    },
+    {
+     "line": 7,
+     "form": "c̄iſa",
+     "expanded": "[...5...]",
+     "note": "mark over c is not resolved"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1-2 'docer|tes': the ink shows r. 'docentes' is what the context expects but is not admitted. Kept as written.",
+    "L2-3 'mor|untur': minims read as 'un'; 'moriuntur' would need 'ri' in the minims. Not forced.",
+    "L3 ꝯt̄ left unexpanded: 'contra' and 'constat' both fit.",
+    "L7 'c̄iſa' is not a word I can place; mark over c unresolved.",
+    "L8 final glyph unresolved (g / ꝰ)."
+   ],
+   "unclassified_marks": [
+    "Line fragments above L1 (rows <8): cropped ink from the line above, outside this region's checklist."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read as 'tur / docer'"
+     },
+     {
+      "line": 2,
+      "answer": "read as 'tes mor'; small stroke just off the line: attached to 'mor' as the top of r/serif; not a separate mark"
+     },
+     {
+      "line": 3,
+      "answer": "read as 'untur / ꝯt̄'; the 2 small strokes: the superscript bar over t and the head of the virgula"
+     },
+     {
+      "line": 4,
+      "answer": "read as 'ſi ad ſacri'"
+     },
+     {
+      "line": 5,
+      "answer": "read as 'ficium l'"
+     },
+     {
+      "line": 6,
+      "answer": "read as 'in temp'; small stroke just off the line: attached to 'temp' as the p descender/serif; no abbreviation read"
+     },
+     {
+      "line": 7,
+      "answer": "read as 'lum c̄iſa'"
+     },
+     {
+      "line": 8,
+      "answer": "read as 'en fican[...1...]'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M5",
+      "answer": "attached to L1 as the oblique virgula after 'tur', running up into cropped ink from the line above"
+     },
+     {
+      "item": "M6",
+      "answer": "attached to L7-L8 as the c̄ mark and the long ſ of 'c̄iſa' plus the f of 'fican' in L8"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "ſemates / de portan",
+     "why_it_differs": "The second seat reads two lines above L1. This region's image shows only cropped fragments there, so these lines are outside the checklist."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "tur / docer",
+     "constrained": "tur / docer",
+     "second_seat": "tur. docer",
+     "why_it_differs": "I read the separator as a virgula; the second seat has it as a point."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "untur / ꝯt̄",
+     "constrained": "untur / ꝯt̄",
+     "second_seat": "untur ꝯt̄",
+     "why_it_differs": "The second seat leaves out the virgula. The letters agree."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "c̄iſa",
+     "constrained": "c̄iſa",
+     "second_seat": "c̄iſa",
+     "why_it_differs": "The readings agree, but the word is not understood. It needs zoom_line to check the c-mark."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "en fican[...1...]",
+     "constrained": "en fican[...1...]",
+     "second_seat": "en ficantꝰ",
+     "why_it_differs": "The second seat adds 't' and settles the final sign as ꝰ. I see 'fican' plus one g-shaped glyph that I cannot decide on."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The lines the second seat reads are outside this region's checklist. Only cropped strokes from above show here (M5); nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſemates / de portan"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "/",
+     "text": "/",
+     "evidence": "G",
+     "why": "The zoom shows a tall slanting stroke rising above the line between tur and docer. It is a virgula, not a point.",
+     "authority": null,
+     "rejected_rivals": [
+      "."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "/",
+     "text": "/",
+     "evidence": "G",
+     "why": "A clear slanted virgula stands between untur and ꝯt̄. The second seat left it out.",
+     "authority": null,
+     "rejected_rivals": [
+      "(no separator)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "c̄iſa",
+     "text": "c̄iſa",
+     "evidence": "G",
+     "why": "A short stroke over c-i is visible. The letters c, i, long s and a are certain. The expansion is left open.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "No t stroke appears after fican. The final glyph has a g- or q-like descender and could be g, ꝗ or ꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "tꝰ"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  34577,
+  11880,
+  34839
+ ],
+ "usd": 0.4305,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b04: 8 line(s), 2 item(s).\n  L1: rows 8-40 of the image\n  L2: rows 40-72 of the image; 1 small stroke(s) just off the line\n  L3: rows 72-106 of the image; 2 small stroke(s) just off the line\n  L4: rows 106-142 of the image\n  L5: rows 142-178 of the image\n  L6: rows 178-210 of the image; 1 small stroke(s) just off the line\n  L7: rows 210-246 of the image\n  L8: rows 246-280 of the image\n  M5: large, at x 179-211, y -25-33 (51% across, -9% down)\n  M6: large, at x 165-207, y 219-274 (47% across, 76% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"ſemates / de portan\", \"why_it_differs\": \"The second seat reads two lines above L1. This region's image shows only cropped fragments there, so these lines are outside the checklist.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"tur / docer\", \"constrained\": \"tur / docer\", \"second_seat\": \"tur. docer\", \"why_it_differs\": \"I read the separator as a virgula; the second seat has it as a point.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"untur / ꝯt̄\", \"constrained\": \"untur / ꝯt̄\", \"second_seat\": \"untur ꝯt̄\", \"why_it_differs\": \"The second seat leaves out the virgula. The letters agree.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"c̄iſa\", \"constrained\": \"c̄iſa\", \"second_seat\": \"c̄iſa\", \"why_it_differs\": \"The readings agree, but the word is not understood. It needs zoom_line to check the c-mark.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"en fican[...1...]\", \"constrained\": \"en fican[...1...]\", \"second_seat\": \"en ficantꝰ\", \"why_it_differs\": \"The second seat adds 't' and settles the final sign as ꝰ. I see 'fican' plus one g-shaped glyph that I cannot decide on.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01RoyZySSDhUGMnGrft9rKJj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01UkmyxRBqpGSNKTUrd5yYAe",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_014sVaPxHpSK7uAaEUj8uYHS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01T74EUvbgdZmWUYU8xAf4Yj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RoyZySSDhUGMnGrft9rKJj",
+   "content": "line 1: rows 0-48, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UkmyxRBqpGSNKTUrd5yYAe",
+   "content": "line 3: rows 64-114, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014sVaPxHpSK7uAaEUj8uYHS",
+   "content": "line 7: rows 202-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T74EUvbgdZmWUYU8xAf4Yj",
+   "content": "line 8: rows 238-288, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b04__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The lines the second seat reads are outside this region's checklist. Only cropped strokes from above show here (M5); nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"ſemates / de portan\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"/\", \"text\": \"/\", \"evidence\": \"G\", \"why\": \"The zoom shows a tall slanting stroke rising above the line between tur and docer. It is a virgula, not a point.\", \"authority\": null, \"rejected_rivals\": [\".\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"/\", \"text\": \"/\", \"evidence\": \"G\", \"why\": \"A clear slanted virgula stands between untur and ꝯt̄. The second seat left it out.\", \"authority\": null, \"rejected_rivals\": [\"(no separator)\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"c̄iſa\", \"text\": \"c̄iſa\", \"evidence\": \"G\", \"why\": \"A short stroke over c-i is visible. The letters c, i, long s and a are certain. The expansion is left open.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"No t stroke appears after fican. The final glyph has a g- or q-like descender and could be g, ꝗ or ꝰ.\", \"authority\": null, \"rejected_rivals\": [\"tꝰ\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

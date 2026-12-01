@@ -1,0 +1,466 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r11",
+ "unit": "g1r11_b02",
+ "first_line": 6,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 6-9 of the 9-line region g1r11 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r11_b02: 4 line(s), 3 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-76 of the image\n  L3: rows 76-107 of the image; 1 small stroke(s) just off the line\n  L4: rows 129-146 of the image\n  M4: large, at x 168-278, y 45-143 (50% across, 29% down)\n  M5: isolated, at x 76-93, y 110-133 (23% across, 71% down)\n  M6: isolated, at x 219-228, y 110-116 (65% across, 71% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  s. desu̇ma. q. i.\n  fi. infiniſi mca\n  ſu. ut .j. de apoſ\n  tatis. l. hi qui\n  ſcim teſt acc\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01RzZPf1kCDvcsEin6EYYViP",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de apostatis\"}"
+     }
+    },
+    {
+     "id": "toolu_01QZ2eixu2ZeTSdQkiKvh2Mx",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fcim\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RzZPf1kCDvcsEin6EYYViP",
+   "content": "{\"query\": \"de apostatis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE APOSTATIS\", \"particle\": null, \"jaccard\": 1.0, \"quality\": \"running-head\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"Apostatis\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"ok\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}], \"decision_rule\": \"margin between best and second best is 0.500. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QZ2eixu2ZeTSdQkiKvh2Mx",
+   "content": "{\"query\": \"ſcim\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"scim\", \"expansions\": [\"sciendum\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"point after 'fi'\", \"position\": \"after the 2nd glyph\"},\n {\"line\": 1, \"mark\": \"possible suspension mark over 'mca'\", \"position\": \"right end of the line, faint, uncertain\"},\n {\"line\": 2, \"mark\": \"point after 'su'\", \"position\": \"after the 2nd glyph\"},\n {\"line\": 2, \"mark\": \"points around 'j'\", \"position\": \"middle of the line\"},\n {\"line\": 3, \"mark\": \"point after 'tatis'\", \"position\": \"after the 5th glyph\"},\n {\"line\": 3, \"mark\": \"point after 'l'\", \"position\": \"after the 'l'\"},\n {\"line\": 4, \"mark\": \"horizontal stroke over 'ſcim'\", \"position\": \"above glyphs 2-3\"},\n {\"line\": 4, \"mark\": \"suspension stroke or point after 'teſt'\", \"position\": \"after the 4th glyph\"},\n {\"line\": 4, \"mark\": \"point after 'acc'\", \"position\": \"end of the line\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"fi. mfiſmſi mca\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ſu. ut .j. dca poſ\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"tatis. l. hy qui\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ſcim teſt. acc.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Gloss that cross-refers to C 1.7 'De apostatis', lex 'Hi qui' (written 'hy qui'), followed by 'sciendum'. In line 1, the minims in 'mfiſmſi' allow 'infiniſi'. The final 'mca' is not determined; I have kept it as written and not expanded it.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"fi. infiſiſi mca\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ſu. ut .j. de apoſ\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"tatis. l. hy qui\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ſcim teſt. acc.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 2, \"text\": \"ut infra de apos-\"},\n {\"line\": 3, \"text\": \"tatis, lex hi qui\"},\n {\"line\": 4, \"text\": \"sciendum test. acc.\"}\n],\n\"constrained_by_authority\": [\n {\"span\": \"de apoſtatis\", \"authority\": \"lookup_titulus -> C 1.7 DE APOSTATIS (margin 0.500)\", \"rejected_rival\": \"DE MANDATO / DE ABIGEIS (0.333); the letters do not admit them\"},\n {\"span\": \"ſcim\", \"authority\": \"lookup_abbreviation -> sciendum\", \"rejected_rival\": \"none in the inventory\"}\n],\n\"flags\": [\n \"Line 2 'dca': the minims read as 'dca', but the title index supports 'de a-' (de apostatis). This choice is constrained by the title index; the reading as seen is 'dca'.\",\n \"Line 1: 'mfiſmſi' is a run of minims, so 'infiniſi' versus 'infiſiſi' is not settled. 'mca' is not expanded.\",\n \"Line 4: 'teſt' and 'acc' are suspensions and were not expanded.\"\n],\n\"unclassified_marks\": [\n \"M4 (x 168-278, y 45-143): not a separate mark. It covers the right-hand ink of lines 2-4 ('apoſ', 'qui', 'acc').\",\n \"M5 (x 76-93, y 110-133): ascender ink belonging to line 4, probably the 't' or 'ſ' of 'teſt'.\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'fi. infiſiſi mca'\",\n  \"L2: read as 'ſu. ut .j. de apoſ'\",\n  \"L3: read as 'tatis. l. hy qui'; the small stroke just off the line is the descender of 'y' or 'j'\",\n  \"L4: read as 'ſcim teſt. acc.'\"\n ],\n \"items\": [\n  \"M4: not writing in its own right; it is the right-hand ink of lines 2-4\",\n  \"M5: attached to 'teſt' in line 4 as the ascender of 't' or 'ſ'\",\n  \"M6: attached to 'acc' in line 4 as a suspension stroke above it\"\n ]},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"s. desu̇ma. q. i.\", \"why_it_differs\": \"The second seat includes the previous line (line 5 of the region). That line is not in this image, so I do not read it.\"},\n {\"id\": \"D2\", \"line\": 1, \"blind\": \"mfiſmſi\", \"constrained\": \"infiſiſi\", \"second_seat\": \"infiniſi\", \"why_it_differs\": \"The number of minims is ambiguous: 'n' versus 'ſ' in the second-to-last group.\"},\n {\"id\": \"D3\", \"line\": 2, \"blind\": \"dca poſ\", \"constrained\": \"de apoſ\", \"second_seat\": \"de apoſ\", \"why_it_differs\": \"In the blind reading the 'e' was taken as 'c' joined with 'a'. The title index supports 'de apostatis'.\"},\n {\"id\": \"D4\", \"line\": 3, \"blind\": \"hy\", \"constrained\": \"hy\", \"second_seat\": \"hi\", \"why_it_differs\": \"The descender suggests the letter is 'y'. The second seat normalised it to 'i'.\"},\n {\"id\": \"D5\", \"line\": 4, \"blind\": \"teſt. acc.\", \"constrained\": \"teſt. acc.\", \"second_seat\": \"teſt acc\", \"why_it_differs\": \"The second seat leaves out the points after 'teſt' and 'acc'.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 6-9 of the 9-line region g1r11 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r11_b02: 4 line(s), 3 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-76 of the image\n  L3: rows 76-107 of the image; 1 small stroke(s) just off the line\n  L4: rows 129-146 of the image\n  M4: large, at x 168-278, y 45-143 (50% across, 29% down)\n  M5: isolated, at x 76-93, y 110-133 (23% across, 71% down)\n  M6: isolated, at x 219-228, y 110-116 (65% across, 71% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"s. desu̇ma. q. i.\", \"why_it_differs\": \"The second seat includes the previous line (line 5 of the region). That line is not in this image, so I do not read it.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"mfiſmſi\", \"constrained\": \"infiſiſi\", \"second_seat\": \"infiniſi\", \"why_it_differs\": \"The number of minims is ambiguous: 'n' versus 'ſ' in the second-to-last group.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"dca poſ\", \"constrained\": \"de apoſ\", \"second_seat\": \"de apoſ\", \"why_it_differs\": \"In the blind reading the 'e' was taken as 'c' joined with 'a'. The title index supports 'de apostatis'.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"hy\", \"constrained\": \"hy\", \"second_seat\": \"hi\", \"why_it_differs\": \"The descender suggests the letter is 'y'. The second seat normalised it to 'i'.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"teſt. acc.\", \"constrained\": \"teſt. acc.\", \"second_seat\": \"teſt acc\", \"why_it_differs\": \"The second seat leaves out the points after 'teſt' and 'acc'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TWnG8ok2TpEnxY9AJCDXkT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_014qFh27aWdaEtpKWhBMsYGk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01BMM4jTV8v7qkGW9mT5RENJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_019EDUAkQnpdk54ySUZ7f7nh",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TWnG8ok2TpEnxY9AJCDXkT",
+   "content": "line 1: rows 0-50, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014qFh27aWdaEtpKWhBMsYGk",
+   "content": "line 2: rows 34-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BMM4jTV8v7qkGW9mT5RENJ",
+   "content": "line 3: rows 68-115, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019EDUAkQnpdk54ySUZ7f7nh",
+   "content": "line 4: rows 121-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r11_b02__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01P9CoMoiE92YcVpou5qhmDq",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de apostatis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01P9CoMoiE92YcVpou5qhmDq",
+   "content": "{\"query\": \"de apostatis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE APOSTATIS\", \"particle\": null, \"jaccard\": 1.0, \"quality\": \"running-head\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"Apostatis\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"ok\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}], \"decision_rule\": \"margin between best and second best is 0.500. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I decided all five work items against the zoomed ink. Two are settled by the ink alone, one needed the title index, one stays unresolved and one has no ink in this image.\n\n- **D1:** Nothing to read. The second seat's extra line is line 5 of the region, which is painted out of this image, so I added nothing.\n- **D2:** Unresolved. The minims of \"infiſiſi\" can be split as either n or ſ in the second-to-last group, and no bank can choose between them. It stays as an 8-glyph gap.\n- **D3:** Taken from the title index. The ink allows either c or e after the d. The title index returns \"de apostatis\" (C 1.7) as its only close match, with a margin of 0.500, so I read \"de apoſ\" and rejected \"dca poſ\".\n- **D4:** Read from the ink. The second letter has a clear descender, so it is \"hy\", not \"hi\".\n- **D5:** Read from the ink. There are visible points after \"teſt\" and after \"acc\", so the reading is \"teſt. acc.\"\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 5 of the region is painted out of this image; there is no ink here to read or insert.\", \"authority\": null, \"rejected_rivals\": [\"s. desu̇ma. q. i.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"infiſiſi\", \"text\": \"[...8...]\", \"evidence\": \"unresolved\", \"why\": \"The minims can be split as n or ſ in the second-to-last group; nothing selects between them.\", \"authority\": null, \"rejected_rivals\": [\"infiniſi\", \"mfiſmſi\"], \"glyph_count\": 8}, {\"id\": \"D3\", \"line\": 2, \"span\": \"de apoſ\", \"text\": \"de apoſ\", \"evidence\": \"external\", \"why\": \"The ink allows c or e after d; the title index selects DE APOSTATIS (C 1.7), margin 0.500.\", \"authority\": \"lookup_titulus: DE APOSTATIS C 1.7\", \"rejected_rivals\": [\"dca poſ\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 3, \"span\": \"hy\", \"text\": \"hy\", \"evidence\": \"G\", \"why\": \"A clear descender below the line makes this y, not i.\", \"authority\": null, \"rejected_rivals\": [\"hi\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 4, \"span\": \"teſt. acc.\", \"text\": \"teſt. acc.\", \"evidence\": \"G\", \"why\": \"Points are visible after teſt and after acc in the magnified crop.\", \"authority\": null, \"rejected_rivals\": [\"teſt acc\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after 'fi'",
+     "position": "after the 2nd glyph"
+    },
+    {
+     "line": 1,
+     "mark": "possible suspension mark over 'mca'",
+     "position": "right end of the line, faint, uncertain"
+    },
+    {
+     "line": 2,
+     "mark": "point after 'su'",
+     "position": "after the 2nd glyph"
+    },
+    {
+     "line": 2,
+     "mark": "points around 'j'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'tatis'",
+     "position": "after the 5th glyph"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'l'",
+     "position": "after the 'l'"
+    },
+    {
+     "line": 4,
+     "mark": "horizontal stroke over 'ſcim'",
+     "position": "above glyphs 2-3"
+    },
+    {
+     "line": 4,
+     "mark": "suspension stroke or point after 'teſt'",
+     "position": "after the 4th glyph"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'acc'",
+     "position": "end of the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "fi. mfiſmſi mca",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſu. ut .j. dca poſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tatis. l. hy qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſcim teſt. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss that cross-refers to C 1.7 'De apostatis', lex 'Hi qui' (written 'hy qui'), followed by 'sciendum'. In line 1, the minims in 'mfiſmſi' allow 'infiniſi'. The final 'mca' is not determined; I have kept it as written and not expanded it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "fi. infiſiſi mca",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſu. ut .j. de apoſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tatis. l. hy qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſcim teſt. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "ut infra de apos-"
+    },
+    {
+     "line": 3,
+     "text": "tatis, lex hi qui"
+    },
+    {
+     "line": 4,
+     "text": "sciendum test. acc."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "de apoſtatis",
+     "authority": "lookup_titulus -> C 1.7 DE APOSTATIS (margin 0.500)",
+     "rejected_rival": "DE MANDATO / DE ABIGEIS (0.333); the letters do not admit them"
+    },
+    {
+     "span": "ſcim",
+     "authority": "lookup_abbreviation -> sciendum",
+     "rejected_rival": "none in the inventory"
+    }
+   ],
+   "flags": [
+    "Line 2 'dca': the minims read as 'dca', but the title index supports 'de a-' (de apostatis). This choice is constrained by the title index; the reading as seen is 'dca'.",
+    "Line 1: 'mfiſmſi' is a run of minims, so 'infiniſi' versus 'infiſiſi' is not settled. 'mca' is not expanded.",
+    "Line 4: 'teſt' and 'acc' are suspensions and were not expanded."
+   ],
+   "unclassified_marks": [
+    "M4 (x 168-278, y 45-143): not a separate mark. It covers the right-hand ink of lines 2-4 ('apoſ', 'qui', 'acc').",
+    "M5 (x 76-93, y 110-133): ascender ink belonging to line 4, probably the 't' or 'ſ' of 'teſt'."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'fi. infiſiſi mca'",
+     "L2: read as 'ſu. ut .j. de apoſ'",
+     "L3: read as 'tatis. l. hy qui'; the small stroke just off the line is the descender of 'y' or 'j'",
+     "L4: read as 'ſcim teſt. acc.'"
+    ],
+    "items": [
+     "M4: not writing in its own right; it is the right-hand ink of lines 2-4",
+     "M5: attached to 'teſt' in line 4 as the ascender of 't' or 'ſ'",
+     "M6: attached to 'acc' in line 4 as a suspension stroke above it"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "s. desu̇ma. q. i.",
+     "why_it_differs": "The second seat includes the previous line (line 5 of the region). That line is not in this image, so I do not read it."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "mfiſmſi",
+     "constrained": "infiſiſi",
+     "second_seat": "infiniſi",
+     "why_it_differs": "The number of minims is ambiguous: 'n' versus 'ſ' in the second-to-last group."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "dca poſ",
+     "constrained": "de apoſ",
+     "second_seat": "de apoſ",
+     "why_it_differs": "In the blind reading the 'e' was taken as 'c' joined with 'a'. The title index supports 'de apostatis'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "hy",
+     "constrained": "hy",
+     "second_seat": "hi",
+     "why_it_differs": "The descender suggests the letter is 'y'. The second seat normalised it to 'i'."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "teſt. acc.",
+     "constrained": "teſt. acc.",
+     "second_seat": "teſt acc",
+     "why_it_differs": "The second seat leaves out the points after 'teſt' and 'acc'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 5 of the region is painted out of this image; there is no ink here to read or insert.",
+     "authority": null,
+     "rejected_rivals": [
+      "s. desu̇ma. q. i."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "infiſiſi",
+     "text": "[...8...]",
+     "evidence": "unresolved",
+     "why": "The minims can be split as n or ſ in the second-to-last group; nothing selects between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "infiniſi",
+      "mfiſmſi"
+     ],
+     "glyph_count": 8
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "de apoſ",
+     "text": "de apoſ",
+     "evidence": "external",
+     "why": "The ink allows c or e after d; the title index selects DE APOSTATIS (C 1.7), margin 0.500.",
+     "authority": "lookup_titulus: DE APOSTATIS C 1.7",
+     "rejected_rivals": [
+      "dca poſ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "hy",
+     "text": "hy",
+     "evidence": "G",
+     "why": "A clear descender below the line makes this y, not i.",
+     "authority": null,
+     "rejected_rivals": [
+      "hi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "teſt. acc.",
+     "text": "teſt. acc.",
+     "evidence": "G",
+     "why": "Points are visible after teſt and after acc in the magnified crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "teſt acc"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5292,
+  5777,
+  10638
+ ],
+ "usd": 0.141,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,293 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r07",
+ "unit": "g1r07",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r07: 2 line(s), 2 item(s).\n  L1: rows 24-53 of the image\n  L2: rows 53-74 of the image\n  M1: isolated, at x 105-109, y 79-82 (50% across, 60% down)\n  M2: isolated, at x 97-101, y 86-95 (46% across, 66% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Señor\n  tengo unas cosas\n  de que no sabes\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"id\": \"m1\", \"line\": 1, \"position\": \"about x 95-110, above the baseline\", \"form\": \"horizontal stroke over the letters, possibly a titulus (suspension stroke); low confidence because the ink is very faint\", \"expanded\": false},\n  {\"id\": \"m2\", \"line\": 2, \"position\": \"about x 85-100, above the letters\", \"form\": \"short horizontal stroke, possibly a titulus; low confidence\", \"expanded\": false},\n  {\"id\": \"m3\", \"line\": \"ink below L2 (rows ~76-98, not in the checklist)\", \"position\": \"about x 55-75 and x 140-160, above the letters\", \"form\": \"two or more horizontal strokes over letter groups, possibly tituli; low confidence\", \"expanded\": false}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[...18...]\", \"unresolved_spans\": [\"[...18...] whole line; the glyph count is an estimate from the line's width (~160 px at ~8-9 px per letter); letter shapes too faint to tell apart\"]},\n  {\"line\": 2, \"text\": \"[...18...]\", \"unresolved_spans\": [\"[...18...] whole line; the glyph count is an estimate; I can see minims and round letters but cannot assign them to specific letters\"]}\n],\n\"context_named\": \"Gloss column on a leaf of a glossed legal manuscript. The expected text is a Latin gloss with heavy abbreviation. No word is legible enough to test against context, so I did not use context to fill in any letters, and I did not call the banks: they can only narrow down letters I have already partly read, and here there are none.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[...18...]\", \"unresolved_spans\": [\"[...18...]\"]},\n  {\"line\": 2, \"text\": \"[...18...]\", \"unresolved_spans\": [\"[...18...]\"]}\n],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"Whole region unresolved: the ink is too faint and the image too small to separate letters. Glyph counts are estimates from line width, not counts of letters I can see.\",\n  \"Line layout mismatch: the image shows a third band of writing at about rows 76-98, below L2 (which the checklist ends at row 74). The checklist items M1 and M2 fall inside this band, so they look like parts of a written line rather than isolated marks. The line segmentation of this region should be checked again.\",\n  \"SECOND SEAT not admitted: the second reader's text is modern Spanish ('Señor / tengo unas cosas / de que no sabes'), in three lines against two in the checklist. Neither the language nor the letter shapes fit a 13th-14th century Latin legal gloss. I treat it as a hallucinated reading, not a rival reading.\"\n],\n\"unclassified_marks\": [\n  \"Band of faint writing at about rows 76-98, x ~45-205. It is not on the checklist, and it may be this region's third line or ink from a neighbouring region. Unread: [...18...] (estimated).\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"id\": \"L1\", \"answer\": \"read in line 1 as [...18...]: the ink is there but the letters cannot be determined\"},\n    {\"id\": \"L2\", \"answer\": \"read in line 2 as [...18...]: the ink is there but the letters cannot be determined\"}\n  ],\n  \"items\": [\n    {\"id\": \"M1\", \"answer\": \"attached to an unread word in the band of writing below L2 (rows ~76-98), most likely the head of a letter or a small mark above it; it does not look like a separate isolated mark; not classified further\"},\n    {\"id\": \"M2\", \"answer\": \"attached to an unread word in the same band below L2, most likely a letter stroke (a stem from y 86 to 95); not classified further\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...18...]\", \"constrained\": \"[...18...]\", \"second_seat\": \"Señor\", \"why_it_differs\": \"The second reader gives a modern Spanish word that the letters and the period do not admit. Its 5 letters do not fit the estimated ~18 glyphs either. For pass 5: zoom on L1 and check whether any letter sequence can be made out at all.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...18...]\", \"constrained\": \"[...18...]\", \"second_seat\": \"tengo unas cosas\", \"why_it_differs\": \"Modern Spanish, not admitted. For pass 5: zoom on L2.\"},\n  {\"id\": \"D3\", \"line\": \"3 (not in the checklist)\", \"blind\": \"not read (logged in unclassified_marks)\", \"constrained\": \"not read\", \"second_seat\": \"de que no sabes\", \"why_it_differs\": \"The second reader reads a third line that the checklist does not list. It does match the visible band at rows ~76-98 where M1 and M2 sit. The reading itself is modern Spanish and not admitted. For pass 5: zoom on rows 74-100 and decide whether this is a line of this region.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r07: 2 line(s), 2 item(s).\n  L1: rows 24-53 of the image\n  L2: rows 53-74 of the image\n  M1: isolated, at x 105-109, y 79-82 (50% across, 60% down)\n  M2: isolated, at x 97-101, y 86-95 (46% across, 66% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...18...]\", \"constrained\": \"[...18...]\", \"second_seat\": \"Señor\", \"why_it_differs\": \"The second reader gives a modern Spanish word that the letters and the period do not admit. Its 5 letters do not fit the estimated ~18 glyphs either. For pass 5: zoom on L1 and check whether any letter sequence can be made out at all.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...18...]\", \"constrained\": \"[...18...]\", \"second_seat\": \"tengo unas cosas\", \"why_it_differs\": \"Modern Spanish, not admitted. For pass 5: zoom on L2.\"}, {\"id\": \"D3\", \"line\": \"3 (not in the checklist)\", \"blind\": \"not read (logged in unclassified_marks)\", \"constrained\": \"not read\", \"second_seat\": \"de que no sabes\", \"why_it_differs\": \"The second reader reads a third line that the checklist does not list. It does match the visible band at rows ~76-98 where M1 and M2 sit. The reading itself is modern Spanish and not admitted. For pass 5: zoom on rows 74-100 and decide whether this is a line of this region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NA4Xdm7U5jbsNJzBybWRFZ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01B3UdrpCAmoR2GiY8vAbegc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01WYeP9AqsMmNvu1tUU5rmgD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NA4Xdm7U5jbsNJzBybWRFZ",
+   "content": "line 1: rows 16-61, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B3UdrpCAmoR2GiY8vAbegc",
+   "content": "line 2: rows 45-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WYeP9AqsMmNvu1tUU5rmgD",
+   "content": "no checklist line 3; the region has lines 1-2"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r07__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r07__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...18...]\", \"text\": \"[...18...]\", \"evidence\": \"unresolved\", \"why\": \"Zoomed ink is faded and broken; isolated minims and one long s/f-like stroke, no word can be made out.\", \"authority\": null, \"rejected_rivals\": [\"Señor\"], \"glyph_count\": 18}, {\"id\": \"D2\", \"line\": 2, \"span\": \"[...18...]\", \"text\": \"[...18...]\", \"evidence\": \"unresolved\", \"why\": \"Faint strokes, possibly e/c/t shapes, but no letter sequence is certain; modern Spanish rejected.\", \"authority\": null, \"rejected_rivals\": [\"tengo unas cosas\"], \"glyph_count\": 18}, {\"id\": \"D3\", \"line\": \"3 (not in the checklist)\", \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Zoom refused: the region has only lines 1-2. The band at rows 76-98 stays in unclassified_marks, not transcribed.\", \"authority\": null, \"rejected_rivals\": [\"de que no sabes\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "m1",
+     "line": 1,
+     "position": "about x 95-110, above the baseline",
+     "form": "horizontal stroke over the letters, possibly a titulus (suspension stroke); low confidence because the ink is very faint",
+     "expanded": false
+    },
+    {
+     "id": "m2",
+     "line": 2,
+     "position": "about x 85-100, above the letters",
+     "form": "short horizontal stroke, possibly a titulus; low confidence",
+     "expanded": false
+    },
+    {
+     "id": "m3",
+     "line": "ink below L2 (rows ~76-98, not in the checklist)",
+     "position": "about x 55-75 and x 140-160, above the letters",
+     "form": "two or more horizontal strokes over letter groups, possibly tituli; low confidence",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...18...]",
+     "unresolved_spans": [
+      "[...18...] whole line; the glyph count is an estimate from the line's width (~160 px at ~8-9 px per letter); letter shapes too faint to tell apart"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...18...]",
+     "unresolved_spans": [
+      "[...18...] whole line; the glyph count is an estimate; I can see minims and round letters but cannot assign them to specific letters"
+     ]
+    }
+   ],
+   "context_named": "Gloss column on a leaf of a glossed legal manuscript. The expected text is a Latin gloss with heavy abbreviation. No word is legible enough to test against context, so I did not use context to fill in any letters, and I did not call the banks: they can only narrow down letters I have already partly read, and here there are none.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...18...]",
+     "unresolved_spans": [
+      "[...18...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...18...]",
+     "unresolved_spans": [
+      "[...18...]"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "Whole region unresolved: the ink is too faint and the image too small to separate letters. Glyph counts are estimates from line width, not counts of letters I can see.",
+    "Line layout mismatch: the image shows a third band of writing at about rows 76-98, below L2 (which the checklist ends at row 74). The checklist items M1 and M2 fall inside this band, so they look like parts of a written line rather than isolated marks. The line segmentation of this region should be checked again.",
+    "SECOND SEAT not admitted: the second reader's text is modern Spanish ('Señor / tengo unas cosas / de que no sabes'), in three lines against two in the checklist. Neither the language nor the letter shapes fit a 13th-14th century Latin legal gloss. I treat it as a hallucinated reading, not a rival reading."
+   ],
+   "unclassified_marks": [
+    "Band of faint writing at about rows 76-98, x ~45-205. It is not on the checklist, and it may be this region's third line or ink from a neighbouring region. Unread: [...18...] (estimated)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "id": "L1",
+      "answer": "read in line 1 as [...18...]: the ink is there but the letters cannot be determined"
+     },
+     {
+      "id": "L2",
+      "answer": "read in line 2 as [...18...]: the ink is there but the letters cannot be determined"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "attached to an unread word in the band of writing below L2 (rows ~76-98), most likely the head of a letter or a small mark above it; it does not look like a separate isolated mark; not classified further"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to an unread word in the same band below L2, most likely a letter stroke (a stem from y 86 to 95); not classified further"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...18...]",
+     "constrained": "[...18...]",
+     "second_seat": "Señor",
+     "why_it_differs": "The second reader gives a modern Spanish word that the letters and the period do not admit. Its 5 letters do not fit the estimated ~18 glyphs either. For pass 5: zoom on L1 and check whether any letter sequence can be made out at all."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "[...18...]",
+     "constrained": "[...18...]",
+     "second_seat": "tengo unas cosas",
+     "why_it_differs": "Modern Spanish, not admitted. For pass 5: zoom on L2."
+    },
+    {
+     "id": "D3",
+     "line": "3 (not in the checklist)",
+     "blind": "not read (logged in unclassified_marks)",
+     "constrained": "not read",
+     "second_seat": "de que no sabes",
+     "why_it_differs": "The second reader reads a third line that the checklist does not list. It does match the visible band at rows ~76-98 where M1 and M2 sit. The reading itself is modern Spanish and not admitted. For pass 5: zoom on rows 74-100 and decide whether this is a line of this region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...18...]",
+     "text": "[...18...]",
+     "evidence": "unresolved",
+     "why": "Zoomed ink is faded and broken; isolated minims and one long s/f-like stroke, no word can be made out.",
+     "authority": null,
+     "rejected_rivals": [
+      "Señor"
+     ],
+     "glyph_count": 18
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...18...]",
+     "text": "[...18...]",
+     "evidence": "unresolved",
+     "why": "Faint strokes, possibly e/c/t shapes, but no letter sequence is certain; modern Spanish rejected.",
+     "authority": null,
+     "rejected_rivals": [
+      "tengo unas cosas"
+     ],
+     "glyph_count": 18
+    },
+    {
+     "id": "D3",
+     "line": "3 (not in the checklist)",
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Zoom refused: the region has only lines 1-2. The band at rows 76-98 stays in unclassified_marks, not transcribed.",
+     "authority": null,
+     "rejected_rivals": [
+      "de que no sabes"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2313,
+  4265,
+  7541
+ ],
+ "usd": 0.0976,
+ "protocol": "compact-fresh-adj"
+}

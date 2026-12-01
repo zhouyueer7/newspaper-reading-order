@@ -1,0 +1,415 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r03",
+ "unit": "g1r03",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r03 of leaf p_00064 (role recorded: marginal-note).\nINK CHECKLIST for g1r03: 4 line(s), 0 item(s).\n  L1: rows 16-50 of the image\n  L2: rows 50-74 of the image\n  L3: rows 74-93 of the image\n  L4: rows 93-119 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Contra legin\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01TwymAWfvmUU7ZkuVEHg3Jj",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u014dsi\"}"
+     }
+    },
+    {
+     "id": "toolu_01CX5whbG3fycvmS4xxK3vS6",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"a~\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TwymAWfvmUU7ZkuVEHg3Jj",
+   "content": "{\"query\": \"cōsi\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CX5whbG3fycvmS4xxK3vS6",
+   "content": "{\"query\": \"a~\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"A\", \"expansions\": [\"Augustus\", \"Augustinus\"], \"mark_layer\": \"above:2|groundline:5\"}, {\"characters\": \"A\", \"expansions\": [\"Accursius\", \"Albericus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"A\", \"expansions\": [\"Alumen\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"A\", \"expansions\": [\"Atramentum\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"A\", \"expansions\": [\"Amen\"], \"mark_layer\": \"above:2|groundline:5\"}, {\"characters\": \"A\", \"expansions\": [\"Antiphona\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"A\", \"expansions\": [\"Amalgama\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"A\", \"expansions\": [\"Antiphona\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"the first glyph and the stroke after it\", \"mark\": \"a rounded a- or ꝯ-like letter followed by a long horizontal stroke at about mid-height to the right; this may be a suspension or abbreviation stroke\", \"expanded\": false},\n  {\"line\": 2, \"position\": \"above the second and third letters\", \"mark\": \"a possible short stroke above the letters (overline), seen poorly\", \"expanded\": false},\n  {\"line\": 2, \"position\": \"after the last letter\", \"mark\": \"a raised point or minim, set apart from the word\", \"expanded\": false},\n  {\"line\": 3, \"position\": \"above the middle of the word\", \"mark\": \"a possible overline over the second or third letter\", \"expanded\": false},\n  {\"line\": 4, \"position\": \"end of the word\", \"mark\": \"the minims at the end may carry a short stroke; uncertain\", \"expanded\": false}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[...1...]~\", \"unresolved_spans\": [\"[...1...] a rounded letter, either a or ꝯ (con-), followed by a long stroke\"]},\n  {\"line\": 2, \"text\": \"c[...1...]si ·\", \"unresolved_spans\": [\"[...1...] the second letter is either n or o with an overline\"]},\n  {\"line\": 3, \"text\": \"t[...2...]a\", \"unresolved_spans\": [\"[...2...] the middle letters may be c+n, r+t or t+i with a mark\"]},\n  {\"line\": 4, \"text\": \"legi[...2...]\", \"unresolved_spans\": [\"[...2...] the final minims may read tti, ttn or tin\"]}\n],\n\"context_named\": \"A short marginal note of four words stacked in lines. Line 1 may be the con-/contra sign with a long stroke after it. Line 2 begins c-, has a mark over the next letters and ends -si. Line 4 begins legi-, which is consistent with a form of legitim- or lege. I cannot confidently fix line 3 or the endings. The abbreviation bank has no entry for 'cōsi', so I am not supplying an expansion.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[...1...]~\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 2, \"text\": \"c[...1...]si ·\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 3, \"text\": \"t[...2...]a\", \"unresolved_spans\": [\"[...2...]\"]},\n  {\"line\": 4, \"text\": \"legi[...2...]\", \"unresolved_spans\": [\"[...2...]\"]}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"[...1...]\", \"note\": \"contra is possible if the glyph is ꝯ, but the letters do not settle it; not expanded\"},\n  {\"line\": 2, \"text\": \"c[...1...]si\", \"note\": \"not expanded; 'cōsi' is absent from the inventory\"},\n  {\"line\": 3, \"text\": \"t[...2...]a\", \"note\": \"not expanded\"},\n  {\"line\": 4, \"text\": \"legi[...2...]\", \"note\": \"not expanded\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L2: lookup_abbreviation('cōsi') returned 0 hits; the form is absent from the closed inventory, so the span is left unresolved.\",\n  \"L1: lookup_abbreviation('a~') returned only proper-name and other entries (Augustus, Accursius, Amen, etc.). None fits a word-initial gloss mark here, so I did not adopt any of them.\",\n  \"Photograph is low resolution; line 3 and the endings of lines 2 and 4 need zoom_line in pass 5.\"\n],\n\"unclassified_marks\": [\n  \"L2: a raised point after the word; this may be punctuation or a stray minim\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 (rows 16-50): read in line 1 as [...1...]~\",\n    \"L2 (rows 50-74): read in line 2 as c[...1...]si ·\",\n    \"L3 (rows 74-93): read in line 3 as t[...2...]a\",\n    \"L4 (rows 93-119): read in line 4 as legi[...2...]\"\n  ],\n  \"items\": []\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]~\", \"constrained\": \"[...1...]~\", \"second_seat\": \"Contra\", \"why_it_differs\": \"The second seat expands the first glyph as ꝯ + tra = Contra. I cannot tell from the letter shape whether it is a or ꝯ, and the long stroke is not clearly a 'tra' mark.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"c[...1...]si ·\", \"constrained\": \"c[...1...]si ·\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no line 2 at all, though there is clear ink in rows 50-74.\"},\n  {\"id\": \"D3\", \"line\": 3, \"blind\": \"t[...2...]a\", \"constrained\": \"t[...2...]a\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no line 3, though there is clear ink in rows 74-93.\"},\n  {\"id\": \"D4\", \"line\": 4, \"blind\": \"legi[...2...]\", \"constrained\": \"legi[...2...]\", \"second_seat\": \"legin\", \"why_it_differs\": \"We agree on 'legi-'. The second seat reads the final minims as a single n; I count more minims than that and probably a t, so I leave a 2-glyph gap.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r03 of leaf p_00064 (role recorded: marginal-note).\nINK CHECKLIST for g1r03: 4 line(s), 0 item(s).\n  L1: rows 16-50 of the image\n  L2: rows 50-74 of the image\n  L3: rows 74-93 of the image\n  L4: rows 93-119 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]~\", \"constrained\": \"[...1...]~\", \"second_seat\": \"Contra\", \"why_it_differs\": \"The second seat expands the first glyph as ꝯ + tra = Contra. I cannot tell from the letter shape whether it is a or ꝯ, and the long stroke is not clearly a 'tra' mark.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"c[...1...]si ·\", \"constrained\": \"c[...1...]si ·\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no line 2 at all, though there is clear ink in rows 50-74.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"t[...2...]a\", \"constrained\": \"t[...2...]a\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no line 3, though there is clear ink in rows 74-93.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"legi[...2...]\", \"constrained\": \"legi[...2...]\", \"second_seat\": \"legin\", \"why_it_differs\": \"We agree on 'legi-'. The second seat reads the final minims as a single n; I count more minims than that and probably a t, so I leave a 2-glyph gap.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01AkFMVCEpgLfnVKjTZoWDZE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_014Mex4PSqCcX2Du1c16szLG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01UavLo98LgQeNnC2dZfzxgr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WLLXvG375RZuasxXjHfcNX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AkFMVCEpgLfnVKjTZoWDZE",
+   "content": "line 1: rows 8-58, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014Mex4PSqCcX2Du1c16szLG",
+   "content": "line 2: rows 42-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UavLo98LgQeNnC2dZfzxgr",
+   "content": "line 3: rows 66-101, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WLLXvG375RZuasxXjHfcNX",
+   "content": "line 4: rows 85-127, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r03__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed into all four lines. None of the four differences could be settled from the ink, and none was settled by a lookup bank, so every span stays as a declared gap. The ink is present in lines 2 and 3, so the second reader's decision to leave them out is rejected. I did not call the lookup banks: in each case the ink does not narrow things to a set of letters a bank could choose from.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]~\", \"text\": \"[...1...]~\", \"evidence\": \"unresolved\", \"why\": \"Under zoom the open glyph could be a or ꝯ; the long stroke is not clearly a 'tra' mark.\", \"authority\": null, \"rejected_rivals\": [\"Contra\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 2, \"span\": \"c[...1...]si ·\", \"text\": \"c[...1...]si ·\", \"evidence\": \"unresolved\", \"why\": \"Ink is clearly present, so the omission is rejected; the middle glyph after c cannot be read.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 3, \"span\": \"t[...2...]a\", \"text\": \"t[...2...]a\", \"evidence\": \"unresolved\", \"why\": \"Ink is present, so the omission is rejected; the two middle glyphs are not determined.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": 2}, {\"id\": \"D4\", \"line\": 4, \"span\": \"legi[...2...]\", \"text\": \"legi[...2...]\", \"evidence\": \"unresolved\", \"why\": \"After legi there is a t-like stroke plus minims, more than a single n; the letters are not determined.\", \"authority\": null, \"rejected_rivals\": [\"legin\"], \"glyph_count\": 2}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "the first glyph and the stroke after it",
+     "mark": "a rounded a- or ꝯ-like letter followed by a long horizontal stroke at about mid-height to the right; this may be a suspension or abbreviation stroke",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "above the second and third letters",
+     "mark": "a possible short stroke above the letters (overline), seen poorly",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "after the last letter",
+     "mark": "a raised point or minim, set apart from the word",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "position": "above the middle of the word",
+     "mark": "a possible overline over the second or third letter",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "position": "end of the word",
+     "mark": "the minims at the end may carry a short stroke; uncertain",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...]~",
+     "unresolved_spans": [
+      "[...1...] a rounded letter, either a or ꝯ (con-), followed by a long stroke"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "c[...1...]si ·",
+     "unresolved_spans": [
+      "[...1...] the second letter is either n or o with an overline"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "t[...2...]a",
+     "unresolved_spans": [
+      "[...2...] the middle letters may be c+n, r+t or t+i with a mark"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "legi[...2...]",
+     "unresolved_spans": [
+      "[...2...] the final minims may read tti, ttn or tin"
+     ]
+    }
+   ],
+   "context_named": "A short marginal note of four words stacked in lines. Line 1 may be the con-/contra sign with a long stroke after it. Line 2 begins c-, has a mark over the next letters and ends -si. Line 4 begins legi-, which is consistent with a form of legitim- or lege. I cannot confidently fix line 3 or the endings. The abbreviation bank has no entry for 'cōsi', so I am not supplying an expansion.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...]~",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "c[...1...]si ·",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "t[...2...]a",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "legi[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...1...]",
+     "note": "contra is possible if the glyph is ꝯ, but the letters do not settle it; not expanded"
+    },
+    {
+     "line": 2,
+     "text": "c[...1...]si",
+     "note": "not expanded; 'cōsi' is absent from the inventory"
+    },
+    {
+     "line": 3,
+     "text": "t[...2...]a",
+     "note": "not expanded"
+    },
+    {
+     "line": 4,
+     "text": "legi[...2...]",
+     "note": "not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2: lookup_abbreviation('cōsi') returned 0 hits; the form is absent from the closed inventory, so the span is left unresolved.",
+    "L1: lookup_abbreviation('a~') returned only proper-name and other entries (Augustus, Accursius, Amen, etc.). None fits a word-initial gloss mark here, so I did not adopt any of them.",
+    "Photograph is low resolution; line 3 and the endings of lines 2 and 4 need zoom_line in pass 5."
+   ],
+   "unclassified_marks": [
+    "L2: a raised point after the word; this may be punctuation or a stray minim"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 16-50): read in line 1 as [...1...]~",
+     "L2 (rows 50-74): read in line 2 as c[...1...]si ·",
+     "L3 (rows 74-93): read in line 3 as t[...2...]a",
+     "L4 (rows 93-119): read in line 4 as legi[...2...]"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]~",
+     "constrained": "[...1...]~",
+     "second_seat": "Contra",
+     "why_it_differs": "The second seat expands the first glyph as ꝯ + tra = Contra. I cannot tell from the letter shape whether it is a or ꝯ, and the long stroke is not clearly a 'tra' mark."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "c[...1...]si ·",
+     "constrained": "c[...1...]si ·",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat has no line 2 at all, though there is clear ink in rows 50-74."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "t[...2...]a",
+     "constrained": "t[...2...]a",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat has no line 3, though there is clear ink in rows 74-93."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "legi[...2...]",
+     "constrained": "legi[...2...]",
+     "second_seat": "legin",
+     "why_it_differs": "We agree on 'legi-'. The second seat reads the final minims as a single n; I count more minims than that and probably a t, so I leave a 2-glyph gap."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]~",
+     "text": "[...1...]~",
+     "evidence": "unresolved",
+     "why": "Under zoom the open glyph could be a or ꝯ; the long stroke is not clearly a 'tra' mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "Contra"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "c[...1...]si ·",
+     "text": "c[...1...]si ·",
+     "evidence": "unresolved",
+     "why": "Ink is clearly present, so the omission is rejected; the middle glyph after c cannot be read.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "t[...2...]a",
+     "text": "t[...2...]a",
+     "evidence": "unresolved",
+     "why": "Ink is present, so the omission is rejected; the two middle glyphs are not determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "legi[...2...]",
+     "text": "legi[...2...]",
+     "evidence": "unresolved",
+     "why": "After legi there is a t-like stroke plus minims, more than a single n; the letters are not determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "legin"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  4208,
+  4554,
+  11761
+ ],
+ "usd": 0.1126,
+ "protocol": "compact-fresh-adj"
+}

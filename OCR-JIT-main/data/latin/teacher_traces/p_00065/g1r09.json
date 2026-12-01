@@ -1,0 +1,391 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 2 item(s).\n  L1: rows 66-81 of the image\n  L2: rows 81-99 of the image; 1 small stroke(s) just off the line\n  L3: rows 99-116 of the image\n  L4: rows 116-135 of the image\n  L5: rows 135-168 of the image\n  L6: rows 168-203 of the image\n  M1: large, at x 84-248, y 50-166 (28% across, 21% down)\n  M2: large, at x 32-58, y 63-94 (11% across, 26% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  h. Secuntur\n  accipe .i. sun\n  am. S. uel.\n  xi. linas.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"point before and after 'h' ('.h.')\",\"position\":\"left margin, at M2\"},{\"line\":1,\"mark\":\"large flourished initial or paragraph stroke in front of 'ſecuntur'\",\"position\":\"M1, x 84-248, y 50-166; decoration, not a mark of suspension\"},{\"line\":2,\"mark\":\"'.i.' with a point on each side\",\"position\":\"middle of the line, after 'accipe'\"},{\"line\":2,\"mark\":\"small stroke just off the line, near the last letters 'ſ' and the minims after it\",\"position\":\"above the end of the line; it may be a nasal bar (a stroke for a missing m or n), but I cannot tell\"},{\"line\":3,\"mark\":\"points around 'S' ('.S.') and after 'uel'\",\"position\":\"middle of the line\"},{\"line\":4,\"mark\":\"points after 'xvi' and after 'lineas'\",\"position\":\"along the line\"}],\"blind\":[{\"line\":1,\"text\":\".h. ſecuntur\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"accipe .i. ſ[...2...]\",\"unresolved_spans\":[\"[...2...] after ſ: three minims, which could be 'um', 'm' or 'in'\"]},{\"line\":3,\"text\":\"am. S. uel. [...1...]\",\"unresolved_spans\":[\"[...1...] at the end of the line: a crossed letter, 'x' or 'r'\"]},{\"line\":4,\"text\":\"xvi. lineas. ı\",\"unresolved_spans\":[]}],\"context_named\":\"A gloss with siglum .h. pointing to the following ('secuntur'). It tells the reader to take a sum: 'accipe id est summam', apparently split as sum-/am across the line break, then a number of lines ('S. uel x(?) xvi lineas').\",\"diplomatic\":[{\"line\":1,\"text\":\".h. ſecuntur\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"accipe .i. ſum\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"am. S. uel. [...1...]\",\"unresolved_spans\":[\"final crossed letter, 'x' or 'r'\"]},{\"line\":4,\"text\":\"xvi. lineas. ı\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":2,\"from\":\".i.\",\"to\":\"id est\"},{\"line\":\"2-3\",\"from\":\"ſum|am\",\"to\":\"summam (if the stroke off line 2 is a nasal bar); otherwise 'sumam' as written\"}],\"constrained_by_authority\":[],\"flags\":[\"I did not consult the authority banks. No reading here rests on doctrine or on an inventory hit.\",\"Line rows do not match: four lines are visibly written, at about y 72, 105, 140 and 172, but the checklist lists six bands (66-203). Bands L5 and L6 overlap the last written line, so the line-to-band mapping is tentative.\",\"Line 2: whether the stroke is a nasal bar is not settled, so 'summam' rather than 'sumam' depends on it.\",\"Line 3: the letter at the end is 'x' or 'r' and is undetermined. It may begin the number that goes on to 'xvi' in line 4.\",\"Line 4: the trailing 'ı' after 'lineas.' could be a numeral one or a mark that ends the gloss.\",\"Line 1: the large initial M1 may stand for the letter S, with 'ſecuntur' written in full after it; I read it as decoration.\"],\"unclassified_marks\":[],\"ink_checklist\":{\"lines\":[\"L1: read in line 1 as '.h. ſecuntur'\",\"L2: read in line 2 as 'accipe .i. ſum'; the small stroke just off the line is attached to 'ſum' as a possible nasal bar\",\"L3: read in line 3 as 'am. S. uel. [...1...]'\",\"L4: read in line 4 as 'xvi. lineas. ı'\",\"L5: not writing: this band overlaps the descenders of line 3 and the body of line 4 (row mapping tentative)\",\"L6: not writing apart from the lower part of line 4; no further ink\"],\"items\":[\"M1: not writing: a large flourished initial or paragraph stroke in front of 'ſecuntur' in line 1\",\"M2: read in line 1 as the siglum '.h.'\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"ſ[...2...]\",\"constrained\":\"ſum\",\"second_seat\":\"sun\",\"why_it_differs\":\"The three minims after ſ allow 'um' or 'un'. The continuation 'am' in line 3 favours 'sum|am' = summam; the second seat reads n.\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"am. S. uel. [...1...]\",\"constrained\":\"am. S. uel. [...1...]\",\"second_seat\":\"am. S. uel.\",\"why_it_differs\":\"The second seat leaves out the crossed letter at the end of the line ('x' or 'r'), which is visible in the ink.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"xvi. lineas. ı\",\"constrained\":\"xvi. lineas. ı\",\"second_seat\":\"xi. linas.\",\"why_it_differs\":\"The second seat drops the 'v' from the numeral, the 'e' from 'lineas' and the trailing 'ı'. All three are visible in the ink.\"},{\"id\":\"D4\",\"line\":1,\"blind\":\".h. ſecuntur\",\"constrained\":\".h. ſecuntur\",\"second_seat\":\"h. Secuntur\",\"why_it_differs\":\"The second seat leaves out the point before 'h' and capitalises S, which takes M1 as the letter S. I read the long s as written and M1 as decoration only.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 2 item(s).\n  L1: rows 66-81 of the image\n  L2: rows 81-99 of the image; 1 small stroke(s) just off the line\n  L3: rows 99-116 of the image\n  L4: rows 116-135 of the image\n  L5: rows 135-168 of the image\n  L6: rows 168-203 of the image\n  M1: large, at x 84-248, y 50-166 (28% across, 21% down)\n  M2: large, at x 32-58, y 63-94 (11% across, 26% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"ſ[...2...]\", \"constrained\": \"ſum\", \"second_seat\": \"sun\", \"why_it_differs\": \"The three minims after ſ allow 'um' or 'un'. The continuation 'am' in line 3 favours 'sum|am' = summam; the second seat reads n.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"am. S. uel. [...1...]\", \"constrained\": \"am. S. uel. [...1...]\", \"second_seat\": \"am. S. uel.\", \"why_it_differs\": \"The second seat leaves out the crossed letter at the end of the line ('x' or 'r'), which is visible in the ink.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"xvi. lineas. ı\", \"constrained\": \"xvi. lineas. ı\", \"second_seat\": \"xi. linas.\", \"why_it_differs\": \"The second seat drops the 'v' from the numeral, the 'e' from 'lineas' and the trailing 'ı'. All three are visible in the ink.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \".h. ſecuntur\", \"constrained\": \".h. ſecuntur\", \"second_seat\": \"h. Secuntur\", \"why_it_differs\": \"The second seat leaves out the point before 'h' and capitalises S, which takes M1 as the letter S. I read the long s as written and M1 as decoration only.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QW3hivEXvZxboKHdAPGuBV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Y3jQEahP8YFS7R99MUsMBf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01R7qaBSkD3RWxSMwPb1vLGV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01WNQiq6f5NafCiHmYmBvSik",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QW3hivEXvZxboKHdAPGuBV",
+   "content": "line 2: rows 73-107, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Y3jQEahP8YFS7R99MUsMBf",
+   "content": "line 3: rows 91-124, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R7qaBSkD3RWxSMwPb1vLGV",
+   "content": "line 4: rows 108-143, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WNQiq6f5NafCiHmYmBvSik",
+   "content": "line 1: rows 58-89, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r09__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_017twjuLyZeWhRdPyv3AQuXZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"accipe i. s[um|un]am\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017twjuLyZeWhRdPyv3AQuXZ",
+   "content": "{\"query\": \"accipe i. s[um|un]am\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"cohortalibus principibus corniculariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Cohortalibus principibus corniculariis et prirnipilaribus\", \"DE COHORTALIBUS PRINCIPIBUS CORNICULARIIS ET PRIMIPILARIBUS\"]}, {\"form\": \"fideicommissaria hereditatis petitione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fideicommissaria hereditatis petitione\"]}, {\"form\": \"diversis temporalibus praescriptwnibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"diversis temporalibus praescriptwnibus et de accessionibus\"]}, {\"form\": \"universitatem pertinentibus imponuntur\", \"source\": \"title rubric\", \"in_rubrics\": [\"SE R V 1 S AD UNIVERSITATEM PERTINENTIBUS IMPONUNTUR\"]}, {\"form\": \"stipulade ecclesiasticarum immobilium\", \"source\": \"title rubric\", \"in_rubrics\": [\"Evictionibus et duplae stipulatione (v=stipulade Ecclesiasticarum immobilium rerum alienatiotionibus)\"]}, {\"form\": \"prohibitis illicitisque pactionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"balneatorum prohibitis illicitisque pactionibus\"]}, {\"form\": \"servitutibus praediorum rusticorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Servitutibus praediorum rusticorum\"]}, {\"form\": \"liberationibus debitorum civitatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Solutionibus et liberationibus debitorum civitatis\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I took a decision on all four work items. One is settled by the ink (D3), one keeps the earlier reading but I'm less sure of it (D4), and two stay unresolved (D1, D2).\n\n- **D1 (line 2):** Stays unresolved. The three minims after ſ don't fit \"um\" or \"un\", and the term-of-art bank had no entry for this phrase. Something else is wrong too: the crops seem to be shifted by one line. The crop for line 4 shows the text of line 2.\n- **D2 (line 3):** The crossed letter at the end of the line is in the ink, so the second seat's version, which leaves it out, is rejected. But the ink doesn't settle whether it is x or r, so it stays as a one-glyph gap.\n- **D3 (line 4):** \"xvi. lineas. ı\" is clear in the full image. Because of the shift, I read it there rather than in the crop.\n- **D4 (line 1):** I keep the point before h and the long s. I take M1 to be the decorated initial and not the letter S. The line-1 crop shows these, but since the crops may be shifted I've given this one as unresolved rather than settled by the ink.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 2, \"span\": \"ſ[...2...]\", \"text\": \"ſ[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Three minims after ſ fit neither 'um' nor 'un' (5 and 4 minims); no bank entry selects.\", \"authority\": null, \"rejected_rivals\": [\"ſum\", \"ſun\"], \"glyph_count\": 2}, {\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Crossed letter is visible in the ink but could be x or r; nothing selects.\", \"authority\": null, \"rejected_rivals\": [\"x\", \"r\", \"omission (second seat)\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 4, \"span\": \"xvi. lineas. ı\", \"text\": \"xvi. lineas. ı\", \"evidence\": \"G\", \"why\": \"v, e and trailing ı are all clearly visible in the ink of line 4.\", \"authority\": null, \"rejected_rivals\": [\"xi. linas.\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 1, \"span\": \".h. ſecuntur\", \"text\": \".h. ſecuntur\", \"evidence\": \"unresolved\", \"why\": \"Crop shows a point before h and a long s; M1 looks decorative. Possible crop shift, so not settled.\", \"authority\": null, \"rejected_rivals\": [\"h. Secuntur\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point before and after 'h' ('.h.')",
+     "position": "left margin, at M2"
+    },
+    {
+     "line": 1,
+     "mark": "large flourished initial or paragraph stroke in front of 'ſecuntur'",
+     "position": "M1, x 84-248, y 50-166; decoration, not a mark of suspension"
+    },
+    {
+     "line": 2,
+     "mark": "'.i.' with a point on each side",
+     "position": "middle of the line, after 'accipe'"
+    },
+    {
+     "line": 2,
+     "mark": "small stroke just off the line, near the last letters 'ſ' and the minims after it",
+     "position": "above the end of the line; it may be a nasal bar (a stroke for a missing m or n), but I cannot tell"
+    },
+    {
+     "line": 3,
+     "mark": "points around 'S' ('.S.') and after 'uel'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 4,
+     "mark": "points after 'xvi' and after 'lineas'",
+     "position": "along the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".h. ſecuntur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "accipe .i. ſ[...2...]",
+     "unresolved_spans": [
+      "[...2...] after ſ: three minims, which could be 'um', 'm' or 'in'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "am. S. uel. [...1...]",
+     "unresolved_spans": [
+      "[...1...] at the end of the line: a crossed letter, 'x' or 'r'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "xvi. lineas. ı",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss with siglum .h. pointing to the following ('secuntur'). It tells the reader to take a sum: 'accipe id est summam', apparently split as sum-/am across the line break, then a number of lines ('S. uel x(?) xvi lineas').",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".h. ſecuntur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "accipe .i. ſum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "am. S. uel. [...1...]",
+     "unresolved_spans": [
+      "final crossed letter, 'x' or 'r'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "xvi. lineas. ı",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "from": ".i.",
+     "to": "id est"
+    },
+    {
+     "line": "2-3",
+     "from": "ſum|am",
+     "to": "summam (if the stroke off line 2 is a nasal bar); otherwise 'sumam' as written"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the authority banks. No reading here rests on doctrine or on an inventory hit.",
+    "Line rows do not match: four lines are visibly written, at about y 72, 105, 140 and 172, but the checklist lists six bands (66-203). Bands L5 and L6 overlap the last written line, so the line-to-band mapping is tentative.",
+    "Line 2: whether the stroke is a nasal bar is not settled, so 'summam' rather than 'sumam' depends on it.",
+    "Line 3: the letter at the end is 'x' or 'r' and is undetermined. It may begin the number that goes on to 'xvi' in line 4.",
+    "Line 4: the trailing 'ı' after 'lineas.' could be a numeral one or a mark that ends the gloss.",
+    "Line 1: the large initial M1 may stand for the letter S, with 'ſecuntur' written in full after it; I read it as decoration."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as '.h. ſecuntur'",
+     "L2: read in line 2 as 'accipe .i. ſum'; the small stroke just off the line is attached to 'ſum' as a possible nasal bar",
+     "L3: read in line 3 as 'am. S. uel. [...1...]'",
+     "L4: read in line 4 as 'xvi. lineas. ı'",
+     "L5: not writing: this band overlaps the descenders of line 3 and the body of line 4 (row mapping tentative)",
+     "L6: not writing apart from the lower part of line 4; no further ink"
+    ],
+    "items": [
+     "M1: not writing: a large flourished initial or paragraph stroke in front of 'ſecuntur' in line 1",
+     "M2: read in line 1 as the siglum '.h.'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "ſ[...2...]",
+     "constrained": "ſum",
+     "second_seat": "sun",
+     "why_it_differs": "The three minims after ſ allow 'um' or 'un'. The continuation 'am' in line 3 favours 'sum|am' = summam; the second seat reads n."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "am. S. uel. [...1...]",
+     "constrained": "am. S. uel. [...1...]",
+     "second_seat": "am. S. uel.",
+     "why_it_differs": "The second seat leaves out the crossed letter at the end of the line ('x' or 'r'), which is visible in the ink."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "xvi. lineas. ı",
+     "constrained": "xvi. lineas. ı",
+     "second_seat": "xi. linas.",
+     "why_it_differs": "The second seat drops the 'v' from the numeral, the 'e' from 'lineas' and the trailing 'ı'. All three are visible in the ink."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": ".h. ſecuntur",
+     "constrained": ".h. ſecuntur",
+     "second_seat": "h. Secuntur",
+     "why_it_differs": "The second seat leaves out the point before 'h' and capitalises S, which takes M1 as the letter S. I read the long s as written and M1 as decoration only."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "ſ[...2...]",
+     "text": "ſ[...2...]",
+     "evidence": "unresolved",
+     "why": "Three minims after ſ fit neither 'um' nor 'un' (5 and 4 minims); no bank entry selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſum",
+      "ſun"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Crossed letter is visible in the ink but could be x or r; nothing selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "x",
+      "r",
+      "omission (second seat)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "xvi. lineas. ı",
+     "text": "xvi. lineas. ı",
+     "evidence": "G",
+     "why": "v, e and trailing ı are all clearly visible in the ink of line 4.",
+     "authority": null,
+     "rejected_rivals": [
+      "xi. linas."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": ".h. ſecuntur",
+     "text": ".h. ſecuntur",
+     "evidence": "unresolved",
+     "why": "Crop shows a point before h and a long s; M1 looks decorative. Possible crop shift, so not settled.",
+     "authority": null,
+     "rejected_rivals": [
+      "h. Secuntur"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4891,
+  7206,
+  15237
+ ],
+ "usd": 0.1698,
+ "protocol": "compact-fresh-adj"
+}

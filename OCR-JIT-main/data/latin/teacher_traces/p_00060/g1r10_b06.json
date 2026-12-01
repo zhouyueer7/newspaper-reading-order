@@ -1,0 +1,556 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b06",
+ "first_line": 41,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b06: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-79 of the image; 2 small stroke(s) just off the line\n  L3: rows 79-115 of the image; 5 small stroke(s) just off the line\n  L4: rows 115-149 of the image; 1 small stroke(s) just off the line\n  L5: rows 149-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-216 of the image; 3 small stroke(s) just off the line\n  L7: rows 216-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-286 of the image\n  M10: large, at x 292-319, y 51-114 (58% across, 17% down)\n  M11: large, at x 237-313, y 155-216 (47% across, 53% down)\n  M12: large, at x 245-323, y 250-316 (49% across, 85% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  boaonibꝰ\n  9\n  b.\n  O San\n  o ibꝰ\n  i. electioibꝰ\n  c.\n  Oꝫ ꝯunt\n  hꝰ dei bꝰ ad\n  uibꝰ .j. de\n  eu. fu. u̾ fi\n  ꝯ. sercũm\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"mark\":\"point after 'finti' and after 'l'\",\"position\":\"baseline\",\"note\":\"read as suspension points; nothing expanded\"},\n{\"line\":2,\"mark\":\"point after 'fi' and after 'ipri'\",\"position\":\"baseline\"},\n{\"line\":3,\"mark\":\"point after 'elex'\",\"position\":\"baseline\"},\n{\"line\":4,\"mark\":\"ꝰ (superscript -us hook) after 'oib'\",\"position\":\"above the line, at the end of the word\"},\n{\"line\":4,\"mark\":\"possible suspension stroke over 'aoni'\",\"position\":\"above 'o'/'n'\",\"note\":\"faint; could also be a stray stroke\"},\n{\"line\":5,\"mark\":\"point after the marginal 'b'\",\"position\":\"baseline, in the left margin\"},\n{\"line\":6,\"mark\":\"ꝰ after 'oib'\",\"position\":\"above the line, at the end\"},\n{\"line\":7,\"mark\":\"point after 'i'\",\"position\":\"baseline\"},\n{\"line\":7,\"mark\":\"ꝰ after 'electioib'\",\"position\":\"above the line, at the end\"},\n{\"line\":8,\"mark\":\"point after the marginal 'e'\",\"position\":\"baseline, in the left margin\"},\n{\"line\":8,\"mark\":\"ꝫ after 'Co'\",\"position\":\"on the line\"},\n{\"line\":8,\"mark\":\"ꝯ (con-) before 'unt'\",\"position\":\"on the line, at the start of the word\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"finti. ex l.\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"fi. ipri. ac\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ii elex. ob\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"bo aonibꝰ\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"b. O [.1.]can\",\"unresolved_spans\":[\"the first letter after the initial: E or S, 1 glyph\"]},\n{\"line\":6,\"text\":\"oibꝰ\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"i. electioibꝰ\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"[.1.]. Coꝫ ꝯunt\",\"unresolved_spans\":[\"marginal letter: c or e, 1 glyph\"]}],\n\"context_named\":\"A marginal gloss column in a legal manuscript. The surviving words point to elections ('electio(n)ibus'). There are paragraph letters in the margin ('b.', 'e./c.') and painted initials (O, C) marking new glosses. I did not use the banks because no rubric or term of art can be read with enough confidence to filter.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"finti. ex l.\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"fi. ipri. ac\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ii elex. ob\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"bo aonibꝰ\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"b. O [.1.]can\",\"unresolved_spans\":[\"E/S, 1 glyph\"]},\n{\"line\":6,\"text\":\"oibꝰ\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"i. electioibꝰ\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"[.1.]. Coꝫ ꝯunt\",\"unresolved_spans\":[\"c/e, 1 glyph\"]}],\n\"expansion\":[\n{\"line\":6,\"text\":\"o(mn)ib(us)\"},\n{\"line\":7,\"text\":\"i(n)? electio(n)ib(us)\",\"note\":\"the expansion of 'i.' is uncertain\"},\n{\"line\":8,\"text\":\"Co(n)? con(...)unt\",\"note\":\"the expansion is left open\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"L1 starts a line that is cut off at the top of the image (rows 0-8, '…rcan'); it lies outside rows 8-286 and is not read.\",\n\"L5: E/S is undecided.\",\n\"L8: the marginal letter c/e is undecided.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\n{\"line\":1,\"strays\":\"1 stroke: the point after 'l', attached to 'l.'\"},\n{\"line\":2,\"strays\":\"2 strokes: the points after 'fi' and 'ipri'\"},\n{\"line\":3,\"strays\":\"5 strokes: the point after 'elex', the ascender of 'l', the descender of 'x', and the bowls of 'b' in 'ob'; all are letter parts\"},\n{\"line\":4,\"strays\":\"1 stroke: the ꝰ on 'oibꝰ'\"},\n{\"line\":5,\"strays\":\"1 stroke: the point after the marginal 'b'\"},\n{\"line\":6,\"strays\":\"3 strokes: the ꝰ on 'oibꝰ' and the flourish tails of the initial O\"},\n{\"line\":7,\"strays\":\"1 stroke: the ꝰ on 'electioibꝰ'\"},\n{\"line\":8,\"strays\":\"none listed\"}],\n\"items\":[\n{\"id\":\"M10\",\"answer\":\"Read in lines 2-3 as tall letter strokes ('p' descender of 'ipri', the 'l'/'x' of 'elex'). This is writing, not a separate mark.\"},\n{\"id\":\"M11\",\"answer\":\"Read in line 5 as the painted initial O, which runs down into line 6.\"},\n{\"id\":\"M12\",\"answer\":\"Read in line 8 as the initial C of 'Coꝫ', which runs below the bottom edge of the image.\"}]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"finti. ex l. / fi. ipri. ac / ii elex. ob (L1-3)\",\"constrained\":\"same\",\"second_seat\":\"(missing)\",\"why_it_differs\":\"The second seat begins at my L4. Its line numbers are shifted by 3, so it has no reading for L1-3.\"},\n{\"id\":\"D2\",\"line\":4,\"blind\":\"bo aonibꝰ\",\"constrained\":\"bo aonibꝰ\",\"second_seat\":\"boaonibꝰ\",\"why_it_differs\":\"Word division only.\"},\n{\"id\":\"D3\",\"line\":5,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"9\",\"why_it_differs\":\"The second seat has a line '9'. I see no separate line here; it may be the flourish of the O or the ꝰ.\"},\n{\"id\":\"D4\",\"line\":5,\"blind\":\"b. O [.1.]can\",\"constrained\":\"b. O [.1.]can\",\"second_seat\":\"O San\",\"why_it_differs\":\"E or S after the initial. The second seat chose S and splits off 'b.' as a separate line.\"},\n{\"id\":\"D5\",\"line\":6,\"blind\":\"oibꝰ\",\"constrained\":\"oibꝰ\",\"second_seat\":\"o ibꝰ\",\"why_it_differs\":\"Word division only.\"},\n{\"id\":\"D6\",\"line\":8,\"blind\":\"[.1.]. Coꝫ ꝯunt\",\"constrained\":\"same\",\"second_seat\":\"c. / Oꝫ ꝯunt\",\"why_it_differs\":\"The second seat reads the marginal letter as c, while I leave c/e open. It reads the initial as O, while I see a C, and it puts the marginal letter on its own line.\"},\n{\"id\":\"D7\",\"line\":8,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"hꝰ dei bꝰ ad / uibꝰ .j. de / eu. fu. u̾ fi / ꝯ. sercũm\",\"why_it_differs\":\"These lines fall below row 286 of the image, outside the 8 checklist lines. I did not read them.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b06: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-79 of the image; 2 small stroke(s) just off the line\n  L3: rows 79-115 of the image; 5 small stroke(s) just off the line\n  L4: rows 115-149 of the image; 1 small stroke(s) just off the line\n  L5: rows 149-181 of the image; 1 small stroke(s) just off the line\n  L6: rows 181-216 of the image; 3 small stroke(s) just off the line\n  L7: rows 216-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-286 of the image\n  M10: large, at x 292-319, y 51-114 (58% across, 17% down)\n  M11: large, at x 237-313, y 155-216 (47% across, 53% down)\n  M12: large, at x 245-323, y 250-316 (49% across, 85% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"finti. ex l. / fi. ipri. ac / ii elex. ob (L1-3)\", \"constrained\": \"same\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat begins at my L4. Its line numbers are shifted by 3, so it has no reading for L1-3.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"bo aonibꝰ\", \"constrained\": \"bo aonibꝰ\", \"second_seat\": \"boaonibꝰ\", \"why_it_differs\": \"Word division only.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"9\", \"why_it_differs\": \"The second seat has a line '9'. I see no separate line here; it may be the flourish of the O or the ꝰ.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"b. O [.1.]can\", \"constrained\": \"b. O [.1.]can\", \"second_seat\": \"O San\", \"why_it_differs\": \"E or S after the initial. The second seat chose S and splits off 'b.' as a separate line.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"oibꝰ\", \"constrained\": \"oibꝰ\", \"second_seat\": \"o ibꝰ\", \"why_it_differs\": \"Word division only.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"[.1.]. Coꝫ ꝯunt\", \"constrained\": \"same\", \"second_seat\": \"c. / Oꝫ ꝯunt\", \"why_it_differs\": \"The second seat reads the marginal letter as c, while I leave c/e open. It reads the initial as O, while I see a C, and it puts the marginal letter on its own line.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"hꝰ dei bꝰ ad / uibꝰ .j. de / eu. fu. u̾ fi / ꝯ. sercũm\", \"why_it_differs\": \"These lines fall below row 286 of the image, outside the 8 checklist lines. I did not read them.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013HBKJoGAefDhYvtQMqFyTJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01YKBGbXv4chFSXMTFrdomtr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01CwPy7ZG2SbTZgBCreSXv7S",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01SBrKTDgsbVqD29KgkLqiQ6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Qyw9z5CKf2DY6KATSpe2RR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013HBKJoGAefDhYvtQMqFyTJ",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YKBGbXv4chFSXMTFrdomtr",
+   "content": "line 4: rows 107-157, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CwPy7ZG2SbTZgBCreSXv7S",
+   "content": "line 5: rows 141-189, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SBrKTDgsbVqD29KgkLqiQ6",
+   "content": "line 6: rows 173-224, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Qyw9z5CKf2DY6KATSpe2RR",
+   "content": "line 8: rows 240-294, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b06__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed into lines 1, 4, 5, 6 and 8 and decided all seven items on the ink. None needed an authority bank, and none is left unresolved.\n\n- **Marginal letter, line 8 (D6):** it has a closed upper loop, so it reads as e, not c. The initial after it is clearly a C.\n- **Letter after the initial, line 5 (D4):** it reads as E, not S.\n- **Line 8 word, not a work item:** after ꝯ, the letters I read earlier as \"unt\" might be \"oit\". Those strokes are ambiguous, and this word was not among the disputed spans, so I've left it as it stands.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"finti. ex l. / fi. ipri. ac / ii elex. ob\", \"text\": \"finti. ex l. / fi. ipri. ac / ii elex. ob\", \"evidence\": \"G\", \"why\": \"Ink of L1-3 is present and legible; the second seat's line numbering was shifted, so it is not a reading.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 4, \"span\": \"bo aonibꝰ\", \"text\": \"bo aonibꝰ\", \"evidence\": \"G\", \"why\": \"The zoom shows a visible gap or point after 'bo' before 'aonibꝰ'.\", \"authority\": null, \"rejected_rivals\": [\"boaonibꝰ\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No separate line here; the '9' is the flourish of the large initial, not writing.\", \"authority\": null, \"rejected_rivals\": [\"9\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"[.1.]can\", \"text\": \"Ecan\", \"evidence\": \"G\", \"why\": \"A rounded letter with a closed top bar and a hairline above: E, not the long or round s.\", \"authority\": null, \"rejected_rivals\": [\"San\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"oibꝰ\", \"text\": \"oibꝰ\", \"evidence\": \"G\", \"why\": \"No space between o and ibꝰ; the letters run on continuously.\", \"authority\": null, \"rejected_rivals\": [\"o ibꝰ\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"[.1.].\", \"text\": \"e.\", \"evidence\": \"G\", \"why\": \"The marginal letter has a closed upper loop, so e, on the same line; the initial is clearly C, not O.\", \"authority\": null, \"rejected_rivals\": [\"c.\", \"Oꝫ\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"These lines fall below row 286, outside this region's eight checklist lines; nothing to read here.\", \"authority\": null, \"rejected_rivals\": [\"hꝰ dei bꝰ ad / uibꝰ .j. de / eu. fu. u̾ fi / ꝯ. sercũm\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after 'finti' and after 'l'",
+     "position": "baseline",
+     "note": "read as suspension points; nothing expanded"
+    },
+    {
+     "line": 2,
+     "mark": "point after 'fi' and after 'ipri'",
+     "position": "baseline"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'elex'",
+     "position": "baseline"
+    },
+    {
+     "line": 4,
+     "mark": "ꝰ (superscript -us hook) after 'oib'",
+     "position": "above the line, at the end of the word"
+    },
+    {
+     "line": 4,
+     "mark": "possible suspension stroke over 'aoni'",
+     "position": "above 'o'/'n'",
+     "note": "faint; could also be a stray stroke"
+    },
+    {
+     "line": 5,
+     "mark": "point after the marginal 'b'",
+     "position": "baseline, in the left margin"
+    },
+    {
+     "line": 6,
+     "mark": "ꝰ after 'oib'",
+     "position": "above the line, at the end"
+    },
+    {
+     "line": 7,
+     "mark": "point after 'i'",
+     "position": "baseline"
+    },
+    {
+     "line": 7,
+     "mark": "ꝰ after 'electioib'",
+     "position": "above the line, at the end"
+    },
+    {
+     "line": 8,
+     "mark": "point after the marginal 'e'",
+     "position": "baseline, in the left margin"
+    },
+    {
+     "line": 8,
+     "mark": "ꝫ after 'Co'",
+     "position": "on the line"
+    },
+    {
+     "line": 8,
+     "mark": "ꝯ (con-) before 'unt'",
+     "position": "on the line, at the start of the word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "finti. ex l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "fi. ipri. ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ii elex. ob",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "bo aonibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "b. O [.1.]can",
+     "unresolved_spans": [
+      "the first letter after the initial: E or S, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "oibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "i. electioibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[.1.]. Coꝫ ꝯunt",
+     "unresolved_spans": [
+      "marginal letter: c or e, 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss column in a legal manuscript. The surviving words point to elections ('electio(n)ibus'). There are paragraph letters in the margin ('b.', 'e./c.') and painted initials (O, C) marking new glosses. I did not use the banks because no rubric or term of art can be read with enough confidence to filter.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "finti. ex l.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "fi. ipri. ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ii elex. ob",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "bo aonibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "b. O [.1.]can",
+     "unresolved_spans": [
+      "E/S, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "oibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "i. electioibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[.1.]. Coꝫ ꝯunt",
+     "unresolved_spans": [
+      "c/e, 1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 6,
+     "text": "o(mn)ib(us)"
+    },
+    {
+     "line": 7,
+     "text": "i(n)? electio(n)ib(us)",
+     "note": "the expansion of 'i.' is uncertain"
+    },
+    {
+     "line": 8,
+     "text": "Co(n)? con(...)unt",
+     "note": "the expansion is left open"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 starts a line that is cut off at the top of the image (rows 0-8, '…rcan'); it lies outside rows 8-286 and is not read.",
+    "L5: E/S is undecided.",
+    "L8: the marginal letter c/e is undecided."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "strays": "1 stroke: the point after 'l', attached to 'l.'"
+     },
+     {
+      "line": 2,
+      "strays": "2 strokes: the points after 'fi' and 'ipri'"
+     },
+     {
+      "line": 3,
+      "strays": "5 strokes: the point after 'elex', the ascender of 'l', the descender of 'x', and the bowls of 'b' in 'ob'; all are letter parts"
+     },
+     {
+      "line": 4,
+      "strays": "1 stroke: the ꝰ on 'oibꝰ'"
+     },
+     {
+      "line": 5,
+      "strays": "1 stroke: the point after the marginal 'b'"
+     },
+     {
+      "line": 6,
+      "strays": "3 strokes: the ꝰ on 'oibꝰ' and the flourish tails of the initial O"
+     },
+     {
+      "line": 7,
+      "strays": "1 stroke: the ꝰ on 'electioibꝰ'"
+     },
+     {
+      "line": 8,
+      "strays": "none listed"
+     }
+    ],
+    "items": [
+     {
+      "id": "M10",
+      "answer": "Read in lines 2-3 as tall letter strokes ('p' descender of 'ipri', the 'l'/'x' of 'elex'). This is writing, not a separate mark."
+     },
+     {
+      "id": "M11",
+      "answer": "Read in line 5 as the painted initial O, which runs down into line 6."
+     },
+     {
+      "id": "M12",
+      "answer": "Read in line 8 as the initial C of 'Coꝫ', which runs below the bottom edge of the image."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "finti. ex l. / fi. ipri. ac / ii elex. ob (L1-3)",
+     "constrained": "same",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat begins at my L4. Its line numbers are shifted by 3, so it has no reading for L1-3."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "bo aonibꝰ",
+     "constrained": "bo aonibꝰ",
+     "second_seat": "boaonibꝰ",
+     "why_it_differs": "Word division only."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "9",
+     "why_it_differs": "The second seat has a line '9'. I see no separate line here; it may be the flourish of the O or the ꝰ."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "b. O [.1.]can",
+     "constrained": "b. O [.1.]can",
+     "second_seat": "O San",
+     "why_it_differs": "E or S after the initial. The second seat chose S and splits off 'b.' as a separate line."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "oibꝰ",
+     "constrained": "oibꝰ",
+     "second_seat": "o ibꝰ",
+     "why_it_differs": "Word division only."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "[.1.]. Coꝫ ꝯunt",
+     "constrained": "same",
+     "second_seat": "c. / Oꝫ ꝯunt",
+     "why_it_differs": "The second seat reads the marginal letter as c, while I leave c/e open. It reads the initial as O, while I see a C, and it puts the marginal letter on its own line."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "hꝰ dei bꝰ ad / uibꝰ .j. de / eu. fu. u̾ fi / ꝯ. sercũm",
+     "why_it_differs": "These lines fall below row 286 of the image, outside the 8 checklist lines. I did not read them."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "finti. ex l. / fi. ipri. ac / ii elex. ob",
+     "text": "finti. ex l. / fi. ipri. ac / ii elex. ob",
+     "evidence": "G",
+     "why": "Ink of L1-3 is present and legible; the second seat's line numbering was shifted, so it is not a reading.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "bo aonibꝰ",
+     "text": "bo aonibꝰ",
+     "evidence": "G",
+     "why": "The zoom shows a visible gap or point after 'bo' before 'aonibꝰ'.",
+     "authority": null,
+     "rejected_rivals": [
+      "boaonibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No separate line here; the '9' is the flourish of the large initial, not writing.",
+     "authority": null,
+     "rejected_rivals": [
+      "9"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "[.1.]can",
+     "text": "Ecan",
+     "evidence": "G",
+     "why": "A rounded letter with a closed top bar and a hairline above: E, not the long or round s.",
+     "authority": null,
+     "rejected_rivals": [
+      "San"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "oibꝰ",
+     "text": "oibꝰ",
+     "evidence": "G",
+     "why": "No space between o and ibꝰ; the letters run on continuously.",
+     "authority": null,
+     "rejected_rivals": [
+      "o ibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "[.1.].",
+     "text": "e.",
+     "evidence": "G",
+     "why": "The marginal letter has a closed upper loop, so e, on the same line; the initial is clearly C, not O.",
+     "authority": null,
+     "rejected_rivals": [
+      "c.",
+      "Oꝫ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "These lines fall below row 286, outside this region's eight checklist lines; nothing to read here.",
+     "authority": null,
+     "rejected_rivals": [
+      "hꝰ dei bꝰ ad / uibꝰ .j. de / eu. fu. u̾ fi / ꝯ. sercũm"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4351,
+  5546,
+  6093
+ ],
+ "usd": 0.1308,
+ "protocol": "compact-fresh-adj"
+}

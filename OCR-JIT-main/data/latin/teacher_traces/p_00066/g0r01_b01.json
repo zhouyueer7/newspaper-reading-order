@@ -1,0 +1,554 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r01",
+ "unit": "g0r01_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 0 item(s).\n  L1: rows 8-84 of the image\n  L2: rows 84-127 of the image\n  L3: rows 127-168 of the image\n  L4: rows 168-207 of the image\n  L5: rows 207-252 of the image\n  L6: rows 252-298 of the image\n  L7: rows 298-336 of the image\n  L8: rows 336-377 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  epheſina ſynodus cunbeat\n  memorie anillus p̄fuit ī\n  qua neſtorii enor expulſus\n  ē inimicū ſis ſecuti aē quos ꝙ\n  nup uenabilis calcedoēnſis\n  ſynodus ē ſecutiis prioribꝰ\n  concilii sacerdotum ex om̄i\n  prſus pte conſentiens nich̄\n  qꝛ attinens ſacio ſcē ſrmbolo\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":2,\"word\":\"p̄fuit\",\"mark\":\"stroke over/through p\",\"position\":\"on p\"},\n {\"line\":2,\"word\":\"ī\",\"mark\":\"horizontal stroke over i\",\"position\":\"final i, line end\"},\n {\"line\":3,\"word\":\"nestorij\",\"mark\":\"final i with a descender (looks like j or a nasal hook)\",\"position\":\"end of word\"},\n {\"line\":4,\"word\":\"ē (1)\",\"mark\":\"stroke over e\",\"position\":\"first word\"},\n {\"line\":4,\"word\":\"uniu'sis\",\"mark\":\"superscript hook over u\",\"position\":\"between u and s\"},\n {\"line\":4,\"word\":\"ē (2)\",\"mark\":\"stroke over e\",\"position\":\"before quos\"},\n {\"line\":4,\"word\":\"7\",\"mark\":\"tironian et\",\"position\":\"line end\"},\n {\"line\":5,\"word\":\"nup\",\"mark\":\"stroke on p\",\"position\":\"word end\"},\n {\"line\":5,\"word\":\"uenabilis\",\"mark\":\"stroke over n\",\"position\":\"middle of word\"},\n {\"line\":5,\"word\":\"calcedōensis\",\"mark\":\"stroke over o\",\"position\":\"middle of word\"},\n {\"line\":6,\"word\":\"ē\",\"mark\":\"stroke over e\",\"position\":\"after synodus\"},\n {\"line\":6,\"word\":\"secut..s\",\"mark\":\"possible stroke near the -is ending\",\"position\":\"middle of word\"},\n {\"line\":6,\"word\":\"prioribꝰ\",\"mark\":\"9-shaped us sign\",\"position\":\"line end\"},\n {\"line\":7,\"word\":\"omi\",\"mark\":\"possible stroke over m\",\"position\":\"line end\"},\n {\"line\":8,\"word\":\"p̄sus\",\"mark\":\"stroke on p\",\"position\":\"first word\"},\n {\"line\":8,\"word\":\"p̄te\",\"mark\":\"stroke on p\",\"position\":\"second word\"},\n {\"line\":8,\"word\":\"nich̄\",\"mark\":\"stroke through the ascender of h\",\"position\":\"line end\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\"ephesina synodus cui beat\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"memorie cirillus p̄fuit ī\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"qua nestorij error expulsus\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ē in uniu'sis secuta ē quos 7\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"nup̄ ue͞nabilis calcedōensis\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"synodus ē secut[...2...]s prioribꝰ\",\"unresolved_spans\":[\"secut[...2...]s\"]},\n {\"line\":7,\"text\":\"concilijs sacerdotum ex omi\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"p̄sus p̄te consentiens nich̄\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"This is an imperial constitution about the councils of Ephesus and Chalcedon, of the type found in the Codex, Book 1, title 1. The passage names Cyril and Nestorius and says that Chalcedon agreed with the earlier councils. I checked each word against what the context leads me to expect. Only the ink was used; no printed edition.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"ephesina synodus cui beat\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"memorie cirillus p̄fuit ī\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"qua nestorij error expulsus\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ē in uniu'sis secuta ē quos 7\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"nup̄ ue͞nabilis calcedōensis\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"synodus ē secut[...2...]s prioribꝰ\",\"unresolved_spans\":[\"secut[...2...]s\"]},\n {\"line\":7,\"text\":\"concilijs sacerdotum ex omi\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"p̄sus p̄te consentiens nich̄\",\"unresolved_spans\":[]}\n],\n\"expansion\":[\n {\"line\":1,\"text\":\"ephesina synodus cui beat-\"},\n {\"line\":2,\"text\":\"-e memorie cirillus prefuit in\"},\n {\"line\":3,\"text\":\"qua nestorii error expulsus\"},\n {\"line\":4,\"text\":\"est in uniuersis secuta est quos et\"},\n {\"line\":5,\"text\":\"nuper uenerabilis calcedonensis\"},\n {\"line\":6,\"text\":\"synodus est secut[...2...]s prioribus\"},\n {\"line\":7,\"text\":\"conciliis sacerdotum ex omni\"},\n {\"line\":8,\"text\":\"prorsus parte consentiens nichil\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"L4: in 'uniu'sis' the superscript hook is read as er (uniuersis) from its shape only; this was not checked in the abbreviation bank.\",\n \"L4: 'quos 7' – the final sign is read as a tironian et; the ink also allows a ꝙ-like sign.\",\n \"L6: in 'secut..s' two letters are unclear (secutis / secutus / secuta is); left as a declared gap.\",\n \"L7: whether there is a mark over 'omi' is uncertain; the expansion 'omni' depends on a faint stroke.\",\n \"L8: 'p̄sus' and 'p̄te' are expanded as prorsus and parte from context; the mark on p is ambiguous between pro- and par-/per-.\"\n],\n\"unclassified_marks\":[\n \"L8: a dot left of the line start, in the margin – not writing: a stray point or prick mark.\",\n \"Below L8: the clipped tops of strokes from the next line (line 9 of the region) – outside this block and not read here.\"\n],\n\"ink_checklist\":{\"lines\":[\n \"L1 read as 'ephesina synodus cui beat'\",\n \"L2 read as 'memorie cirillus p̄fuit ī'\",\n \"L3 read as 'qua nestorij error expulsus'\",\n \"L4 read as 'ē in uniu'sis secuta ē quos 7'\",\n \"L5 read as 'nup̄ ue͞nabilis calcedōensis'\",\n \"L6 read as 'synodus ē secut[...2...]s prioribꝰ'\",\n \"L7 read as 'concilijs sacerdotum ex omi'\",\n \"L8 read as 'p̄sus p̄te consentiens nich̄'; the 2 small strokes just off the line are not writing: one marginal dot and the clipped ascenders of the next line\"\n],\"items\":[]},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":1,\"blind\":\"cui beat\",\"constrained\":\"cui beat\",\"second_seat\":\"cunbeat\",\"why_it_differs\":\"The second seat reads the minims of 'cui' as 'cun' and runs the word into 'beat'.\"},\n {\"id\":\"D2\",\"line\":2,\"blind\":\"cirillus\",\"constrained\":\"cirillus\",\"second_seat\":\"anillus\",\"why_it_differs\":\"The two readers split the opening c-i-r letter shapes differently.\"},\n {\"id\":\"D3\",\"line\":3,\"blind\":\"nestorij error\",\"constrained\":\"nestorij error\",\"second_seat\":\"nestorii enor\",\"why_it_differs\":\"The two readers interpret the rr ligature and the long final i differently.\"},\n {\"id\":\"D4\",\"line\":4,\"blind\":\"in uniu'sis secuta ē quos 7\",\"constrained\":\"in uniu'sis secuta ē quos 7\",\"second_seat\":\"inimicū sis secuti aē quos ꝙ\",\"why_it_differs\":\"The two readers split the minims differently, place the superscript mark differently (u vs ū), read the ending as -a vs -i, and read the final sign as tironian et vs ꝙ.\"},\n {\"id\":\"D5\",\"line\":5,\"blind\":\"ue͞nabilis calcedōensis\",\"constrained\":\"ue͞nabilis calcedōensis\",\"second_seat\":\"uenabilis calcedoēnſis\",\"why_it_differs\":\"The second seat does not record the mark over n and puts the calcedonensis mark over e instead of o.\"},\n {\"id\":\"D6\",\"line\":6,\"blind\":\"secut[...2...]s\",\"constrained\":\"secut[...2...]s\",\"second_seat\":\"ſecutiis\",\"why_it_differs\":\"The second seat resolves letters that I left as a declared gap.\"},\n {\"id\":\"D7\",\"line\":7,\"blind\":\"concilijs ... omi\",\"constrained\":\"concilijs ... omi\",\"second_seat\":\"concilii ... om̄i\",\"why_it_differs\":\"The second seat leaves out the final s of concilijs and reads a definite mark over m.\"},\n {\"id\":\"D8\",\"line\":8,\"blind\":\"p̄sus p̄te\",\"constrained\":\"p̄sus p̄te\",\"second_seat\":\"prſus pte\",\"why_it_differs\":\"The two readers read the abbreviation on p differently: as a stroke (mine) or as a letter r / no mark (second seat).\"},\n {\"id\":\"D9\",\"line\":9,\"blind\":\"(not read: outside the checklist)\",\"constrained\":\"(not read)\",\"second_seat\":\"qꝛ attinens ſacio ſcē ſrmbolo\",\"why_it_differs\":\"The second seat transcribes a ninth line, which falls outside this block's 8-line checklist; only clipped strokes of it are visible here.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "word": "p̄fuit",
+     "mark": "stroke over/through p",
+     "position": "on p"
+    },
+    {
+     "line": 2,
+     "word": "ī",
+     "mark": "horizontal stroke over i",
+     "position": "final i, line end"
+    },
+    {
+     "line": 3,
+     "word": "nestorij",
+     "mark": "final i with a descender (looks like j or a nasal hook)",
+     "position": "end of word"
+    },
+    {
+     "line": 4,
+     "word": "ē (1)",
+     "mark": "stroke over e",
+     "position": "first word"
+    },
+    {
+     "line": 4,
+     "word": "uniu'sis",
+     "mark": "superscript hook over u",
+     "position": "between u and s"
+    },
+    {
+     "line": 4,
+     "word": "ē (2)",
+     "mark": "stroke over e",
+     "position": "before quos"
+    },
+    {
+     "line": 4,
+     "word": "7",
+     "mark": "tironian et",
+     "position": "line end"
+    },
+    {
+     "line": 5,
+     "word": "nup",
+     "mark": "stroke on p",
+     "position": "word end"
+    },
+    {
+     "line": 5,
+     "word": "uenabilis",
+     "mark": "stroke over n",
+     "position": "middle of word"
+    },
+    {
+     "line": 5,
+     "word": "calcedōensis",
+     "mark": "stroke over o",
+     "position": "middle of word"
+    },
+    {
+     "line": 6,
+     "word": "ē",
+     "mark": "stroke over e",
+     "position": "after synodus"
+    },
+    {
+     "line": 6,
+     "word": "secut..s",
+     "mark": "possible stroke near the -is ending",
+     "position": "middle of word"
+    },
+    {
+     "line": 6,
+     "word": "prioribꝰ",
+     "mark": "9-shaped us sign",
+     "position": "line end"
+    },
+    {
+     "line": 7,
+     "word": "omi",
+     "mark": "possible stroke over m",
+     "position": "line end"
+    },
+    {
+     "line": 8,
+     "word": "p̄sus",
+     "mark": "stroke on p",
+     "position": "first word"
+    },
+    {
+     "line": 8,
+     "word": "p̄te",
+     "mark": "stroke on p",
+     "position": "second word"
+    },
+    {
+     "line": 8,
+     "word": "nich̄",
+     "mark": "stroke through the ascender of h",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ephesina synodus cui beat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "memorie cirillus p̄fuit ī",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "qua nestorij error expulsus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ē in uniu'sis secuta ē quos 7",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nup̄ ue͞nabilis calcedōensis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "synodus ē secut[...2...]s prioribꝰ",
+     "unresolved_spans": [
+      "secut[...2...]s"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "concilijs sacerdotum ex omi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "p̄sus p̄te consentiens nich̄",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is an imperial constitution about the councils of Ephesus and Chalcedon, of the type found in the Codex, Book 1, title 1. The passage names Cyril and Nestorius and says that Chalcedon agreed with the earlier councils. I checked each word against what the context leads me to expect. Only the ink was used; no printed edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ephesina synodus cui beat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "memorie cirillus p̄fuit ī",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "qua nestorij error expulsus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ē in uniu'sis secuta ē quos 7",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nup̄ ue͞nabilis calcedōensis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "synodus ē secut[...2...]s prioribꝰ",
+     "unresolved_spans": [
+      "secut[...2...]s"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "concilijs sacerdotum ex omi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "p̄sus p̄te consentiens nich̄",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "ephesina synodus cui beat-"
+    },
+    {
+     "line": 2,
+     "text": "-e memorie cirillus prefuit in"
+    },
+    {
+     "line": 3,
+     "text": "qua nestorii error expulsus"
+    },
+    {
+     "line": 4,
+     "text": "est in uniuersis secuta est quos et"
+    },
+    {
+     "line": 5,
+     "text": "nuper uenerabilis calcedonensis"
+    },
+    {
+     "line": 6,
+     "text": "synodus est secut[...2...]s prioribus"
+    },
+    {
+     "line": 7,
+     "text": "conciliis sacerdotum ex omni"
+    },
+    {
+     "line": 8,
+     "text": "prorsus parte consentiens nichil"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L4: in 'uniu'sis' the superscript hook is read as er (uniuersis) from its shape only; this was not checked in the abbreviation bank.",
+    "L4: 'quos 7' – the final sign is read as a tironian et; the ink also allows a ꝙ-like sign.",
+    "L6: in 'secut..s' two letters are unclear (secutis / secutus / secuta is); left as a declared gap.",
+    "L7: whether there is a mark over 'omi' is uncertain; the expansion 'omni' depends on a faint stroke.",
+    "L8: 'p̄sus' and 'p̄te' are expanded as prorsus and parte from context; the mark on p is ambiguous between pro- and par-/per-."
+   ],
+   "unclassified_marks": [
+    "L8: a dot left of the line start, in the margin – not writing: a stray point or prick mark.",
+    "Below L8: the clipped tops of strokes from the next line (line 9 of the region) – outside this block and not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ephesina synodus cui beat'",
+     "L2 read as 'memorie cirillus p̄fuit ī'",
+     "L3 read as 'qua nestorij error expulsus'",
+     "L4 read as 'ē in uniu'sis secuta ē quos 7'",
+     "L5 read as 'nup̄ ue͞nabilis calcedōensis'",
+     "L6 read as 'synodus ē secut[...2...]s prioribꝰ'",
+     "L7 read as 'concilijs sacerdotum ex omi'",
+     "L8 read as 'p̄sus p̄te consentiens nich̄'; the 2 small strokes just off the line are not writing: one marginal dot and the clipped ascenders of the next line"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "cui beat",
+     "constrained": "cui beat",
+     "second_seat": "cunbeat",
+     "why_it_differs": "The second seat reads the minims of 'cui' as 'cun' and runs the word into 'beat'."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "cirillus",
+     "constrained": "cirillus",
+     "second_seat": "anillus",
+     "why_it_differs": "The two readers split the opening c-i-r letter shapes differently."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "nestorij error",
+     "constrained": "nestorij error",
+     "second_seat": "nestorii enor",
+     "why_it_differs": "The two readers interpret the rr ligature and the long final i differently."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "in uniu'sis secuta ē quos 7",
+     "constrained": "in uniu'sis secuta ē quos 7",
+     "second_seat": "inimicū sis secuti aē quos ꝙ",
+     "why_it_differs": "The two readers split the minims differently, place the superscript mark differently (u vs ū), read the ending as -a vs -i, and read the final sign as tironian et vs ꝙ."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "ue͞nabilis calcedōensis",
+     "constrained": "ue͞nabilis calcedōensis",
+     "second_seat": "uenabilis calcedoēnſis",
+     "why_it_differs": "The second seat does not record the mark over n and puts the calcedonensis mark over e instead of o."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "secut[...2...]s",
+     "constrained": "secut[...2...]s",
+     "second_seat": "ſecutiis",
+     "why_it_differs": "The second seat resolves letters that I left as a declared gap."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "concilijs ... omi",
+     "constrained": "concilijs ... omi",
+     "second_seat": "concilii ... om̄i",
+     "why_it_differs": "The second seat leaves out the final s of concilijs and reads a definite mark over m."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "p̄sus p̄te",
+     "constrained": "p̄sus p̄te",
+     "second_seat": "prſus pte",
+     "why_it_differs": "The two readers read the abbreviation on p differently: as a stroke (mine) or as a letter r / no mark (second seat)."
+    },
+    {
+     "id": "D9",
+     "line": 9,
+     "blind": "(not read: outside the checklist)",
+     "constrained": "(not read)",
+     "second_seat": "qꝛ attinens ſacio ſcē ſrmbolo",
+     "why_it_differs": "The second seat transcribes a ninth line, which falls outside this block's 8-line checklist; only clipped strokes of it are visible here."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  62411,
+  6864,
+  22695
+ ],
+ "usd": 0.8101,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 0 item(s).\n  L1: rows 8-84 of the image\n  L2: rows 84-127 of the image\n  L3: rows 127-168 of the image\n  L4: rows 168-207 of the image\n  L5: rows 207-252 of the image\n  L6: rows 252-298 of the image\n  L7: rows 298-336 of the image\n  L8: rows 336-377 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"cui beat\", \"constrained\": \"cui beat\", \"second_seat\": \"cunbeat\", \"why_it_differs\": \"The second seat reads the minims of 'cui' as 'cun' and runs the word into 'beat'.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"cirillus\", \"constrained\": \"cirillus\", \"second_seat\": \"anillus\", \"why_it_differs\": \"The two readers split the opening c-i-r letter shapes differently.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"nestorij error\", \"constrained\": \"nestorij error\", \"second_seat\": \"nestorii enor\", \"why_it_differs\": \"The two readers interpret the rr ligature and the long final i differently.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"in uniu'sis secuta ē quos 7\", \"constrained\": \"in uniu'sis secuta ē quos 7\", \"second_seat\": \"inimicū sis secuti aē quos ꝙ\", \"why_it_differs\": \"The two readers split the minims differently, place the superscript mark differently (u vs ū), read the ending as -a vs -i, and read the final sign as tironian et vs ꝙ.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"ue͞nabilis calcedōensis\", \"constrained\": \"ue͞nabilis calcedōensis\", \"second_seat\": \"uenabilis calcedoēnſis\", \"why_it_differs\": \"The second seat does not record the mark over n and puts the calcedonensis mark over e instead of o.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"secut[...2...]s\", \"constrained\": \"secut[...2...]s\", \"second_seat\": \"ſecutiis\", \"why_it_differs\": \"The second seat resolves letters that I left as a declared gap.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"concilijs ... omi\", \"constrained\": \"concilijs ... omi\", \"second_seat\": \"concilii ... om̄i\", \"why_it_differs\": \"The second seat leaves out the final s of concilijs and reads a definite mark over m.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"p̄sus p̄te\", \"constrained\": \"p̄sus p̄te\", \"second_seat\": \"prſus pte\", \"why_it_differs\": \"The two readers read the abbreviation on p differently: as a stroke (mine) or as a letter r / no mark (second seat).\"}, {\"id\": \"D9\", \"line\": 9, \"blind\": \"(not read: outside the checklist)\", \"constrained\": \"(not read)\", \"second_seat\": \"qꝛ attinens ſacio ſcē ſrmbolo\", \"why_it_differs\": \"The second seat transcribes a ninth line, which falls outside this block's 8-line checklist; only clipped strokes of it are visible here.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01R3KZTxe11rPQzCJoZMQUuu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VHKo87FbLoXEDEfHsns6PN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01NEfbbC9F7fBTvud2HPR6AT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Kv38pzLeTohanoET2Yo37g",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01F3RcnaMdLWgCitUB8Fmm5T",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_016ScVvkPvHc8EGTYjCgtbiQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01M4m9QutQMZCZPcMHmx6TDY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01L8g7q21NhkvFThVp9meGV8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R3KZTxe11rPQzCJoZMQUuu",
+   "content": "line 1: rows 0-92, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VHKo87FbLoXEDEfHsns6PN",
+   "content": "line 2: rows 76-135, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NEfbbC9F7fBTvud2HPR6AT",
+   "content": "line 3: rows 119-176, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kv38pzLeTohanoET2Yo37g",
+   "content": "line 4: rows 160-215, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F3RcnaMdLWgCitUB8Fmm5T",
+   "content": "line 5: rows 199-260, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ScVvkPvHc8EGTYjCgtbiQ",
+   "content": "line 6: rows 244-306, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M4m9QutQMZCZPcMHmx6TDY",
+   "content": "line 7: rows 290-344, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L8g7q21NhkvFThVp9meGV8",
+   "content": "line 8: rows 328-385, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b01__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

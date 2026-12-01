@@ -1,0 +1,645 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r05",
+ "unit": "g1r05_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 22-line region g1r05 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b02: 8 line(s), 2 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-78 of the image\n  L3: rows 78-115 of the image\n  L4: rows 115-151 of the image\n  L5: rows 151-187 of the image\n  L6: rows 187-221 of the image\n  L7: rows 221-253 of the image\n  L8: rows 253-286 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 69-92, y 157-192 (21% across, 53% down)\n  M6: large, at x 209-244, y 183-218 (63% across, 62% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  legitur herex\n  inſcolis.ac.\n  1. Cenōgetis.\n  qui fūit heri\n  cus. ut s. dec\n  piscopis ⁊c̄.\n  qmusno. heri\n  cū cē qui mō\n  coit. uij. ꝯdi\n  liorū ſtatuta.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011Q5b2Kffgx3SENkEpxHMVp",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de episcopis et clericis\"}"
+     }
+    },
+    {
+     "id": "toolu_011BELhe7o743n1y8wBKJBPx",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hra\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011Q5b2Kffgx3SENkEpxHMVp",
+   "content": "{\"query\": \"de episcopis et clericis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"episcopis et clericis\", \"particle\": null, \"jaccard\": 0.75, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"episcopis et clericis\", \"particle\": \"de\", \"jaccard\": 0.75, \"quality\": \"ok\", \"citations\": [\"C 1.3\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}, {\"rubric\": \"et de stupro\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 9.9\"]}, {\"rubric\": \"et de munere sitoniae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 10.27\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011BELhe7o743n1y8wBKJBPx",
+   "content": "{\"query\": \"hra\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"point and a stroke after 'ac' (the 'small stroke just off the line')\", \"position\": \"end of line, after 'ac'\"},\n {\"line\": 2, \"mark\": \"suspension stroke above the 2nd–3rd minims after the initial C (it could be a macron on n/u or a hook on o)\", \"position\": \"above letters 2-3 of the word\"},\n {\"line\": 3, \"mark\": \"abbreviation stroke crossing the ascender of 'h' in 'hra'\", \"position\": \"line-final word\"},\n {\"line\": 4, \"mark\": \"'s' with a point after it (siglum-style, 'ut s.')\", \"position\": \"middle of line\"},\n {\"line\": 5, \"mark\": \"tironian et '⁊'\", \"position\": \"before final 'c'\"},\n {\"line\": 5, \"mark\": \"macron/hook over final 'c'\", \"position\": \"line end\"},\n {\"line\": 6, \"mark\": \"stroke over or through 'm' of 'qm' with a looped stroke that follows it (could be ⁊ or a superscript)\", \"position\": \"letters 2-4\"},\n {\"line\": 6, \"mark\": \"abbreviation stroke on the 'h' of 'hra'\", \"position\": \"line-final word\"},\n {\"line\": 7, \"mark\": \"possible macron over 'ce'\", \"position\": \"middle of line\"},\n {\"line\": 7, \"mark\": \"macron over final 'o' of 'quino'\", \"position\": \"line end\"},\n {\"line\": 8, \"mark\": \"reversed-c con-sign 'ꝯ'\", \"position\": \"before 'di', line end\"},\n {\"line\": 8, \"mark\": \"points around the numeral 'uiij'\", \"position\": \"middle of line\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"inscolis.ac.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"1. C[...2...]ogetis.\", \"unresolved_spans\": [\"[...2...] after the initial C: the minims read as 'eu' or 'en', with a stroke above\"]},\n {\"line\": 3, \"text\": \"quifuit hra\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"c[...1...]s.ut s.dec\", \"unresolved_spans\": [\"[...1...] i or u (the minims are ambiguous)\"]},\n {\"line\": 5, \"text\": \"piscopis ⁊c.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"qm[...1...]mo. hra\", \"unresolved_spans\": [\"[...1...] looped sign between 'qm' and 'mo' (⁊ or a superscript letter)\"]},\n {\"line\": 7, \"text\": \"c[...1...] ce quino\", \"unresolved_spans\": [\"[...1...] i or u\"]},\n {\"line\": 8, \"text\": \"coit.uiij.ꝯdi\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss on a heretic ('qui fuit hereticus'), with a cross-reference 'ut s(upra) de episcopis et c(lericis)'. The rubric matches the Codex title 'de episcopis et clericis', but lookup_titulus REFUSED: the margin is 0.000 between the forms with and without 'de'. Both hits name C 1.3, but under the rule the citation stays unresolved. The line ends with a numeral reference 'uiij' and a word starting 'ꝯdi...' that runs on below the region.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"inscolis.ac.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"1. C[...2...]ogetis.\", \"unresolved_spans\": [\"[...2...]\"]},\n {\"line\": 3, \"text\": \"qui fuit hra\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"c[...1...]s. ut s. de c\", \"unresolved_spans\": [\"[...1...]\"]},\n {\"line\": 5, \"text\": \"piscopis ⁊ c̄.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"qm[...1...]mo. hra\", \"unresolved_spans\": [\"[...1...]\"]},\n {\"line\": 7, \"text\": \"c[...1...] ce qui nō\", \"unresolved_spans\": [\"[...1...]\"]},\n {\"line\": 8, \"text\": \"coit. uiij. ꝯdi\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 3, \"form\": \"hra … c[.]s (L3–L4)\", \"expansion\": \"unresolved: 'here(ti)cus' is what the context expects, but the 'hra' form is ABSENT from the abbreviation inventory, so it is not expanded\"},\n {\"line\": 4, \"form\": \"ut s.\", \"expansion\": \"ut s(upra)\"},\n {\"line\": 4, \"form\": \"de c|piscopis ⁊ c̄\", \"expansion\": \"de [e]piscopis et c(lericis); note that the letters read 'dec' and not 'de e'\"},\n {\"line\": 7, \"form\": \"nō\", \"expansion\": \"n(on)\"},\n {\"line\": 8, \"form\": \"ꝯdi\", \"expansion\": \"con-di… (the word continues outside the region)\"}\n],\n\"constrained_by_authority\": [\n {\"span\": \"de c|piscopis ⁊ c̄\", \"authority\": \"lookup_titulus\", \"result\": \"REFUSED, margin 0.000 (with and without 'de'); both candidates are C 1.3\", \"rejected_rival\": \"the citation was not adopted; the rubric is reported as read\"}\n],\n\"flags\": [\n \"'hra' (L3, L6) is ABSENT from the abbreviation inventory; it is left unexpanded.\",\n \"The titulus lookup was refused, so the citation stays unresolved even though both candidates name C 1.3.\",\n \"L4 reads 'dec' where 'de e' (episcopis) is expected. Either the e was elided into the c, or this is a reading error.\",\n \"Second seat lines 1 ('legitur herex') and 10 ('liorū ſtatuta') fall outside this region's 8 lines (rows 8–286). They are only partly visible at the top and bottom edges of the crop and are not read here.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n \"lines\": [\"L1 read as 'inscolis.ac.'\", \"L2 read as '1. C[...2...]ogetis.'\", \"L3 read as 'qui fuit hra'\", \"L4 read as 'c[...1...]s. ut s. dec'\", \"L5 read as 'piscopis ⁊ c̄.'\", \"L6 read as 'qm[...1...]mo. hra'\", \"L7 read as 'c[...1...] ce qui nō'\", \"L8 read as 'coit. uiij. ꝯdi'\"],\n \"items\": [\n  \"L1 small stroke: attached to 'ac' as the final point and stroke\",\n  \"L8 small stroke: attached to 'ꝯdi' as part of the con-sign or a descender, or a stroke from the cut-off line below; not separately read\",\n  \"M5 (x69-92, y157-192): attached to 'piscopis' in L5 as the long descender of the initial p\",\n  \"M6 (x209-244, y183-218): attached to 'hra' in L6 as the abbreviation stroke through the ascender of h\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 0, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"legitur herex\", \"why_it_differs\": \"The second seat read a line above row 8, which belongs to the previous block.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"C[...2...]ogetis\", \"constrained\": \"C[...2...]ogetis\", \"second_seat\": \"Cenōgetis\", \"why_it_differs\": \"The minims after the initial could be 'eu' or 'en'. The second seat chose 'en' and put the macron on o.\"},\n {\"id\": \"D3\", \"line\": 4, \"blind\": \"c[...1...]s\", \"constrained\": \"c[...1...]s\", \"second_seat\": \"cus\", \"why_it_differs\": \"The vowel is ambiguous (i or u); the second seat read u, which is what 'hereticus' would need.\"},\n {\"id\": \"D4\", \"line\": 4, \"blind\": \"dec\", \"constrained\": \"de c\", \"second_seat\": \"dec\", \"why_it_differs\": \"Only word division differs; the letters agree.\"},\n {\"id\": \"D5\", \"line\": 6, \"blind\": \"qm[...1...]mo.\", \"constrained\": \"qm[...1...]mo.\", \"second_seat\": \"qmusno.\", \"why_it_differs\": \"The second seat read the looped sign and minims as 'usn'; I see a single unresolved sign before 'mo'.\"},\n {\"id\": \"D6\", \"line\": 3, \"blind\": \"hra\", \"constrained\": \"hra\", \"second_seat\": \"heri\", \"why_it_differs\": \"The final letter is read as a here and as i by the second seat. L6 has the same disagreement: 'hra' vs 'heri'.\"},\n {\"id\": \"D7\", \"line\": 7, \"blind\": \"c[...1...] ce quino\", \"constrained\": \"c[...1...] ce qui nō\", \"second_seat\": \"cū cē qui mō\", \"why_it_differs\": \"The vowel in the first word is ambiguous, and the second seat added macrons. The second seat read 'mō' where I read 'nō': the n/m minim count differs.\"},\n {\"id\": \"D8\", \"line\": 8, \"blind\": \"coit.uiij.ꝯdi\", \"constrained\": \"coit. uiij. ꝯdi\", \"second_seat\": \"coit. uij. ꝯdi\", \"why_it_differs\": \"The numeral's minim count differs: the second seat read uij, I read uiij.\"},\n {\"id\": \"D9\", \"line\": 9, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"liorū ſtatuta.\", \"why_it_differs\": \"The second seat read a line below row 286, outside this block.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 22-line region g1r05 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b02: 8 line(s), 2 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-78 of the image\n  L3: rows 78-115 of the image\n  L4: rows 115-151 of the image\n  L5: rows 151-187 of the image\n  L6: rows 187-221 of the image\n  L7: rows 221-253 of the image\n  L8: rows 253-286 of the image; 1 small stroke(s) just off the line\n  M5: large, at x 69-92, y 157-192 (21% across, 53% down)\n  M6: large, at x 209-244, y 183-218 (63% across, 62% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"legitur herex\", \"why_it_differs\": \"The second seat read a line above row 8, which belongs to the previous block.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"C[...2...]ogetis\", \"constrained\": \"C[...2...]ogetis\", \"second_seat\": \"Cenōgetis\", \"why_it_differs\": \"The minims after the initial could be 'eu' or 'en'. The second seat chose 'en' and put the macron on o.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"c[...1...]s\", \"constrained\": \"c[...1...]s\", \"second_seat\": \"cus\", \"why_it_differs\": \"The vowel is ambiguous (i or u); the second seat read u, which is what 'hereticus' would need.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"dec\", \"constrained\": \"de c\", \"second_seat\": \"dec\", \"why_it_differs\": \"Only word division differs; the letters agree.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"qm[...1...]mo.\", \"constrained\": \"qm[...1...]mo.\", \"second_seat\": \"qmusno.\", \"why_it_differs\": \"The second seat read the looped sign and minims as 'usn'; I see a single unresolved sign before 'mo'.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"hra\", \"constrained\": \"hra\", \"second_seat\": \"heri\", \"why_it_differs\": \"The final letter is read as a here and as i by the second seat. L6 has the same disagreement: 'hra' vs 'heri'.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"c[...1...] ce quino\", \"constrained\": \"c[...1...] ce qui nō\", \"second_seat\": \"cū cē qui mō\", \"why_it_differs\": \"The vowel in the first word is ambiguous, and the second seat added macrons. The second seat read 'mō' where I read 'nō': the n/m minim count differs.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"coit.uiij.ꝯdi\", \"constrained\": \"coit. uiij. ꝯdi\", \"second_seat\": \"coit. uij. ꝯdi\", \"why_it_differs\": \"The numeral's minim count differs: the second seat read uij, I read uiij.\"}, {\"id\": \"D9\", \"line\": 9, \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"liorū ſtatuta.\", \"why_it_differs\": \"The second seat read a line below row 286, outside this block.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011fkkVokhJ8LBu5o9frEsDk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01UFEwwHndXznjuHkD2eaxtF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01C1o1sJytCEmiBJu1UqhfRF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01Vtc9yjzyZ7BgLk9oW94XzK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_016EqcPDEAudL4SQXe1t1hDX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01FM6tNFGBCUzT2rZWpyLehZ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011fkkVokhJ8LBu5o9frEsDk",
+   "content": "line 2: rows 37-86, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UFEwwHndXznjuHkD2eaxtF",
+   "content": "line 3: rows 70-123, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C1o1sJytCEmiBJu1UqhfRF",
+   "content": "line 4: rows 107-159, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vtc9yjzyZ7BgLk9oW94XzK",
+   "content": "line 6: rows 179-229, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016EqcPDEAudL4SQXe1t1hDX",
+   "content": "line 7: rows 213-261, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FM6tNFGBCUzT2rZWpyLehZ",
+   "content": "line 8: rows 245-294, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r05_b02__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"'legitur herex' lies above row 8 and belongs to the previous block. Nothing is added to L1.\", \"authority\": null, \"rejected_rivals\": [\"legitur herex\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"C[...2...]ogetis\", \"text\": \"C[...2...]ogetis\", \"evidence\": \"unresolved\", \"why\": \"After the initial, the minim strokes still read as either eu or en. No bank was used to choose.\", \"authority\": null, \"rejected_rivals\": [\"Cenōgetis\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 4, \"span\": \"c[...1...]s\", \"text\": \"cus\", \"evidence\": \"G\", \"why\": \"The zoom shows two minim strokes joined at the foot between c and s. That is u, not a single i.\", \"authority\": null, \"rejected_rivals\": [\"cis\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"de c\", \"text\": \"dec\", \"evidence\": \"G\", \"why\": \"The zoom shows no space between e and the final c. The ink writes 'dec' as one unit.\", \"authority\": null, \"rejected_rivals\": [\"de c\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 6, \"span\": \"qm[...1...]mo.\", \"text\": \"qm[...1...]mo.\", \"evidence\": \"unresolved\", \"why\": \"A single looped sign stands before 'mo'. It doesn't match 'usn', and no letters can be pinned down.\", \"authority\": null, \"rejected_rivals\": [\"qmusno.\"], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 3, \"span\": \"hra\", \"text\": \"hra\", \"evidence\": \"G\", \"why\": \"h has a stroke through it, then r, then a clear two-bowl a. No i is written. Line 6 shows the same pattern.\", \"authority\": null, \"rejected_rivals\": [\"heri\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 7, \"span\": \"c[...1...] ce qui nō\", \"text\": \"ci ce qui nō\", \"evidence\": \"G\", \"why\": \"A single minim follows c, so i. Five minims after q give u+i+n; m would need six. No macrons on ci or ce.\", \"authority\": null, \"rejected_rivals\": [\"cū cē qui mō\"], \"glyph_count\": null}, {\"id\": \"D8\", \"line\": 8, \"span\": \"uiij.\", \"text\": \"[...4...].\", \"evidence\": \"unresolved\", \"why\": \"The zoom doesn't settle whether one or two i-minims stand before the j. The numeral could be uij or uiij.\", \"authority\": null, \"rejected_rivals\": [\"uij\", \"uiij\"], \"glyph_count\": 4}, {\"id\": \"D9\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"'liorū ſtatuta.' lies below row 286 and belongs to the next block. Nothing is added.\", \"authority\": null, \"rejected_rivals\": [\"liorū ſtatuta.\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point and a stroke after 'ac' (the 'small stroke just off the line')",
+     "position": "end of line, after 'ac'"
+    },
+    {
+     "line": 2,
+     "mark": "suspension stroke above the 2nd–3rd minims after the initial C (it could be a macron on n/u or a hook on o)",
+     "position": "above letters 2-3 of the word"
+    },
+    {
+     "line": 3,
+     "mark": "abbreviation stroke crossing the ascender of 'h' in 'hra'",
+     "position": "line-final word"
+    },
+    {
+     "line": 4,
+     "mark": "'s' with a point after it (siglum-style, 'ut s.')",
+     "position": "middle of line"
+    },
+    {
+     "line": 5,
+     "mark": "tironian et '⁊'",
+     "position": "before final 'c'"
+    },
+    {
+     "line": 5,
+     "mark": "macron/hook over final 'c'",
+     "position": "line end"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over or through 'm' of 'qm' with a looped stroke that follows it (could be ⁊ or a superscript)",
+     "position": "letters 2-4"
+    },
+    {
+     "line": 6,
+     "mark": "abbreviation stroke on the 'h' of 'hra'",
+     "position": "line-final word"
+    },
+    {
+     "line": 7,
+     "mark": "possible macron over 'ce'",
+     "position": "middle of line"
+    },
+    {
+     "line": 7,
+     "mark": "macron over final 'o' of 'quino'",
+     "position": "line end"
+    },
+    {
+     "line": 8,
+     "mark": "reversed-c con-sign 'ꝯ'",
+     "position": "before 'di', line end"
+    },
+    {
+     "line": 8,
+     "mark": "points around the numeral 'uiij'",
+     "position": "middle of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "inscolis.ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "1. C[...2...]ogetis.",
+     "unresolved_spans": [
+      "[...2...] after the initial C: the minims read as 'eu' or 'en', with a stroke above"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "quifuit hra",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c[...1...]s.ut s.dec",
+     "unresolved_spans": [
+      "[...1...] i or u (the minims are ambiguous)"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "piscopis ⁊c.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "qm[...1...]mo. hra",
+     "unresolved_spans": [
+      "[...1...] looped sign between 'qm' and 'mo' (⁊ or a superscript letter)"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "c[...1...] ce quino",
+     "unresolved_spans": [
+      "[...1...] i or u"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "coit.uiij.ꝯdi",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss on a heretic ('qui fuit hereticus'), with a cross-reference 'ut s(upra) de episcopis et c(lericis)'. The rubric matches the Codex title 'de episcopis et clericis', but lookup_titulus REFUSED: the margin is 0.000 between the forms with and without 'de'. Both hits name C 1.3, but under the rule the citation stays unresolved. The line ends with a numeral reference 'uiij' and a word starting 'ꝯdi...' that runs on below the region.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "inscolis.ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "1. C[...2...]ogetis.",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "qui fuit hra",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c[...1...]s. ut s. de c",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "piscopis ⁊ c̄.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "qm[...1...]mo. hra",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "c[...1...] ce qui nō",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "coit. uiij. ꝯdi",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "hra … c[.]s (L3–L4)",
+     "expansion": "unresolved: 'here(ti)cus' is what the context expects, but the 'hra' form is ABSENT from the abbreviation inventory, so it is not expanded"
+    },
+    {
+     "line": 4,
+     "form": "ut s.",
+     "expansion": "ut s(upra)"
+    },
+    {
+     "line": 4,
+     "form": "de c|piscopis ⁊ c̄",
+     "expansion": "de [e]piscopis et c(lericis); note that the letters read 'dec' and not 'de e'"
+    },
+    {
+     "line": 7,
+     "form": "nō",
+     "expansion": "n(on)"
+    },
+    {
+     "line": 8,
+     "form": "ꝯdi",
+     "expansion": "con-di… (the word continues outside the region)"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "de c|piscopis ⁊ c̄",
+     "authority": "lookup_titulus",
+     "result": "REFUSED, margin 0.000 (with and without 'de'); both candidates are C 1.3",
+     "rejected_rival": "the citation was not adopted; the rubric is reported as read"
+    }
+   ],
+   "flags": [
+    "'hra' (L3, L6) is ABSENT from the abbreviation inventory; it is left unexpanded.",
+    "The titulus lookup was refused, so the citation stays unresolved even though both candidates name C 1.3.",
+    "L4 reads 'dec' where 'de e' (episcopis) is expected. Either the e was elided into the c, or this is a reading error.",
+    "Second seat lines 1 ('legitur herex') and 10 ('liorū ſtatuta') fall outside this region's 8 lines (rows 8–286). They are only partly visible at the top and bottom edges of the crop and are not read here."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'inscolis.ac.'",
+     "L2 read as '1. C[...2...]ogetis.'",
+     "L3 read as 'qui fuit hra'",
+     "L4 read as 'c[...1...]s. ut s. dec'",
+     "L5 read as 'piscopis ⁊ c̄.'",
+     "L6 read as 'qm[...1...]mo. hra'",
+     "L7 read as 'c[...1...] ce qui nō'",
+     "L8 read as 'coit. uiij. ꝯdi'"
+    ],
+    "items": [
+     "L1 small stroke: attached to 'ac' as the final point and stroke",
+     "L8 small stroke: attached to 'ꝯdi' as part of the con-sign or a descender, or a stroke from the cut-off line below; not separately read",
+     "M5 (x69-92, y157-192): attached to 'piscopis' in L5 as the long descender of the initial p",
+     "M6 (x209-244, y183-218): attached to 'hra' in L6 as the abbreviation stroke through the ascender of h"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not in region)",
+     "constrained": "(not in region)",
+     "second_seat": "legitur herex",
+     "why_it_differs": "The second seat read a line above row 8, which belongs to the previous block."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "C[...2...]ogetis",
+     "constrained": "C[...2...]ogetis",
+     "second_seat": "Cenōgetis",
+     "why_it_differs": "The minims after the initial could be 'eu' or 'en'. The second seat chose 'en' and put the macron on o."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "c[...1...]s",
+     "constrained": "c[...1...]s",
+     "second_seat": "cus",
+     "why_it_differs": "The vowel is ambiguous (i or u); the second seat read u, which is what 'hereticus' would need."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "dec",
+     "constrained": "de c",
+     "second_seat": "dec",
+     "why_it_differs": "Only word division differs; the letters agree."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "qm[...1...]mo.",
+     "constrained": "qm[...1...]mo.",
+     "second_seat": "qmusno.",
+     "why_it_differs": "The second seat read the looped sign and minims as 'usn'; I see a single unresolved sign before 'mo'."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "hra",
+     "constrained": "hra",
+     "second_seat": "heri",
+     "why_it_differs": "The final letter is read as a here and as i by the second seat. L6 has the same disagreement: 'hra' vs 'heri'."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "c[...1...] ce quino",
+     "constrained": "c[...1...] ce qui nō",
+     "second_seat": "cū cē qui mō",
+     "why_it_differs": "The vowel in the first word is ambiguous, and the second seat added macrons. The second seat read 'mō' where I read 'nō': the n/m minim count differs."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "coit.uiij.ꝯdi",
+     "constrained": "coit. uiij. ꝯdi",
+     "second_seat": "coit. uij. ꝯdi",
+     "why_it_differs": "The numeral's minim count differs: the second seat read uij, I read uiij."
+    },
+    {
+     "id": "D9",
+     "line": 9,
+     "blind": "(not in region)",
+     "constrained": "(not in region)",
+     "second_seat": "liorū ſtatuta.",
+     "why_it_differs": "The second seat read a line below row 286, outside this block."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "'legitur herex' lies above row 8 and belongs to the previous block. Nothing is added to L1.",
+     "authority": null,
+     "rejected_rivals": [
+      "legitur herex"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "C[...2...]ogetis",
+     "text": "C[...2...]ogetis",
+     "evidence": "unresolved",
+     "why": "After the initial, the minim strokes still read as either eu or en. No bank was used to choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "Cenōgetis"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "c[...1...]s",
+     "text": "cus",
+     "evidence": "G",
+     "why": "The zoom shows two minim strokes joined at the foot between c and s. That is u, not a single i.",
+     "authority": null,
+     "rejected_rivals": [
+      "cis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "de c",
+     "text": "dec",
+     "evidence": "G",
+     "why": "The zoom shows no space between e and the final c. The ink writes 'dec' as one unit.",
+     "authority": null,
+     "rejected_rivals": [
+      "de c"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "qm[...1...]mo.",
+     "text": "qm[...1...]mo.",
+     "evidence": "unresolved",
+     "why": "A single looped sign stands before 'mo'. It doesn't match 'usn', and no letters can be pinned down.",
+     "authority": null,
+     "rejected_rivals": [
+      "qmusno."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "hra",
+     "text": "hra",
+     "evidence": "G",
+     "why": "h has a stroke through it, then r, then a clear two-bowl a. No i is written. Line 6 shows the same pattern.",
+     "authority": null,
+     "rejected_rivals": [
+      "heri"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "c[...1...] ce qui nō",
+     "text": "ci ce qui nō",
+     "evidence": "G",
+     "why": "A single minim follows c, so i. Five minims after q give u+i+n; m would need six. No macrons on ci or ce.",
+     "authority": null,
+     "rejected_rivals": [
+      "cū cē qui mō"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "uiij.",
+     "text": "[...4...].",
+     "evidence": "unresolved",
+     "why": "The zoom doesn't settle whether one or two i-minims stand before the j. The numeral could be uij or uiij.",
+     "authority": null,
+     "rejected_rivals": [
+      "uij",
+      "uiij"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "'liorū ſtatuta.' lies below row 286 and belongs to the next block. Nothing is added.",
+     "authority": null,
+     "rejected_rivals": [
+      "liorū ſtatuta."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6291,
+  9387,
+  11802
+ ],
+ "usd": 0.2176,
+ "protocol": "compact-fresh-adj"
+}

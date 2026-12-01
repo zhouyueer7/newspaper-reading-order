@@ -1,0 +1,263 @@
+{
+ "leaf": "p_00066",
+ "region": "i02",
+ "unit": "i02",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/i02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i02 of leaf p_00066 (role recorded: display).\nINK CHECKLIST for i02: 1 line(s), 1 item(s).\n  L1: rows 0-68 of the image\n  M1: isolated, at x 108-119, y 16-24 (61% across, 13% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  M phic\n  102\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SzWxVaRYYJ74KvXAnjk4DT",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"phic\"}"
+     }
+    },
+    {
+     "id": "toolu_01Bw9HfRvjNeHkTzdiarDZBS",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751hic\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SzWxVaRYYJ74KvXAnjk4DT",
+   "content": "{\"query\": \"phic\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"phi[c]\", \"expansions\": [\"physicum\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Bw9HfRvjNeHkTzdiarDZBS",
+   "content": "{\"query\": \"ꝑhic\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"id\": \"M1\", \"where\": \"above the 2nd and 3rd letters (h, i) of the second word on the upper tier, x 108-119, y 16-24\", \"form\": \"a short curved stroke over the letters, which reads as an abbreviation sign\", \"expanded\": false}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"a phic / be\", \"unresolved_spans\": [], \"note\": \"The checklist lists one line (rows 0-68), but the ink sits on two tiers. The upper tier is 'a phic' and the lower one, set beneath 'phic', is 'be'. The first glyph is a single-compartment a, though it could also be read as M or ꝯ. The lower first glyph has a b ascender, but d cannot be ruled out.\"}\n],\n\"context_named\": \"This is a display region with a short note on two tiers. The upper word p-h-i-c carries a mark over h and i. The closed inventory has exactly that form, 'phi[c]' with the mark above letters 2-3, expanding to 'physicum'. The letters allow it. Nothing in the context supports the isolated 'a', and the meaning of the lower 'be' isn't settled.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"a phic / be\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"a phi(si)c(um) / be\", \"status\": \"tentative: the expansion comes only from the inventory, and only the shape and position of the mark confirm it\"}\n],\n\"constrained_by_authority\": [\n  {\"span\": \"phic\", \"authority\": \"lookup_abbreviation 'phic' → phi[c] = physicum, mark above 2,3\", \"rejected_rival\": \"ꝑhic (p with a crossed stem). The inventory doesn't attest it, and the stem here isn't crossed.\"}\n],\n\"flags\": [\n  \"The 'physicum' expansion rests on a single inventory hit. The inventory is a filter, so the expansion needs confirming at zoom.\",\n  \"The first glyph of the upper tier is ambiguous: a, M, or ꝯ.\",\n  \"The lower tier reads 'be' (or 'de'). The second seat reads '102'. This may be a folio or line number rather than a word.\",\n  \"The checklist lists 1 line, but the ink is on 2 tiers.\"\n],\n\"unclassified_marks\": [\n  \"The specks in the lower right of the image are not writing. They are paper texture or show-through.\"\n],\n\"ink_checklist\": {\n  \"lines\": [{\"line\": \"L1\", \"answer\": \"read in line 1 as 'a phic' (upper tier) and 'be' (lower tier, under phic)\"}],\n  \"items\": [{\"item\": \"M1\", \"answer\": \"attached to 'phic' as an abbreviation mark over h-i (the phi[c] = physicum sign)\"}]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"a\", \"constrained\": \"a\", \"second_seat\": \"M\", \"why_it_differs\": \"The first glyph of the upper tier is a looped single stroke. I read a, and the second seat read a capital M. This needs a zoom on the bowl and on whether it has a second minim.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"be\", \"constrained\": \"be\", \"second_seat\": \"102\", \"why_it_differs\": \"The lower tier was read as letters (b with an ascender, then e) on one side and as numerals on the other. The b ascender plus bowl could be read as '10', and the e as '2'. Decide whether this is a word or a number (foliation or reference).\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"phic (mark not expanded)\", \"constrained\": \"phi(si)c(um)\", \"second_seat\": \"phic\", \"why_it_differs\": \"We agree on the letters. The difference is that only the constrained reading expands the word, using the inventory entry. That expansion is still open until the zoom confirms that M1 is an abbreviation sign and not the top of the h ascender.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015zc12jK8HLVpBTdEJm2yuf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015zc12jK8HLVpBTdEJm2yuf",
+   "content": "line 1: rows 0-76, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/i02__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"a\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"At zoom the first glyph is a looped stroke. Its shape admits a or M, and no bank can choose between them.\", \"authority\": null, \"rejected_rivals\": [\"a\", \"M\"], \"glyph_count\": 1},\n  {\"id\": \"D2\", \"line\": 1, \"span\": \"be\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The ink has only two glyphs, so '102' is ruled out. The first could be b or 6, the second e or c.\", \"authority\": null, \"rejected_rivals\": [\"102\", \"be\"], \"glyph_count\": 2},\n  {\"id\": \"D3\", \"line\": 1, \"span\": \"phic\", \"text\": \"phic\", \"evidence\": \"G\", \"why\": \"The letters p-h-i-c are clear. The ink can't separate the mark from the h ascender loop, so the physicum expansion is withdrawn.\", \"authority\": null, \"rejected_rivals\": [\"phi(si)c(um)\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "M1",
+     "where": "above the 2nd and 3rd letters (h, i) of the second word on the upper tier, x 108-119, y 16-24",
+     "form": "a short curved stroke over the letters, which reads as an abbreviation sign",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "a phic / be",
+     "unresolved_spans": [],
+     "note": "The checklist lists one line (rows 0-68), but the ink sits on two tiers. The upper tier is 'a phic' and the lower one, set beneath 'phic', is 'be'. The first glyph is a single-compartment a, though it could also be read as M or ꝯ. The lower first glyph has a b ascender, but d cannot be ruled out."
+    }
+   ],
+   "context_named": "This is a display region with a short note on two tiers. The upper word p-h-i-c carries a mark over h and i. The closed inventory has exactly that form, 'phi[c]' with the mark above letters 2-3, expanding to 'physicum'. The letters allow it. Nothing in the context supports the isolated 'a', and the meaning of the lower 'be' isn't settled.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "a phic / be",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "a phi(si)c(um) / be",
+     "status": "tentative: the expansion comes only from the inventory, and only the shape and position of the mark confirm it"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "phic",
+     "authority": "lookup_abbreviation 'phic' → phi[c] = physicum, mark above 2,3",
+     "rejected_rival": "ꝑhic (p with a crossed stem). The inventory doesn't attest it, and the stem here isn't crossed."
+    }
+   ],
+   "flags": [
+    "The 'physicum' expansion rests on a single inventory hit. The inventory is a filter, so the expansion needs confirming at zoom.",
+    "The first glyph of the upper tier is ambiguous: a, M, or ꝯ.",
+    "The lower tier reads 'be' (or 'de'). The second seat reads '102'. This may be a folio or line number rather than a word.",
+    "The checklist lists 1 line, but the ink is on 2 tiers."
+   ],
+   "unclassified_marks": [
+    "The specks in the lower right of the image are not writing. They are paper texture or show-through."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as 'a phic' (upper tier) and 'be' (lower tier, under phic)"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "attached to 'phic' as an abbreviation mark over h-i (the phi[c] = physicum sign)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "a",
+     "constrained": "a",
+     "second_seat": "M",
+     "why_it_differs": "The first glyph of the upper tier is a looped single stroke. I read a, and the second seat read a capital M. This needs a zoom on the bowl and on whether it has a second minim."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "be",
+     "constrained": "be",
+     "second_seat": "102",
+     "why_it_differs": "The lower tier was read as letters (b with an ascender, then e) on one side and as numerals on the other. The b ascender plus bowl could be read as '10', and the e as '2'. Decide whether this is a word or a number (foliation or reference)."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "phic (mark not expanded)",
+     "constrained": "phi(si)c(um)",
+     "second_seat": "phic",
+     "why_it_differs": "We agree on the letters. The difference is that only the constrained reading expands the word, using the inventory entry. That expansion is still open until the zoom confirms that M1 is an abbreviation sign and not the top of the h ascender."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "a",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "At zoom the first glyph is a looped stroke. Its shape admits a or M, and no bank can choose between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "a",
+      "M"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "be",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The ink has only two glyphs, so '102' is ruled out. The first could be b or 6, the second e or c.",
+     "authority": null,
+     "rejected_rivals": [
+      "102",
+      "be"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "phic",
+     "text": "phic",
+     "evidence": "G",
+     "why": "The letters p-h-i-c are clear. The ink can't separate the mark from the h ascender loop, so the physicum expansion is withdrawn.",
+     "authority": null,
+     "rejected_rivals": [
+      "phi(si)c(um)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6759,
+  3406,
+  7144
+ ],
+ "usd": 0.098,
+ "protocol": "compact"
+}

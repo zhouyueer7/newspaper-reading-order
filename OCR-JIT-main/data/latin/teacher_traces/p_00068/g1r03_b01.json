@@ -1,0 +1,601 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r03",
+ "unit": "g1r03_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b01: 8 line(s), 3 item(s).\n  L1: rows 8-60 of the image; 3 small stroke(s) just off the line\n  L2: rows 60-98 of the image; 3 small stroke(s) just off the line\n  L3: rows 98-130 of the image; 1 small stroke(s) just off the line\n  L4: rows 130-167 of the image\n  L5: rows 167-203 of the image\n  L6: rows 203-238 of the image; 1 small stroke(s) just off the line\n  L7: rows 238-271 of the image; 2 small stroke(s) just off the line\n  L8: rows 271-306 of the image\n  M1: large, at x 73-142, y 28-95 (12% across, 9% down)\n  M2: large, at x 287-323, y 67-127 (48% across, 21% down)\n  M3: large, at x 117-174, y 177-237 (20% across, 56% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  a\n  Ognoumne\n  ubi alter.s.pac\n  nul mater accur.\n  b\n  repellẽdis.uts\n  s.ca.manichos.\n  c\n  fumbr.ß hodie\n  distinguitur cli\n  cus.naycuc.iãt.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"final stroke after 'Ognouimus', probably a punctus or flourish\",\"position\":\"end of line\"},{\"line\":2,\"mark\":\"apostrophe-like mark after 'alt'\",\"position\":\"above and after the t of alt\"},{\"line\":2,\"mark\":\"punctus on both sides of 's'\",\"position\":\"around s\"},{\"line\":2,\"mark\":\"stroke after 'pat'\",\"position\":\"above and after the final t\"},{\"line\":3,\"mark\":\"apostrophe after 'nul'\",\"position\":\"after the l\"},{\"line\":3,\"mark\":\"stroke or punctus after 'mat'\",\"position\":\"after the t\"},{\"line\":3,\"mark\":\"punctus after 'accur'\",\"position\":\"end of line\"},{\"line\":4,\"mark\":\"tilde over the e of 'repell-e-dis'\",\"position\":\"above the second e\"},{\"line\":4,\"mark\":\"final z-shaped or 7-shaped sign after 'ut'\",\"position\":\"end of line\"},{\"line\":5,\"mark\":\"puncti around 'e' and 'i'\",\"position\":\"between s, e and i\"},{\"line\":6,\"mark\":\"z or 3-shaped ending after 'uinb'\",\"position\":\"end of the first word\"},{\"line\":6,\"mark\":\"ß-shaped sign\",\"position\":\"after the punctus, before 'hodie'\"},{\"line\":8,\"mark\":\"tilde over the a of 'iat'\",\"position\":\"above the a\"},{\"line\":8,\"mark\":\"7-like or doubled ascender before 'layc'\",\"position\":\"after 'cis.'\"}],\n\"blind\":[{\"line\":1,\"text\":\"-a [C]Ognouimus.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ubi alt'.s.pat'\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"nul' mat'. accur.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"b [R]epellẽdis.ut[...1...]\",\"unresolved_spans\":[\"final sign after ut, 1 glyph\"]},{\"line\":5,\"text\":\"s.e.i.manichos.\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"-c [C]uinbz. ß hodie\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"distinguitur cli\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"cis.[...1...]laycout.iãt.\",\"unresolved_spans\":[\"sign before layc, 1 glyph\"]}],\n\"context_named\":\"Interlinear or marginal gloss keyed a/b/c on lemmata of the Corpus (Cognovimus …; Repellendis …; Ciuibus …). It includes a cross-reference to 'manicheos' (the title or lex on heretics, C.1.5) and closes with 'accur.' (Accursius). Lemma c sets out a distinction between clerics and laymen, with a reference to the Authenticum.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"a Cognouimus.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ubi alt'.s.pat'\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]ul' mat'. accur.\",\"unresolved_spans\":[\"first letter: n or u, 1 glyph\"]},{\"line\":4,\"text\":\"b Repellẽdis.ut[...1...]\",\"unresolved_spans\":[\"final sign, 1 glyph\"]},{\"line\":5,\"text\":\"s.e.[...1...].manichos.\",\"unresolved_spans\":[\"i or l, 1 glyph\"]},{\"line\":6,\"text\":\"c Ciuibz. ß hodie\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"distinguitur cli\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"cis.[...1...]laycout.iãt.\",\"unresolved_spans\":[\"sign before layc, 1 glyph\"]}],\n\"expansion\":[\"a Cognouimus. ubi alter scilicet pater [...1...]ul' mater. accursius.\",\"b Repellendis. ut [...] s(upra) e(odem) [...] manich(e)os.\",\"c Ciuibus. [ß = sed?] hodie distinguitur cli/cis [...] laycis ut i(n) a(uthentico).\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"L3 'nul'': the context suggests 'uel' (pater uel mater), but the letters show n/u + ul'. I have not resolved it to uel.\",\"L5 's.e.i.': the third letter may be i or l (eodem libro / titulo?). Not checked against the bank.\",\"L6 first word: the initial plus 'uinbz' gives Ciuibus or Cuinbz. Ciuibus is a contextual reading.\",\"L8 'laycout': the word division (layc[is] ut?) is uncertain.\",\"There is a partial line at the very bottom of the image (rows >306) that is not on the checklist. Its letters are cut off and I have not read them.\"],\n\"unclassified_marks\":[\"M2 (x 287-323, y 67-127): no separate letter is visible there. It is most likely the end strokes or abbreviation of 'pat'' (L2) and 'accur' (L3). This is an uncertain assignment.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as '-a Cognouimus.' The off-line strokes are the leading dash of the key letter, the stroke above the initial, and the final flourish.\",\"L2: read as 'ubi alt'.s.pat''. The off-line strokes are abbreviation marks on alt' and pat'.\",\"L3: read as '[n/u]ul' mat'. accur.' The off-line stroke is the apostrophe of nul'.\",\"L4: read as 'b Repellẽdis.ut[1]'.\",\"L5: read as 's.e.i.manichos.'\",\"L6: read as '-c Ciuibz. ß hodie'. The off-line stroke is the dash before c.\",\"L7: read as 'distinguitur cli'. The off-line strokes are descenders/ascenders between lines.\",\"L8: read as 'cis.[1]laycout.iãt.'\"],\"items\":[\"M1: attached to L1 as the decorated initial C of 'Cognouimus'.\",\"M2: not writing on its own. Probably abbreviation or flourish strokes of L2/L3 (uncertain).\",\"M3: attached to L6 as the initial C of 'Ciuibus'.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"Ognouimus.\",\"constrained\":\"Cognouimus.\",\"second_seat\":\"Ognoumne\",\"why_it_differs\":\"The minims of the ending (-imus vs -mne) are read differently, and the initial is either included or left out.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"pat'\",\"constrained\":\"pat'\",\"second_seat\":\"pac\",\"why_it_differs\":\"The final letter could be t or c.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"nul' mat'\",\"constrained\":\"[...1...]ul' mat'\",\"second_seat\":\"nul mater\",\"why_it_differs\":\"The first letter is n or u, and the second seat expands mat' without flagging it.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"ut[...1...]\",\"constrained\":\"ut[...1...]\",\"second_seat\":\"uts\",\"why_it_differs\":\"The final sign is read as s by the second seat. I read it as a z/7-shaped mark that I have left unresolved.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"s.e.i.\",\"constrained\":\"s.e.[...1...].\",\"second_seat\":\"s.ca.\",\"why_it_differs\":\"The puncti and the e are read as 'ca' by the second seat.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"Cuinbz\",\"constrained\":\"Ciuibz\",\"second_seat\":\"fumbr\",\"why_it_differs\":\"The initial is read as f vs C, the minim count differs, and the final sign is z or r.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"cis.[...1...]laycout.\",\"constrained\":\"cis.[...1...]laycout.\",\"second_seat\":\"cus.naycuc.\",\"why_it_differs\":\"The second seat reads cus vs cis, the doubled ascender as n, and the ending as -cuc vs -cout.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "final stroke after 'Ognouimus', probably a punctus or flourish",
+     "position": "end of line"
+    },
+    {
+     "line": 2,
+     "mark": "apostrophe-like mark after 'alt'",
+     "position": "above and after the t of alt"
+    },
+    {
+     "line": 2,
+     "mark": "punctus on both sides of 's'",
+     "position": "around s"
+    },
+    {
+     "line": 2,
+     "mark": "stroke after 'pat'",
+     "position": "above and after the final t"
+    },
+    {
+     "line": 3,
+     "mark": "apostrophe after 'nul'",
+     "position": "after the l"
+    },
+    {
+     "line": 3,
+     "mark": "stroke or punctus after 'mat'",
+     "position": "after the t"
+    },
+    {
+     "line": 3,
+     "mark": "punctus after 'accur'",
+     "position": "end of line"
+    },
+    {
+     "line": 4,
+     "mark": "tilde over the e of 'repell-e-dis'",
+     "position": "above the second e"
+    },
+    {
+     "line": 4,
+     "mark": "final z-shaped or 7-shaped sign after 'ut'",
+     "position": "end of line"
+    },
+    {
+     "line": 5,
+     "mark": "puncti around 'e' and 'i'",
+     "position": "between s, e and i"
+    },
+    {
+     "line": 6,
+     "mark": "z or 3-shaped ending after 'uinb'",
+     "position": "end of the first word"
+    },
+    {
+     "line": 6,
+     "mark": "ß-shaped sign",
+     "position": "after the punctus, before 'hodie'"
+    },
+    {
+     "line": 8,
+     "mark": "tilde over the a of 'iat'",
+     "position": "above the a"
+    },
+    {
+     "line": 8,
+     "mark": "7-like or doubled ascender before 'layc'",
+     "position": "after 'cis.'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "-a [C]Ognouimus.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ubi alt'.s.pat'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nul' mat'. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "b [R]epellẽdis.ut[...1...]",
+     "unresolved_spans": [
+      "final sign after ut, 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "s.e.i.manichos.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "-c [C]uinbz. ß hodie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "distinguitur cli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cis.[...1...]laycout.iãt.",
+     "unresolved_spans": [
+      "sign before layc, 1 glyph"
+     ]
+    }
+   ],
+   "context_named": "Interlinear or marginal gloss keyed a/b/c on lemmata of the Corpus (Cognovimus …; Repellendis …; Ciuibus …). It includes a cross-reference to 'manicheos' (the title or lex on heretics, C.1.5) and closes with 'accur.' (Accursius). Lemma c sets out a distinction between clerics and laymen, with a reference to the Authenticum.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "a Cognouimus.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ubi alt'.s.pat'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]ul' mat'. accur.",
+     "unresolved_spans": [
+      "first letter: n or u, 1 glyph"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "b Repellẽdis.ut[...1...]",
+     "unresolved_spans": [
+      "final sign, 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "s.e.[...1...].manichos.",
+     "unresolved_spans": [
+      "i or l, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "c Ciuibz. ß hodie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "distinguitur cli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cis.[...1...]laycout.iãt.",
+     "unresolved_spans": [
+      "sign before layc, 1 glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    "a Cognouimus. ubi alter scilicet pater [...1...]ul' mater. accursius.",
+    "b Repellendis. ut [...] s(upra) e(odem) [...] manich(e)os.",
+    "c Ciuibus. [ß = sed?] hodie distinguitur cli/cis [...] laycis ut i(n) a(uthentico)."
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L3 'nul'': the context suggests 'uel' (pater uel mater), but the letters show n/u + ul'. I have not resolved it to uel.",
+    "L5 's.e.i.': the third letter may be i or l (eodem libro / titulo?). Not checked against the bank.",
+    "L6 first word: the initial plus 'uinbz' gives Ciuibus or Cuinbz. Ciuibus is a contextual reading.",
+    "L8 'laycout': the word division (layc[is] ut?) is uncertain.",
+    "There is a partial line at the very bottom of the image (rows >306) that is not on the checklist. Its letters are cut off and I have not read them."
+   ],
+   "unclassified_marks": [
+    "M2 (x 287-323, y 67-127): no separate letter is visible there. It is most likely the end strokes or abbreviation of 'pat'' (L2) and 'accur' (L3). This is an uncertain assignment."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as '-a Cognouimus.' The off-line strokes are the leading dash of the key letter, the stroke above the initial, and the final flourish.",
+     "L2: read as 'ubi alt'.s.pat''. The off-line strokes are abbreviation marks on alt' and pat'.",
+     "L3: read as '[n/u]ul' mat'. accur.' The off-line stroke is the apostrophe of nul'.",
+     "L4: read as 'b Repellẽdis.ut[1]'.",
+     "L5: read as 's.e.i.manichos.'",
+     "L6: read as '-c Ciuibz. ß hodie'. The off-line stroke is the dash before c.",
+     "L7: read as 'distinguitur cli'. The off-line strokes are descenders/ascenders between lines.",
+     "L8: read as 'cis.[1]laycout.iãt.'"
+    ],
+    "items": [
+     "M1: attached to L1 as the decorated initial C of 'Cognouimus'.",
+     "M2: not writing on its own. Probably abbreviation or flourish strokes of L2/L3 (uncertain).",
+     "M3: attached to L6 as the initial C of 'Ciuibus'."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "Ognouimus.",
+     "constrained": "Cognouimus.",
+     "second_seat": "Ognoumne",
+     "why_it_differs": "The minims of the ending (-imus vs -mne) are read differently, and the initial is either included or left out."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "pat'",
+     "constrained": "pat'",
+     "second_seat": "pac",
+     "why_it_differs": "The final letter could be t or c."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "nul' mat'",
+     "constrained": "[...1...]ul' mat'",
+     "second_seat": "nul mater",
+     "why_it_differs": "The first letter is n or u, and the second seat expands mat' without flagging it."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ut[...1...]",
+     "constrained": "ut[...1...]",
+     "second_seat": "uts",
+     "why_it_differs": "The final sign is read as s by the second seat. I read it as a z/7-shaped mark that I have left unresolved."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "s.e.i.",
+     "constrained": "s.e.[...1...].",
+     "second_seat": "s.ca.",
+     "why_it_differs": "The puncti and the e are read as 'ca' by the second seat."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "Cuinbz",
+     "constrained": "Ciuibz",
+     "second_seat": "fumbr",
+     "why_it_differs": "The initial is read as f vs C, the minim count differs, and the final sign is z or r."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "cis.[...1...]laycout.",
+     "constrained": "cis.[...1...]laycout.",
+     "second_seat": "cus.naycuc.",
+     "why_it_differs": "The second seat reads cus vs cis, the doubled ascender as n, and the ending as -cuc vs -cout."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "Cognouimus.",
+     "text": "Cognouimus.",
+     "evidence": "G",
+     "why": "Painted initial C (M1) belongs to this region; zoom shows about eight minims plus s, matching uimus.",
+     "authority": null,
+     "rejected_rivals": [
+      "Ognoumne"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "pat'",
+     "text": "pat'",
+     "evidence": "G",
+     "why": "Final letter's stem rises through the bar, same t as in alt'; a c would lack it.",
+     "authority": null,
+     "rejected_rivals": [
+      "pac"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "[...1...]ul' mat'",
+     "text": "nul' mat'",
+     "evidence": "G",
+     "why": "First letter is joined at the top like n, with no bottom link like u. Kept unexpanded; nul' is not in the inventory (flag).",
+     "authority": null,
+     "rejected_rivals": [
+      "uul'",
+      "nul mater"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "ut[...1...]",
+     "text": "ut[...1...]",
+     "evidence": "unresolved",
+     "why": "Final sign is shaped like z or 7, not s; the ink settles no single reading.",
+     "authority": null,
+     "rejected_rivals": [
+      "uts"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "s.e.[...1...].",
+     "text": "s.e.i.",
+     "evidence": "G",
+     "why": "Zoom shows three separate letters, each with its dot, the last an i; no 'ca' ligature.",
+     "authority": null,
+     "rejected_rivals": [
+      "s.ca."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "Ciuibz",
+     "text": "C[...3...]bz",
+     "evidence": "unresolved",
+     "why": "Painted initial is C, not f. The middle minims could be uin, ium or um; the final z is clear.",
+     "authority": null,
+     "rejected_rivals": [
+      "Cuinbz",
+      "Ciuibz",
+      "fumbr"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "cis.[...1...]laycout.",
+     "text": "cis.[...1...]laycout.",
+     "evidence": "G",
+     "why": "Zoom shows dotted i in cis and a clear -cout. The doubled ascender is not n and stays a gap.",
+     "authority": null,
+     "rejected_rivals": [
+      "cus.naycuc."
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  49299,
+  7127,
+  22345
+ ],
+ "usd": 0.5653,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r03 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r03_b01: 8 line(s), 3 item(s).\n  L1: rows 8-60 of the image; 3 small stroke(s) just off the line\n  L2: rows 60-98 of the image; 3 small stroke(s) just off the line\n  L3: rows 98-130 of the image; 1 small stroke(s) just off the line\n  L4: rows 130-167 of the image\n  L5: rows 167-203 of the image\n  L6: rows 203-238 of the image; 1 small stroke(s) just off the line\n  L7: rows 238-271 of the image; 2 small stroke(s) just off the line\n  L8: rows 271-306 of the image\n  M1: large, at x 73-142, y 28-95 (12% across, 9% down)\n  M2: large, at x 287-323, y 67-127 (48% across, 21% down)\n  M3: large, at x 117-174, y 177-237 (20% across, 56% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"Ognouimus.\", \"constrained\": \"Cognouimus.\", \"second_seat\": \"Ognoumne\", \"why_it_differs\": \"The minims of the ending (-imus vs -mne) are read differently, and the initial is either included or left out.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"pat'\", \"constrained\": \"pat'\", \"second_seat\": \"pac\", \"why_it_differs\": \"The final letter could be t or c.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"nul' mat'\", \"constrained\": \"[...1...]ul' mat'\", \"second_seat\": \"nul mater\", \"why_it_differs\": \"The first letter is n or u, and the second seat expands mat' without flagging it.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ut[...1...]\", \"constrained\": \"ut[...1...]\", \"second_seat\": \"uts\", \"why_it_differs\": \"The final sign is read as s by the second seat. I read it as a z/7-shaped mark that I have left unresolved.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"s.e.i.\", \"constrained\": \"s.e.[...1...].\", \"second_seat\": \"s.ca.\", \"why_it_differs\": \"The puncti and the e are read as 'ca' by the second seat.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"Cuinbz\", \"constrained\": \"Ciuibz\", \"second_seat\": \"fumbr\", \"why_it_differs\": \"The initial is read as f vs C, the minim count differs, and the final sign is z or r.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"cis.[...1...]laycout.\", \"constrained\": \"cis.[...1...]laycout.\", \"second_seat\": \"cus.naycuc.\", \"why_it_differs\": \"The second seat reads cus vs cis, the doubled ascender as n, and the ending as -cuc vs -cout.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01N8GU78tEhw5xAPViLJrAMA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_017pZTSEbijBhYVGLbMNNqtm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Rdaw1zkdEyyA5ZAp5Fzqrt",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WzHBD272pPpGwSDLUGMhAh",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01KTiYJyHJ6zfdReCCpryYy2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01T6A3TJRkzCqbaK1kFoNqjV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01LHv5gNb9uBEnTQHScTGgAN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01N8GU78tEhw5xAPViLJrAMA",
+   "content": "line 1: rows 0-68, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017pZTSEbijBhYVGLbMNNqtm",
+   "content": "line 2: rows 52-106, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Rdaw1zkdEyyA5ZAp5Fzqrt",
+   "content": "line 3: rows 90-138, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WzHBD272pPpGwSDLUGMhAh",
+   "content": "line 4: rows 122-175, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KTiYJyHJ6zfdReCCpryYy2",
+   "content": "line 5: rows 159-211, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T6A3TJRkzCqbaK1kFoNqjV",
+   "content": "line 6: rows 195-246, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LHv5gNb9uBEnTQHScTGgAN",
+   "content": "line 8: rows 263-314, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r03_b01__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 5,
+   "tool_calls": [
+    {
+     "id": "toolu_016TPuTUZzAwx4h1ZJN6SugG",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"nul'\"}"
+     }
+    },
+    {
+     "id": "toolu_01NSYas2kMB5yd5cJXz78GJT",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"C?i?u?i?n?bz\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016TPuTUZzAwx4h1ZJN6SugG",
+   "content": "{\"query\": \"nul'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NSYas2kMB5yd5cJXz78GJT",
+   "content": "{\"query\": \"C?i?u?i?n?bz\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ń\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"b\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"cıum\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"Cognouimus.\", \"text\": \"Cognouimus.\", \"evidence\": \"G\", \"why\": \"Painted initial C (M1) belongs to this region; zoom shows about eight minims plus s, matching uimus.\", \"authority\": null, \"rejected_rivals\": [\"Ognoumne\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"pat'\", \"text\": \"pat'\", \"evidence\": \"G\", \"why\": \"Final letter's stem rises through the bar, same t as in alt'; a c would lack it.\", \"authority\": null, \"rejected_rivals\": [\"pac\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"[...1...]ul' mat'\", \"text\": \"nul' mat'\", \"evidence\": \"G\", \"why\": \"First letter is joined at the top like n, with no bottom link like u. Kept unexpanded; nul' is not in the inventory (flag).\", \"authority\": null, \"rejected_rivals\": [\"uul'\", \"nul mater\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"ut[...1...]\", \"text\": \"ut[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Final sign is shaped like z or 7, not s; the ink settles no single reading.\", \"authority\": null, \"rejected_rivals\": [\"uts\"], \"glyph_count\": 1}, {\"id\": \"D5\", \"line\": 5, \"span\": \"s.e.[...1...].\", \"text\": \"s.e.i.\", \"evidence\": \"G\", \"why\": \"Zoom shows three separate letters, each with its dot, the last an i; no 'ca' ligature.\", \"authority\": null, \"rejected_rivals\": [\"s.ca.\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 6, \"span\": \"Ciuibz\", \"text\": \"C[...3...]bz\", \"evidence\": \"unresolved\", \"why\": \"Painted initial is C, not f. The middle minims could be uin, ium or um; the final z is clear.\", \"authority\": null, \"rejected_rivals\": [\"Cuinbz\", \"Ciuibz\", \"fumbr\"], \"glyph_count\": 3}, {\"id\": \"D7\", \"line\": 8, \"span\": \"cis.[...1...]laycout.\", \"text\": \"cis.[...1...]laycout.\", \"evidence\": \"G\", \"why\": \"Zoom shows dotted i in cis and a clear -cout. The doubled ascender is not n and stays a gap.\", \"authority\": null, \"rejected_rivals\": [\"cus.naycuc.\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

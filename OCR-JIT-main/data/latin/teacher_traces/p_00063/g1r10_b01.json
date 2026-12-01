@@ -1,0 +1,738 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r10",
+ "unit": "g1r10_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b01: 8 line(s), 0 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-86 of the image; 3 small stroke(s) just off the line\n  L3: rows 86-122 of the image\n  L4: rows 122-157 of the image\n  L5: rows 157-189 of the image\n  L6: rows 189-228 of the image; 4 small stroke(s) just off the line\n  L7: rows 228-262 of the image; 1 small stroke(s) just off the line\n  L8: rows 262-291 of the image; 1 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  qui sunt\n  diuisarii\n  hęsitate\n  ante tempu\n  mił. totis\n  ulqui non\n  erit ut amj\n  autem c. qđ\n  cũqđ ipri.\n  qđ aut\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"damaged mark or letter fragment at the left edge, before 'qui'\", \"position\": \"start of line\"},\n  {\"line\": 2, \"mark\": \"z-shaped final sign after 'diuisaru' (Cappelli -rum/-um type)\", \"position\": \"end of line\"},\n  {\"line\": 3, \"mark\": \"stroke above or through the final letters after 'hesita-'\", \"position\": \"end of line\"},\n  {\"line\": 4, \"mark\": \"possible overline on 'tpu'/'tepu' (I cannot see it clearly)\", \"position\": \"second word\"},\n  {\"line\": 5, \"mark\": \"apostrophe-like stroke after 'uil'\", \"position\": \"end of first word\"},\n  {\"line\": 6, \"mark\": \"overline on final 'no'\", \"position\": \"end of line\"},\n  {\"line\": 6, \"mark\": \"possible stroke on 'ul' (I cannot tell if it is a mark)\", \"position\": \"start of line\"},\n  {\"line\": 8, \"mark\": \"points after 'a' and after 'c'\", \"position\": \"within line\"},\n  {\"line\": 8, \"mark\": \"superscript or crossed stroke on the final 'q'\", \"position\": \"end of line\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[...1...]qui sunt\", \"unresolved_spans\": [\"[...1...] at the start, damaged at the edge\"]},\n  {\"line\": 2, \"text\": \"diuisaruz\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"hesita[...2...]\", \"unresolved_spans\": [\"[...2...] at the end, under the mark: 'ti' or 'nti'\"]},\n  {\"line\": 4, \"text\": \"ante tepu\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"uil. totis\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"[...1...]ulqui no\", \"unresolved_spans\": [\"[...1...] at the start, possibly a stroke\"]},\n  {\"line\": 7, \"text\": \"e[...3...]ut ami\", \"unresolved_spans\": [\"[...3...] after 'e': 'rit', 'tou' or 'cio' all fit\"]},\n  {\"line\": 8, \"text\": \"a. ut. c. q\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Gloss column of a Corpus iuris manuscript. This is running gloss prose, and no titulus rubric can be read. Context suggests '(...)qui sunt / diuisarum / hesita(n)ti / ante tempus / ... totis / uel qui non / erit ut ... / autem c. quod', but several words are only partly read.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[...1...]qui sunt\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 2, \"text\": \"diuisaruz\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"hesita[...2...]\", \"unresolved_spans\": [\"[...2...]\"]},\n  {\"line\": 4, \"text\": \"ante tẽpu\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"uil'. totis\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ul qui nõ\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"e[...3...]ut ami\", \"unresolved_spans\": [\"[...3...]\"]},\n  {\"line\": 8, \"text\": \"a. ut. c. q̇\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 2, \"from\": \"diuisaruz\", \"to\": \"diuisarum\"},\n  {\"line\": 4, \"from\": \"tẽpu\", \"to\": \"tempu(s)?\", \"note\": \"the final -s is not written; this expansion is tentative\"},\n  {\"line\": 6, \"from\": \"ul\", \"to\": \"uel\", \"note\": \"tentative: I cannot securely see the mark\"},\n  {\"line\": 6, \"from\": \"nõ\", \"to\": \"non\"},\n  {\"line\": 8, \"from\": \"a. ut.\", \"to\": \"autem?\", \"note\": \"tentative: it may also be 'a(d) ut' with points\"},\n  {\"line\": 8, \"from\": \"q̇\", \"to\": \"quod?\", \"note\": \"the mark's form is not confirmed\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"I did not consult the authority banks, so no reading is constrained by doctrine.\",\n  \"L5 'uil'' is unexplained and may be a sigil or abbreviation, so it is left unexpanded.\",\n  \"L7 is largely undetermined.\",\n  \"L3: I did not expand the ending.\"\n],\n\"unclassified_marks\": [\n  \"Tilde-and-loop squiggles ('~o') in the right margin level with L4, L5 and L6, apart from the column. They are not writing that I can read, and may be offset or a reference sign.\",\n  \"Faint vertical stroke at the far right near L4–L5: not writing, probably ruling or a show-through artefact.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": 1, \"answer\": \"read in line 1 as '[...1...]qui sunt'\"},\n    {\"line\": 2, \"answer\": \"read in line 2 as 'diuisaruz'. The 3 small strokes are attached to 'diuisaruz' as the final z-shaped -rum/-um sign and its tail.\"},\n    {\"line\": 3, \"answer\": \"read in line 3 as 'hesita[...2...]'\"},\n    {\"line\": 4, \"answer\": \"read in line 4 as 'ante tẽpu'\"},\n    {\"line\": 5, \"answer\": \"read in line 5 as 'uil'. totis'\"},\n    {\"line\": 6, \"answer\": \"read in line 6 as 'ul qui nõ'. The 4 small strokes: the overline is attached to 'nõ'; the others are not writing (the marginal '~o' squiggle).\"},\n    {\"line\": 7, \"answer\": \"read in line 7 as 'e[...3...]ut ami'. The 1 small stroke is attached to 'ami' as a possible final i-stroke or mark.\"},\n    {\"line\": 8, \"answer\": \"read in line 8 as 'a. ut. c. q̇'. The 1 small stroke is attached to 'q̇' as its abbreviation mark.\"}\n  ],\n  \"items\": []\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]qui sunt\", \"constrained\": \"[...1...]qui sunt\", \"second_seat\": \"qui sunt\", \"why_it_differs\": \"The second seat ignores the damaged initial glyph.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"diuisaruz\", \"constrained\": \"diuisaruz\", \"second_seat\": \"diuisarii\", \"why_it_differs\": \"The final sign reads as z (-rum) here and as 'ii' in the second seat.\"},\n  {\"id\": \"D3\", \"line\": 3, \"blind\": \"hesita[...2...]\", \"constrained\": \"hesita[...2...]\", \"second_seat\": \"hęsitate\", \"why_it_differs\": \"The second seat reads an e-caudata and the ending '-te'; I leave the ending unresolved.\"},\n  {\"id\": \"D4\", \"line\": 4, \"blind\": \"ante tepu\", \"constrained\": \"ante tẽpu\", \"second_seat\": \"ante tempu\", \"why_it_differs\": \"The second seat expanded the mark silently, without showing it.\"},\n  {\"id\": \"D5\", \"line\": 5, \"blind\": \"uil. totis\", \"constrained\": \"uil'. totis\", \"second_seat\": \"mił. totis\", \"why_it_differs\": \"The first minims read as 'ui' here and as 'mi' in the second seat; the mark on 'l' is also read differently.\"},\n  {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...1...]ulqui no\", \"constrained\": \"ul qui nõ\", \"second_seat\": \"ulqui non\", \"why_it_differs\": \"The difference is word division and whether the overline is expanded.\"},\n  {\"id\": \"D7\", \"line\": 7, \"blind\": \"e[...3...]ut ami\", \"constrained\": \"e[...3...]ut ami\", \"second_seat\": \"erit ut amj\", \"why_it_differs\": \"The second seat commits to 'rit'; I leave it as a gap. The final i/j is a difference in form only.\"},\n  {\"id\": \"D8\", \"line\": 8, \"blind\": \"a. ut. c. q\", \"constrained\": \"a. ut. c. q̇\", \"second_seat\": \"autem c. qđ\", \"why_it_differs\": \"The points versus 'autem' is still open, and the mark on the final q is read differently.\"},\n  {\"id\": \"D9\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"cũqđ ipri.\", \"why_it_differs\": \"The region checklist gives only 8 lines, so the second seat's line 9 is outside this block.\"},\n  {\"id\": \"D10\", \"line\": 10, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"qđ aut\", \"why_it_differs\": \"As for D9: the second seat's line 10 is outside this block.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b01: 8 line(s), 0 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-86 of the image; 3 small stroke(s) just off the line\n  L3: rows 86-122 of the image\n  L4: rows 122-157 of the image\n  L5: rows 157-189 of the image\n  L6: rows 189-228 of the image; 4 small stroke(s) just off the line\n  L7: rows 228-262 of the image; 1 small stroke(s) just off the line\n  L8: rows 262-291 of the image; 1 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]qui sunt\", \"constrained\": \"[...1...]qui sunt\", \"second_seat\": \"qui sunt\", \"why_it_differs\": \"The second seat ignores the damaged initial glyph.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"diuisaruz\", \"constrained\": \"diuisaruz\", \"second_seat\": \"diuisarii\", \"why_it_differs\": \"The final sign reads as z (-rum) here and as 'ii' in the second seat.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"hesita[...2...]\", \"constrained\": \"hesita[...2...]\", \"second_seat\": \"hęsitate\", \"why_it_differs\": \"The second seat reads an e-caudata and the ending '-te'; I leave the ending unresolved.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ante tepu\", \"constrained\": \"ante tẽpu\", \"second_seat\": \"ante tempu\", \"why_it_differs\": \"The second seat expanded the mark silently, without showing it.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"uil. totis\", \"constrained\": \"uil'. totis\", \"second_seat\": \"mił. totis\", \"why_it_differs\": \"The first minims read as 'ui' here and as 'mi' in the second seat; the mark on 'l' is also read differently.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...1...]ulqui no\", \"constrained\": \"ul qui nõ\", \"second_seat\": \"ulqui non\", \"why_it_differs\": \"The difference is word division and whether the overline is expanded.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"e[...3...]ut ami\", \"constrained\": \"e[...3...]ut ami\", \"second_seat\": \"erit ut amj\", \"why_it_differs\": \"The second seat commits to 'rit'; I leave it as a gap. The final i/j is a difference in form only.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"a. ut. c. q\", \"constrained\": \"a. ut. c. q̇\", \"second_seat\": \"autem c. qđ\", \"why_it_differs\": \"The points versus 'autem' is still open, and the mark on the final q is read differently.\"}, {\"id\": \"D9\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"cũqđ ipri.\", \"why_it_differs\": \"The region checklist gives only 8 lines, so the second seat's line 9 is outside this block.\"}, {\"id\": \"D10\", \"line\": 10, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"qđ aut\", \"why_it_differs\": \"As for D9: the second seat's line 10 is outside this block.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I'll zoom each disputed line before deciding.",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GGEC9YSutQHmUmxHV3Enww",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_017xj3PHQ8fkyzrRELEma2mf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01QnmTTRx3cfxxt3QG8kUuti",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01GDZWPcXNUGFQ9uS53ov4PG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01HCpWcwntUEUpJR6W9QVJcn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019R4wzMdHc5EnHzVmA9xdXw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01URSUP8x8V6TiFBSR4qHRsc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_015K8vmPJU4pNk4nimXptTf1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GGEC9YSutQHmUmxHV3Enww",
+   "content": "line 1: rows 0-55, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017xj3PHQ8fkyzrRELEma2mf",
+   "content": "line 2: rows 39-94, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QnmTTRx3cfxxt3QG8kUuti",
+   "content": "line 3: rows 78-130, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GDZWPcXNUGFQ9uS53ov4PG",
+   "content": "line 4: rows 114-165, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HCpWcwntUEUpJR6W9QVJcn",
+   "content": "line 5: rows 149-197, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019R4wzMdHc5EnHzVmA9xdXw",
+   "content": "line 6: rows 181-236, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01URSUP8x8V6TiFBSR4qHRsc",
+   "content": "line 7: rows 220-270, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015K8vmPJU4pNk4nimXptTf1",
+   "content": "line 8: rows 254-299, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b01__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_018pgpZWCW7s64zFqjsSpCve",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"aut;\"}"
+     }
+    },
+    {
+     "id": "toolu_01GnG1w7KxsUvH6DLpXSDV9B",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0307\"}"
+     }
+    },
+    {
+     "id": "toolu_01YSNeGMobJ1pQcrLDRTJApJ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"mi\\u0142\"}"
+     }
+    },
+    {
+     "id": "toolu_01CRZ7RjoodwBzXLh5aLT27N",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"uil'\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018pgpZWCW7s64zFqjsSpCve",
+   "content": "{\"query\": \"aut;\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"au[t]\", \"expansions\": [\"aut\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"aut\", \"expansions\": [\"autem\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"Aut\", \"expansions\": [\"Authentica\"], \"mark_layer\": \"groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GnG1w7KxsUvH6DLpXSDV9B",
+   "content": "{\"query\": \"q̇\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Q\", \"expansions\": [\"Quintus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": null}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"above:1|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YSNeGMobJ1pQcrLDRTJApJ",
+   "content": "{\"query\": \"mił\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"M[i]\", \"expansions\": [\"Modius\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"m[i]\", \"expansions\": [\"mihi\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"MI\", \"expansions\": [\"mihi\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"mi\", \"expansions\": [\"mei, -mihi\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"mi\", \"expansions\": [\"miseri\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"MI\", \"expansions\": [\"Ministro degli Infermi\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"mi\", \"expansions\": [\"minus\"], \"mark_layer\": \"above:3|groundline:6\"}, {\"characters\": \"mi\", \"expansions\": [\"minus\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CRZ7RjoodwBzXLh5aLT27N",
+   "content": "{\"query\": \"uil'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I've ruled on all ten items: two read clearly from the ink, six stay unresolved with their glyph counts, D8 is split, and D9–D10 fall outside this block.\n\n- **Clear readings:** \"diuisaruz\" (D2) and the empty lines 9–10 (D9, D10).\n- **Unresolved:** the first glyph on line 1, the ending on line 3, the marked e on line 4, the first word on line 5, the left-edge fragment on line 6 and the middle of line 7. In none of these did the ink settle the letters.\n- **Split (D8):** \"aut\" and \"q̇\" are clear, but the sign right after \"aut\" is not.\n\nOn D5, the abbreviation inventory does not contain \"uil'\" and only lists \"mi\" forms, so that word stays unresolved. No term-of-art bank was used, so nothing below is constrained by doctrine.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]qui sunt\", \"text\": \"[...1...]qui sunt\", \"evidence\": \"unresolved\", \"why\": \"Initial glyph is visible ink but its shape (con-/et-like) is not determinable; second seat wrongly drops it.\", \"authority\": null, \"rejected_rivals\": [\"qui sunt\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"diuisaruz\", \"text\": \"diuisaruz\", \"evidence\": \"G\", \"why\": \"Final sign is a clear z-form with descending tail, not two minims.\", \"authority\": null, \"rejected_rivals\": [\"diuisarii\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"hesita[...2...]\", \"text\": \"hesita[...2...]\", \"evidence\": \"unresolved\", \"why\": \"No cauda visible under e; ending strokes after 'hesita' not determinable as '-te'.\", \"authority\": null, \"rejected_rivals\": [\"hęsitate\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"tẽpu\", \"text\": \"t[...1...]pu\", \"evidence\": \"unresolved\", \"why\": \"Letters t-pu clear; whether e carries an overline is not visible in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"tempu\", \"tẽpu\", \"tepu\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"uil'.\", \"text\": \"[...3...].\", \"evidence\": \"unresolved\", \"why\": \"Minim count (ui/mi) and mark on l indeterminate; 'uil'' absent from inventory (flag).\", \"authority\": null, \"rejected_rivals\": [\"uil'\", \"mił\"], \"glyph_count\": 3},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"ul qui nõ\", \"text\": \"[...1...]ulqui nõ\", \"evidence\": \"unresolved\", \"why\": \"Unreadable stroke at left edge; 'ulqui' written unbroken; overline on o clearly visible.\", \"authority\": null, \"rejected_rivals\": [\"ulqui non\", \"ul qui nõ\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"e[...3...]ut ami\", \"text\": \"e[...3...]ut ami\", \"evidence\": \"unresolved\", \"why\": \"Middle strokes don't determine 'rit'; final i/j is only a difference in letter form.\", \"authority\": null, \"rejected_rivals\": [\"erit ut amj\"], \"glyph_count\": 3},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"a. ut. c. q̇\", \"text\": \"aut[...1...] c. q̇\", \"evidence\": \"unresolved\", \"why\": \"'aut' is written joined with no point; following sign unclear; dot over q visible, not đ.\", \"authority\": null, \"rejected_rivals\": [\"a. ut.\", \"autem\", \"qđ\"], \"glyph_count\": 1},\n{\"id\": \"D9\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The checklist gives only 8 lines; the second seat's line 9 falls outside this block.\", \"authority\": null, \"rejected_rivals\": [\"cũqđ ipri.\"], \"glyph_count\": null},\n{\"id\": \"D10\", \"line\": 10, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The checklist gives only 8 lines; the second seat's line 10 falls outside this block.\", \"authority\": null, \"rejected_rivals\": [\"qđ aut\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "damaged mark or letter fragment at the left edge, before 'qui'",
+     "position": "start of line"
+    },
+    {
+     "line": 2,
+     "mark": "z-shaped final sign after 'diuisaru' (Cappelli -rum/-um type)",
+     "position": "end of line"
+    },
+    {
+     "line": 3,
+     "mark": "stroke above or through the final letters after 'hesita-'",
+     "position": "end of line"
+    },
+    {
+     "line": 4,
+     "mark": "possible overline on 'tpu'/'tepu' (I cannot see it clearly)",
+     "position": "second word"
+    },
+    {
+     "line": 5,
+     "mark": "apostrophe-like stroke after 'uil'",
+     "position": "end of first word"
+    },
+    {
+     "line": 6,
+     "mark": "overline on final 'no'",
+     "position": "end of line"
+    },
+    {
+     "line": 6,
+     "mark": "possible stroke on 'ul' (I cannot tell if it is a mark)",
+     "position": "start of line"
+    },
+    {
+     "line": 8,
+     "mark": "points after 'a' and after 'c'",
+     "position": "within line"
+    },
+    {
+     "line": 8,
+     "mark": "superscript or crossed stroke on the final 'q'",
+     "position": "end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...]qui sunt",
+     "unresolved_spans": [
+      "[...1...] at the start, damaged at the edge"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "diuisaruz",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "hesita[...2...]",
+     "unresolved_spans": [
+      "[...2...] at the end, under the mark: 'ti' or 'nti'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ante tepu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uil. totis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "[...1...]ulqui no",
+     "unresolved_spans": [
+      "[...1...] at the start, possibly a stroke"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "e[...3...]ut ami",
+     "unresolved_spans": [
+      "[...3...] after 'e': 'rit', 'tou' or 'cio' all fit"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "a. ut. c. q",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss column of a Corpus iuris manuscript. This is running gloss prose, and no titulus rubric can be read. Context suggests '(...)qui sunt / diuisarum / hesita(n)ti / ante tempus / ... totis / uel qui non / erit ut ... / autem c. quod', but several words are only partly read.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...]qui sunt",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "diuisaruz",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "hesita[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ante tẽpu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uil'. totis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ul qui nõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "e[...3...]ut ami",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "a. ut. c. q̇",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "from": "diuisaruz",
+     "to": "diuisarum"
+    },
+    {
+     "line": 4,
+     "from": "tẽpu",
+     "to": "tempu(s)?",
+     "note": "the final -s is not written; this expansion is tentative"
+    },
+    {
+     "line": 6,
+     "from": "ul",
+     "to": "uel",
+     "note": "tentative: I cannot securely see the mark"
+    },
+    {
+     "line": 6,
+     "from": "nõ",
+     "to": "non"
+    },
+    {
+     "line": 8,
+     "from": "a. ut.",
+     "to": "autem?",
+     "note": "tentative: it may also be 'a(d) ut' with points"
+    },
+    {
+     "line": 8,
+     "from": "q̇",
+     "to": "quod?",
+     "note": "the mark's form is not confirmed"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the authority banks, so no reading is constrained by doctrine.",
+    "L5 'uil'' is unexplained and may be a sigil or abbreviation, so it is left unexpanded.",
+    "L7 is largely undetermined.",
+    "L3: I did not expand the ending."
+   ],
+   "unclassified_marks": [
+    "Tilde-and-loop squiggles ('~o') in the right margin level with L4, L5 and L6, apart from the column. They are not writing that I can read, and may be offset or a reference sign.",
+    "Faint vertical stroke at the far right near L4–L5: not writing, probably ruling or a show-through artefact."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as '[...1...]qui sunt'"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2 as 'diuisaruz'. The 3 small strokes are attached to 'diuisaruz' as the final z-shaped -rum/-um sign and its tail."
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3 as 'hesita[...2...]'"
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4 as 'ante tẽpu'"
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5 as 'uil'. totis'"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6 as 'ul qui nõ'. The 4 small strokes: the overline is attached to 'nõ'; the others are not writing (the marginal '~o' squiggle)."
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7 as 'e[...3...]ut ami'. The 1 small stroke is attached to 'ami' as a possible final i-stroke or mark."
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8 as 'a. ut. c. q̇'. The 1 small stroke is attached to 'q̇' as its abbreviation mark."
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]qui sunt",
+     "constrained": "[...1...]qui sunt",
+     "second_seat": "qui sunt",
+     "why_it_differs": "The second seat ignores the damaged initial glyph."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "diuisaruz",
+     "constrained": "diuisaruz",
+     "second_seat": "diuisarii",
+     "why_it_differs": "The final sign reads as z (-rum) here and as 'ii' in the second seat."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "hesita[...2...]",
+     "constrained": "hesita[...2...]",
+     "second_seat": "hęsitate",
+     "why_it_differs": "The second seat reads an e-caudata and the ending '-te'; I leave the ending unresolved."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ante tepu",
+     "constrained": "ante tẽpu",
+     "second_seat": "ante tempu",
+     "why_it_differs": "The second seat expanded the mark silently, without showing it."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "uil. totis",
+     "constrained": "uil'. totis",
+     "second_seat": "mił. totis",
+     "why_it_differs": "The first minims read as 'ui' here and as 'mi' in the second seat; the mark on 'l' is also read differently."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "[...1...]ulqui no",
+     "constrained": "ul qui nõ",
+     "second_seat": "ulqui non",
+     "why_it_differs": "The difference is word division and whether the overline is expanded."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "e[...3...]ut ami",
+     "constrained": "e[...3...]ut ami",
+     "second_seat": "erit ut amj",
+     "why_it_differs": "The second seat commits to 'rit'; I leave it as a gap. The final i/j is a difference in form only."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "a. ut. c. q",
+     "constrained": "a. ut. c. q̇",
+     "second_seat": "autem c. qđ",
+     "why_it_differs": "The points versus 'autem' is still open, and the mark on the final q is read differently."
+    },
+    {
+     "id": "D9",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "cũqđ ipri.",
+     "why_it_differs": "The region checklist gives only 8 lines, so the second seat's line 9 is outside this block."
+    },
+    {
+     "id": "D10",
+     "line": 10,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "qđ aut",
+     "why_it_differs": "As for D9: the second seat's line 10 is outside this block."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]qui sunt",
+     "text": "[...1...]qui sunt",
+     "evidence": "unresolved",
+     "why": "Initial glyph is visible ink but its shape (con-/et-like) is not determinable; second seat wrongly drops it.",
+     "authority": null,
+     "rejected_rivals": [
+      "qui sunt"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "diuisaruz",
+     "text": "diuisaruz",
+     "evidence": "G",
+     "why": "Final sign is a clear z-form with descending tail, not two minims.",
+     "authority": null,
+     "rejected_rivals": [
+      "diuisarii"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "hesita[...2...]",
+     "text": "hesita[...2...]",
+     "evidence": "unresolved",
+     "why": "No cauda visible under e; ending strokes after 'hesita' not determinable as '-te'.",
+     "authority": null,
+     "rejected_rivals": [
+      "hęsitate"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "tẽpu",
+     "text": "t[...1...]pu",
+     "evidence": "unresolved",
+     "why": "Letters t-pu clear; whether e carries an overline is not visible in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "tempu",
+      "tẽpu",
+      "tepu"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "uil'.",
+     "text": "[...3...].",
+     "evidence": "unresolved",
+     "why": "Minim count (ui/mi) and mark on l indeterminate; 'uil'' absent from inventory (flag).",
+     "authority": null,
+     "rejected_rivals": [
+      "uil'",
+      "mił"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "ul qui nõ",
+     "text": "[...1...]ulqui nõ",
+     "evidence": "unresolved",
+     "why": "Unreadable stroke at left edge; 'ulqui' written unbroken; overline on o clearly visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "ulqui non",
+      "ul qui nõ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "e[...3...]ut ami",
+     "text": "e[...3...]ut ami",
+     "evidence": "unresolved",
+     "why": "Middle strokes don't determine 'rit'; final i/j is only a difference in letter form.",
+     "authority": null,
+     "rejected_rivals": [
+      "erit ut amj"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "a. ut. c. q̇",
+     "text": "aut[...1...] c. q̇",
+     "evidence": "unresolved",
+     "why": "'aut' is written joined with no point; following sign unclear; dot over q visible, not đ.",
+     "authority": null,
+     "rejected_rivals": [
+      "a. ut.",
+      "autem",
+      "qđ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D9",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The checklist gives only 8 lines; the second seat's line 9 falls outside this block.",
+     "authority": null,
+     "rejected_rivals": [
+      "cũqđ ipri."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D10",
+     "line": 10,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The checklist gives only 8 lines; the second seat's line 10 falls outside this block.",
+     "authority": null,
+     "rejected_rivals": [
+      "qđ aut"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  9889,
+  10375,
+  15045
+ ],
+ "usd": 0.2531,
+ "protocol": "compact-fresh-adj"
+}

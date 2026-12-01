@@ -1,0 +1,369 @@
+{
+ "leaf": "p_00061",
+ "region": "z01",
+ "unit": "z01",
+ "first_line": 1,
+ "role": "residual-zone",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00061 (role recorded: residual-zone).\nINK CHECKLIST for z01: 2 line(s), 1 item(s).\n  L1: rows 22-65 of the image\n  L2: rows 65-102 of the image\n  M1: isolated, at x 175-197, y 41-46 (66% across, 33% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  O 83 dexibim etc\n  dic proberam etc\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"at\": \"start of line, x≈30-55\", \"mark\": \"two crossed strokes '++' before an 'o'; possibly a signe de renvoi, a paragraph mark or a cross. Not an abbreviation sign as far as the shape shows.\"},\n  {\"line\": 1, \"at\": \"2nd word\", \"mark\": \"a 3-shaped or z-shaped stroke after the first letter ('8z' or '83'); compatible with the 3-shaped -us/-et sign, or the numeral 3\"},\n  {\"line\": 1, \"at\": \"3rd word 'd'\", \"mark\": \"a raised hook or apostrophe after d\"},\n  {\"line\": 1, \"at\": \"4th word 'q'\", \"mark\": \"a raised hook after q, or a stroke through the descender\"},\n  {\"line\": 1, \"at\": \"word 'no' or 'uo'\", \"mark\": \"possible stroke above, faint\"},\n  {\"line\": 1, \"at\": \"last group, x≈175-205\", \"mark\": \"a horizontal stroke at mid-height (= M1) through or beside 'et'\"},\n  {\"line\": 2, \"at\": \"start of line\", \"mark\": \"a short dash before 'o'\"},\n  {\"line\": 2, \"at\": \"3rd word 'p'\", \"mark\": \"a stroke through the descender of p, or a loop on it (per/pro type)\"},\n  {\"line\": 2, \"at\": \"4th word 'b'\", \"mark\": \"a 3-shaped or z-shaped sign after b\"},\n  {\"line\": 2, \"at\": \"last word\", \"mark\": \"a raised stroke after the ff or c cluster, uncertain\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"++o 8z d' q' ibi [...2...] et [...2...]\", \"unresolved_spans\": [\"after 'ibi': 2 glyphs, 'no' or 'uo'\", \"final group: 2 glyphs, 'at' or 'c''\"]},\n  {\"line\": 2, \"text\": \"-o dic p bz a[...2...]cto\", \"unresolved_spans\": [\"inside the last word: 2 glyphs, 'ff' or 'ffi' or 'ffe'\"]}\n],\n\"context_named\": \"This is a residual-zone annotation: a short marginal or interlinear note, probably a cross-reference or a brief gloss. The context suggests 'dic(itur)' or 'dic(it)', 'p(er)' or 'p(ro)', and 'ib(i)'. No rubric or titulus can be read, so none was resolved. I did not call the authority banks because no span narrows to a term of art.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"++o 8z d' q' ibi [...2...] et [...2...]\", \"unresolved_spans\": [\"2 glyphs after ibi\", \"2 glyphs at line end\"]},\n  {\"line\": 2, \"text\": \"-o dic p bz a[...2...]cto\", \"unresolved_spans\": [\"2 glyphs inside the last word\"]}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"[signe] o 8z d' q' ibi [...2...] et [...2...]  (no expansion of 8z, d' or q' is secured)\"},\n  {\"line\": 2, \"text\": \"o dic(...) p(...) b(us?) a[...2...]cto  (the expansion of p is left open between per and pro)\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The '++' at the start of line 1 may be a signe de renvoi rather than letters.\",\n  \"'8z' or '83' could be a numeral or a letter with the -us sign; left undetermined.\",\n  \"'p' with a stroke on the descender: per or pro could not be decided.\",\n  \"In the last word of line 2, 'affecto', 'afficto' and 'affe(cto)' are all possible; 2 glyphs left as a gap.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n  \"lines\": [\"L1: read in line 1 as '++o 8z d' q' ibi [...2...] et [...2...]'\", \"L2: read in line 2 as '-o dic p bz a[...2...]cto'\"],\n  \"items\": [\"M1: attached to 'et' in line 1 (x 175-197, at mid-height) as its crossbar or a horizontal abbreviation stroke\"]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"++o\", \"constrained\": \"++o\", \"second_seat\": \"O\", \"why_it_differs\": \"The second seat drops the crossed strokes before o; I keep them as a possible signe.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"8z\", \"constrained\": \"8z\", \"second_seat\": \"83\", \"why_it_differs\": \"z-shaped or 3-shaped final stroke; the shapes are equivalent and only the transcription differs.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"d' q' ibi [...2...]\", \"constrained\": \"d' q' ibi [...2...]\", \"second_seat\": \"dexibim\", \"why_it_differs\": \"The second seat runs separate groups together into one non-word; I see the gaps and marks after d and q.\"},\n  {\"id\": \"D4\", \"line\": 1, \"blind\": \"et [...2...]\", \"constrained\": \"et [...2...]\", \"second_seat\": \"etc\", \"why_it_differs\": \"The second seat reads 'etc'; I see a further 2-glyph group after 'et'.\"},\n  {\"id\": \"D5\", \"line\": 2, \"blind\": \"-o dic\", \"constrained\": \"-o dic\", \"second_seat\": \"dic\", \"why_it_differs\": \"The second seat omits the leading dash and o.\"},\n  {\"id\": \"D6\", \"line\": 2, \"blind\": \"p bz a[...2...]cto\", \"constrained\": \"p bz a[...2...]cto\", \"second_seat\": \"proberam etc\", \"why_it_differs\": \"The second seat reads 'proberam etc'. The ink shows separate words p / bz / a..cto, and the last word has a clear -cto ending, not 'am etc'.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00061 (role recorded: residual-zone).\nINK CHECKLIST for z01: 2 line(s), 1 item(s).\n  L1: rows 22-65 of the image\n  L2: rows 65-102 of the image\n  M1: isolated, at x 175-197, y 41-46 (66% across, 33% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"++o\", \"constrained\": \"++o\", \"second_seat\": \"O\", \"why_it_differs\": \"The second seat drops the crossed strokes before o; I keep them as a possible signe.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"8z\", \"constrained\": \"8z\", \"second_seat\": \"83\", \"why_it_differs\": \"z-shaped or 3-shaped final stroke; the shapes are equivalent and only the transcription differs.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"d' q' ibi [...2...]\", \"constrained\": \"d' q' ibi [...2...]\", \"second_seat\": \"dexibim\", \"why_it_differs\": \"The second seat runs separate groups together into one non-word; I see the gaps and marks after d and q.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"et [...2...]\", \"constrained\": \"et [...2...]\", \"second_seat\": \"etc\", \"why_it_differs\": \"The second seat reads 'etc'; I see a further 2-glyph group after 'et'.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"-o dic\", \"constrained\": \"-o dic\", \"second_seat\": \"dic\", \"why_it_differs\": \"The second seat omits the leading dash and o.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"p bz a[...2...]cto\", \"constrained\": \"p bz a[...2...]cto\", \"second_seat\": \"proberam etc\", \"why_it_differs\": \"The second seat reads 'proberam etc'. The ink shows separate words p / bz / a..cto, and the last word has a clear -cto ending, not 'am etc'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NTLpsb7y1iGy4uVDA34QjA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01XGU6BtUCZXgi3SPX9QTAPk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NTLpsb7y1iGy4uVDA34QjA",
+   "content": "line 1: rows 14-73, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XGU6BtUCZXgi3SPX9QTAPk",
+   "content": "line 2: rows 57-110, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/z01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/z01__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked each of the six points against the zoomed lines. In every case the ink supports the earlier reading over the second reader's, so the text stays as it was. Three gaps remain, each two letters long: after \"ibi\" (D3), after \"et\" (D4), and inside the last word of line 2 (D6). In D2 the \"8\" could also be a \"b\". That isn't part of the disputed point, so I've left it alone. I didn't use the reference lists, because the ink alone settled each point.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"++o\", \"text\": \"++o\", \"evidence\": \"G\", \"why\": \"A horizontal stroke crossed by two uprights clearly comes before the o; the second reader leaves out ink that is there.\", \"authority\": null, \"rejected_rivals\": [\"O\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"8z\", \"text\": \"8z\", \"evidence\": \"G\", \"why\": \"There is one stroke shape; z and 3 are just two ways of writing it, and the ink doesn't favour either.\", \"authority\": null, \"rejected_rivals\": [\"83\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"d' q' ibi [...2...]\", \"text\": \"d' q' ibi [...2...]\", \"evidence\": \"G\", \"why\": \"The zoom shows clear gaps and marks after d and q; the last two-letter group can't be read.\", \"authority\": null, \"rejected_rivals\": [\"dexibim\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"et [...2...]\", \"text\": \"et [...2...]\", \"evidence\": \"G\", \"why\": \"There is a separate two-letter group after et, so it isn't 'etc'; its letters can't be read.\", \"authority\": null, \"rejected_rivals\": [\"etc\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"-o\", \"text\": \"-o\", \"evidence\": \"G\", \"why\": \"A leading horizontal stroke ending in an o-loop is clearly there before dic.\", \"authority\": null, \"rejected_rivals\": [\"(omission)\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 2, \"span\": \"p bz a[...2...]cto\", \"text\": \"p bz a[...2...]cto\", \"evidence\": \"G\", \"why\": \"The words are separate and the last one ends in -cto; the two middle letters could be fl, ff or fe.\", \"authority\": null, \"rejected_rivals\": [\"proberam etc\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "at": "start of line, x≈30-55",
+     "mark": "two crossed strokes '++' before an 'o'; possibly a signe de renvoi, a paragraph mark or a cross. Not an abbreviation sign as far as the shape shows."
+    },
+    {
+     "line": 1,
+     "at": "2nd word",
+     "mark": "a 3-shaped or z-shaped stroke after the first letter ('8z' or '83'); compatible with the 3-shaped -us/-et sign, or the numeral 3"
+    },
+    {
+     "line": 1,
+     "at": "3rd word 'd'",
+     "mark": "a raised hook or apostrophe after d"
+    },
+    {
+     "line": 1,
+     "at": "4th word 'q'",
+     "mark": "a raised hook after q, or a stroke through the descender"
+    },
+    {
+     "line": 1,
+     "at": "word 'no' or 'uo'",
+     "mark": "possible stroke above, faint"
+    },
+    {
+     "line": 1,
+     "at": "last group, x≈175-205",
+     "mark": "a horizontal stroke at mid-height (= M1) through or beside 'et'"
+    },
+    {
+     "line": 2,
+     "at": "start of line",
+     "mark": "a short dash before 'o'"
+    },
+    {
+     "line": 2,
+     "at": "3rd word 'p'",
+     "mark": "a stroke through the descender of p, or a loop on it (per/pro type)"
+    },
+    {
+     "line": 2,
+     "at": "4th word 'b'",
+     "mark": "a 3-shaped or z-shaped sign after b"
+    },
+    {
+     "line": 2,
+     "at": "last word",
+     "mark": "a raised stroke after the ff or c cluster, uncertain"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "++o 8z d' q' ibi [...2...] et [...2...]",
+     "unresolved_spans": [
+      "after 'ibi': 2 glyphs, 'no' or 'uo'",
+      "final group: 2 glyphs, 'at' or 'c''"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "-o dic p bz a[...2...]cto",
+     "unresolved_spans": [
+      "inside the last word: 2 glyphs, 'ff' or 'ffi' or 'ffe'"
+     ]
+    }
+   ],
+   "context_named": "This is a residual-zone annotation: a short marginal or interlinear note, probably a cross-reference or a brief gloss. The context suggests 'dic(itur)' or 'dic(it)', 'p(er)' or 'p(ro)', and 'ib(i)'. No rubric or titulus can be read, so none was resolved. I did not call the authority banks because no span narrows to a term of art.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "++o 8z d' q' ibi [...2...] et [...2...]",
+     "unresolved_spans": [
+      "2 glyphs after ibi",
+      "2 glyphs at line end"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "-o dic p bz a[...2...]cto",
+     "unresolved_spans": [
+      "2 glyphs inside the last word"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[signe] o 8z d' q' ibi [...2...] et [...2...]  (no expansion of 8z, d' or q' is secured)"
+    },
+    {
+     "line": 2,
+     "text": "o dic(...) p(...) b(us?) a[...2...]cto  (the expansion of p is left open between per and pro)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The '++' at the start of line 1 may be a signe de renvoi rather than letters.",
+    "'8z' or '83' could be a numeral or a letter with the -us sign; left undetermined.",
+    "'p' with a stroke on the descender: per or pro could not be decided.",
+    "In the last word of line 2, 'affecto', 'afficto' and 'affe(cto)' are all possible; 2 glyphs left as a gap."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as '++o 8z d' q' ibi [...2...] et [...2...]'",
+     "L2: read in line 2 as '-o dic p bz a[...2...]cto'"
+    ],
+    "items": [
+     "M1: attached to 'et' in line 1 (x 175-197, at mid-height) as its crossbar or a horizontal abbreviation stroke"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "++o",
+     "constrained": "++o",
+     "second_seat": "O",
+     "why_it_differs": "The second seat drops the crossed strokes before o; I keep them as a possible signe."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "8z",
+     "constrained": "8z",
+     "second_seat": "83",
+     "why_it_differs": "z-shaped or 3-shaped final stroke; the shapes are equivalent and only the transcription differs."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "d' q' ibi [...2...]",
+     "constrained": "d' q' ibi [...2...]",
+     "second_seat": "dexibim",
+     "why_it_differs": "The second seat runs separate groups together into one non-word; I see the gaps and marks after d and q."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "et [...2...]",
+     "constrained": "et [...2...]",
+     "second_seat": "etc",
+     "why_it_differs": "The second seat reads 'etc'; I see a further 2-glyph group after 'et'."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "-o dic",
+     "constrained": "-o dic",
+     "second_seat": "dic",
+     "why_it_differs": "The second seat omits the leading dash and o."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "p bz a[...2...]cto",
+     "constrained": "p bz a[...2...]cto",
+     "second_seat": "proberam etc",
+     "why_it_differs": "The second seat reads 'proberam etc'. The ink shows separate words p / bz / a..cto, and the last word has a clear -cto ending, not 'am etc'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "++o",
+     "text": "++o",
+     "evidence": "G",
+     "why": "A horizontal stroke crossed by two uprights clearly comes before the o; the second reader leaves out ink that is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "O"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "8z",
+     "text": "8z",
+     "evidence": "G",
+     "why": "There is one stroke shape; z and 3 are just two ways of writing it, and the ink doesn't favour either.",
+     "authority": null,
+     "rejected_rivals": [
+      "83"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "d' q' ibi [...2...]",
+     "text": "d' q' ibi [...2...]",
+     "evidence": "G",
+     "why": "The zoom shows clear gaps and marks after d and q; the last two-letter group can't be read.",
+     "authority": null,
+     "rejected_rivals": [
+      "dexibim"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "et [...2...]",
+     "text": "et [...2...]",
+     "evidence": "G",
+     "why": "There is a separate two-letter group after et, so it isn't 'etc'; its letters can't be read.",
+     "authority": null,
+     "rejected_rivals": [
+      "etc"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "-o",
+     "text": "-o",
+     "evidence": "G",
+     "why": "A leading horizontal stroke ending in an o-loop is clearly there before dic.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omission)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "p bz a[...2...]cto",
+     "text": "p bz a[...2...]cto",
+     "evidence": "G",
+     "why": "The words are separate and the last one ends in -cto; the two middle letters could be fl, ff or fe.",
+     "authority": null,
+     "rejected_rivals": [
+      "proberam etc"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  2380,
+  4396,
+  5501
+ ],
+ "usd": 0.0996,
+ "protocol": "compact-fresh-adj"
+}

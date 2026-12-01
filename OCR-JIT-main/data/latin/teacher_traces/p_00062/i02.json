@@ -1,0 +1,211 @@
+{
+ "leaf": "p_00062",
+ "region": "i02",
+ "unit": "i02",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i02 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i02: 0 line(s), 7 item(s).\n  M1: isolated, at x 74-80, y 31-43 (40% across, 25% down)\n  M2: isolated, at x 74-111, y 31-81 (40% across, 25% down)\n  M3: isolated, at x 82-88, y 32-43 (44% across, 26% down)\n  M4: isolated, at x 111-116, y 35-40 (60% across, 28% down)\n  M5: isolated, at x 84-89, y 64-72 (45% across, 52% down)\n  M6: isolated, at x 91-96, y 64-72 (49% across, 52% down)\n  M7: isolated, at x 99-103, y 64-74 (53% across, 52% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  (no reading)\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"id\": \"M2\", \"position\": \"main body, x 74-111, y 31-81\", \"description\": \"a horizontal bar with a long stroke descending from its left end to y 81. It could be a siglum or a reference sign, but its shape does not settle which. Not taken as an abbreviation mark.\"},\n  {\"id\": \"M1\", \"position\": \"above the left part of M2, x 74-80, y 31-43\", \"description\": \"a short upright stroke\"},\n  {\"id\": \"M3\", \"position\": \"above M2, x 82-88, y 32-43\", \"description\": \"a short upright stroke, the same height as M1\"},\n  {\"id\": \"M4\", \"position\": \"upper right, x 111-116, y 35-40\", \"description\": \"a dot\"},\n  {\"id\": \"M5\", \"position\": \"under the bar, x 84-89, y 64-72\", \"description\": \"a short stroke\"},\n  {\"id\": \"M6\", \"position\": \"under the bar, x 91-96, y 64-72\", \"description\": \"a short stroke\"},\n  {\"id\": \"M7\", \"position\": \"under the bar, x 99-103, y 64-74\", \"description\": \"a short stroke\"}\n],\n\"blind\": [],\n\"context_named\": \"The region is recorded as 'display' and has 0 detected lines. The ink is one small, isolated sign made of a bar with a descender, short strokes above and below it, and a dot. The strokes do not form a sequence of letters. No running text is present, so there is no context to test letters against. The authority banks were not called because the ink does not suggest any candidate reading for them to filter.\",\n\"diplomatic\": [],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The reading is empty on purpose. The sign could be read as a siglum such as 'ff' (Digest) or as a signe de renvoi. The strokes do not settle either reading, so neither is asserted and no inventory was used to pick one.\",\n  \"A region marked 'display' that holds no text lines needs a look from someone who can see the whole page, to find the gloss or text this sign may point to.\"\n],\n\"unclassified_marks\": [\n  {\"items\": [\"M1\", \"M2\", \"M3\", \"M4\", \"M5\", \"M6\", \"M7\"], \"note\": \"Not writing: a single isolated composite sign, probably a signe de renvoi (cross-reference mark) or paragraph-type mark. It is not resolved into letters.\"}\n],\n\"ink_checklist\": {\n  \"lines\": [],\n  \"items\": [\n    {\"id\": \"M1\", \"answer\": \"not writing: an upper stroke of the composite reference sign\"},\n    {\"id\": \"M2\", \"answer\": \"not writing: the main body (bar and descender) of the composite reference sign\"},\n    {\"id\": \"M3\", \"answer\": \"not writing: an upper stroke of the composite reference sign\"},\n    {\"id\": \"M4\", \"answer\": \"not writing: a dot belonging to the composite reference sign\"},\n    {\"id\": \"M5\", \"answer\": \"not writing: a lower stroke of the composite reference sign\"},\n    {\"id\": \"M6\", \"answer\": \"not writing: a lower stroke of the composite reference sign\"},\n    {\"id\": \"M7\", \"answer\": \"not writing: a lower stroke of the composite reference sign\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty)\", \"constrained\": \"(empty)\", \"second_seat\": \"(no reading)\", \"why_it_differs\": \"There is no textual difference: all three are empty. The only open item is how to classify the sign, as a reference mark or as a siglum. That question is about what the sign is, not about its letters, so it is left in unclassified_marks.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i02 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i02: 0 line(s), 7 item(s).\n  M1: isolated, at x 74-80, y 31-43 (40% across, 25% down)\n  M2: isolated, at x 74-111, y 31-81 (40% across, 25% down)\n  M3: isolated, at x 82-88, y 32-43 (44% across, 26% down)\n  M4: isolated, at x 111-116, y 35-40 (60% across, 28% down)\n  M5: isolated, at x 84-89, y 64-72 (45% across, 52% down)\n  M6: isolated, at x 91-96, y 64-72 (49% across, 52% down)\n  M7: isolated, at x 99-103, y 64-74 (53% across, 52% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty)\", \"constrained\": \"(empty)\", \"second_seat\": \"(no reading)\", \"why_it_differs\": \"There is no textual difference: all three are empty. The only open item is how to classify the sign, as a reference mark or as a siglum. That question is about what the sign is, not about its letters, so it is left in unclassified_marks.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Following the procedure, I'm looking at the ink for D1 before deciding.",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01BVSwdMeDtd9ASD2aYtK8KD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 0}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BVSwdMeDtd9ASD2aYtK8KD",
+   "content": "no checklist line 0; the region has lines 1-0"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No checklist lines; zoom refused. The ink is one sign with dots, not letters. The empty reading stands.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "M2",
+     "position": "main body, x 74-111, y 31-81",
+     "description": "a horizontal bar with a long stroke descending from its left end to y 81. It could be a siglum or a reference sign, but its shape does not settle which. Not taken as an abbreviation mark."
+    },
+    {
+     "id": "M1",
+     "position": "above the left part of M2, x 74-80, y 31-43",
+     "description": "a short upright stroke"
+    },
+    {
+     "id": "M3",
+     "position": "above M2, x 82-88, y 32-43",
+     "description": "a short upright stroke, the same height as M1"
+    },
+    {
+     "id": "M4",
+     "position": "upper right, x 111-116, y 35-40",
+     "description": "a dot"
+    },
+    {
+     "id": "M5",
+     "position": "under the bar, x 84-89, y 64-72",
+     "description": "a short stroke"
+    },
+    {
+     "id": "M6",
+     "position": "under the bar, x 91-96, y 64-72",
+     "description": "a short stroke"
+    },
+    {
+     "id": "M7",
+     "position": "under the bar, x 99-103, y 64-74",
+     "description": "a short stroke"
+    }
+   ],
+   "blind": [],
+   "context_named": "The region is recorded as 'display' and has 0 detected lines. The ink is one small, isolated sign made of a bar with a descender, short strokes above and below it, and a dot. The strokes do not form a sequence of letters. No running text is present, so there is no context to test letters against. The authority banks were not called because the ink does not suggest any candidate reading for them to filter.",
+   "diplomatic": [],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "The reading is empty on purpose. The sign could be read as a siglum such as 'ff' (Digest) or as a signe de renvoi. The strokes do not settle either reading, so neither is asserted and no inventory was used to pick one.",
+    "A region marked 'display' that holds no text lines needs a look from someone who can see the whole page, to find the gloss or text this sign may point to."
+   ],
+   "unclassified_marks": [
+    {
+     "items": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+     ],
+     "note": "Not writing: a single isolated composite sign, probably a signe de renvoi (cross-reference mark) or paragraph-type mark. It is not resolved into letters."
+    }
+   ],
+   "ink_checklist": {
+    "lines": [],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: an upper stroke of the composite reference sign"
+     },
+     {
+      "id": "M2",
+      "answer": "not writing: the main body (bar and descender) of the composite reference sign"
+     },
+     {
+      "id": "M3",
+      "answer": "not writing: an upper stroke of the composite reference sign"
+     },
+     {
+      "id": "M4",
+      "answer": "not writing: a dot belonging to the composite reference sign"
+     },
+     {
+      "id": "M5",
+      "answer": "not writing: a lower stroke of the composite reference sign"
+     },
+     {
+      "id": "M6",
+      "answer": "not writing: a lower stroke of the composite reference sign"
+     },
+     {
+      "id": "M7",
+      "answer": "not writing: a lower stroke of the composite reference sign"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(empty)",
+     "constrained": "(empty)",
+     "second_seat": "(no reading)",
+     "why_it_differs": "There is no textual difference: all three are empty. The only open item is how to classify the sign, as a reference mark or as a siglum. That question is about what the sign is, not about its letters, so it is left in unclassified_marks."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No checklist lines; zoom refused. The ink is one sign with dots, not letters. The empty reading stands.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  1896,
+  2056,
+  5216
+ ],
+ "usd": 0.0508,
+ "protocol": "compact-fresh-adj"
+}

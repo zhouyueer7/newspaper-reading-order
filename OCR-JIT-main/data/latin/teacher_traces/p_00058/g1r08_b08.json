@@ -1,0 +1,654 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r08",
+ "unit": "g1r08_b08",
+ "first_line": 57,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b08: 8 line(s), 3 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-74 of the image; 1 small stroke(s) just off the line\n  L3: rows 74-109 of the image\n  L4: rows 109-138 of the image\n  L5: rows 138-174 of the image; 1 small stroke(s) just off the line\n  L6: rows 174-208 of the image; 1 small stroke(s) just off the line\n  L7: rows 208-249 of the image\n  L8: rows 249-277 of the image\n  M25: large, at x 939-959, y -24-33 (83% across, -8% down)\n  M26: large, at x 839-909, y 80-206 (74% across, 28% down)\n  M27: large, at x 944-978, y 142-203 (84% across, 50% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  que fit ut.\n  1. de q̄ ap̄\n  cipimus\n  infi ⁊ iauit.\n  de ap. S. il\n  lud infi.\n  ſul̄ intellige\n  ſi adip̄m\n  ⁊ illos eo\n  gnoſcer\n  excusde\n  fidē no ire. te\n  debēt ⁊ ſi t̄m\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_017WC1eGwWrVqxjyUhcYwscQ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ip\\u0304m\"}"
+     }
+    },
+    {
+     "id": "toolu_01Ldy2q1zxknrrhVniWhHQS4",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"S.\"}"
+     }
+    },
+    {
+     "id": "toolu_01CwoPebAXd2WUgvLzgMqV1j",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017ful\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017WC1eGwWrVqxjyUhcYwscQ",
+   "content": "{\"query\": \"ip̄m\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ipm\", \"expansions\": [\"ipsum\"], \"mark_layer\": \"above:1,2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ldy2q1zxknrrhVniWhHQS4",
+   "content": "{\"query\": \"S.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"S\", \"expansions\": [\"70\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"70000\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"Sacer, -Salutem, -Sanctus, -Scripta, -Semis, -Sbuscripta, -Supposita, -Supra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"specialis procura\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"somministra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CwoPebAXd2WUgvLzgMqV1j",
+   "content": "{\"query\": \"ſul̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"cipimus\",\"mark\":\"none seen; strokes above the line are cut off at the image edge (M25)\"},{\"line\":2,\"word\":\"infi\",\"mark\":\"point after the word\"},{\"line\":2,\"word\":\"⁊\",\"mark\":\"tironian et\"},{\"line\":2,\"word\":\"iauit\",\"mark\":\"final point\"},{\"line\":3,\"word\":\"ap\",\"mark\":\"point after the word\"},{\"line\":3,\"word\":\"ſ\",\"mark\":\"point after the word, so it may be a sigle\"},{\"line\":4,\"word\":\"infi\",\"mark\":\"final point\"},{\"line\":5,\"word\":\"ſ[.]\",\"mark\":\"stroke over the second letter\"},{\"line\":5,\"word\":\"itellige\",\"mark\":\"possible nasal stroke over the i\"},{\"line\":6,\"word\":\"adipm\",\"mark\":\"bar over p (ip̄m)\"},{\"line\":7,\"word\":\"⁊\",\"mark\":\"tironian et\"},{\"line\":\"margin (rows 205-265, x 590-740)\",\"word\":\"no / debet / tine / dt\",\"mark\":\"bars over 'no' and 'debet', a bar over 'tine', a point after 'dt'\"}],\"blind\":[{\"line\":1,\"text\":\"cipimus\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"infi. ⁊ iauit.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]e ap. ſ. il\",\"unresolved_spans\":[\"[...1...] first letter: t or d\"]},{\"line\":4,\"text\":\"lud infi.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſ[...1...] itellige\",\"unresolved_spans\":[\"[...1...] second letter: n or u, under a mark\"]},{\"line\":6,\"text\":\"ſi adip̄m\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"⁊ illos co\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"gnoſce[...2...]\",\"unresolved_spans\":[\"[...2...] after 'gnoſce': n/r + t?\"]},{\"line\":\"margin-a\",\"text\":\"fide no ire. te\",\"unresolved_spans\":[]},{\"line\":\"margin-b\",\"text\":\"debet ⁊ ſi tine\",\"unresolved_spans\":[]},{\"line\":\"margin-c\",\"text\":\"t. h. dt. [...3...]\",\"unresolved_spans\":[\"[...3...] final word\"]}],\"context_named\":\"The end of a gloss that runs in a narrow column: '...(ac)cipimus ... infi(...) et ... de ap(pellationibus?) ... illud infi(...) ... intellige si ad ipsum et illos cognoscent(?)'. There is also a later marginal note on fides with a citation 't. h. dt.' (titulus hic dicit?). The context does not settle any of the gaps.\",\"diplomatic\":[{\"line\":1,\"text\":\"cipimus\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"infi. ⁊ iauit.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]e ap. ſ. il\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"lud infi.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ſ[...1...] itellige\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\"ſi adip̄m\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"⁊ illos co\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"gnoſce[...2...]\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":\"margin-a\",\"text\":\"fide no ire. te\",\"unresolved_spans\":[]},{\"line\":\"margin-b\",\"text\":\"debet ⁊ ſi tine\",\"unresolved_spans\":[]},{\"line\":\"margin-c\",\"text\":\"t. h. dt. [...3...]\",\"unresolved_spans\":[\"[...3...]\"]}],\"expansion\":[{\"line\":2,\"text\":\"infi(...) et iauit\"},{\"line\":3,\"text\":\"[.]e ap(...) ſ(...) il-\"},{\"line\":4,\"text\":\"-lud infi(...)\"},{\"line\":5,\"text\":\"ſ[.] intellige\"},{\"line\":6,\"text\":\"si ad ipsum\"},{\"line\":7,\"text\":\"et illos co-\"},{\"line\":8,\"text\":\"-gnosce[..]\"}],\"constrained_by_authority\":[{\"line\":6,\"form\":\"ip̄m → ipsum\",\"authority\":\"lookup_abbreviation: ipm = ipsum (mark above)\",\"rejected_rival\":\"none in the inventory\"}],\"flags\":[\"L5: the inventory has no entry for 'ſul̄' (the second seat's reading), so the word stays unresolved\",\"L3: 'ſ.' has many possible sigle values in the inventory (Sanctus, Supra, a numeral...), so it is left unexpanded\",\"L3: 'ap.' could be 'de appellationibus', but no title lookup was done and the citation is unresolved\",\"The marginal note is in a different, smaller cursive hand and is probably a later addition\"],\"unclassified_marks\":[\"Faint short strokes at x≈770-830, y≈120-135 ('ttimp'-like), left of L4: probably offset or show-through, not readable as writing\",\"Cut-off descenders at the very top of the image above L1 (y 0-8)\"],\"ink_checklist\":{\"lines\":[\"L1 read as 'cipimus'\",\"L2 read as 'infi. ⁊ iauit.'; the small stroke just off the line is the final point\",\"L3 read as '[.]e ap. ſ. il'\",\"L4 read as 'lud infi.'\",\"L5 read as 'ſ[.] itellige'; the stroke just off the line is the mark over the 2nd letter / the i\",\"L6 read as 'ſi adip̄m'; the stroke just off the line is the bar over p\",\"L7 read as '⁊ illos co'; the marginal note 'fide no ire. te / debet ⁊ ſi tine' sits at the height of L6-L7\",\"L8 read as 'gnoſce[..]'; the marginal note 't. h. dt. [...]' sits at the height of L8\"],\"items\":[\"M25: attached to the top of L1 as cut-off strokes of the preceding line, which is not readable here\",\"M26: attached to the line openings of L3-L6 as their initial letters ('[.]e', 'lud', 'ſ[.]', 'ſi')\",\"M27: attached to L5-L6 as the end of 'itellige' and 'adip̄m'\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":\"pre-1\",\"blind\":\"(not read; outside the checklist lines)\",\"constrained\":\"(not read)\",\"second_seat\":\"que fit ut. / 1. de q̄ ap̄\",\"why_it_differs\":\"The second seat reads two lines above L1 that this image shows only as cut-off strokes (M25)\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"[...1...]e ap. ſ. il\",\"constrained\":\"[...1...]e ap. ſ. il\",\"second_seat\":\"de ap. S. il\",\"why_it_differs\":\"The first letter could be d or t; the second seat chose d\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"ſ[...1...] itellige\",\"constrained\":\"ſ[...1...] itellige\",\"second_seat\":\"ſul̄ intellige\",\"why_it_differs\":\"The second seat reads 'ſul̄', which the inventory does not attest; it also expands the nasal in 'intellige'\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"⁊ illos co\",\"constrained\":\"⁊ illos co\",\"second_seat\":\"⁊ illos eo\",\"why_it_differs\":\"c or e; 'co-' with 'gnoſce-' on the next line supports c\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"gnoſce[...2...]\",\"constrained\":\"gnoſce[...2...]\",\"second_seat\":\"gnoſcer\",\"why_it_differs\":\"The ending after 'gnoſce' could be r, or n plus t\"},{\"id\":\"D6\",\"line\":\"post-8\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"excusde\",\"why_it_differs\":\"There is no ink for this line in the image; it lies below the region\"},{\"id\":\"D7\",\"line\":\"margin-b\",\"blind\":\"debet ⁊ ſi tine\",\"constrained\":\"debet ⁊ ſi tine\",\"second_seat\":\"debēt ⁊ ſi t̄m\",\"why_it_differs\":\"The last word could be 'tine' or 't̄m'; the second seat put the mark on t\"},{\"id\":\"D8\",\"line\":\"margin-c\",\"blind\":\"t. h. dt. [...3...]\",\"constrained\":\"t. h. dt. [...3...]\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat does not read the third line of the marginal note\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b08: 8 line(s), 3 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-74 of the image; 1 small stroke(s) just off the line\n  L3: rows 74-109 of the image\n  L4: rows 109-138 of the image\n  L5: rows 138-174 of the image; 1 small stroke(s) just off the line\n  L6: rows 174-208 of the image; 1 small stroke(s) just off the line\n  L7: rows 208-249 of the image\n  L8: rows 249-277 of the image\n  M25: large, at x 939-959, y -24-33 (83% across, -8% down)\n  M26: large, at x 839-909, y 80-206 (74% across, 28% down)\n  M27: large, at x 944-978, y 142-203 (84% across, 50% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": \"pre-1\", \"blind\": \"(not read; outside the checklist lines)\", \"constrained\": \"(not read)\", \"second_seat\": \"que fit ut. / 1. de q̄ ap̄\", \"why_it_differs\": \"The second seat reads two lines above L1 that this image shows only as cut-off strokes (M25)\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"[...1...]e ap. ſ. il\", \"constrained\": \"[...1...]e ap. ſ. il\", \"second_seat\": \"de ap. S. il\", \"why_it_differs\": \"The first letter could be d or t; the second seat chose d\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"ſ[...1...] itellige\", \"constrained\": \"ſ[...1...] itellige\", \"second_seat\": \"ſul̄ intellige\", \"why_it_differs\": \"The second seat reads 'ſul̄', which the inventory does not attest; it also expands the nasal in 'intellige'\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"⁊ illos co\", \"constrained\": \"⁊ illos co\", \"second_seat\": \"⁊ illos eo\", \"why_it_differs\": \"c or e; 'co-' with 'gnoſce-' on the next line supports c\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"gnoſce[...2...]\", \"constrained\": \"gnoſce[...2...]\", \"second_seat\": \"gnoſcer\", \"why_it_differs\": \"The ending after 'gnoſce' could be r, or n plus t\"}, {\"id\": \"D6\", \"line\": \"post-8\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"excusde\", \"why_it_differs\": \"There is no ink for this line in the image; it lies below the region\"}, {\"id\": \"D7\", \"line\": \"margin-b\", \"blind\": \"debet ⁊ ſi tine\", \"constrained\": \"debet ⁊ ſi tine\", \"second_seat\": \"debēt ⁊ ſi t̄m\", \"why_it_differs\": \"The last word could be 'tine' or 't̄m'; the second seat put the mark on t\"}, {\"id\": \"D8\", \"line\": \"margin-c\", \"blind\": \"t. h. dt. [...3...]\", \"constrained\": \"t. h. dt. [...3...]\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat does not read the third line of the marginal note\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01DqRD99ECLpbwuGsR7mAtvW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0146ZfJTjXAxPTU31YqMfHHC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01PQvUQsHvyS68mHx7aAGige",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_018SipV4gteJKEpAAaVLMofY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01FgCc8XG175UsYfYKChcrxB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DqRD99ECLpbwuGsR7mAtvW",
+   "content": "line 1: rows 0-47, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0146ZfJTjXAxPTU31YqMfHHC",
+   "content": "line 3: rows 66-117, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PQvUQsHvyS68mHx7aAGige",
+   "content": "line 5: rows 130-182, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018SipV4gteJKEpAAaVLMofY",
+   "content": "line 7: rows 200-257, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FgCc8XG175UsYfYKChcrxB",
+   "content": "line 8: rows 241-285, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b08__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at lines 1, 3, 5, 7 and 8 and went through all eight work items. The image settled three of them (D4, D6, D7). The other five stay unresolved: the ink admits more than one reading, or the text lies outside this region. I didn't use the reference banks, because there was never a set of readings the ink allowed for them to choose between.\n\n- **D1:** the two lines the second seat reads lie above line 1 and show only as cut-off strokes. Nothing is added and no glyph count is possible.\n- **D2:** the first letter of line 3 could be d or t, so it stays a one-glyph gap.\n- **D3:** the letters after ſ in line 5 could be u, il or i, so the gap stays.\n- **D4:** the zoom shows a round c, so \"co\" stands.\n- **D5:** the ending of \"gnoſce\" in line 8 could be r or n plus t, so it stays a two-glyph gap.\n- **D6:** there is no ink below line 8, so nothing is added.\n- **D7:** the last letter is a clear e, which rules out the second seat's \"t̄m\". I can't place the mark that may be over the word, so it is left out of the reading.\n- **D8:** the last word of the third marginal line is still unreadable, so the three-glyph gap stays.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Lines above L1 are outside this region; only cut-off strokes (M25) show, so letters cannot be counted.\", \"authority\": null, \"rejected_rivals\": [\"que fit ut. / 1. de q̄ ap̄\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]e ap. ſ. il\", \"text\": \"[...1...]e ap. ſ. il\", \"evidence\": \"unresolved\", \"why\": \"The first letter has a stroke across the top that fits both a d and a t; the ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"de ap. S. il\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"ſ[...1...] itellige\", \"text\": \"ſ[...1...] itellige\", \"evidence\": \"unresolved\", \"why\": \"The minims after ſ could be u, il or i; the inventory does not attest 'ſul̄'; the ink shows 'itellige', not 'intellige'.\", \"authority\": null, \"rejected_rivals\": [\"ſul̄ intellige\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"⁊ illos co\", \"text\": \"⁊ illos co\", \"evidence\": \"G\", \"why\": \"The zoom shows an open round c with no cross-stroke, so it is not e.\", \"authority\": null, \"rejected_rivals\": [\"⁊ illos eo\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"gnoſce[...2...]\", \"text\": \"gnoſce[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The last strokes could be r or n plus t; the zoom does not separate them.\", \"authority\": null, \"rejected_rivals\": [\"gnoſcer\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"There is no ink below L8 in this region; nothing is added.\", \"authority\": null, \"rejected_rivals\": [\"excusde\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"debet ⁊ ſi tine\", \"text\": \"debet ⁊ ſi tine\", \"evidence\": \"G\", \"why\": \"The zoom shows a clear final e after the minims, which rules out an ending in m.\", \"authority\": null, \"rejected_rivals\": [\"debēt ⁊ ſi t̄m\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"t. h. dt. [...3...]\", \"text\": \"t. h. dt. [...3...]\", \"evidence\": \"unresolved\", \"why\": \"The ink of the last word is present but its letters cannot be read; the gap stays.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": 3}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "cipimus",
+     "mark": "none seen; strokes above the line are cut off at the image edge (M25)"
+    },
+    {
+     "line": 2,
+     "word": "infi",
+     "mark": "point after the word"
+    },
+    {
+     "line": 2,
+     "word": "⁊",
+     "mark": "tironian et"
+    },
+    {
+     "line": 2,
+     "word": "iauit",
+     "mark": "final point"
+    },
+    {
+     "line": 3,
+     "word": "ap",
+     "mark": "point after the word"
+    },
+    {
+     "line": 3,
+     "word": "ſ",
+     "mark": "point after the word, so it may be a sigle"
+    },
+    {
+     "line": 4,
+     "word": "infi",
+     "mark": "final point"
+    },
+    {
+     "line": 5,
+     "word": "ſ[.]",
+     "mark": "stroke over the second letter"
+    },
+    {
+     "line": 5,
+     "word": "itellige",
+     "mark": "possible nasal stroke over the i"
+    },
+    {
+     "line": 6,
+     "word": "adipm",
+     "mark": "bar over p (ip̄m)"
+    },
+    {
+     "line": 7,
+     "word": "⁊",
+     "mark": "tironian et"
+    },
+    {
+     "line": "margin (rows 205-265, x 590-740)",
+     "word": "no / debet / tine / dt",
+     "mark": "bars over 'no' and 'debet', a bar over 'tine', a point after 'dt'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "cipimus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "infi. ⁊ iauit.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]e ap. ſ. il",
+     "unresolved_spans": [
+      "[...1...] first letter: t or d"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "lud infi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſ[...1...] itellige",
+     "unresolved_spans": [
+      "[...1...] second letter: n or u, under a mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ſi adip̄m",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊ illos co",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gnoſce[...2...]",
+     "unresolved_spans": [
+      "[...2...] after 'gnoſce': n/r + t?"
+     ]
+    },
+    {
+     "line": "margin-a",
+     "text": "fide no ire. te",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin-b",
+     "text": "debet ⁊ ſi tine",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin-c",
+     "text": "t. h. dt. [...3...]",
+     "unresolved_spans": [
+      "[...3...] final word"
+     ]
+    }
+   ],
+   "context_named": "The end of a gloss that runs in a narrow column: '...(ac)cipimus ... infi(...) et ... de ap(pellationibus?) ... illud infi(...) ... intellige si ad ipsum et illos cognoscent(?)'. There is also a later marginal note on fides with a citation 't. h. dt.' (titulus hic dicit?). The context does not settle any of the gaps.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "cipimus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "infi. ⁊ iauit.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]e ap. ſ. il",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "lud infi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſ[...1...] itellige",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ſi adip̄m",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊ illos co",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gnoſce[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": "margin-a",
+     "text": "fide no ire. te",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin-b",
+     "text": "debet ⁊ ſi tine",
+     "unresolved_spans": []
+    },
+    {
+     "line": "margin-c",
+     "text": "t. h. dt. [...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "infi(...) et iauit"
+    },
+    {
+     "line": 3,
+     "text": "[.]e ap(...) ſ(...) il-"
+    },
+    {
+     "line": 4,
+     "text": "-lud infi(...)"
+    },
+    {
+     "line": 5,
+     "text": "ſ[.] intellige"
+    },
+    {
+     "line": 6,
+     "text": "si ad ipsum"
+    },
+    {
+     "line": 7,
+     "text": "et illos co-"
+    },
+    {
+     "line": 8,
+     "text": "-gnosce[..]"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 6,
+     "form": "ip̄m → ipsum",
+     "authority": "lookup_abbreviation: ipm = ipsum (mark above)",
+     "rejected_rival": "none in the inventory"
+    }
+   ],
+   "flags": [
+    "L5: the inventory has no entry for 'ſul̄' (the second seat's reading), so the word stays unresolved",
+    "L3: 'ſ.' has many possible sigle values in the inventory (Sanctus, Supra, a numeral...), so it is left unexpanded",
+    "L3: 'ap.' could be 'de appellationibus', but no title lookup was done and the citation is unresolved",
+    "The marginal note is in a different, smaller cursive hand and is probably a later addition"
+   ],
+   "unclassified_marks": [
+    "Faint short strokes at x≈770-830, y≈120-135 ('ttimp'-like), left of L4: probably offset or show-through, not readable as writing",
+    "Cut-off descenders at the very top of the image above L1 (y 0-8)"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'cipimus'",
+     "L2 read as 'infi. ⁊ iauit.'; the small stroke just off the line is the final point",
+     "L3 read as '[.]e ap. ſ. il'",
+     "L4 read as 'lud infi.'",
+     "L5 read as 'ſ[.] itellige'; the stroke just off the line is the mark over the 2nd letter / the i",
+     "L6 read as 'ſi adip̄m'; the stroke just off the line is the bar over p",
+     "L7 read as '⁊ illos co'; the marginal note 'fide no ire. te / debet ⁊ ſi tine' sits at the height of L6-L7",
+     "L8 read as 'gnoſce[..]'; the marginal note 't. h. dt. [...]' sits at the height of L8"
+    ],
+    "items": [
+     "M25: attached to the top of L1 as cut-off strokes of the preceding line, which is not readable here",
+     "M26: attached to the line openings of L3-L6 as their initial letters ('[.]e', 'lud', 'ſ[.]', 'ſi')",
+     "M27: attached to L5-L6 as the end of 'itellige' and 'adip̄m'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": "pre-1",
+     "blind": "(not read; outside the checklist lines)",
+     "constrained": "(not read)",
+     "second_seat": "que fit ut. / 1. de q̄ ap̄",
+     "why_it_differs": "The second seat reads two lines above L1 that this image shows only as cut-off strokes (M25)"
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "[...1...]e ap. ſ. il",
+     "constrained": "[...1...]e ap. ſ. il",
+     "second_seat": "de ap. S. il",
+     "why_it_differs": "The first letter could be d or t; the second seat chose d"
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "ſ[...1...] itellige",
+     "constrained": "ſ[...1...] itellige",
+     "second_seat": "ſul̄ intellige",
+     "why_it_differs": "The second seat reads 'ſul̄', which the inventory does not attest; it also expands the nasal in 'intellige'"
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "⁊ illos co",
+     "constrained": "⁊ illos co",
+     "second_seat": "⁊ illos eo",
+     "why_it_differs": "c or e; 'co-' with 'gnoſce-' on the next line supports c"
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "gnoſce[...2...]",
+     "constrained": "gnoſce[...2...]",
+     "second_seat": "gnoſcer",
+     "why_it_differs": "The ending after 'gnoſce' could be r, or n plus t"
+    },
+    {
+     "id": "D6",
+     "line": "post-8",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "excusde",
+     "why_it_differs": "There is no ink for this line in the image; it lies below the region"
+    },
+    {
+     "id": "D7",
+     "line": "margin-b",
+     "blind": "debet ⁊ ſi tine",
+     "constrained": "debet ⁊ ſi tine",
+     "second_seat": "debēt ⁊ ſi t̄m",
+     "why_it_differs": "The last word could be 'tine' or 't̄m'; the second seat put the mark on t"
+    },
+    {
+     "id": "D8",
+     "line": "margin-c",
+     "blind": "t. h. dt. [...3...]",
+     "constrained": "t. h. dt. [...3...]",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat does not read the third line of the marginal note"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Lines above L1 are outside this region; only cut-off strokes (M25) show, so letters cannot be counted.",
+     "authority": null,
+     "rejected_rivals": [
+      "que fit ut. / 1. de q̄ ap̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]e ap. ſ. il",
+     "text": "[...1...]e ap. ſ. il",
+     "evidence": "unresolved",
+     "why": "The first letter has a stroke across the top that fits both a d and a t; the ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "de ap. S. il"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "ſ[...1...] itellige",
+     "text": "ſ[...1...] itellige",
+     "evidence": "unresolved",
+     "why": "The minims after ſ could be u, il or i; the inventory does not attest 'ſul̄'; the ink shows 'itellige', not 'intellige'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſul̄ intellige"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "⁊ illos co",
+     "text": "⁊ illos co",
+     "evidence": "G",
+     "why": "The zoom shows an open round c with no cross-stroke, so it is not e.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ illos eo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "gnoſce[...2...]",
+     "text": "gnoſce[...2...]",
+     "evidence": "unresolved",
+     "why": "The last strokes could be r or n plus t; the zoom does not separate them.",
+     "authority": null,
+     "rejected_rivals": [
+      "gnoſcer"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "There is no ink below L8 in this region; nothing is added.",
+     "authority": null,
+     "rejected_rivals": [
+      "excusde"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "debet ⁊ ſi tine",
+     "text": "debet ⁊ ſi tine",
+     "evidence": "G",
+     "why": "The zoom shows a clear final e after the minims, which rules out an ending in m.",
+     "authority": null,
+     "rejected_rivals": [
+      "debēt ⁊ ſi t̄m"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "t. h. dt. [...3...]",
+     "text": "t. h. dt. [...3...]",
+     "evidence": "unresolved",
+     "why": "The ink of the last word is present but its letters cannot be read; the gap stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": 3
+    }
+   ]
+  }
+ },
+ "usage": [
+  7567,
+  8672,
+  12775
+ ],
+ "usd": 0.2088,
+ "protocol": "compact-fresh-adj"
+}

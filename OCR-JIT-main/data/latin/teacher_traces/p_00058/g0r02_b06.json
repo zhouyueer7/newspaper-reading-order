@@ -1,0 +1,415 @@
+{
+ "leaf": "p_00058",
+ "region": "g0r02",
+ "unit": "g0r02_b06",
+ "first_line": 41,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-45 of the 45-line region g0r02 of leaf p_00058 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b06: 5 line(s), 1 item(s).\n  L1: rows 8-53 of the image; 6 small stroke(s) just off the line\n  L2: rows 53-96 of the image; 2 small stroke(s) just off the line\n  L3: rows 96-138 of the image; 3 small stroke(s) just off the line\n  L4: rows 138-179 of the image\n  L5: rows 179-236 of the image; 1 small stroke(s) just off the line\n  M8: isolated, at x 640-660, y 226-237 (71% across, 93% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\n  ſ. apellando\n  co\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"where\":\"over 'apll' at the start of the line\",\"mark\":\"horizontal stroke or flourish through the ascenders of the double l (apl̄l)\",\"expanded\":false},{\"line\":1,\"where\":\"at the end of 'apllat'\",\"mark\":\"suspension stroke or apostrophe over the final t\",\"expanded\":false},{\"line\":1,\"where\":\"after 'apllat'\",\"mark\":\"slanted virgula (/) marking a break before the capital S\",\"expanded\":false},{\"line\":2,\"where\":\"final letter of the line, a lone 'p'\",\"mark\":\"stroke through or over the bow of p (p̄ / ꝑ type)\",\"expanded\":false},{\"line\":3,\"where\":\"'eꝯ', the second word\",\"mark\":\"9-shaped superscript sign (ꝯ) after e\",\"expanded\":false},{\"line\":3,\"where\":\"in 'ineq…', over the q\",\"mark\":\"stroke over q (q̄)\",\"expanded\":false},{\"line\":4,\"where\":\"'q;' in the first word\",\"mark\":\"semicolon-shaped sign after q (q;)\",\"expanded\":false},{\"line\":4,\"where\":\"'p̄sona'\",\"mark\":\"stroke on the descender or bow of p (ꝑ)\",\"expanded\":false},{\"line\":4,\"where\":\"'apll'o'\",\"mark\":\"superscript o or apostrophe after ll\",\"expanded\":false},{\"line\":5,\"where\":\"small-module gloss, both rows\",\"mark\":\"several suspension dots (.x., C. d. pe. l., ap. l.) and at least one superscript stroke; individual marks not securely separable at this module\",\"expanded\":false}],\n\"blind\":[{\"line\":1,\"text\":\"apllat / Si enim ex simpli\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ci iussione aut iudiciali p\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"cepto eꝯ iudicat ineq[...3...]\",\"unresolved_spans\":[\"[...3...] after 'ineq': minims plus s; the count of minims cannot be settled (uis / uas / nis)\"]},{\"line\":4,\"text\":\"iq; p̄sona apll'o aut\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]\",\"unresolved_spans\":[\"[...7...] at the start of the gloss's first row\",\"[...4...] after 'dies'\",\"[...10...] at the end of the gloss's second row\"]}],\n\"context_named\":\"Main text (lines 1-4): a passage about appeal. 'appellat' ends one sentence, then a new one begins: 'Si enim ex simplici iussione aut iudiciali praecepto eius iudicat…', followed by 'persona appellatio aut'. Line 5 is a small-module interlinear or marginal gloss under the column. It gives a time limit ('x dies') and a cross-reference ('C. d. pe. l.', meaning Codex, de …, lex). I can't resolve the rubric of that reference from the letters, so I did not run lookup_titulus. No bank was consulted, and none constrained any reading.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"apl̄lat' / Si enim ex simpli\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ci iussione aut iudiciali p̄\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"cepto eꝯ iudicat ineq̄[...3...]\",\"unresolved_spans\":[\"[...3...]\"]},{\"line\":4,\"text\":\"iq; ꝑsona apll'o aut\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]\",\"unresolved_spans\":[\"[...7...]\",\"[...4...]\",\"[...10...]\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"appellat(ur) / Si enim ex simpli-\"},{\"line\":2,\"text\":\"ci iussione aut iudiciali prae-\"},{\"line\":3,\"text\":\"cepto eius iudicat ineq[...3...]\"},{\"line\":4,\"text\":\"[...] persona appellatio aut\"},{\"line\":5,\"text\":\"[...7...] x dies [...4...] C(odice) de pe[...] l(ege) / q[...] ap(pellatione) l(ege) [...10...]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 1: I expanded 'apl̄lat'' as appellat(ur) from the letters alone. The ending could also be -at with an empty flourish, so the ending is not certain.\",\"Line 3: 'eꝯ' is expanded as eius. The 9-sign normally stands for -us/con, and 'eius' is the reading context expects, but it was not checked against the inventory.\",\"Line 3: the end of 'ineq…' is left as a gap. The minims don't let me choose between 'inequis', 'inequas' and similar forms. I deliberately did not run lookup_term_of_art, so no doctrinal constraint was applied.\",\"Line 4: the first word 'iq;' doesn't make sense on its own. It may be the end of a word split across lines 3 and 4. I give it diplomatically and do not expand it.\",\"Line 5: the gloss is too small for a secure reading. I kept the cross-reference 'C. d. pe. l.' unresolved and did not run a titulus lookup.\",\"SECOND SEAT: the output is one pair ('ſ. apellando' / 'co') repeated ten times, so it has 10 pairs for a region of 5 lines. It looks like a broken run of that model rather than a reading. It matches the ink only loosely, in 'apell-' on lines 1 and 4.\"],\n\"unclassified_marks\":[\"M8 (x 640-660, y 226-237): a short stroke below the end of the gloss's first row, under 'pe. l.'. It is probably the descender or a suspension mark from the gloss's second row, but I can't place it in a word. I am not counting it as a letter.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"off_line_strokes\":6,\"answer\":\"Read in line 1 as the flourish on apl̄l, the suspension on t, the virgula, the i-dots and the ascender serifs of 'Si' and 'simpli'. The faint scribble to the right of the column (x≈690-760) is not writing: it is show-through or a stain.\"},{\"line\":2,\"off_line_strokes\":2,\"answer\":\"Read in line 2 as the abbreviation stroke on the final p̄ and the hairline on the initial 'c'.\"},{\"line\":3,\"off_line_strokes\":3,\"answer\":\"Read in line 3 as the ꝯ superscript, the stroke over q̄ and the long s at the end of the line.\"},{\"line\":4,\"off_line_strokes\":0,\"answer\":\"Read in line 4. The descenders of q, p and p belong to the words.\"},{\"line\":5,\"off_line_strokes\":1,\"answer\":\"Read in line 5 as part of the gloss's second row (the 'q ap. l.' group).\"}],\"items\":[{\"id\":\"M8\",\"answer\":\"Attached to the line 5 gloss as an unplaced stroke, possibly a suspension. Its letter value is not determined, and it is listed under unclassified_marks.\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"apllat / Si enim ex simpli\",\"constrained\":\"apl̄lat' / Si enim ex simpli\",\"second_seat\":\"ſ. apellando\",\"why_it_differs\":\"The second seat gives only one word and turns -at into -ando. The ink clearly ends in 'at' before the virgula and continues with 'Si enim ex simpli', which the second seat leaves out.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"ci iussione aut iudiciali p\",\"constrained\":\"ci iussione aut iudiciali p̄\",\"second_seat\":\"co\",\"why_it_differs\":\"'co' reflects at most the first letter, c, followed by a misread of the minims. The rest of the line is missing.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"cepto eꝯ iudicat ineq[...3...]\",\"constrained\":\"cepto eꝯ iudicat ineq̄[...3...]\",\"second_seat\":\"ſ. apellando\",\"why_it_differs\":\"The second seat's line does not match the ink at all. Blind and diplomatic differ only in recording the stroke over q.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"iq; p̄sona apll'o aut\",\"constrained\":\"iq; ꝑsona apll'o aut\",\"second_seat\":\"co\",\"why_it_differs\":\"No correspondence with the ink. Within my own readings, the mark on p is classed as p̄ in the blind reading and as ꝑ in the diplomatic one; this needs the line 4 zoom in pass 5.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]\",\"constrained\":\"same\",\"second_seat\":\"ſ. apellando\",\"why_it_differs\":\"'apellando' might correspond to the 'ap.' in the second row of the gloss, but the rest of the second seat's line is not supported by the ink.\"},{\"id\":\"D6\",\"line\":0,\"blind\":\"5 lines\",\"constrained\":\"5 lines\",\"second_seat\":\"20 lines (10 repeated pairs)\",\"why_it_differs\":\"The structures differ: the second seat repeats one pair ten times. Its lines 6-20 have nothing to align with and should be discarded as a broken run of that model.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0134MB7mtuQwj9zUG1WPvRpa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01ECWEit1Y1EK3PhULX8wSJ3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01MLQ8aMT5TyTM9u2nSrdd1V",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01TJ95bmVCyvFdhW6CMrjRFm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01DJNKuuyJyEE9M69C7LrgBx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0134MB7mtuQwj9zUG1WPvRpa",
+   "content": "line 1: rows 0-61, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ECWEit1Y1EK3PhULX8wSJ3",
+   "content": "line 2: rows 45-104, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MLQ8aMT5TyTM9u2nSrdd1V",
+   "content": "line 3: rows 88-146, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TJ95bmVCyvFdhW6CMrjRFm",
+   "content": "line 4: rows 130-187, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DJNKuuyJyEE9M69C7LrgBx",
+   "content": "line 5: rows 171-244, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b06__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "over 'apll' at the start of the line",
+     "mark": "horizontal stroke or flourish through the ascenders of the double l (apl̄l)",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "where": "at the end of 'apllat'",
+     "mark": "suspension stroke or apostrophe over the final t",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "where": "after 'apllat'",
+     "mark": "slanted virgula (/) marking a break before the capital S",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "where": "final letter of the line, a lone 'p'",
+     "mark": "stroke through or over the bow of p (p̄ / ꝑ type)",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "where": "'eꝯ', the second word",
+     "mark": "9-shaped superscript sign (ꝯ) after e",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "where": "in 'ineq…', over the q",
+     "mark": "stroke over q (q̄)",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "where": "'q;' in the first word",
+     "mark": "semicolon-shaped sign after q (q;)",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "where": "'p̄sona'",
+     "mark": "stroke on the descender or bow of p (ꝑ)",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "where": "'apll'o'",
+     "mark": "superscript o or apostrophe after ll",
+     "expanded": false
+    },
+    {
+     "line": 5,
+     "where": "small-module gloss, both rows",
+     "mark": "several suspension dots (.x., C. d. pe. l., ap. l.) and at least one superscript stroke; individual marks not securely separable at this module",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "apllat / Si enim ex simpli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ci iussione aut iudiciali p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cepto eꝯ iudicat ineq[...3...]",
+     "unresolved_spans": [
+      "[...3...] after 'ineq': minims plus s; the count of minims cannot be settled (uis / uas / nis)"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "iq; p̄sona apll'o aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]",
+     "unresolved_spans": [
+      "[...7...] at the start of the gloss's first row",
+      "[...4...] after 'dies'",
+      "[...10...] at the end of the gloss's second row"
+     ]
+    }
+   ],
+   "context_named": "Main text (lines 1-4): a passage about appeal. 'appellat' ends one sentence, then a new one begins: 'Si enim ex simplici iussione aut iudiciali praecepto eius iudicat…', followed by 'persona appellatio aut'. Line 5 is a small-module interlinear or marginal gloss under the column. It gives a time limit ('x dies') and a cross-reference ('C. d. pe. l.', meaning Codex, de …, lex). I can't resolve the rubric of that reference from the letters, so I did not run lookup_titulus. No bank was consulted, and none constrained any reading.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "apl̄lat' / Si enim ex simpli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ci iussione aut iudiciali p̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cepto eꝯ iudicat ineq̄[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "iq; ꝑsona apll'o aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]",
+     "unresolved_spans": [
+      "[...7...]",
+      "[...4...]",
+      "[...10...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "appellat(ur) / Si enim ex simpli-"
+    },
+    {
+     "line": 2,
+     "text": "ci iussione aut iudiciali prae-"
+    },
+    {
+     "line": 3,
+     "text": "cepto eius iudicat ineq[...3...]"
+    },
+    {
+     "line": 4,
+     "text": "[...] persona appellatio aut"
+    },
+    {
+     "line": 5,
+     "text": "[...7...] x dies [...4...] C(odice) de pe[...] l(ege) / q[...] ap(pellatione) l(ege) [...10...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 1: I expanded 'apl̄lat'' as appellat(ur) from the letters alone. The ending could also be -at with an empty flourish, so the ending is not certain.",
+    "Line 3: 'eꝯ' is expanded as eius. The 9-sign normally stands for -us/con, and 'eius' is the reading context expects, but it was not checked against the inventory.",
+    "Line 3: the end of 'ineq…' is left as a gap. The minims don't let me choose between 'inequis', 'inequas' and similar forms. I deliberately did not run lookup_term_of_art, so no doctrinal constraint was applied.",
+    "Line 4: the first word 'iq;' doesn't make sense on its own. It may be the end of a word split across lines 3 and 4. I give it diplomatically and do not expand it.",
+    "Line 5: the gloss is too small for a secure reading. I kept the cross-reference 'C. d. pe. l.' unresolved and did not run a titulus lookup.",
+    "SECOND SEAT: the output is one pair ('ſ. apellando' / 'co') repeated ten times, so it has 10 pairs for a region of 5 lines. It looks like a broken run of that model rather than a reading. It matches the ink only loosely, in 'apell-' on lines 1 and 4."
+   ],
+   "unclassified_marks": [
+    "M8 (x 640-660, y 226-237): a short stroke below the end of the gloss's first row, under 'pe. l.'. It is probably the descender or a suspension mark from the gloss's second row, but I can't place it in a word. I am not counting it as a letter."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "off_line_strokes": 6,
+      "answer": "Read in line 1 as the flourish on apl̄l, the suspension on t, the virgula, the i-dots and the ascender serifs of 'Si' and 'simpli'. The faint scribble to the right of the column (x≈690-760) is not writing: it is show-through or a stain."
+     },
+     {
+      "line": 2,
+      "off_line_strokes": 2,
+      "answer": "Read in line 2 as the abbreviation stroke on the final p̄ and the hairline on the initial 'c'."
+     },
+     {
+      "line": 3,
+      "off_line_strokes": 3,
+      "answer": "Read in line 3 as the ꝯ superscript, the stroke over q̄ and the long s at the end of the line."
+     },
+     {
+      "line": 4,
+      "off_line_strokes": 0,
+      "answer": "Read in line 4. The descenders of q, p and p belong to the words."
+     },
+     {
+      "line": 5,
+      "off_line_strokes": 1,
+      "answer": "Read in line 5 as part of the gloss's second row (the 'q ap. l.' group)."
+     }
+    ],
+    "items": [
+     {
+      "id": "M8",
+      "answer": "Attached to the line 5 gloss as an unplaced stroke, possibly a suspension. Its letter value is not determined, and it is listed under unclassified_marks."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "apllat / Si enim ex simpli",
+     "constrained": "apl̄lat' / Si enim ex simpli",
+     "second_seat": "ſ. apellando",
+     "why_it_differs": "The second seat gives only one word and turns -at into -ando. The ink clearly ends in 'at' before the virgula and continues with 'Si enim ex simpli', which the second seat leaves out."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ci iussione aut iudiciali p",
+     "constrained": "ci iussione aut iudiciali p̄",
+     "second_seat": "co",
+     "why_it_differs": "'co' reflects at most the first letter, c, followed by a misread of the minims. The rest of the line is missing."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "cepto eꝯ iudicat ineq[...3...]",
+     "constrained": "cepto eꝯ iudicat ineq̄[...3...]",
+     "second_seat": "ſ. apellando",
+     "why_it_differs": "The second seat's line does not match the ink at all. Blind and diplomatic differ only in recording the stroke over q."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "iq; p̄sona apll'o aut",
+     "constrained": "iq; ꝑsona apll'o aut",
+     "second_seat": "co",
+     "why_it_differs": "No correspondence with the ink. Within my own readings, the mark on p is classed as p̄ in the blind reading and as ꝑ in the diplomatic one; this needs the line 4 zoom in pass 5."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "[...7...] .x. dies [...4...] C. d. pe. l. / q ap. l. [...10...]",
+     "constrained": "same",
+     "second_seat": "ſ. apellando",
+     "why_it_differs": "'apellando' might correspond to the 'ap.' in the second row of the gloss, but the rest of the second seat's line is not supported by the ink."
+    },
+    {
+     "id": "D6",
+     "line": 0,
+     "blind": "5 lines",
+     "constrained": "5 lines",
+     "second_seat": "20 lines (10 repeated pairs)",
+     "why_it_differs": "The structures differ: the second seat repeats one pair ten times. Its lines 6-20 have nothing to align with and should be discarded as a broken run of that model."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "Expecting value: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  49889,
+  9433,
+  36483
+ ],
+ "usd": 0.4028,
+ "protocol": "compact"
+}

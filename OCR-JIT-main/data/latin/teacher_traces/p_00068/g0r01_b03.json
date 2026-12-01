@@ -1,0 +1,718 @@
+{
+ "leaf": "p_00068",
+ "region": "g0r01",
+ "unit": "g0r01_b03",
+ "first_line": 17,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00068 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 0 item(s).\n  L1: rows 8-53 of the image; 1 small stroke(s) just off the line\n  L2: rows 53-96 of the image; 1 small stroke(s) just off the line\n  L3: rows 96-141 of the image\n  L4: rows 141-191 of the image; 1 small stroke(s) just off the line\n  L5: rows 191-234 of the image; 1 small stroke(s) just off the line\n  L6: rows 234-275 of the image; 2 small stroke(s) just off the line\n  L7: rows 275-323 of the image; 1 small stroke(s) just off the line\n  L8: rows 323-362 of the image; 1 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  eoꝝ intumēnciātatem ipoi\n  mus genitoribꝰ talibꝰ oꝛ\n  thodoxos lib̓os liberum ſin\n  pꝛ̄monij quāturate. al̄e. et\n  om̄i. ⁊ eis prāre q̄ ad corrdi\n  anam incecām uel conueꝛ\n  ſatiōem ſufficiant. ſꝫ ꝯtote\n  ꝑ filiabꝰ uel nēptibꝰ date ⁊\n  añnuptias donatiōes pro\n  filijs uel nepotibꝰ preſcribe\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":2,\"mark\":\"stroke above e, the standalone ē (probably est)\"},{\"line\":1,\"word\":4,\"mark\":\"stroke above the word ipoi (it could mark the missing m+n)\"},{\"line\":1,\"note\":\"one small stroke just above the line at the start; it may be a descender from the line above or a stroke above co-\"},{\"line\":2,\"word\":2,\"mark\":\"ꝰ/ꝫ-shaped mark after genitorib\"},{\"line\":2,\"word\":3,\"mark\":\"ꝰ/ꝫ-shaped mark after talib\"},{\"line\":3,\"word\":2,\"mark\":\"hooked stroke above lib(os)\"},{\"line\":4,\"word\":1,\"mark\":\"possible stroke on p of primonij\"},{\"line\":4,\"word\":2,\"mark\":\"stroke above a of quatitate\"},{\"line\":4,\"word\":3,\"mark\":\"stroke above l of ale, followed by a point\"},{\"line\":5,\"word\":1,\"mark\":\"stroke above omia, followed by a point\"},{\"line\":5,\"word\":4,\"mark\":\"stroke above q\"},{\"line\":6,\"word\":3,\"mark\":\"stroke above ca of cam\"},{\"line\":7,\"word\":1,\"mark\":\"stroke above o of satioem\"},{\"line\":7,\"word\":3,\"mark\":\"z-shaped mark after S (Sꝫ)\"},{\"line\":7,\"word\":4,\"mark\":\"Tironian et ⁊\"},{\"line\":7,\"note\":\"small stroke above and after dote\"},{\"line\":8,\"word\":1,\"mark\":\"stroke across or above the shaft of p\"},{\"line\":8,\"word\":2,\"mark\":\"ꝰ after filiab\"},{\"line\":8,\"word\":4,\"mark\":\"stroke above e of neptib\"},{\"line\":8,\"word\":4,\"mark\":\"ꝰ after neptib\"},{\"line\":8,\"word\":6,\"mark\":\"Tironian et ⁊ at line end\"}],\n\"blind\":[{\"line\":1,\"text\":\"co[...2...]utum ē nccitatē ipōi\",\"unresolved_spans\":[\"word 1, 2 glyphs after co (shapes like s n)\"]},{\"line\":2,\"text\":\"mus genitoribꝰ talibꝰ or\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"thodoxos lib̓os liberum sin\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"primonij quātitate. al̄e. et\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"om̄ia. eis prare q̄ ad cottidi\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"anam uite cām uel conuer\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"satiōem sufficiant. Sꝫ ⁊ dote\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"p filiabꝰ uel nēptibꝰ da[...2...] ⁊\",\"unresolved_spans\":[\"word 5, 2 glyphs after da\"]}],\n\"context_named\":\"Imperial constitution in the Codex on heretical parents: they are required to support their orthodox children from the patrimony and to provide dowries and gifts before marriage (antenuptial gifts). I recognise the context from the letters only; no printed text was used.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"co[...2...]utum ē nccitatē ipōi\",\"unresolved_spans\":[\"word 1, 2 glyphs\"]},{\"line\":2,\"text\":\"mus genitoribꝰ talibꝰ or\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"thodoxos lib̓os liberum sin\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"p̄monij quātitate. al̄e. et\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"om̄ia. eis prare q̄ ad cottidi\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"anam uite cām uel conuer\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ſatiōem ſufficiant. Sꝫ ⁊ dote\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"p̄ filiabꝰ uel nēptibꝰ da[...2...] ⁊\",\"unresolved_spans\":[\"word 5, 2 glyphs\"]}],\n\"expansion\":[\"L1 nccitatē > necessitatem; ipōi|mus > imponimus\",\"L2 genitoribꝰ > genitoribus; talibꝰ > talibus\",\"L3 lib̓os > liberos\",\"L4 p̄monij > patrimonii; quātitate > quantitate; al̄e > alere\",\"L5 om̄ia > omnia; q̄ > que\",\"L6 cām > cautam (tentative)\",\"L7 satiōem > sationem (conver|sationem); Sꝫ > Sed; ⁊ > et\",\"L8 filiabꝰ > filiabus; nēptibꝰ > neptibus; ⁊ > et\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"I did not consult the reference banks (abbreviation, title and term-of-art lists). Every expansion is a reading from the letters and context, not checked against them.\",\"L1 word 1 is not determined: the second seat's eoꝝ is not supported by the ink.\",\"L4 'primonij' is written as p+rimonij; the patrimonii expansion depends on the mark on p.\",\"L5 cottidi against corrdi: the strokes look like t with a crossbar.\",\"L6 'cām' as cautam is tentative.\",\"L8 word 5 is not determined (date / dari / dare).\",\"The second seat gives 10 lines, but the region has only 8. Its lines 9-10 are outside this region; only fragments of tops are visible at the bottom edge.\"],\n\"unclassified_marks\":[\"L1 stroke just off the line: probably a descender from the line above\",\"L6 two small strokes: one in the margin to the right of conuer, which is not writing (a stray pen mark); one other near the line\",\"L8 small stroke at the left margin before p: not writing (a stray mark)\",\"Bottom edge, below row 362: tops of the letters of the next line, cut off\"],\n\"ink_checklist\":{\"lines\":[\"L1 read; off-line stroke = descender or mark above co-\",\"L2 read; off-line stroke = top of an abbreviation mark\",\"L3 read\",\"L4 read; off-line stroke = the stroke over al̄e, attached to ale\",\"L5 read; off-line stroke = the stroke over om̄ia, attached to omia\",\"L6 read; 2 strokes: one is the stroke over cām, attached to cam; the other is not writing (a marginal mark at the right)\",\"L7 read; off-line stroke = the mark after dote, attached to dote\",\"L8 read; off-line stroke = not writing (a stray mark at the left margin)\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"co[...2...]utum ē nccitatē\",\"constrained\":\"co[...2...]utum ē nccitatē\",\"second_seat\":\"eoꝝ intumēnciātatem\",\"why_it_differs\":\"How the first word and the word divisions are read: the ink starts with co-, not eo-.\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"lib̓os\",\"constrained\":\"lib̓os\",\"second_seat\":\"lib̓os\",\"why_it_differs\":\"Agree.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"primonij quātitate\",\"constrained\":\"p̄monij quātitate\",\"second_seat\":\"pꝛ̄monij quāturate\",\"why_it_differs\":\"r against ꝛ, and quantitate against quaturate: the letters show -titate.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"om̄ia. eis prare q̄ ad cottidi\",\"constrained\":\"same\",\"second_seat\":\"om̄i. ⁊ eis prāre q̄ ad corrdi\",\"why_it_differs\":\"The second seat adds ⁊, which I do not see; it reads omi against omia, and corrdi against cottidi.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"anam uite cām\",\"constrained\":\"anam uite cām\",\"second_seat\":\"anam incecām\",\"why_it_differs\":\"Word division and letters: I read uite as a separate word.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"Sꝫ ⁊ dote\",\"constrained\":\"Sꝫ ⁊ dote\",\"second_seat\":\"ſꝫ ꝯtote\",\"why_it_differs\":\"I read ⁊ plus dote; the second seat reads ꝯtote.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"p filiabꝰ ... da[...2...] ⁊\",\"constrained\":\"p̄ filiabꝰ ... da[...2...] ⁊\",\"second_seat\":\"ꝑ filiabꝰ ... date ⁊\",\"why_it_differs\":\"The mark on p is uncertain; the end of word 5 is unresolved in my reading but read as -te by the second seat.\"},{\"id\":\"D8\",\"line\":9,\"blind\":\"\",\"constrained\":\"\",\"second_seat\":\"añnuptias donatiōes pro / filijs uel nepotibꝰ preſcribe\",\"why_it_differs\":\"The second seat's lines 9-10 are outside this 8-line region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00068 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 0 item(s).\n  L1: rows 8-53 of the image; 1 small stroke(s) just off the line\n  L2: rows 53-96 of the image; 1 small stroke(s) just off the line\n  L3: rows 96-141 of the image\n  L4: rows 141-191 of the image; 1 small stroke(s) just off the line\n  L5: rows 191-234 of the image; 1 small stroke(s) just off the line\n  L6: rows 234-275 of the image; 2 small stroke(s) just off the line\n  L7: rows 275-323 of the image; 1 small stroke(s) just off the line\n  L8: rows 323-362 of the image; 1 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"co[...2...]utum ē nccitatē\", \"constrained\": \"co[...2...]utum ē nccitatē\", \"second_seat\": \"eoꝝ intumēnciātatem\", \"why_it_differs\": \"How the first word and the word divisions are read: the ink starts with co-, not eo-.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"lib̓os\", \"constrained\": \"lib̓os\", \"second_seat\": \"lib̓os\", \"why_it_differs\": \"Agree.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"primonij quātitate\", \"constrained\": \"p̄monij quātitate\", \"second_seat\": \"pꝛ̄monij quāturate\", \"why_it_differs\": \"r against ꝛ, and quantitate against quaturate: the letters show -titate.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"om̄ia. eis prare q̄ ad cottidi\", \"constrained\": \"same\", \"second_seat\": \"om̄i. ⁊ eis prāre q̄ ad corrdi\", \"why_it_differs\": \"The second seat adds ⁊, which I do not see; it reads omi against omia, and corrdi against cottidi.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"anam uite cām\", \"constrained\": \"anam uite cām\", \"second_seat\": \"anam incecām\", \"why_it_differs\": \"Word division and letters: I read uite as a separate word.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"Sꝫ ⁊ dote\", \"constrained\": \"Sꝫ ⁊ dote\", \"second_seat\": \"ſꝫ ꝯtote\", \"why_it_differs\": \"I read ⁊ plus dote; the second seat reads ꝯtote.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"p filiabꝰ ... da[...2...] ⁊\", \"constrained\": \"p̄ filiabꝰ ... da[...2...] ⁊\", \"second_seat\": \"ꝑ filiabꝰ ... date ⁊\", \"why_it_differs\": \"The mark on p is uncertain; the end of word 5 is unresolved in my reading but read as -te by the second seat.\"}, {\"id\": \"D8\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"añnuptias donatiōes pro / filijs uel nepotibꝰ preſcribe\", \"why_it_differs\": \"The second seat's lines 9-10 are outside this 8-line region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014XGjcXHX3kbP5FVEzBt5a4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Mv7TYuCkS6eqgwRQFa3rNN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01MY8DWhRf8XtzfbrKEraZCJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01QmNmQPBzZjegkJ5MRw39GS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01KaU9CSGjjdRcTM1dH6UYSK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Atuvyih7fd7s8HPstvCgp4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01BWFfXqNN1cUCbRsbYsu7AD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014XGjcXHX3kbP5FVEzBt5a4",
+   "content": "line 1: rows 0-61, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Mv7TYuCkS6eqgwRQFa3rNN",
+   "content": "line 3: rows 88-149, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MY8DWhRf8XtzfbrKEraZCJ",
+   "content": "line 4: rows 133-199, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QmNmQPBzZjegkJ5MRw39GS",
+   "content": "line 5: rows 183-242, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KaU9CSGjjdRcTM1dH6UYSK",
+   "content": "line 6: rows 226-283, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Atuvyih7fd7s8HPstvCgp4",
+   "content": "line 7: rows 267-331, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BWFfXqNN1cUCbRsbYsu7AD",
+   "content": "line 8: rows 315-370, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00068/g0r01_b03__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 6,
+   "tool_calls": [
+    {
+     "id": "toolu_01GrcWSnfqz2ZZU8B5Xsho5y",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01R1cPpXzQHGkYNm9szG6L78",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751\"}"
+     }
+    },
+    {
+     "id": "toolu_01THVhQTc2yy2Rvyds2k7kZc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"S\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_018fAx2aHdWQ3uf3suy13YPm",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"patrimonij quantitate\"}"
+     }
+    },
+    {
+     "id": "toolu_0169rxz2bSaNExEPKdvdS88k",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"dote pro filiabus uel neptibus data\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GrcWSnfqz2ZZU8B5Xsho5y",
+   "content": "{\"query\": \"p̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"p\", \"expansions\": [\"pupilla\"], \"mark_layer\": null}, {\"characters\": \"P\", \"expansions\": [\"Pater\", \"Praesidi\", \"Ponto\", \"Pandectae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Principe\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Placentinus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"Aqua pluvialis\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"p\", \"expansions\": [\"Solutio\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"publicus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"P\", \"expansions\": [\"Psalmus\"], \"mark_layer\": \"groundline:4,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R1cPpXzQHGkYNm9szG6L78",
+   "content": "{\"query\": \"ꝑ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"per\", \"expansions\": [\"parere\"], \"mark_layer\": \"above:3|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01THVhQTc2yy2Rvyds2k7kZc",
+   "content": "{\"query\": \"Sꝫ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018fAx2aHdWQ3uf3suy13YPm",
+   "content": "{\"query\": \"patrimonij quantitate\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"patrimonialibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fugitivis colonis patrimonialibus et emphyteuticis et saltuensibus ( v = patrimonialibus saltuensibus et emphyteuticis)\", \"fundi_s patrimonialibus et saltuensibus\", \"fundis patrimonialibus\"]}, {\"form\": \"patrimonialium\", \"source\": \"title rubric\", \"in_rubrics\": [\"collatione fundorum patrimonialium et emphyteuticorum\"]}, {\"form\": \"patrimoniorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE MUNERIBUS PATRIMONIORUM\", \"Muneribu$ patrimoniorum\"]}, {\"form\": \"matrimonium\", \"source\": \"title rubric\", \"in_rubrics\": [\"clerici vel voventes matrimonium contrahere possunt\", \"matrimonium\"]}, {\"form\": \"matrimoniis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Sponsalibus et matrimoniis\"]}, {\"form\": \"patrimonii\", \"source\": \"title rubric\", \"in_rubrics\": [\"Officio comitis sacri patrimonii\", \"PATRIMONII\"]}, {\"form\": \"matrimonio\", \"source\": \"title rubric\", \"in_rubrics\": [\"Matrimonio contracto contra interdictum Ecclesiae\", \"interdicto matrimonio\", \"matrimonio\"]}, {\"form\": \"qualitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Divisione rerum et qualitate\", \"Heredum qualitate et differentia\", \"QUALITATE\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ıta\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"q̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"quam\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0169rxz2bSaNExEPKdvdS88k",
+   "content": "{\"query\": \"dote pro filiabus uel neptibus data\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"emendatione propinquorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Emendatione propinquorum\"]}, {\"form\": \"expilatae hereditatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Crimine expilatae hereditatis\", \"DE CRIMINE EXPILATAE HEREDITATIS\", \"Expilatae hereditatis\"]}, {\"form\": \"aditam hereditatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"aditam hereditatem subripuisse aut corrupisse quid dicetur\", \"mortem domini ante aditam hereditatem subripuisse aut corrupisse quid dicetur\"]}, {\"form\": \"filia nepotibus ab\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE SUIS ET LEGITIMIS LIBERIS ET EX FILIA NEPOTIBUS AB INTESTATO VENIENTIBUS\"]}, {\"form\": \"dotis promissione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Dotis promissione vel (v=et) nuda pollicitatioclericorum vetitis seu permissis\", \"dotis promissione\"]}, {\"form\": \"dote praelegata\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE DOTE PRAELEGATA\", \"chotrophiis) et asceteriis et monachis et pride Dote praelegata\", \"dote praelegata\"]}, {\"form\": \"ne prostituatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"NE PROSTITUATUR\"]}, {\"form\": \"filia nepotibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE SUIS ET LEGITIMIS LIBERIS ET EX FILIA NEPOTIBUS AB INTESTATO VENIENTIBUS\"]}, {\"form\": \"uel\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 26}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ab\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"bꝫ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01NP7Kke7gPf77c6281sajKc",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"cottidianam uite causam\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NP7Kke7gPf77c6281sajKc",
+   "content": "{\"query\": \"cottidianam uite causam\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"reiterantibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Apostatis et reiterantibus baptisma\"]}, {\"form\": \"criminaliter\", \"source\": \"title rubric\", \"in_rubrics\": [\"UBI SENATORES VEL CLARISSIMI CIVILITER V E L CRIMINALITER CON V E N 1 ANTUR\", \"Ubi senatores vel clarissirni civiliter vel criminaliter tonveniantur\"]}, {\"form\": \"poenitentiis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Poenitentiis et remissionibus\"]}, {\"form\": \"requirendis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE REQUIRENDIS\", \"Requirendis\", \"Requirendis vel absentibus damnandis\"]}, {\"form\": \"adulteriis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Adulteriis et stupro\", \"adulteriis et stupro)\"]}, {\"form\": \"adquirenda\", \"source\": \"title rubric\", \"in_rubrics\": [\"Adquirenda et retinenda possessione\", \"Adquirenda vel amittenda (v=omittenda) possessione\", \"Adquirenda vel omittenda (v=amittenda) hereditate\"]}, {\"form\": \"adquirendo\", \"source\": \"title rubric\", \"in_rubrics\": [\"Adquirendo rerum dominio\", \"adquirendo\"]}, {\"form\": \"cottidiana\", \"source\": \"title rubric\", \"in_rubrics\": [\"Aqua cottidiana et aestiva\", \"DE AQUA COTTIDIANA ET AESTIVA\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺı.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I worked through all 8 items against the line crops. Five are settled from the ink (D2, D3, D5, D6, D8). D1 and D7 stay unresolved, and D4 is split: part settled from the ink, part unresolved. I made no choice using an authority bank, so nothing is marked \"external\".\n\n- **Line 1 (D1):** the first letter is clearly c, not e, but the next two letters still can't be read.\n- **Line 4 (D3):** the ink shows \"pri-\" with no mark over the p, so the constrained reading's mark is dropped.\n- **Line 5 (D4):** \"om̄ia.\" and \"cottidi\" are clear. The second seat's ⁊ could be a faint upright stroke before \"eis\", but I can't tell which, so that word is left unresolved.\n- **Line 7 (D6):** \"Sꝫ\" is not in the abbreviation inventory. That is a warning sign, but the shape is plain in the ink, and this item only decides \"⁊ dote\".\n- **Line 8 (D7):** the p has no mark. The end of the word after \"da\" stays unresolved: the ink does not plainly show the second seat's \"-te\".\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"co[...2...]utum ē nccitatē\", \"text\": \"co[...2...]utum ē nccitatē\", \"evidence\": \"unresolved\", \"why\": \"Initial c clear, not e; two glyphs after co still ambiguous; second seat's word division not supported.\", \"authority\": null, \"rejected_rivals\": [\"eoꝝ intumēnciātatem\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"lib̓os\", \"text\": \"lib̓os\", \"evidence\": \"G\", \"why\": \"Ink shows lib with mark over b, then os.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"primonij quātitate\", \"text\": \"primonij quātitate\", \"evidence\": \"G\", \"why\": \"Ink shows p then r with no mark over p; -titate letters visible, not -turate.\", \"authority\": null, \"rejected_rivals\": [\"p̄monij\", \"pꝛ̄monij quāturate\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"eis\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Faint upright stroke before eis may be ⁊ or i; om̄ia. and cottidi clear in ink.\", \"authority\": null, \"rejected_rivals\": [\"⁊ eis\", \"om̄i\", \"corrdi\"], \"glyph_count\": 4},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"anam uite cām\", \"text\": \"anam uite cām\", \"evidence\": \"G\", \"why\": \"Gap after anam; uite then cām with mark, separately written.\", \"authority\": null, \"rejected_rivals\": [\"anam incecām\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"⁊ dote\", \"text\": \"⁊ dote\", \"evidence\": \"G\", \"why\": \"Separate 7-shaped tironian et, then dote; no ꝯ form.\", \"authority\": null, \"rejected_rivals\": [\"ꝯtote\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 8, \"span\": \"p̄ filiabꝰ\", \"text\": \"p filiabꝰ\", \"evidence\": \"G\", \"why\": \"No mark visible on p; end of da- word stays unresolved, two glyphs.\", \"authority\": null, \"rejected_rivals\": [\"p̄\", \"ꝑ\", \"date\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Region has only eight lines; second seat's lines 9-10 lie outside it.\", \"authority\": null, \"rejected_rivals\": [\"añnuptias donatiōes pro / filijs uel nepotibꝰ preſcribe\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "stroke above e, the standalone ē (probably est)"
+    },
+    {
+     "line": 1,
+     "word": 4,
+     "mark": "stroke above the word ipoi (it could mark the missing m+n)"
+    },
+    {
+     "line": 1,
+     "note": "one small stroke just above the line at the start; it may be a descender from the line above or a stroke above co-"
+    },
+    {
+     "line": 2,
+     "word": 2,
+     "mark": "ꝰ/ꝫ-shaped mark after genitorib"
+    },
+    {
+     "line": 2,
+     "word": 3,
+     "mark": "ꝰ/ꝫ-shaped mark after talib"
+    },
+    {
+     "line": 3,
+     "word": 2,
+     "mark": "hooked stroke above lib(os)"
+    },
+    {
+     "line": 4,
+     "word": 1,
+     "mark": "possible stroke on p of primonij"
+    },
+    {
+     "line": 4,
+     "word": 2,
+     "mark": "stroke above a of quatitate"
+    },
+    {
+     "line": 4,
+     "word": 3,
+     "mark": "stroke above l of ale, followed by a point"
+    },
+    {
+     "line": 5,
+     "word": 1,
+     "mark": "stroke above omia, followed by a point"
+    },
+    {
+     "line": 5,
+     "word": 4,
+     "mark": "stroke above q"
+    },
+    {
+     "line": 6,
+     "word": 3,
+     "mark": "stroke above ca of cam"
+    },
+    {
+     "line": 7,
+     "word": 1,
+     "mark": "stroke above o of satioem"
+    },
+    {
+     "line": 7,
+     "word": 3,
+     "mark": "z-shaped mark after S (Sꝫ)"
+    },
+    {
+     "line": 7,
+     "word": 4,
+     "mark": "Tironian et ⁊"
+    },
+    {
+     "line": 7,
+     "note": "small stroke above and after dote"
+    },
+    {
+     "line": 8,
+     "word": 1,
+     "mark": "stroke across or above the shaft of p"
+    },
+    {
+     "line": 8,
+     "word": 2,
+     "mark": "ꝰ after filiab"
+    },
+    {
+     "line": 8,
+     "word": 4,
+     "mark": "stroke above e of neptib"
+    },
+    {
+     "line": 8,
+     "word": 4,
+     "mark": "ꝰ after neptib"
+    },
+    {
+     "line": 8,
+     "word": 6,
+     "mark": "Tironian et ⁊ at line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "co[...2...]utum ē nccitatē ipōi",
+     "unresolved_spans": [
+      "word 1, 2 glyphs after co (shapes like s n)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "mus genitoribꝰ talibꝰ or",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "thodoxos lib̓os liberum sin",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "primonij quātitate. al̄e. et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "om̄ia. eis prare q̄ ad cottidi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "anam uite cām uel conuer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "satiōem sufficiant. Sꝫ ⁊ dote",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "p filiabꝰ uel nēptibꝰ da[...2...] ⁊",
+     "unresolved_spans": [
+      "word 5, 2 glyphs after da"
+     ]
+    }
+   ],
+   "context_named": "Imperial constitution in the Codex on heretical parents: they are required to support their orthodox children from the patrimony and to provide dowries and gifts before marriage (antenuptial gifts). I recognise the context from the letters only; no printed text was used.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "co[...2...]utum ē nccitatē ipōi",
+     "unresolved_spans": [
+      "word 1, 2 glyphs"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "mus genitoribꝰ talibꝰ or",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "thodoxos lib̓os liberum sin",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "p̄monij quātitate. al̄e. et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "om̄ia. eis prare q̄ ad cottidi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "anam uite cām uel conuer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ſatiōem ſufficiant. Sꝫ ⁊ dote",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "p̄ filiabꝰ uel nēptibꝰ da[...2...] ⁊",
+     "unresolved_spans": [
+      "word 5, 2 glyphs"
+     ]
+    }
+   ],
+   "expansion": [
+    "L1 nccitatē > necessitatem; ipōi|mus > imponimus",
+    "L2 genitoribꝰ > genitoribus; talibꝰ > talibus",
+    "L3 lib̓os > liberos",
+    "L4 p̄monij > patrimonii; quātitate > quantitate; al̄e > alere",
+    "L5 om̄ia > omnia; q̄ > que",
+    "L6 cām > cautam (tentative)",
+    "L7 satiōem > sationem (conver|sationem); Sꝫ > Sed; ⁊ > et",
+    "L8 filiabꝰ > filiabus; nēptibꝰ > neptibus; ⁊ > et"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the reference banks (abbreviation, title and term-of-art lists). Every expansion is a reading from the letters and context, not checked against them.",
+    "L1 word 1 is not determined: the second seat's eoꝝ is not supported by the ink.",
+    "L4 'primonij' is written as p+rimonij; the patrimonii expansion depends on the mark on p.",
+    "L5 cottidi against corrdi: the strokes look like t with a crossbar.",
+    "L6 'cām' as cautam is tentative.",
+    "L8 word 5 is not determined (date / dari / dare).",
+    "The second seat gives 10 lines, but the region has only 8. Its lines 9-10 are outside this region; only fragments of tops are visible at the bottom edge."
+   ],
+   "unclassified_marks": [
+    "L1 stroke just off the line: probably a descender from the line above",
+    "L6 two small strokes: one in the margin to the right of conuer, which is not writing (a stray pen mark); one other near the line",
+    "L8 small stroke at the left margin before p: not writing (a stray mark)",
+    "Bottom edge, below row 362: tops of the letters of the next line, cut off"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read; off-line stroke = descender or mark above co-",
+     "L2 read; off-line stroke = top of an abbreviation mark",
+     "L3 read",
+     "L4 read; off-line stroke = the stroke over al̄e, attached to ale",
+     "L5 read; off-line stroke = the stroke over om̄ia, attached to omia",
+     "L6 read; 2 strokes: one is the stroke over cām, attached to cam; the other is not writing (a marginal mark at the right)",
+     "L7 read; off-line stroke = the mark after dote, attached to dote",
+     "L8 read; off-line stroke = not writing (a stray mark at the left margin)"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "co[...2...]utum ē nccitatē",
+     "constrained": "co[...2...]utum ē nccitatē",
+     "second_seat": "eoꝝ intumēnciātatem",
+     "why_it_differs": "How the first word and the word divisions are read: the ink starts with co-, not eo-."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "lib̓os",
+     "constrained": "lib̓os",
+     "second_seat": "lib̓os",
+     "why_it_differs": "Agree."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "primonij quātitate",
+     "constrained": "p̄monij quātitate",
+     "second_seat": "pꝛ̄monij quāturate",
+     "why_it_differs": "r against ꝛ, and quantitate against quaturate: the letters show -titate."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "om̄ia. eis prare q̄ ad cottidi",
+     "constrained": "same",
+     "second_seat": "om̄i. ⁊ eis prāre q̄ ad corrdi",
+     "why_it_differs": "The second seat adds ⁊, which I do not see; it reads omi against omia, and corrdi against cottidi."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "anam uite cām",
+     "constrained": "anam uite cām",
+     "second_seat": "anam incecām",
+     "why_it_differs": "Word division and letters: I read uite as a separate word."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "Sꝫ ⁊ dote",
+     "constrained": "Sꝫ ⁊ dote",
+     "second_seat": "ſꝫ ꝯtote",
+     "why_it_differs": "I read ⁊ plus dote; the second seat reads ꝯtote."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "p filiabꝰ ... da[...2...] ⁊",
+     "constrained": "p̄ filiabꝰ ... da[...2...] ⁊",
+     "second_seat": "ꝑ filiabꝰ ... date ⁊",
+     "why_it_differs": "The mark on p is uncertain; the end of word 5 is unresolved in my reading but read as -te by the second seat."
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "añnuptias donatiōes pro / filijs uel nepotibꝰ preſcribe",
+     "why_it_differs": "The second seat's lines 9-10 are outside this 8-line region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "co[...2...]utum ē nccitatē",
+     "text": "co[...2...]utum ē nccitatē",
+     "evidence": "unresolved",
+     "why": "Initial c clear, not e; two glyphs after co still ambiguous; second seat's word division not supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "eoꝝ intumēnciātatem"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "lib̓os",
+     "text": "lib̓os",
+     "evidence": "G",
+     "why": "Ink shows lib with mark over b, then os.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "primonij quātitate",
+     "text": "primonij quātitate",
+     "evidence": "G",
+     "why": "Ink shows p then r with no mark over p; -titate letters visible, not -turate.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄monij",
+      "pꝛ̄monij quāturate"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "eis",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Faint upright stroke before eis may be ⁊ or i; om̄ia. and cottidi clear in ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ eis",
+      "om̄i",
+      "corrdi"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "anam uite cām",
+     "text": "anam uite cām",
+     "evidence": "G",
+     "why": "Gap after anam; uite then cām with mark, separately written.",
+     "authority": null,
+     "rejected_rivals": [
+      "anam incecām"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "⁊ dote",
+     "text": "⁊ dote",
+     "evidence": "G",
+     "why": "Separate 7-shaped tironian et, then dote; no ꝯ form.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝯtote"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "p̄ filiabꝰ",
+     "text": "p filiabꝰ",
+     "evidence": "G",
+     "why": "No mark visible on p; end of da- word stays unresolved, two glyphs.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄",
+      "ꝑ",
+      "date"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Region has only eight lines; second seat's lines 9-10 lie outside it.",
+     "authority": null,
+     "rejected_rivals": [
+      "añnuptias donatiōes pro / filijs uel nepotibꝰ preſcribe"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  43876,
+  22233,
+  44185
+ ],
+ "usd": 0.6378,
+ "protocol": "compact-fresh-adj"
+}

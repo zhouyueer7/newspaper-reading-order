@@ -1,0 +1,468 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b03: 8 line(s), 0 item(s).\n  L1: rows 8-39 of the image; 1 small stroke(s) just off the line\n  L2: rows 39-73 of the image; 1 small stroke(s) just off the line\n  L3: rows 73-109 of the image; 1 small stroke(s) just off the line\n  L4: rows 109-142 of the image\n  L5: rows 142-179 of the image; 2 small stroke(s) just off the line\n  L6: rows 179-209 of the image; 2 small stroke(s) just off the line\n  L7: rows 209-243 of the image; 3 small stroke(s) just off the line\n  L8: rows 243-276 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ꝯē. ut j. at.\n  ut hu quj\n  ob. s̄. fi ſer\n  an curato\n  ad lic̄. fac̄\n  ininitamꝫ\n  i\n  ſ. delic̄. di.\n  tu. ad ꝑte\n  gent̾ nr̄.\n  noci nō\n  poſſire i.\n  ſolui aᵈ\n  ĩſtar pecuā\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"line\": 1, \"marks\": [\"p with a stroke through the descender (ꝑ), word-medial\", \"macron over m (mī)\", \"macron over final e (ē)\", \"point after the word\"]},\n    {\"line\": 2, \"marks\": [\"stroke on the ascender of the h in the second word (hē or h'e)\", \"point after the second word\"]},\n    {\"line\": 3, \"marks\": [\"con- sign (ꝯ) at the start of the line\", \"macron over e (ē)\", \"points after ꝯē, ut, j and at\"]},\n    {\"line\": 4, \"marks\": []},\n    {\"line\": 5, \"marks\": [\"point after ob\", \"macron over s (s̄)\", \"point after s̄\"]},\n    {\"line\": 6, \"marks\": [\"possible small stroke over the final o (curato); unclear whether it is a mark\"]},\n    {\"line\": 7, \"marks\": [\"macron over c in lic̄\", \"point after lic̄\", \"macron over c in fac̄\"]},\n    {\"line\": 8, \"marks\": [\"-et/-us sign (ꝫ) at the end of the line\"]}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"iꝑmīſtē.\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"hoc hē. hoc\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"ꝯē. ut. j. at.\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"ut hu qui\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"ob. s̄. fi ſer\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"an curato\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"ad lic̄. fac̄\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"[...5...]tamꝫ\", \"unresolved_spans\": [\"[...5...] a run of minims before -tamꝫ; how they split into letters is not determined\"]}\n  ],\n  \"context_named\": \"A marginal gloss in a column on procedure (curator ad litem, a person appointed to act in a lawsuit). These 8 lines are a short fragment, so the context is weak and is used only to test what the letters admit.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"iꝑmīſtē.\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"hoc hē. hoc\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"ꝯē. ut. j. at.\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"ut hu qui\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"ob. s̄. fi ſer\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"an curato\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"ad lic̄. fac̄\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"[...5...]tamꝫ\", \"unresolved_spans\": [\"[...5...]\"]}\n  ],\n  \"expansion\": [\n    {\"line\": 1, \"text\": \"iꝑmīſtē. — no expansion offered; the word is not determined\"},\n    {\"line\": 2, \"text\": \"hoc h(abet)? hoc — tentative\"},\n    {\"line\": 3, \"text\": \"con(tra)? ut i(nfra) at — tentative\"},\n    {\"line\": 4, \"text\": \"ut hu(ius) qui — tentative\"},\n    {\"line\": 6, \"text\": \"an curato(r) — the letters stop at o\"},\n    {\"line\": 7, \"text\": \"ad lit(em)? fac(ere)? — the letters read lic̄, so 'litem' is not admitted on the letters alone\"},\n    {\"line\": 8, \"text\": \"[...5...]tam(us)/(et) — not expanded\"}\n  ],\n  \"constrained_by_authority\": [],\n  \"flags\": [\n    \"No bank was consulted, so no reading is constrained by doctrine.\",\n    \"L7: the letters read 'lic̄'. Context expects 'litem' (curator ad litem), but I did not substitute it.\",\n    \"L8: the run of minims allows inuitamꝫ, iuuitamꝫ, ininitamꝫ and others; it stays unresolved.\",\n    \"L1: the faint, cut-off letters just above line 1 (image rows 0-8) belong to the line before this block.\"\n  ],\n  \"unclassified_marks\": [\n    \"Faint marks in the left margin beside L5-L7 (around image x 30-50): offset or show-through, not writing.\",\n    \"Thin diagonal stroke to the right of L6-L7 (around x 225): not writing; looks like a ruling trace or a crease.\"\n  ],\n  \"ink_checklist\": {\n    \"lines\": [\n      \"L1 read as 'iꝑmīſtē.'; the stroke just off the line is the cut-off tops of the previous line's letters, not part of this line\",\n      \"L2 read as 'hoc hē. hoc'; the stroke off the line is attached to h as an abbreviation stroke\",\n      \"L3 read as 'ꝯē. ut. j. at.'; the stroke off the line is attached to e as a macron\",\n      \"L4 read as 'ut hu qui'\",\n      \"L5 read as 'ob. s̄. fi ſer'; the 2 strokes off the line are attached to s as a macron, plus the long ſ ascender\",\n      \"L6 read as 'an curato'; of the 2 strokes off the line, 1 is not writing (margin smudge) and 1 is a possible mark over the o\",\n      \"L7 read as 'ad lic̄. fac̄'; 2 strokes off the line are macrons on the two c's, and 1 is not writing (the diagonal at the right)\",\n      \"L8 read as '[...5...]tamꝫ'; the 2 strokes off the line are the tops of the cut-off line below, not writing in this line\"\n    ],\n    \"items\": []\n  },\n  \"disagreements\": [\n    {\"id\": \"D0\", \"line\": 0, \"blind\": \"8 lines, starting 'iꝑmīſtē.'\", \"constrained\": \"8 lines\", \"second_seat\": \"14 lines, starting 'ꝯē. ut j. at.'\", \"why_it_differs\": \"The second seat's lines are shifted by 2: its L1 matches our L3. It also gives 6 more lines (i / ſ. delic̄. di. / … / ĩſtar pecuā) that lie outside this image's rows (8-276), so they cannot be checked here. It has no counterpart for our L1-L2.\"},\n    {\"id\": \"D1\", \"line\": 3, \"blind\": \"ꝯē. ut. j. at.\", \"constrained\": \"ꝯē. ut. j. at.\", \"second_seat\": \"ꝯē. ut j. at.\", \"why_it_differs\": \"Whether there is a point after 'ut'.\"},\n    {\"id\": \"D2\", \"line\": 6, \"blind\": \"an curato\", \"constrained\": \"an curato\", \"second_seat\": \"an curato\", \"why_it_differs\": \"The text agrees. The open question is whether there is an abbreviation stroke over the final o.\"},\n    {\"id\": \"D3\", \"line\": 8, \"blind\": \"[...5...]tamꝫ\", \"constrained\": \"[...5...]tamꝫ\", \"second_seat\": \"ininitamꝫ\", \"why_it_differs\": \"The second seat split the minims as 'inini'. Our reading leaves the minim run undetermined.\"},\n    {\"id\": \"D4\", \"line\": 7, \"blind\": \"ad lic̄. fac̄\", \"constrained\": \"ad lic̄. fac̄\", \"second_seat\": \"ad lic̄. fac̄\", \"why_it_differs\": \"The text agrees. The open question is c vs t in 'lic̄' (context expects 'litem'); this needs a zoom.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b03: 8 line(s), 0 item(s).\n  L1: rows 8-39 of the image; 1 small stroke(s) just off the line\n  L2: rows 39-73 of the image; 1 small stroke(s) just off the line\n  L3: rows 73-109 of the image; 1 small stroke(s) just off the line\n  L4: rows 109-142 of the image\n  L5: rows 142-179 of the image; 2 small stroke(s) just off the line\n  L6: rows 179-209 of the image; 2 small stroke(s) just off the line\n  L7: rows 209-243 of the image; 3 small stroke(s) just off the line\n  L8: rows 243-276 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D0\", \"line\": 0, \"blind\": \"8 lines, starting 'iꝑmīſtē.'\", \"constrained\": \"8 lines\", \"second_seat\": \"14 lines, starting 'ꝯē. ut j. at.'\", \"why_it_differs\": \"The second seat's lines are shifted by 2: its L1 matches our L3. It also gives 6 more lines (i / ſ. delic̄. di. / … / ĩſtar pecuā) that lie outside this image's rows (8-276), so they cannot be checked here. It has no counterpart for our L1-L2.\"}, {\"id\": \"D1\", \"line\": 3, \"blind\": \"ꝯē. ut. j. at.\", \"constrained\": \"ꝯē. ut. j. at.\", \"second_seat\": \"ꝯē. ut j. at.\", \"why_it_differs\": \"Whether there is a point after 'ut'.\"}, {\"id\": \"D2\", \"line\": 6, \"blind\": \"an curato\", \"constrained\": \"an curato\", \"second_seat\": \"an curato\", \"why_it_differs\": \"The text agrees. The open question is whether there is an abbreviation stroke over the final o.\"}, {\"id\": \"D3\", \"line\": 8, \"blind\": \"[...5...]tamꝫ\", \"constrained\": \"[...5...]tamꝫ\", \"second_seat\": \"ininitamꝫ\", \"why_it_differs\": \"The second seat split the minims as 'inini'. Our reading leaves the minim run undetermined.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"ad lic̄. fac̄\", \"constrained\": \"ad lic̄. fac̄\", \"second_seat\": \"ad lic̄. fac̄\", \"why_it_differs\": \"The text agrees. The open question is c vs t in 'lic̄' (context expects 'litem'); this needs a zoom.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01AwxN2tY9cSkfk1vRbeDwab",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_0182k48VHpXnEmogE6tLnDmA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Um23sxMmVQCeSAoReP4rz5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Kmb7CD98tzV4yxoSMdxm5c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AwxN2tY9cSkfk1vRbeDwab",
+   "content": "line 3: rows 65-117, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0182k48VHpXnEmogE6tLnDmA",
+   "content": "line 6: rows 171-217, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Um23sxMmVQCeSAoReP4rz5",
+   "content": "line 7: rows 201-251, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kmb7CD98tzV4yxoSMdxm5c",
+   "content": "line 8: rows 235-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b03__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made decisions on all five work items. Two are settled from the ink (D0 and D2) and three remain unresolved.\n\n- **D0 (number of lines):** I kept 8 lines, matching the checklist's 8 row-bands (rows 8–276). The second seat's six extra lines lie outside the image, so they can't be checked. I did not zoom on line 1, which looks clipped in the full image. So whether it starts with \"iꝑmīſtē.\" is not settled; only the count is.\n- **D2:** the zoom shows a stroke over the final o, so line 6 reads \"an curatō\".\n- **D1, D3, D4:** the ink allows more than one reading and no reference bank was used to choose, so each is a marked gap with its glyph count.\n\n```json\n{\"decisions\": [\n{\"id\": \"D0\", \"line\": 0, \"span\": \"\", \"text\": \"8 lines\", \"evidence\": \"G\", \"why\": \"Checklist gives 8 line-bands, rows 8-276; the second seat's extra six lines lie outside the image. Line 1 not zoomed.\", \"authority\": null, \"rejected_rivals\": [\"14 lines, starting 'ꝯē. ut j. at.'\"], \"glyph_count\": null},\n{\"id\": \"D1\", \"line\": 3, \"span\": \".\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The t's crossbar runs into the j-stroke; no distinct point is visible, but one can't be ruled out.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 6, \"span\": \"curato\", \"text\": \"curatō\", \"evidence\": \"G\", \"why\": \"Zoom shows a clear stroke over the final o.\", \"authority\": null, \"rejected_rivals\": [\"curato\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 8, \"span\": \"[...5...]\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"Minim run with hairline accents; i/n/u splitting is not determined by the ink.\", \"authority\": null, \"rejected_rivals\": [\"inini\"], \"glyph_count\": 5},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"c\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The letter has a c-shape with a stroke above; that stroke could be a t's top or an abbreviation mark.\", \"authority\": null, \"rejected_rivals\": [\"c\", \"t\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": [
+      "p with a stroke through the descender (ꝑ), word-medial",
+      "macron over m (mī)",
+      "macron over final e (ē)",
+      "point after the word"
+     ]
+    },
+    {
+     "line": 2,
+     "marks": [
+      "stroke on the ascender of the h in the second word (hē or h'e)",
+      "point after the second word"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "con- sign (ꝯ) at the start of the line",
+      "macron over e (ē)",
+      "points after ꝯē, ut, j and at"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": []
+    },
+    {
+     "line": 5,
+     "marks": [
+      "point after ob",
+      "macron over s (s̄)",
+      "point after s̄"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "possible small stroke over the final o (curato); unclear whether it is a mark"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "macron over c in lic̄",
+      "point after lic̄",
+      "macron over c in fac̄"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "-et/-us sign (ꝫ) at the end of the line"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "iꝑmīſtē.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "hoc hē. hoc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ꝯē. ut. j. at.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ut hu qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ob. s̄. fi ſer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "an curato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ad lic̄. fac̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[...5...]tamꝫ",
+     "unresolved_spans": [
+      "[...5...] a run of minims before -tamꝫ; how they split into letters is not determined"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss in a column on procedure (curator ad litem, a person appointed to act in a lawsuit). These 8 lines are a short fragment, so the context is weak and is used only to test what the letters admit.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "iꝑmīſtē.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "hoc hē. hoc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ꝯē. ut. j. at.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ut hu qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ob. s̄. fi ſer",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "an curato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ad lic̄. fac̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[...5...]tamꝫ",
+     "unresolved_spans": [
+      "[...5...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "iꝑmīſtē. — no expansion offered; the word is not determined"
+    },
+    {
+     "line": 2,
+     "text": "hoc h(abet)? hoc — tentative"
+    },
+    {
+     "line": 3,
+     "text": "con(tra)? ut i(nfra) at — tentative"
+    },
+    {
+     "line": 4,
+     "text": "ut hu(ius) qui — tentative"
+    },
+    {
+     "line": 6,
+     "text": "an curato(r) — the letters stop at o"
+    },
+    {
+     "line": 7,
+     "text": "ad lit(em)? fac(ere)? — the letters read lic̄, so 'litem' is not admitted on the letters alone"
+    },
+    {
+     "line": 8,
+     "text": "[...5...]tam(us)/(et) — not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted, so no reading is constrained by doctrine.",
+    "L7: the letters read 'lic̄'. Context expects 'litem' (curator ad litem), but I did not substitute it.",
+    "L8: the run of minims allows inuitamꝫ, iuuitamꝫ, ininitamꝫ and others; it stays unresolved.",
+    "L1: the faint, cut-off letters just above line 1 (image rows 0-8) belong to the line before this block."
+   ],
+   "unclassified_marks": [
+    "Faint marks in the left margin beside L5-L7 (around image x 30-50): offset or show-through, not writing.",
+    "Thin diagonal stroke to the right of L6-L7 (around x 225): not writing; looks like a ruling trace or a crease."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'iꝑmīſtē.'; the stroke just off the line is the cut-off tops of the previous line's letters, not part of this line",
+     "L2 read as 'hoc hē. hoc'; the stroke off the line is attached to h as an abbreviation stroke",
+     "L3 read as 'ꝯē. ut. j. at.'; the stroke off the line is attached to e as a macron",
+     "L4 read as 'ut hu qui'",
+     "L5 read as 'ob. s̄. fi ſer'; the 2 strokes off the line are attached to s as a macron, plus the long ſ ascender",
+     "L6 read as 'an curato'; of the 2 strokes off the line, 1 is not writing (margin smudge) and 1 is a possible mark over the o",
+     "L7 read as 'ad lic̄. fac̄'; 2 strokes off the line are macrons on the two c's, and 1 is not writing (the diagonal at the right)",
+     "L8 read as '[...5...]tamꝫ'; the 2 strokes off the line are the tops of the cut-off line below, not writing in this line"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D0",
+     "line": 0,
+     "blind": "8 lines, starting 'iꝑmīſtē.'",
+     "constrained": "8 lines",
+     "second_seat": "14 lines, starting 'ꝯē. ut j. at.'",
+     "why_it_differs": "The second seat's lines are shifted by 2: its L1 matches our L3. It also gives 6 more lines (i / ſ. delic̄. di. / … / ĩſtar pecuā) that lie outside this image's rows (8-276), so they cannot be checked here. It has no counterpart for our L1-L2."
+    },
+    {
+     "id": "D1",
+     "line": 3,
+     "blind": "ꝯē. ut. j. at.",
+     "constrained": "ꝯē. ut. j. at.",
+     "second_seat": "ꝯē. ut j. at.",
+     "why_it_differs": "Whether there is a point after 'ut'."
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "blind": "an curato",
+     "constrained": "an curato",
+     "second_seat": "an curato",
+     "why_it_differs": "The text agrees. The open question is whether there is an abbreviation stroke over the final o."
+    },
+    {
+     "id": "D3",
+     "line": 8,
+     "blind": "[...5...]tamꝫ",
+     "constrained": "[...5...]tamꝫ",
+     "second_seat": "ininitamꝫ",
+     "why_it_differs": "The second seat split the minims as 'inini'. Our reading leaves the minim run undetermined."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "ad lic̄. fac̄",
+     "constrained": "ad lic̄. fac̄",
+     "second_seat": "ad lic̄. fac̄",
+     "why_it_differs": "The text agrees. The open question is c vs t in 'lic̄' (context expects 'litem'); this needs a zoom."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D0",
+     "line": 0,
+     "span": "",
+     "text": "8 lines",
+     "evidence": "G",
+     "why": "Checklist gives 8 line-bands, rows 8-276; the second seat's extra six lines lie outside the image. Line 1 not zoomed.",
+     "authority": null,
+     "rejected_rivals": [
+      "14 lines, starting 'ꝯē. ut j. at.'"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 3,
+     "span": ".",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The t's crossbar runs into the j-stroke; no distinct point is visible, but one can't be ruled out.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "span": "curato",
+     "text": "curatō",
+     "evidence": "G",
+     "why": "Zoom shows a clear stroke over the final o.",
+     "authority": null,
+     "rejected_rivals": [
+      "curato"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 8,
+     "span": "[...5...]",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Minim run with hairline accents; i/n/u splitting is not determined by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "inini"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "c",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The letter has a c-shape with a stroke above; that stroke could be a t's top or an abbreviation mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "c",
+      "t"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  6741,
+  7299,
+  14950
+ ],
+ "usd": 0.1789,
+ "protocol": "compact-fresh-adj"
+}

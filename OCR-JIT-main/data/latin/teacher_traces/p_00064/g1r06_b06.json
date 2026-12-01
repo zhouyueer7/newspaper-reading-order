@@ -1,0 +1,537 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r06",
+ "unit": "g1r06_b06",
+ "first_line": 41,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b06: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-74 of the image; 1 small stroke(s) just off the line\n  L3: rows 74-114 of the image\n  L4: rows 114-144 of the image; 3 small stroke(s) just off the line\n  L5: rows 144-179 of the image\n  L6: rows 179-213 of the image\n  L7: rows 213-249 of the image\n  L8: rows 249-282 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 50-130, y 11-279 (18% across, 4% down)\n  M8: large, at x 174-201, y 83-141 (64% across, 29% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Greali\n  bꝰ. aneſto\n  no ⁊ hijˢ\n  quicum\n  ſecūtur.\n  F\n  Omp\n  nō hoc le\n  gitimꝰ. ac\n  -G\n  Fortiti.\n  ſic. s. dec\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WhQjxczQ1AKdVCccFSKBef",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"sec\\u016btur\"}"
+     }
+    },
+    {
+     "id": "toolu_01REyHKHAtmQciUde7bRtonP",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"gitim\\ua770\"}"
+     }
+    },
+    {
+     "id": "toolu_01XQuhkhcx8hioMTpJMYFZA1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"s.\"}"
+     }
+    },
+    {
+     "id": "toolu_01BK8RMz31RYpZVMMDXVN5E8",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"d?mpnatus non hoc legitimus\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WhQjxczQ1AKdVCccFSKBef",
+   "content": "{\"query\": \"secūtur\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01REyHKHAtmQciUde7bRtonP",
+   "content": "{\"query\": \"gitimꝰ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XQuhkhcx8hioMTpJMYFZA1",
+   "content": "{\"query\": \"s.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"S\", \"expansions\": [\"70\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"70000\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"Sacer, -Salutem, -Sanctus, -Scripta, -Semis, -Sbuscripta, -Supposita, -Supra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"specialis procura\"], \"mark_layer\": null}, {\"characters\": \"S\", \"expansions\": [\"somministra\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"s\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"S\", \"expansions\": [\"Sanctus\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BK8RMz31RYpZVMMDXVN5E8",
+   "content": "{\"query\": \"d?mpnatus non hoc legitimus\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"canonicorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Statu monachorum vel canonicorum regularium\"]}, {\"form\": \"legitimis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE SUIS ET LEGITIMIS LIBERIS ET EX FILIA NEPOTIBUS AB INTESTATO VENIENTIBUS\", \"Legitimis heredibus\", \"Legitimis tutoribus\"]}, {\"form\": \"lenonibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Spectaculis et scaenicis et lenonibus\", \"et lenonibus\"]}, {\"form\": \"annonarum\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE • EXCOCTIONE ET TRANSLATIONE MILITARIUM ANNONARUM\"]}, {\"form\": \"legitimam\", \"source\": \"title rubric\", \"in_rubrics\": [\"legitimam personam\"]}, {\"form\": \"legitima\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE LEGITIMA TUTELA\", \"Legitima adgnatorum tutela\", \"Legitima parentium tutela\"]}, {\"form\": \"legitimi\", \"source\": \"title rubric\", \"in_rubrics\": [\"UNDE LEGITIMI\", \"Unde legitimi\", \"Unde legitimi et unde cognati\"]}, {\"form\": \"canonica\", \"source\": \"title rubric\", \"in_rubrics\": [\"Purgatione canonica\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"non\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible final -m stroke/tail on 'quicu'; whether it is a macron or a written m is uncertain\",\"position\":\"end of word\"},{\"line\":2,\"mark\":\"small stroke just off the line, possibly a macron over u in 'secutur'\",\"position\":\"above, middle of word\"},{\"line\":4,\"mark\":\"superscript ꝰ-type hook after t\",\"position\":\"above, end of 'nat'\"},{\"line\":5,\"mark\":\"macron over o\",\"position\":\"above 'no'\"},{\"line\":6,\"mark\":\"ꝰ-type hook after m\",\"position\":\"end of 'gitim'\"},{\"line\":8,\"mark\":\"suspension point after s\",\"position\":\"baseline, after isolated 's'\"}],\n\"blind\":[{\"line\":1,\"text\":\"quicum\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſecutur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"f D[...1...]mp\",\"unresolved_spans\":[\"[...1...] after the initial D: a minim-bowl letter, a or o\"]},{\"line\":4,\"text\":\"natꝰ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nō hoc le\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"gitimꝰ. ac\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"G Fortiti.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ſic. s. dec\",\"unresolved_spans\":[]}],\n\"context_named\":\"Gloss column with paragraph letters f and G in the margin and decorated initials D and F. Read in context: '...quicum(que) secutur. [f] D(a/o)mpnatus non hoc legitimus ac ... Fortiti. sic. s. dec...'. The letters allow 'dampnatus' for lines 3-4, but the vowel after the D is not certain.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"quicum\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſecutur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"f D[...1...]mp\",\"unresolved_spans\":[\"vowel after D: a or o\"]},{\"line\":4,\"text\":\"natꝰ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nō hoc le\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"gitimꝰ. ac\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"G Fortiti.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ſic. s. dec\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":\"3-4\",\"text\":\"D[...1...]mpnat(us)\",\"note\":\"'us' is assumed from the ꝰ-type hook; the vowel is not supplied\"},{\"line\":5,\"text\":\"no(n) hoc le-\"},{\"line\":6,\"text\":\"-gitim(us). ac\"},{\"line\":8,\"text\":\"sic. s. dec[...]\",\"note\":\"'s.' is not expanded: the inventory gives many senses (supra, scripta, etc.) and nothing on the page chooses between them\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"The abbreviation inventory does not attest the forms 'secūtur' or 'gitimꝰ'. Both are kept as graphic readings and not expanded through the bank.\",\"The term-of-art bank returned no rubric that settles 'D?mpnatus', so the vowel after the D stays unresolved.\",\"The 'legitimis/legitimi' rivals in the term bank were not used. The ink of lines 5-6 reads 'le-gitimꝰ' on its own.\",\"'Fortiti.' in line 7 is not a known word. It is kept as read.\",\"Line 8 ends with 'dec', cut off at the edge of the region.\"],\n\"unclassified_marks\":[\"Partial ink above line 1 at the top edge, cropped. It is probably the bottom of the line above this block (the second seat's 'no ⁊ hijˢ'). It is not read here.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'quicum'\",\"L2 read as 'ſecutur.'; the small stroke above u may be a macron\",\"L3 read as 'f D[...1...]mp'\",\"L4 read as 'natꝰ'; the 3 small strokes are the ꝰ hook and the flourish of the initial\",\"L5 read as 'nō hoc le'\",\"L6 read as 'gitimꝰ. ac'\",\"L7 read as 'G Fortiti.'\",\"L8 read as 'ſic. s. dec'; the small stroke is the point after s\"],\"items\":[\"M7: the decorated initial D and its descending flourish, joined to the initial F in line 7. Read in lines 3 and 7 as initials.\",\"M8: the tall stroke of p in line 3 ('mp') running down into line 4. Attached to 'D?mp'.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(not read)\",\"constrained\":\"(not read)\",\"second_seat\":\"Greali / bꝰ. aneſto / no ⁊ hijˢ\",\"why_it_differs\":\"The second seat reads lines that lie above this region's block. Only cropped ink from them shows here.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"ſecutur.\",\"constrained\":\"ſecutur.\",\"second_seat\":\"ſecūtur.\",\"why_it_differs\":\"It is unclear whether the small stroke above u is a macron.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"f D[...1...]mp\",\"constrained\":\"f D[...1...]mp\",\"second_seat\":\"F / Omp\",\"why_it_differs\":\"I read the initial as D and the vowel as a or o (unresolved). The second seat reads the initial as O and puts the margin letter on its own line.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"natꝰ\",\"constrained\":\"natꝰ\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat leaves out line 4.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"G Fortiti.\",\"constrained\":\"G Fortiti.\",\"second_seat\":\"-G / Fortiti.\",\"why_it_differs\":\"Only the layout differs: the second seat puts the margin letter G on its own line.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b06: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image\n  L2: rows 39-74 of the image; 1 small stroke(s) just off the line\n  L3: rows 74-114 of the image\n  L4: rows 114-144 of the image; 3 small stroke(s) just off the line\n  L5: rows 144-179 of the image\n  L6: rows 179-213 of the image\n  L7: rows 213-249 of the image\n  L8: rows 249-282 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 50-130, y 11-279 (18% across, 4% down)\n  M8: large, at x 174-201, y 83-141 (64% across, 29% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read)\", \"constrained\": \"(not read)\", \"second_seat\": \"Greali / bꝰ. aneſto / no ⁊ hijˢ\", \"why_it_differs\": \"The second seat reads lines that lie above this region's block. Only cropped ink from them shows here.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ſecutur.\", \"constrained\": \"ſecutur.\", \"second_seat\": \"ſecūtur.\", \"why_it_differs\": \"It is unclear whether the small stroke above u is a macron.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"f D[...1...]mp\", \"constrained\": \"f D[...1...]mp\", \"second_seat\": \"F / Omp\", \"why_it_differs\": \"I read the initial as D and the vowel as a or o (unresolved). The second seat reads the initial as O and puts the margin letter on its own line.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"natꝰ\", \"constrained\": \"natꝰ\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat leaves out line 4.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"G Fortiti.\", \"constrained\": \"G Fortiti.\", \"second_seat\": \"-G / Fortiti.\", \"why_it_differs\": \"Only the layout differs: the second seat puts the margin letter G on its own line.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_012g2Pqe9DtCf1evcqj9auDy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01KNuoKen5UTxm5Qn6oPQ99A",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_013sf1bgMEpdC95sr1NMT3BQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_019bY4ZkU3pDnfW12vN9ehp7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01LaTBJbU9q4v7UvwMia5mYj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012g2Pqe9DtCf1evcqj9auDy",
+   "content": "line 1: rows 0-47, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KNuoKen5UTxm5Qn6oPQ99A",
+   "content": "line 2: rows 31-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013sf1bgMEpdC95sr1NMT3BQ",
+   "content": "line 3: rows 66-122, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019bY4ZkU3pDnfW12vN9ehp7",
+   "content": "line 4: rows 106-152, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LaTBJbU9q4v7UvwMia5mYj",
+   "content": "line 7: rows 205-257, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b06__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01XjMQ4E4eyjMcKfQ7ytDkHy",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"D?mpnatus\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XjMQ4E4eyjMcKfQ7ytDkHy",
+   "content": "{\"query\": \"D?mpnatus\", \"n_hits\": 10, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"datus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quando libellus p:rincipi datus litis contestationem facit (v=faciat)\"]}, {\"form\": \"natis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Natis ex libero ventre\"]}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ā\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"a.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Five work items, each decided after zooming on its line.\n\n- **D1:** Line 0 is outside this region, so I've added nothing for it.\n- **D3:** I read the vowel as **a**. That rests only on how the letter looks in the zoom, and nothing else confirms it. The term-of-art bank had no entry matching the letters. It's the one call here you might want to check again, since the earlier pass left that letter unresolved.\n- **D2:** I kept \"ſecutur.\" with no macron, because none is visible in the zoom.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines above this region's block; only cropped stroke tops show at L1 top edge. Nothing to transcribe here.\", \"authority\": null, \"rejected_rivals\": [\"Greali / bꝰ. aneſto / no ⁊ hijˢ\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"ſecutur.\", \"text\": \"ſecutur.\", \"evidence\": \"G\", \"why\": \"Zoom shows no macron over u; the stroke off the line is cropped ink from above.\", \"authority\": null, \"rejected_rivals\": [\"ſecūtur.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"f D[...1...]mp\", \"text\": \"f Damp\", \"evidence\": \"G\", \"why\": \"Initial has straight left stem plus bowl, so D not O; the zoom shows a closed-bowl a.\", \"authority\": null, \"rejected_rivals\": [\"F / Omp\", \"Domp\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"natꝰ\", \"text\": \"natꝰ\", \"evidence\": \"G\", \"why\": \"Zoom clearly shows natꝰ beside the initial's lower bowl; the second seat left it out.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"G Fortiti.\", \"text\": \"G Fortiti.\", \"evidence\": \"G\", \"why\": \"Margin letter G sits on the same baseline as Fortiti.; the line break is only layout.\", \"authority\": null, \"rejected_rivals\": [\"-G / Fortiti.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible final -m stroke/tail on 'quicu'; whether it is a macron or a written m is uncertain",
+     "position": "end of word"
+    },
+    {
+     "line": 2,
+     "mark": "small stroke just off the line, possibly a macron over u in 'secutur'",
+     "position": "above, middle of word"
+    },
+    {
+     "line": 4,
+     "mark": "superscript ꝰ-type hook after t",
+     "position": "above, end of 'nat'"
+    },
+    {
+     "line": 5,
+     "mark": "macron over o",
+     "position": "above 'no'"
+    },
+    {
+     "line": 6,
+     "mark": "ꝰ-type hook after m",
+     "position": "end of 'gitim'"
+    },
+    {
+     "line": 8,
+     "mark": "suspension point after s",
+     "position": "baseline, after isolated 's'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "quicum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſecutur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "f D[...1...]mp",
+     "unresolved_spans": [
+      "[...1...] after the initial D: a minim-bowl letter, a or o"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "natꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nō hoc le",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "gitimꝰ. ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "G Fortiti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ſic. s. dec",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss column with paragraph letters f and G in the margin and decorated initials D and F. Read in context: '...quicum(que) secutur. [f] D(a/o)mpnatus non hoc legitimus ac ... Fortiti. sic. s. dec...'. The letters allow 'dampnatus' for lines 3-4, but the vowel after the D is not certain.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "quicum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſecutur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "f D[...1...]mp",
+     "unresolved_spans": [
+      "vowel after D: a or o"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "natꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nō hoc le",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "gitimꝰ. ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "G Fortiti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ſic. s. dec",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": "3-4",
+     "text": "D[...1...]mpnat(us)",
+     "note": "'us' is assumed from the ꝰ-type hook; the vowel is not supplied"
+    },
+    {
+     "line": 5,
+     "text": "no(n) hoc le-"
+    },
+    {
+     "line": 6,
+     "text": "-gitim(us). ac"
+    },
+    {
+     "line": 8,
+     "text": "sic. s. dec[...]",
+     "note": "'s.' is not expanded: the inventory gives many senses (supra, scripta, etc.) and nothing on the page chooses between them"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The abbreviation inventory does not attest the forms 'secūtur' or 'gitimꝰ'. Both are kept as graphic readings and not expanded through the bank.",
+    "The term-of-art bank returned no rubric that settles 'D?mpnatus', so the vowel after the D stays unresolved.",
+    "The 'legitimis/legitimi' rivals in the term bank were not used. The ink of lines 5-6 reads 'le-gitimꝰ' on its own.",
+    "'Fortiti.' in line 7 is not a known word. It is kept as read.",
+    "Line 8 ends with 'dec', cut off at the edge of the region."
+   ],
+   "unclassified_marks": [
+    "Partial ink above line 1 at the top edge, cropped. It is probably the bottom of the line above this block (the second seat's 'no ⁊ hijˢ'). It is not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'quicum'",
+     "L2 read as 'ſecutur.'; the small stroke above u may be a macron",
+     "L3 read as 'f D[...1...]mp'",
+     "L4 read as 'natꝰ'; the 3 small strokes are the ꝰ hook and the flourish of the initial",
+     "L5 read as 'nō hoc le'",
+     "L6 read as 'gitimꝰ. ac'",
+     "L7 read as 'G Fortiti.'",
+     "L8 read as 'ſic. s. dec'; the small stroke is the point after s"
+    ],
+    "items": [
+     "M7: the decorated initial D and its descending flourish, joined to the initial F in line 7. Read in lines 3 and 7 as initials.",
+     "M8: the tall stroke of p in line 3 ('mp') running down into line 4. Attached to 'D?mp'."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read)",
+     "constrained": "(not read)",
+     "second_seat": "Greali / bꝰ. aneſto / no ⁊ hijˢ",
+     "why_it_differs": "The second seat reads lines that lie above this region's block. Only cropped ink from them shows here."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ſecutur.",
+     "constrained": "ſecutur.",
+     "second_seat": "ſecūtur.",
+     "why_it_differs": "It is unclear whether the small stroke above u is a macron."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "f D[...1...]mp",
+     "constrained": "f D[...1...]mp",
+     "second_seat": "F / Omp",
+     "why_it_differs": "I read the initial as D and the vowel as a or o (unresolved). The second seat reads the initial as O and puts the margin letter on its own line."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "natꝰ",
+     "constrained": "natꝰ",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat leaves out line 4."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "G Fortiti.",
+     "constrained": "G Fortiti.",
+     "second_seat": "-G / Fortiti.",
+     "why_it_differs": "Only the layout differs: the second seat puts the margin letter G on its own line."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines above this region's block; only cropped stroke tops show at L1 top edge. Nothing to transcribe here.",
+     "authority": null,
+     "rejected_rivals": [
+      "Greali / bꝰ. aneſto / no ⁊ hijˢ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ſecutur.",
+     "text": "ſecutur.",
+     "evidence": "G",
+     "why": "Zoom shows no macron over u; the stroke off the line is cropped ink from above.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſecūtur."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "f D[...1...]mp",
+     "text": "f Damp",
+     "evidence": "G",
+     "why": "Initial has straight left stem plus bowl, so D not O; the zoom shows a closed-bowl a.",
+     "authority": null,
+     "rejected_rivals": [
+      "F / Omp",
+      "Domp"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "natꝰ",
+     "text": "natꝰ",
+     "evidence": "G",
+     "why": "Zoom clearly shows natꝰ beside the initial's lower bowl; the second seat left it out.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "G Fortiti.",
+     "text": "G Fortiti.",
+     "evidence": "G",
+     "why": "Margin letter G sits on the same baseline as Fortiti.; the line break is only layout.",
+     "authority": null,
+     "rejected_rivals": [
+      "-G / Fortiti."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  8390,
+  8804,
+  13782
+ ],
+ "usd": 0.2152,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,546 @@
+{
+ "leaf": "p_00067",
+ "region": "g1r04",
+ "unit": "g1r04_b04",
+ "first_line": 25,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00067/g1r04_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b04: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-74 of the image\n  L3: rows 74-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-143 of the image\n  L5: rows 177-211 of the image\n  L6: rows 211-244 of the image; 1 small stroke(s) just off the line\n  L7: rows 244-280 of the image\n  L8: rows 280-313 of the image\n  M6: large, at x 175-202, y 116-172 (63% across, 36% down)\n  M7: isolated, at x 81-183, y 144-174 (29% across, 45% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  dijs uel\n  domibuꝰ\n  in quibꝰ\n  erant cō\n  ſtitute qꝛ\n  choreore fi\n  dei ecclie\n  uſorato\n  na &amp; poͬa\n  ſunt alic\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"ꝰ (superscript us-hook)\", \"position\": \"after final u of word 1\"},\n  {\"line\": 2, \"mark\": \"ꝫ (semicolon-shaped mark after b)\", \"position\": \"end of word 2, after b\"},\n  {\"line\": 3, \"mark\": \"macron (the small stroke just off the line)\", \"position\": \"over final o of word 2\"},\n  {\"line\": 4, \"mark\": \"ꝛ-shaped stroke after q (part of item M6)\", \"position\": \"end of line, after q\"},\n  {\"line\": \"between 4 and 5 (item M7)\", \"mark\": \"none certain; descender/stroke on final ſ\", \"position\": \"end of line\"},\n  {\"line\": 5, \"mark\": \"general suspension stroke (the small stroke just off the line)\", \"position\": \"over ecclie\"},\n  {\"line\": 6, \"mark\": \"apostrophe-shaped stroke after l\", \"position\": \"after ul, word 1\"},\n  {\"line\": 7, \"mark\": \"tironian 7\", \"position\": \"between words 1 and 2\"},\n  {\"line\": 7, \"mark\": \"superscript letter or stroke over c\", \"position\": \"in poca\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"tomibuꝰ\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"inquibꝫ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"erant cō\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſtitute qꝛ\", \"unresolved_spans\": []},\n  {\"line\": \"M7\", \"text\": \"thecoreſi\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"dei ecclie\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ul'orato\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"na 7 poca\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"ſunt alic\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Gloss on houses in which persons 'were placed' (erant constitute), followed by 'dei ecclesie' and 'uel orato-...' (perhaps oratoria). It looks like a church or religious-houses context. The line in item M7 does not form a word I can confirm.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"domibuꝰ\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"in quibꝫ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"erant cō\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"ſtitute qꝛ\", \"unresolved_spans\": []},\n  {\"line\": \"M7\", \"text\": \"[...9...]\", \"unresolved_spans\": [\"the letters look like t-h-e-c-o-r-e-ſ-i, but the word is not determined\"]},\n  {\"line\": 5, \"text\": \"dei ecclie\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ul' orato\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"na 7 poca\", \"unresolved_spans\": [\"poca: the superscript is unclear\"]},\n  {\"line\": 8, \"text\": \"ſunt alic\", \"unresolved_spans\": []}\n],\n\"expansion\": [\"domibus\", \"in quibus\", \"erant con-\", \"stitute qu[ia?]\", \"[...9...]\", \"dei ecclesie\", \"uel orato-\", \"na(?) et [...]\", \"sunt alic-\"],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"Line 1: the first letter looks like t in the blind reading. I read it as d (round d whose bowl reads like t) only because 'domibus' fits the context. This choice is NOT backed by any authority bank.\",\n  \"Line 4: the mark after q is left unexpanded (qꝛ). It could be quia or quod.\",\n  \"Item M7 is a full written line between L4 and L5 (rows 143-177) that the checklist does not number as a line. It is left as a declared gap.\",\n  \"I did not consult the authority banks. No reading here is backed by one.\"\n],\n\"unclassified_marks\": [\"At the top edge, above L1 (rows 0-8), there are the cut-off lower parts of a line (the second seat reads it as 'dijs uel'). I cannot read it from this crop.\"],\n\"ink_checklist\": {\n  \"lines\": [\"L1 read as tomibuꝰ/domibuꝰ\", \"L2 read as inquibꝫ\", \"L3 read as erant cō; the small stroke off the line is the macron over o\", \"L4 read as ſtitute qꝛ\", \"L5 read as dei ecclie; the small stroke off the line is the suspension stroke over ecclie\", \"L6 read as ul'orato\", \"L7 read as na 7 poca\", \"L8 read as ſunt alic\"],\n  \"items\": [\"M6: attached to L4 as the q with its ꝛ-mark, extending down to the final ſi of the M7 line\", \"M7: writing, an unnumbered line between L4 and L5 read as thecoreſi; left unresolved in the diplomatic reading as [...9...]\"]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read)\", \"constrained\": \"(not read)\", \"second_seat\": \"dijs uel\", \"why_it_differs\": \"The second seat reads the cut-off top line. I treat it as partial ink outside the checklist.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"tomibuꝰ\", \"constrained\": \"domibuꝰ\", \"second_seat\": \"domibuꝰ\", \"why_it_differs\": \"Is the first letter t or round d?\"},\n  {\"id\": \"D3\", \"line\": 2, \"blind\": \"inquibꝫ\", \"constrained\": \"in quibꝫ\", \"second_seat\": \"in quibꝰ\", \"why_it_differs\": \"The mark after b: ꝫ or ꝰ.\"},\n  {\"id\": \"D4\", \"line\": \"M7\", \"blind\": \"thecoreſi\", \"constrained\": \"[...9...]\", \"second_seat\": \"choreore fi\", \"why_it_differs\": \"The letter shapes for th/ch and c/o, final ſ against f, and the word division.\"},\n  {\"id\": \"D5\", \"line\": 6, \"blind\": \"ul'orato\", \"constrained\": \"ul' orato\", \"second_seat\": \"uſorato\", \"why_it_differs\": \"Is the second letter l with an apostrophe or long ſ?\"},\n  {\"id\": \"D6\", \"line\": 7, \"blind\": \"na 7 poca\", \"constrained\": \"na 7 poca\", \"second_seat\": \"na & poͬa\", \"why_it_differs\": \"What the superscript over c/o in poca is, and how the tironian et is written.\"},\n  {\"id\": \"D7\", \"line\": 4, \"blind\": \"ſtitute qꝛ\", \"constrained\": \"ſtitute qꝛ\", \"second_seat\": \"ſtitute qꝛ\", \"why_it_differs\": \"No difference. Listed only so the shared reading of the q-mark is checked when zooming in.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "ꝰ (superscript us-hook)",
+     "position": "after final u of word 1"
+    },
+    {
+     "line": 2,
+     "mark": "ꝫ (semicolon-shaped mark after b)",
+     "position": "end of word 2, after b"
+    },
+    {
+     "line": 3,
+     "mark": "macron (the small stroke just off the line)",
+     "position": "over final o of word 2"
+    },
+    {
+     "line": 4,
+     "mark": "ꝛ-shaped stroke after q (part of item M6)",
+     "position": "end of line, after q"
+    },
+    {
+     "line": "between 4 and 5 (item M7)",
+     "mark": "none certain; descender/stroke on final ſ",
+     "position": "end of line"
+    },
+    {
+     "line": 5,
+     "mark": "general suspension stroke (the small stroke just off the line)",
+     "position": "over ecclie"
+    },
+    {
+     "line": 6,
+     "mark": "apostrophe-shaped stroke after l",
+     "position": "after ul, word 1"
+    },
+    {
+     "line": 7,
+     "mark": "tironian 7",
+     "position": "between words 1 and 2"
+    },
+    {
+     "line": 7,
+     "mark": "superscript letter or stroke over c",
+     "position": "in poca"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tomibuꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "inquibꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "erant cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſtitute qꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": "M7",
+     "text": "thecoreſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "dei ecclie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ul'orato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "na 7 poca",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ſunt alic",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss on houses in which persons 'were placed' (erant constitute), followed by 'dei ecclesie' and 'uel orato-...' (perhaps oratoria). It looks like a church or religious-houses context. The line in item M7 does not form a word I can confirm.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "domibuꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "in quibꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "erant cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſtitute qꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": "M7",
+     "text": "[...9...]",
+     "unresolved_spans": [
+      "the letters look like t-h-e-c-o-r-e-ſ-i, but the word is not determined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "dei ecclie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ul' orato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "na 7 poca",
+     "unresolved_spans": [
+      "poca: the superscript is unclear"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ſunt alic",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    "domibus",
+    "in quibus",
+    "erant con-",
+    "stitute qu[ia?]",
+    "[...9...]",
+    "dei ecclesie",
+    "uel orato-",
+    "na(?) et [...]",
+    "sunt alic-"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 1: the first letter looks like t in the blind reading. I read it as d (round d whose bowl reads like t) only because 'domibus' fits the context. This choice is NOT backed by any authority bank.",
+    "Line 4: the mark after q is left unexpanded (qꝛ). It could be quia or quod.",
+    "Item M7 is a full written line between L4 and L5 (rows 143-177) that the checklist does not number as a line. It is left as a declared gap.",
+    "I did not consult the authority banks. No reading here is backed by one."
+   ],
+   "unclassified_marks": [
+    "At the top edge, above L1 (rows 0-8), there are the cut-off lower parts of a line (the second seat reads it as 'dijs uel'). I cannot read it from this crop."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as tomibuꝰ/domibuꝰ",
+     "L2 read as inquibꝫ",
+     "L3 read as erant cō; the small stroke off the line is the macron over o",
+     "L4 read as ſtitute qꝛ",
+     "L5 read as dei ecclie; the small stroke off the line is the suspension stroke over ecclie",
+     "L6 read as ul'orato",
+     "L7 read as na 7 poca",
+     "L8 read as ſunt alic"
+    ],
+    "items": [
+     "M6: attached to L4 as the q with its ꝛ-mark, extending down to the final ſi of the M7 line",
+     "M7: writing, an unnumbered line between L4 and L5 read as thecoreſi; left unresolved in the diplomatic reading as [...9...]"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read)",
+     "constrained": "(not read)",
+     "second_seat": "dijs uel",
+     "why_it_differs": "The second seat reads the cut-off top line. I treat it as partial ink outside the checklist."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "tomibuꝰ",
+     "constrained": "domibuꝰ",
+     "second_seat": "domibuꝰ",
+     "why_it_differs": "Is the first letter t or round d?"
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "inquibꝫ",
+     "constrained": "in quibꝫ",
+     "second_seat": "in quibꝰ",
+     "why_it_differs": "The mark after b: ꝫ or ꝰ."
+    },
+    {
+     "id": "D4",
+     "line": "M7",
+     "blind": "thecoreſi",
+     "constrained": "[...9...]",
+     "second_seat": "choreore fi",
+     "why_it_differs": "The letter shapes for th/ch and c/o, final ſ against f, and the word division."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "ul'orato",
+     "constrained": "ul' orato",
+     "second_seat": "uſorato",
+     "why_it_differs": "Is the second letter l with an apostrophe or long ſ?"
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "na 7 poca",
+     "constrained": "na 7 poca",
+     "second_seat": "na & poͬa",
+     "why_it_differs": "What the superscript over c/o in poca is, and how the tironian et is written."
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "blind": "ſtitute qꝛ",
+     "constrained": "ſtitute qꝛ",
+     "second_seat": "ſtitute qꝛ",
+     "why_it_differs": "No difference. Listed only so the shared reading of the q-mark is checked when zooming in."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Only the cut-off bottoms of strokes in rows 0-8, outside every checklist line; no letters can be read. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "dijs uel"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "tomibuꝰ",
+     "text": "[...1...]omibuꝰ",
+     "evidence": "unresolved",
+     "why": "The head of the first letter fits a t crossbar or a round-d ascender; neither bank attests either form.",
+     "authority": null,
+     "rejected_rivals": [
+      "tomibuꝰ",
+      "domibuꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "quibꝫ",
+     "text": "quibꝫ",
+     "evidence": "G",
+     "why": "The mark after b drops below the baseline as a 3-shape: that is ꝫ, not superscript ꝰ.",
+     "authority": null,
+     "rejected_rivals": [
+      "quibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": "M7",
+     "span": "[...9...]",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "M7 is not on a numbered line, so I couldn't zoom it; th/ch, c/o and ſ/f stay undecided.",
+     "authority": null,
+     "rejected_rivals": [
+      "thecoreſi",
+      "choreore fi"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "ul' orato",
+     "text": "ul' orato",
+     "evidence": "G",
+     "why": "Short upright l with a separate apostrophe above; no hooked ſ head.",
+     "authority": null,
+     "rejected_rivals": [
+      "uſorato"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "poca",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "The tironian sign is clearly 7-shaped; a faint mark above c/o can't be identified.",
+     "authority": null,
+     "rejected_rivals": [
+      "poca",
+      "poͬa"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "span": "qꝛ",
+     "text": "qꝛ",
+     "evidence": "G",
+     "why": "q followed by a clear 2-shaped ꝛ mark at the end of the line.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  36890,
+  7300,
+  22219
+ ],
+ "usd": 0.6271,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 38-line region g1r04 of leaf p_00067 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b04: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-74 of the image\n  L3: rows 74-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-143 of the image\n  L5: rows 177-211 of the image\n  L6: rows 211-244 of the image; 1 small stroke(s) just off the line\n  L7: rows 244-280 of the image\n  L8: rows 280-313 of the image\n  M6: large, at x 175-202, y 116-172 (63% across, 36% down)\n  M7: isolated, at x 81-183, y 144-174 (29% across, 45% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read)\", \"constrained\": \"(not read)\", \"second_seat\": \"dijs uel\", \"why_it_differs\": \"The second seat reads the cut-off top line. I treat it as partial ink outside the checklist.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"tomibuꝰ\", \"constrained\": \"domibuꝰ\", \"second_seat\": \"domibuꝰ\", \"why_it_differs\": \"Is the first letter t or round d?\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"inquibꝫ\", \"constrained\": \"in quibꝫ\", \"second_seat\": \"in quibꝰ\", \"why_it_differs\": \"The mark after b: ꝫ or ꝰ.\"}, {\"id\": \"D4\", \"line\": \"M7\", \"blind\": \"thecoreſi\", \"constrained\": \"[...9...]\", \"second_seat\": \"choreore fi\", \"why_it_differs\": \"The letter shapes for th/ch and c/o, final ſ against f, and the word division.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"ul'orato\", \"constrained\": \"ul' orato\", \"second_seat\": \"uſorato\", \"why_it_differs\": \"Is the second letter l with an apostrophe or long ſ?\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"na 7 poca\", \"constrained\": \"na 7 poca\", \"second_seat\": \"na & poͬa\", \"why_it_differs\": \"What the superscript over c/o in poca is, and how the tironian et is written.\"}, {\"id\": \"D7\", \"line\": 4, \"blind\": \"ſtitute qꝛ\", \"constrained\": \"ſtitute qꝛ\", \"second_seat\": \"ſtitute qꝛ\", \"why_it_differs\": \"No difference. Listed only so the shared reading of the q-mark is checked when zooming in.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QDCbeWayr8y2jzpxbxmrSz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_016x8KcjKH4REAVFBUDuin5Z",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01M6cDgWm85sRrfbUNxHDvHw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01Py81aSB6sjCjcvVR79xDGU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01TsXuXTKu8c4axiejRgPFTd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QDCbeWayr8y2jzpxbxmrSz",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016x8KcjKH4REAVFBUDuin5Z",
+   "content": "line 2: rows 33-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M6cDgWm85sRrfbUNxHDvHw",
+   "content": "line 4: rows 100-151, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Py81aSB6sjCjcvVR79xDGU",
+   "content": "line 6: rows 203-252, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TsXuXTKu8c4axiejRgPFTd",
+   "content": "line 7: rows 236-288, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g1r04_b04__adj__zoom105.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_011NSpjH25MDNp3DLdQQ2gx5",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"domibu\\ua770\"}"
+     }
+    },
+    {
+     "id": "toolu_01KYpFpvyhSnYMWkEQ7Szhqp",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tomibu\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011NSpjH25MDNp3DLdQQ2gx5",
+   "content": "{\"query\": \"domibuꝰ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KYpFpvyhSnYMWkEQ7Szhqp",
+   "content": "{\"query\": \"tomibuꝰ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I made a decision on all seven work items. Two caveats come first:\n- **No new zoom for D4.** Its span is the isolated mark M7. It sits between L4 and L5 (rows 144–174), so no line number covers it and I couldn't magnify it. I left it unresolved.\n- **The checklist items weren't covered.** This pass only gives decisions. Mark M6 and the small strokes beside L3 and L6 are still unaccounted for.\n\nThe bank lookups returned no hits for either `domibuꝰ` or `tomibuꝰ`, so no authority was used. Every decision rests on the ink alone (evidence G) or is unresolved.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Only the cut-off bottoms of strokes in rows 0-8, outside every checklist line; no letters can be read. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"dijs uel\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"tomibuꝰ\", \"text\": \"[...1...]omibuꝰ\", \"evidence\": \"unresolved\", \"why\": \"The head of the first letter fits a t crossbar or a round-d ascender; neither bank attests either form.\", \"authority\": null, \"rejected_rivals\": [\"tomibuꝰ\", \"domibuꝰ\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 2, \"span\": \"quibꝫ\", \"text\": \"quibꝫ\", \"evidence\": \"G\", \"why\": \"The mark after b drops below the baseline as a 3-shape: that is ꝫ, not superscript ꝰ.\", \"authority\": null, \"rejected_rivals\": [\"quibꝰ\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": \"M7\", \"span\": \"[...9...]\", \"text\": \"[...9...]\", \"evidence\": \"unresolved\", \"why\": \"M7 is not on a numbered line, so I couldn't zoom it; th/ch, c/o and ſ/f stay undecided.\", \"authority\": null, \"rejected_rivals\": [\"thecoreſi\", \"choreore fi\"], \"glyph_count\": 9}, {\"id\": \"D5\", \"line\": 6, \"span\": \"ul' orato\", \"text\": \"ul' orato\", \"evidence\": \"G\", \"why\": \"Short upright l with a separate apostrophe above; no hooked ſ head.\", \"authority\": null, \"rejected_rivals\": [\"uſorato\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 7, \"span\": \"poca\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"The tironian sign is clearly 7-shaped; a faint mark above c/o can't be identified.\", \"authority\": null, \"rejected_rivals\": [\"poca\", \"poͬa\"], \"glyph_count\": 4}, {\"id\": \"D7\", \"line\": 4, \"span\": \"qꝛ\", \"text\": \"qꝛ\", \"evidence\": \"G\", \"why\": \"q followed by a clear 2-shaped ꝛ mark at the end of the line.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

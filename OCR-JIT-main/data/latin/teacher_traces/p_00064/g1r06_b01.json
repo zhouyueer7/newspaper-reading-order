@@ -1,0 +1,616 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r06",
+ "unit": "g1r06_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 8 line(s), 3 item(s).\n  L1: rows 8-61 of the image\n  L2: rows 61-94 of the image; 1 small stroke(s) just off the line\n  L3: rows 94-129 of the image\n  L4: rows 129-165 of the image\n  L5: rows 165-196 of the image; 1 small stroke(s) just off the line\n  L6: rows 196-233 of the image\n  L7: rows 233-264 of the image; 1 small stroke(s) just off the line\n  L8: rows 264-303 of the image\n  M1: large, at x 80-199, y 30-119 (30% across, 10% down)\n  M2: large, at x 127-149, y 133-194 (47% across, 43% down)\n  M3: large, at x 89-146, y 266-328 (33% across, 86% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  liodei.\n  D.\n  Capoliā\n  ns. hijxꝰ\n  corpus\n  sincāia\n  aſſu̓pſiſ\n  ſcd̓ntio.\n  C\n  Mūqꝛi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01XfcZduwoht46c1Wfhq883X",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"a\\u012ba\"}"
+     }
+    },
+    {
+     "id": "toolu_01CyynewmEYeFbSG1BxX4tR1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"h\\ua770tic'\"}"
+     }
+    },
+    {
+     "id": "toolu_01QPsmRwFegmRUJugmjWMBTw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ass\\u016bpsis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XfcZduwoht46c1Wfhq883X",
+   "content": "{\"query\": \"aīa\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"a[i]a\", \"expansions\": [\"anima\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"a[ia]\", \"expansions\": [\"alia\"], \"mark_layer\": \"above:1,2|groundline:4\"}, {\"characters\": \"a[ia]\", \"expansions\": [\"alia\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ai[a]\", \"expansions\": [\"anima\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"aia\", \"expansions\": [\"anima\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CyynewmEYeFbSG1BxX4tR1",
+   "content": "{\"query\": \"hꝰtic'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QPsmRwFegmRUJugmjWMBTw",
+   "content": "{\"query\": \"assūpsis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"stroke after the last letter, then a point\",\"position\":\"end of line 1, at baseline; the flourish runs to the right toward x≈200\",\"status\":\"probably the end of the word plus punctuation; the flourish is not a suspension mark\"},{\"line\":2,\"mark\":\"macron\",\"position\":\"over the last letter (a) of the word in line 2\",\"status\":\"suspension, not expanded\"},{\"line\":3,\"mark\":\"point\",\"position\":\"after 'ns'\",\"status\":\"punctuation\"},{\"line\":3,\"mark\":\"superscript ꝰ-like hook\",\"position\":\"above and right of the last letter of the second word in line 3\",\"status\":\"abbreviation mark (us/-ius?); not expanded\"},{\"line\":5,\"mark\":\"macron\",\"position\":\"over the 'a' after 'sinc'\",\"status\":\"suspension, not expanded\"},{\"line\":6,\"mark\":\"stroke over 'u'\",\"position\":\"over the 4th to 5th letters of line 6\",\"status\":\"nasal suspension (or ̓ hook); not expanded\"},{\"line\":7,\"mark\":\"̓ hook / stroke\",\"position\":\"over 'd' in 'scd'\",\"status\":\"abbreviation mark; not expanded\"},{\"line\":7,\"mark\":\"point\",\"position\":\"end of line 7\",\"status\":\"punctuation\"},{\"line\":8,\"mark\":\"macron\",\"position\":\"over the 'u' of the second letter group in line 8\",\"status\":\"nasal suspension; not expanded\"},{\"line\":8,\"mark\":\"stroke on q\",\"position\":\"q with a stroke or tail\",\"status\":\"abbreviation; not expanded\"}],\n\"blind\":[{\"line\":1,\"text\":\"hodie.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"D. Capolia\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ns. h[...3...]\",\"unresolved_spans\":[\"[...3...] after h: the minims and the x-like letter cannot be told apart (ui/ij + x/ꝰ)\"]},{\"line\":4,\"text\":\"corpus\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"sincaia\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"assupsis\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"scdntio.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"C. Nuq[...2...]\",\"unresolved_spans\":[\"[...2...] final letters, partly cut off at the bottom edge\"]}],\n\"context_named\":\"A gloss column with lettered gloss sigla (D., C.). The text seems to concern a body without a soul ('corpus sine anima') and an assumption (assumpsisse?). The sense is only partly secure.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"hodie.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"D. Capoliā\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ns. h[...3...]\",\"unresolved_spans\":[\"[...3...]\"]},{\"line\":4,\"text\":\"corpus\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"sine aīa\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"aſſūpſiſ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"ſcd̓ntio.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"C. Nūq[...2...]\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[{\"line\":5,\"diplomatic\":\"aīa\",\"expanded\":\"a(n)i(m)a\",\"basis\":\"The inventory attests aia/aīa = anima, mark above:2, and the letters admit it\"},{\"line\":2,\"diplomatic\":\"Capoliā | ns.\",\"expanded\":\"not expanded\",\"basis\":\"The word runs across lines 2 and 3. The macron could stand for n or m. No authority was used to fix it.\"},{\"line\":6,\"diplomatic\":\"aſſūpſiſ\",\"expanded\":\"not expanded\",\"basis\":\"Not in the inventory: flagged\"},{\"line\":7,\"diplomatic\":\"ſcd̓ntio\",\"expanded\":\"not expanded\",\"basis\":\"Not checked against the inventory, so left as written\"}],\n\"constrained_by_authority\":[{\"line\":5,\"span\":\"aīa\",\"authority\":\"lookup_abbreviation\",\"chosen\":\"anima\",\"rejected_rival\":\"alia (a[ia]): its marks are at a different position (above:1,2), and the mark here sits over letter 2\"}],\n\"flags\":[\"L5: I read 'sinc' as 'sine' because c and e have similar shapes in this hand; the second seat has 'sinc'.\",\"L6: 'assūpsis' is not in the abbreviation inventory; the expansion is left open.\",\"L3: no glyph-level reading for the word after h; the second seat's 'hijxꝰ' is not adopted.\",\"L8: the line is cut off at the bottom edge of the image.\"],\n\"unclassified_marks\":[\"Small point at the left margin, about x 35, y 100: maybe a paragraph or reference mark, not determined.\",\"Flourish at the end of L1 running to the right: a pen stroke, not a letter.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'hodie.'\",\"L2 read as 'D. Capoliā'. The small off-line stroke is the left-margin point; not writing: a dot or reference mark\",\"L3 read as 'ns. h[...3...]'\",\"L4 read as 'corpus'\",\"L5 read as 'sine aīa'. The small off-line stroke is attached to aīa as its macron\",\"L6 read as 'aſſūpſiſ'\",\"L7 read as 'ſcd̓ntio.'. The small off-line stroke is attached to ſcd as its ̓ hook\",\"L8 read as 'C. Nūq[...2...]'\"],\"items\":[\"M1: the large initial C of 'Capoliā' in line 2, with the flourish of the line-1 ending\",\"M2: a descender (long ſ / p) running down through lines 4-6, attached to 'corpus'/'aſſūpſiſ'\",\"M3: the large initial N (with its rubric stroke) of 'Nūq…' in line 8\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"hodie.\",\"constrained\":\"hodie.\",\"second_seat\":\"liodei.\",\"why_it_differs\":\"The second seat reads h as li and the order of e and i differently\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"Capolia\",\"constrained\":\"Capoliā\",\"second_seat\":\"D. / Capoliā\",\"why_it_differs\":\"The blind reading leaves out the macron; the second seat puts the siglum D on its own line\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"ns. h[...3...]\",\"constrained\":\"ns. h[...3...]\",\"second_seat\":\"ns. hijxꝰ\",\"why_it_differs\":\"The second seat commits to letters ijx plus ꝰ that I hold unresolved\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"sincaia\",\"constrained\":\"sine aīa\",\"second_seat\":\"sincāia\",\"why_it_differs\":\"c vs e; where the word breaks; macron placed over a-2 vs a-1\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"assupsis\",\"constrained\":\"aſſūpſiſ\",\"second_seat\":\"aſſu̓pſiſ\",\"why_it_differs\":\"The mark over u is read as a macron by me and as a ̓ hook by the second seat\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"C. Nuq[...2...]\",\"constrained\":\"C. Nūq[...2...]\",\"second_seat\":\"C / Mūqꝛi\",\"why_it_differs\":\"The initial is read as N vs M, and the second seat reads the cut-off end as ꝛi\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 8 line(s), 3 item(s).\n  L1: rows 8-61 of the image\n  L2: rows 61-94 of the image; 1 small stroke(s) just off the line\n  L3: rows 94-129 of the image\n  L4: rows 129-165 of the image\n  L5: rows 165-196 of the image; 1 small stroke(s) just off the line\n  L6: rows 196-233 of the image\n  L7: rows 233-264 of the image; 1 small stroke(s) just off the line\n  L8: rows 264-303 of the image\n  M1: large, at x 80-199, y 30-119 (30% across, 10% down)\n  M2: large, at x 127-149, y 133-194 (47% across, 43% down)\n  M3: large, at x 89-146, y 266-328 (33% across, 86% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"hodie.\", \"constrained\": \"hodie.\", \"second_seat\": \"liodei.\", \"why_it_differs\": \"The second seat reads h as li and the order of e and i differently\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"Capolia\", \"constrained\": \"Capoliā\", \"second_seat\": \"D. / Capoliā\", \"why_it_differs\": \"The blind reading leaves out the macron; the second seat puts the siglum D on its own line\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"ns. h[...3...]\", \"constrained\": \"ns. h[...3...]\", \"second_seat\": \"ns. hijxꝰ\", \"why_it_differs\": \"The second seat commits to letters ijx plus ꝰ that I hold unresolved\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"sincaia\", \"constrained\": \"sine aīa\", \"second_seat\": \"sincāia\", \"why_it_differs\": \"c vs e; where the word breaks; macron placed over a-2 vs a-1\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"assupsis\", \"constrained\": \"aſſūpſiſ\", \"second_seat\": \"aſſu̓pſiſ\", \"why_it_differs\": \"The mark over u is read as a macron by me and as a ̓ hook by the second seat\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"C. Nuq[...2...]\", \"constrained\": \"C. Nūq[...2...]\", \"second_seat\": \"C / Mūqꝛi\", \"why_it_differs\": \"The initial is read as N vs M, and the second seat reads the cut-off end as ꝛi\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0173H5mrn3s632jB9fN5ih33",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VtBhHQWDrsMobdqaxSJgbx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01EcoGNBqDGRGumfXqoi2ktF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01HYLCFTbHXNwf6Q9CrWRVYG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_018pf4VERCKTxdmWGCAfajL3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_013q8Uy4pykaPeyLARPKSEJA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0173H5mrn3s632jB9fN5ih33",
+   "content": "line 1: rows 0-69, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VtBhHQWDrsMobdqaxSJgbx",
+   "content": "line 2: rows 53-102, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EcoGNBqDGRGumfXqoi2ktF",
+   "content": "line 3: rows 86-137, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HYLCFTbHXNwf6Q9CrWRVYG",
+   "content": "line 5: rows 157-204, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018pf4VERCKTxdmWGCAfajL3",
+   "content": "line 6: rows 188-241, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013q8Uy4pykaPeyLARPKSEJA",
+   "content": "line 8: rows 256-311, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b01__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01984R91gVEjrc8adqn6XBf6",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"corpus sin[c|e] a[]a\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01984R91gVEjrc8adqn6XBf6",
+   "content": "{\"query\": \"corpus sin[c|e] a[]a\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"incertis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Incertis personis\"]}, {\"form\": \"incendio\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE INCENDIO RUINA NAUFRAGIO RATE NAVE EXPUGNATA\", \"incendio\"]}, {\"form\": \"annonaa\", \"source\": \"title rubric\", \"in_rubrics\": [\"Excoctione et translatione militarium annonaA. 10. [34]. Vid. Edictum ad constantinopolirum\"]}, {\"form\": \"si reus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Si reus vel accusator mortuus fuerit\"]}, {\"form\": \"i o n\", \"source\": \"title rubric\", \"in_rubrics\": [\"Novationibus et de 1 e g a t i o n i b u s\", \"Solutionibus et 1 i berat i o n i b u s\", \"o p t i o n e vel e l e c t i o n e legata\"]}, {\"form\": \"o n i\", \"source\": \"title rubric\", \"in_rubrics\": [\"Novationibus et de 1 e g a t i o n i b u s\", \"Solutionibus et 1 i berat i o n i b u s\"]}, {\"form\": \"i a e\", \"source\": \"title rubric\", \"in_rubrics\": [\"IN POSSESSIONE CA LU MN I A E CAUSA ESSE DICETUR\", \"comite I sau r i a e\"]}, {\"form\": \"si in\", \"source\": \"title rubric\", \"in_rubrics\": [\"si in Causa iudicati\", \"si in communi\", \"si in fraudem\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ſınt\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed into lines 1, 2, 3, 5, 6 and 8. One item (D2) is settled from the ink and five stay unresolved. The terms bank returned nothing that applies to line 5, so no reading here relies on a bank.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"hodie.\", \"text\": \"hod[...2...].\", \"evidence\": \"unresolved\", \"why\": \"h is one hooked stroke, not li. The two glyphs after d fit both ie and ei.\", \"authority\": null, \"rejected_rivals\": [\"hodie.\", \"liodei.\"], \"glyph_count\": 2}, {\"id\": \"D2\", \"line\": 2, \"span\": \"Capoliā\", \"text\": \"Capoliā\", \"evidence\": \"G\", \"why\": \"A clear stroke sits above the final a. Siglum D. is in L2's rows and stays on this line.\", \"authority\": null, \"rejected_rivals\": [\"Capolia\", \"D. / Capoliā\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"h[...3...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"The first glyph has a bowl and could be b or h. Next comes y or ij, then x and a superscript ꝰ-like mark.\", \"authority\": null, \"rejected_rivals\": [\"hijxꝰ\", \"h[...3...]\"], \"glyph_count\": 4}, {\"id\": \"D4\", \"line\": 5, \"span\": \"sine aīa\", \"text\": \"sinca[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The letter has no tongue, so c not e, with no space after it. Ink cannot place the final mark.\", \"authority\": null, \"rejected_rivals\": [\"sine aīa\", \"sincāia\"], \"glyph_count\": 2}, {\"id\": \"D5\", \"line\": 6, \"span\": \"aſſūpſiſ\", \"text\": \"aſſūpſiſ\", \"evidence\": \"unresolved\", \"why\": \"The fine mark over u is visible but its shape is unclear. It could be a macron or a ̓ hook.\", \"authority\": null, \"rejected_rivals\": [\"aſſūpſiſ\", \"aſſu̓pſiſ\"], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 8, \"span\": \"C. Nūq[...2...]\", \"text\": \"C. [...1...]uq[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The grey painted initial hides the first letter (N or M). No macron over u; the end looks like r plus a.\", \"authority\": null, \"rejected_rivals\": [\"C. Nūq[...2...]\", \"C / Mūqꝛi\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke after the last letter, then a point",
+     "position": "end of line 1, at baseline; the flourish runs to the right toward x≈200",
+     "status": "probably the end of the word plus punctuation; the flourish is not a suspension mark"
+    },
+    {
+     "line": 2,
+     "mark": "macron",
+     "position": "over the last letter (a) of the word in line 2",
+     "status": "suspension, not expanded"
+    },
+    {
+     "line": 3,
+     "mark": "point",
+     "position": "after 'ns'",
+     "status": "punctuation"
+    },
+    {
+     "line": 3,
+     "mark": "superscript ꝰ-like hook",
+     "position": "above and right of the last letter of the second word in line 3",
+     "status": "abbreviation mark (us/-ius?); not expanded"
+    },
+    {
+     "line": 5,
+     "mark": "macron",
+     "position": "over the 'a' after 'sinc'",
+     "status": "suspension, not expanded"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over 'u'",
+     "position": "over the 4th to 5th letters of line 6",
+     "status": "nasal suspension (or ̓ hook); not expanded"
+    },
+    {
+     "line": 7,
+     "mark": "̓ hook / stroke",
+     "position": "over 'd' in 'scd'",
+     "status": "abbreviation mark; not expanded"
+    },
+    {
+     "line": 7,
+     "mark": "point",
+     "position": "end of line 7",
+     "status": "punctuation"
+    },
+    {
+     "line": 8,
+     "mark": "macron",
+     "position": "over the 'u' of the second letter group in line 8",
+     "status": "nasal suspension; not expanded"
+    },
+    {
+     "line": 8,
+     "mark": "stroke on q",
+     "position": "q with a stroke or tail",
+     "status": "abbreviation; not expanded"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "hodie.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "D. Capolia",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ns. h[...3...]",
+     "unresolved_spans": [
+      "[...3...] after h: the minims and the x-like letter cannot be told apart (ui/ij + x/ꝰ)"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "corpus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "sincaia",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "assupsis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "scdntio.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "C. Nuq[...2...]",
+     "unresolved_spans": [
+      "[...2...] final letters, partly cut off at the bottom edge"
+     ]
+    }
+   ],
+   "context_named": "A gloss column with lettered gloss sigla (D., C.). The text seems to concern a body without a soul ('corpus sine anima') and an assumption (assumpsisse?). The sense is only partly secure.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "hodie.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "D. Capoliā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ns. h[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "corpus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "sine aīa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "aſſūpſiſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ſcd̓ntio.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "C. Nūq[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "diplomatic": "aīa",
+     "expanded": "a(n)i(m)a",
+     "basis": "The inventory attests aia/aīa = anima, mark above:2, and the letters admit it"
+    },
+    {
+     "line": 2,
+     "diplomatic": "Capoliā | ns.",
+     "expanded": "not expanded",
+     "basis": "The word runs across lines 2 and 3. The macron could stand for n or m. No authority was used to fix it."
+    },
+    {
+     "line": 6,
+     "diplomatic": "aſſūpſiſ",
+     "expanded": "not expanded",
+     "basis": "Not in the inventory: flagged"
+    },
+    {
+     "line": 7,
+     "diplomatic": "ſcd̓ntio",
+     "expanded": "not expanded",
+     "basis": "Not checked against the inventory, so left as written"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 5,
+     "span": "aīa",
+     "authority": "lookup_abbreviation",
+     "chosen": "anima",
+     "rejected_rival": "alia (a[ia]): its marks are at a different position (above:1,2), and the mark here sits over letter 2"
+    }
+   ],
+   "flags": [
+    "L5: I read 'sinc' as 'sine' because c and e have similar shapes in this hand; the second seat has 'sinc'.",
+    "L6: 'assūpsis' is not in the abbreviation inventory; the expansion is left open.",
+    "L3: no glyph-level reading for the word after h; the second seat's 'hijxꝰ' is not adopted.",
+    "L8: the line is cut off at the bottom edge of the image."
+   ],
+   "unclassified_marks": [
+    "Small point at the left margin, about x 35, y 100: maybe a paragraph or reference mark, not determined.",
+    "Flourish at the end of L1 running to the right: a pen stroke, not a letter."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'hodie.'",
+     "L2 read as 'D. Capoliā'. The small off-line stroke is the left-margin point; not writing: a dot or reference mark",
+     "L3 read as 'ns. h[...3...]'",
+     "L4 read as 'corpus'",
+     "L5 read as 'sine aīa'. The small off-line stroke is attached to aīa as its macron",
+     "L6 read as 'aſſūpſiſ'",
+     "L7 read as 'ſcd̓ntio.'. The small off-line stroke is attached to ſcd as its ̓ hook",
+     "L8 read as 'C. Nūq[...2...]'"
+    ],
+    "items": [
+     "M1: the large initial C of 'Capoliā' in line 2, with the flourish of the line-1 ending",
+     "M2: a descender (long ſ / p) running down through lines 4-6, attached to 'corpus'/'aſſūpſiſ'",
+     "M3: the large initial N (with its rubric stroke) of 'Nūq…' in line 8"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "hodie.",
+     "constrained": "hodie.",
+     "second_seat": "liodei.",
+     "why_it_differs": "The second seat reads h as li and the order of e and i differently"
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "Capolia",
+     "constrained": "Capoliā",
+     "second_seat": "D. / Capoliā",
+     "why_it_differs": "The blind reading leaves out the macron; the second seat puts the siglum D on its own line"
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "ns. h[...3...]",
+     "constrained": "ns. h[...3...]",
+     "second_seat": "ns. hijxꝰ",
+     "why_it_differs": "The second seat commits to letters ijx plus ꝰ that I hold unresolved"
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "sincaia",
+     "constrained": "sine aīa",
+     "second_seat": "sincāia",
+     "why_it_differs": "c vs e; where the word breaks; macron placed over a-2 vs a-1"
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "assupsis",
+     "constrained": "aſſūpſiſ",
+     "second_seat": "aſſu̓pſiſ",
+     "why_it_differs": "The mark over u is read as a macron by me and as a ̓ hook by the second seat"
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "C. Nuq[...2...]",
+     "constrained": "C. Nūq[...2...]",
+     "second_seat": "C / Mūqꝛi",
+     "why_it_differs": "The initial is read as N vs M, and the second seat reads the cut-off end as ꝛi"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "hodie.",
+     "text": "hod[...2...].",
+     "evidence": "unresolved",
+     "why": "h is one hooked stroke, not li. The two glyphs after d fit both ie and ei.",
+     "authority": null,
+     "rejected_rivals": [
+      "hodie.",
+      "liodei."
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "Capoliā",
+     "text": "Capoliā",
+     "evidence": "G",
+     "why": "A clear stroke sits above the final a. Siglum D. is in L2's rows and stays on this line.",
+     "authority": null,
+     "rejected_rivals": [
+      "Capolia",
+      "D. / Capoliā"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "h[...3...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "The first glyph has a bowl and could be b or h. Next comes y or ij, then x and a superscript ꝰ-like mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "hijxꝰ",
+      "h[...3...]"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "sine aīa",
+     "text": "sinca[...2...]",
+     "evidence": "unresolved",
+     "why": "The letter has no tongue, so c not e, with no space after it. Ink cannot place the final mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "sine aīa",
+      "sincāia"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "aſſūpſiſ",
+     "text": "aſſūpſiſ",
+     "evidence": "unresolved",
+     "why": "The fine mark over u is visible but its shape is unclear. It could be a macron or a ̓ hook.",
+     "authority": null,
+     "rejected_rivals": [
+      "aſſūpſiſ",
+      "aſſu̓pſiſ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "C. Nūq[...2...]",
+     "text": "C. [...1...]uq[...2...]",
+     "evidence": "unresolved",
+     "why": "The grey painted initial hides the first letter (N or M). No macron over u; the end looks like r plus a.",
+     "authority": null,
+     "rejected_rivals": [
+      "C. Nūq[...2...]",
+      "C / Mūqꝛi"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  14472,
+  7685,
+  27467
+ ],
+ "usd": 0.4695,
+ "protocol": "compact-fresh-adj"
+}

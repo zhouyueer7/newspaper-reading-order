@@ -1,0 +1,229 @@
+{
+ "leaf": "p_00060",
+ "region": "z01",
+ "unit": "z01",
+ "first_line": 1,
+ "role": "residual-zone",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00060 (role recorded: residual-zone).\nINK CHECKLIST for z01: 1 line(s), 8 item(s).\n  L1: rows 0-45 of the image\n  M1: large, at x 22-69, y 24-504 (2% across, 3% down)\n  M2: isolated, at x 22-69, y 24-504 (2% across, 3% down)\n  M3: isolated, at x 766-770, y 74-78 (73% across, 10% down)\n  M4: isolated, at x 263-281, y 327-353 (25% across, 44% down)\n  M5: isolated, at x 246-261, y 333-344 (23% across, 45% down)\n  M6: isolated, at x 256-268, y 342-350 (24% across, 46% down)\n  M7: isolated, at x 34-38, y 505-550 (3% across, 68% down)\n  M8: isolated, at x 35-38, y 557-573 (3% across, 74% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  a\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"position\": \"x 246-268, y 333-350, just left of and under the single letter-form (M5, M6)\", \"mark\": \"a fine leftward hairline lead-in (M5) and a small dot (M6). Neither has the shape of a recognized abbreviation sign: no macron, no superscript letter, no hook above the letter. I recorded them as attached strokes and did not expand them.\", \"abbreviation_marks_found\": 0}],\n\"blind\": [{\"line\": 1, \"text\": \"a\", \"unresolved_spans\": [], \"note\": \"There is one isolated letter-form at x 263-281, y 327-353 (M4). It has a rounded bowl with a short upright on the right whose top hooks over, and it is preceded by a hairline approach stroke. I read it as a single 'a'. The letters do not admit any other reading strongly, though a damaged 'd' is not fully excluded. Note that this ink sits at y 327-353, not inside the stated L1 rows 0-45. Rows 0-45 contain only the top edge of the leaf and no writing.\"}],\n\"context_named\": \"This is a residual zone. Everything else on the leaf has been painted out, and the only possible writing is one isolated letter-form in the left margin, about level with where the 2nd-3rd text lines of the painted-out column would be. In glossed legal manuscripts a lone letter in this position is usually a reference mark (signe de renvoi) that ties a gloss to a lemma. It is not running text. No rubric, title or term of art can be involved, so I did not consult the banks: the inventory of abbreviation marks cannot filter a bare single letter, and a lookup could only suggest readings the ink does not support.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"a\", \"unresolved_spans\": []}],\n\"expansion\": [{\"line\": 1, \"diplomatic\": \"a\", \"expanded\": \"a\", \"note\": \"Nothing to expand. Its function is probably a reference letter, not a word. I did not supply any lemma or gloss text.\"}],\n\"constrained_by_authority\": [],\n\"flags\": [\"LINE-GEOMETRY MISMATCH: the checklist puts L1 at rows 0-45, but the only letter-form is at y 327-353 (M4). I have assigned it to 'line 1' because it is the only writing in the region, and the zone geometry should be checked.\", \"STATUS OF THE GLYPH: probably a marginal reference letter (signe de renvoi), not a word of text. The reading 'a' is about the letter's shape only.\", \"No authority bank was consulted, and nothing in this reading is constrained by doctrine.\"],\n\"unclassified_marks\": [{\"items\": [\"M1\", \"M2\", \"M7\", \"M8\"], \"what\": \"the dark vertical line running down the left side at x≈22-38. It is the edge of the leaf or binding shadow, continuing from y 24 to 573. Not writing.\"}, {\"item\": \"M3\", \"what\": \"a 4×4 px dot at x 766-770, y 74-78. A speck or stain in the parchment. Not writing.\"}],\n\"ink_checklist\": {\"lines\": [{\"line\": \"L1\", \"answer\": \"rows 0-45 hold no writing, only the top edge of the leaf. The region's single letter-form (y 327-353) has been reported as line 1 text 'a'; see flags.\"}],\n\"items\": [{\"item\": \"M1\", \"answer\": \"not writing: the left edge of the leaf / binding shadow (vertical rule x 22-69, y 24-504)\"}, {\"item\": \"M2\", \"answer\": \"not writing: the same left-edge line as M1 (identical bounding box)\"}, {\"item\": \"M3\", \"answer\": \"not writing: an isolated speck in the parchment\"}, {\"item\": \"M4\", \"answer\": \"read in line 1 as 'a' (an isolated letter-form, probably a reference letter)\"}, {\"item\": \"M5\", \"answer\": \"attached to 'a' as its hairline lead-in stroke\"}, {\"item\": \"M6\", \"answer\": \"attached to 'a' as a small dot/blot at the foot of the lead-in. Not an abbreviation sign.\"}, {\"item\": \"M7\", \"answer\": \"not writing: the left-edge line continuing (x 34-38, y 505-550)\"}, {\"item\": \"M8\", \"answer\": \"not writing: the left-edge line continuing (x 35-38, y 557-573)\"}]},\n\"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"a\", \"constrained\": \"a\", \"second_seat\": \"a\", \"why_it_differs\": \"No difference in the letters: all three readings give 'a'. The open work item is not the reading but where the line sits. The checklist's L1 rows 0-45 do not contain this ink (it is at y 327-353), and pass 5 should check this with zoom_line. Pass 5 should also confirm that the right-hand upright is not taller than a bowl-letter's, which would make it 'd'.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00060 (role recorded: residual-zone).\nINK CHECKLIST for z01: 1 line(s), 8 item(s).\n  L1: rows 0-45 of the image\n  M1: large, at x 22-69, y 24-504 (2% across, 3% down)\n  M2: isolated, at x 22-69, y 24-504 (2% across, 3% down)\n  M3: isolated, at x 766-770, y 74-78 (73% across, 10% down)\n  M4: isolated, at x 263-281, y 327-353 (25% across, 44% down)\n  M5: isolated, at x 246-261, y 333-344 (23% across, 45% down)\n  M6: isolated, at x 256-268, y 342-350 (24% across, 46% down)\n  M7: isolated, at x 34-38, y 505-550 (3% across, 68% down)\n  M8: isolated, at x 35-38, y 557-573 (3% across, 74% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"a\", \"constrained\": \"a\", \"second_seat\": \"a\", \"why_it_differs\": \"No difference in the letters: all three readings give 'a'. The open work item is not the reading but where the line sits. The checklist's L1 rows 0-45 do not contain this ink (it is at y 327-353), and pass 5 should check this with zoom_line. Pass 5 should also confirm that the right-hand upright is not taller than a bowl-letter's, which would make it 'd'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01BdJ1CwoA5wJ1gYXX2raxcv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BdJ1CwoA5wJ1gYXX2raxcv",
+   "content": "line 1: rows 0-53, magnified x1.52; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/z01__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"a\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"L1 zoom shows only the leaf edge. The glyph at y327-353 is outside L1, so a versus d is unchecked.\", \"authority\": null, \"rejected_rivals\": [\"a\", \"d\"], \"glyph_count\": 1}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "x 246-268, y 333-350, just left of and under the single letter-form (M5, M6)",
+     "mark": "a fine leftward hairline lead-in (M5) and a small dot (M6). Neither has the shape of a recognized abbreviation sign: no macron, no superscript letter, no hook above the letter. I recorded them as attached strokes and did not expand them.",
+     "abbreviation_marks_found": 0
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "a",
+     "unresolved_spans": [],
+     "note": "There is one isolated letter-form at x 263-281, y 327-353 (M4). It has a rounded bowl with a short upright on the right whose top hooks over, and it is preceded by a hairline approach stroke. I read it as a single 'a'. The letters do not admit any other reading strongly, though a damaged 'd' is not fully excluded. Note that this ink sits at y 327-353, not inside the stated L1 rows 0-45. Rows 0-45 contain only the top edge of the leaf and no writing."
+    }
+   ],
+   "context_named": "This is a residual zone. Everything else on the leaf has been painted out, and the only possible writing is one isolated letter-form in the left margin, about level with where the 2nd-3rd text lines of the painted-out column would be. In glossed legal manuscripts a lone letter in this position is usually a reference mark (signe de renvoi) that ties a gloss to a lemma. It is not running text. No rubric, title or term of art can be involved, so I did not consult the banks: the inventory of abbreviation marks cannot filter a bare single letter, and a lookup could only suggest readings the ink does not support.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "a",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "a",
+     "expanded": "a",
+     "note": "Nothing to expand. Its function is probably a reference letter, not a word. I did not supply any lemma or gloss text."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "LINE-GEOMETRY MISMATCH: the checklist puts L1 at rows 0-45, but the only letter-form is at y 327-353 (M4). I have assigned it to 'line 1' because it is the only writing in the region, and the zone geometry should be checked.",
+    "STATUS OF THE GLYPH: probably a marginal reference letter (signe de renvoi), not a word of text. The reading 'a' is about the letter's shape only.",
+    "No authority bank was consulted, and nothing in this reading is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    {
+     "items": [
+      "M1",
+      "M2",
+      "M7",
+      "M8"
+     ],
+     "what": "the dark vertical line running down the left side at x≈22-38. It is the edge of the leaf or binding shadow, continuing from y 24 to 573. Not writing."
+    },
+    {
+     "item": "M3",
+     "what": "a 4×4 px dot at x 766-770, y 74-78. A speck or stain in the parchment. Not writing."
+    }
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "rows 0-45 hold no writing, only the top edge of the leaf. The region's single letter-form (y 327-353) has been reported as line 1 text 'a'; see flags."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: the left edge of the leaf / binding shadow (vertical rule x 22-69, y 24-504)"
+     },
+     {
+      "item": "M2",
+      "answer": "not writing: the same left-edge line as M1 (identical bounding box)"
+     },
+     {
+      "item": "M3",
+      "answer": "not writing: an isolated speck in the parchment"
+     },
+     {
+      "item": "M4",
+      "answer": "read in line 1 as 'a' (an isolated letter-form, probably a reference letter)"
+     },
+     {
+      "item": "M5",
+      "answer": "attached to 'a' as its hairline lead-in stroke"
+     },
+     {
+      "item": "M6",
+      "answer": "attached to 'a' as a small dot/blot at the foot of the lead-in. Not an abbreviation sign."
+     },
+     {
+      "item": "M7",
+      "answer": "not writing: the left-edge line continuing (x 34-38, y 505-550)"
+     },
+     {
+      "item": "M8",
+      "answer": "not writing: the left-edge line continuing (x 35-38, y 557-573)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "a",
+     "constrained": "a",
+     "second_seat": "a",
+     "why_it_differs": "No difference in the letters: all three readings give 'a'. The open work item is not the reading but where the line sits. The checklist's L1 rows 0-45 do not contain this ink (it is at y 327-353), and pass 5 should check this with zoom_line. Pass 5 should also confirm that the right-hand upright is not taller than a bowl-letter's, which would make it 'd'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "a",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "L1 zoom shows only the leaf edge. The glyph at y327-353 is outside L1, so a versus d is unchecked.",
+     "authority": null,
+     "rejected_rivals": [
+      "a",
+      "d"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  4217,
+  2847,
+  6301
+ ],
+ "usd": 0.0763,
+ "protocol": "compact-fresh-adj"
+}

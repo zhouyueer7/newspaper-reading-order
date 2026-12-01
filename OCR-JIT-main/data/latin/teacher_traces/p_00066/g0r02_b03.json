@@ -1,0 +1,538 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r02",
+ "unit": "g0r02_b03",
+ "first_line": 17,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b03: 8 line(s), 1 item(s).\n  L1: rows 8-65 of the image\n  L2: rows 65-102 of the image\n  L3: rows 102-152 of the image\n  L4: rows 152-200 of the image\n  L5: rows 200-238 of the image\n  L6: rows 238-287 of the image\n  L7: rows 287-322 of the image\n  L8: rows 322-374 of the image\n  M1: large, at x 226-295, y 11-98 (30% across, 3% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  qƺ alterum locum opatiri\n  ſecte finieſtiſſime eōs regēt̄\n  Poſt ſi fecer̄int et hoc fr̄m fur\n  ſe domino uolente ꝯſtitit\n  poſt rem in exame urdia\n  appbatam domum ul̄ poſ\n  ſeſſiōes in qua conuenerit\n  uel moāſtium eius ciuita\n  tis orthodoxe cec̄e in cuius\n  interior in beatus. adeli ſi\n  uo ignorante domino ſciē\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Xq3o827NXnXBwRyB8P7PZk",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"fc\\u0304m\"}"
+     }
+    },
+    {
+     "id": "toolu_01UGxkrzsvoi9zahF8ac4AG6",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ecc\\u0304e\"}"
+     }
+    },
+    {
+     "id": "toolu_01ERA85Ei7B4XNKEuKnCoAgX",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76f\\u017ftit'it\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Xq3o827NXnXBwRyB8P7PZk",
+   "content": "{\"query\": \"fc̄m\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻfcm\", \"expansions\": [\"confectum\"], \"mark_layer\": \"above:2,3|groundline:4|below:9\"}, {\"characters\": \"fcm\", \"expansions\": [\"factum\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UGxkrzsvoi9zahF8ac4AG6",
+   "content": "{\"query\": \"ecc̄e\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ecc[e]\", \"expansions\": [\"ecclesiae\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"ecce\", \"expansions\": [\"ecclesiae\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ERA85Ei7B4XNKEuKnCoAgX",
+   "content": "{\"query\": \"ꝯſtit'it\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":3,\"mark\":\"macron/curl above the o of 'eos'\"},{\"line\":1,\"word\":4,\"mark\":\"macron above, and a hooked stroke at the end of the last word\"},{\"line\":2,\"word\":1,\"mark\":\"stroke through the ascender of the d after the large initial Q (M1)\"},{\"line\":2,\"word\":5,\"mark\":\"macron above 'fcm'\"},{\"line\":2,\"word\":6,\"mark\":\"line-end hook after 'fuiſ' (word continues on the next line)\"},{\"line\":3,\"word\":4,\"mark\":\"con-sign ꝯ at the start; superscript hook after 'ſtit'\"},{\"line\":4,\"word\":5,\"mark\":\"superscript hook at the end of 'iudia'\"},{\"line\":5,\"word\":1,\"mark\":\"stroke below p (pro) in 'apbatam'\"},{\"line\":5,\"word\":3,\"mark\":\"macron over the l of 'ul'\"},{\"line\":5,\"word\":4,\"mark\":\"line-end hyphen stroke after 'poſ'\"},{\"line\":6,\"word\":1,\"mark\":\"macron over the o of 'ſeſſioes'\"},{\"line\":7,\"word\":2,\"mark\":\"macron over the a and an er/ter sign in 'moaſtium'\"},{\"line\":8,\"word\":3,\"mark\":\"macron over the cc of 'ecce'\"}],\n\"blind\":[{\"line\":1,\"text\":\"ſecte funeſtiſſime eōs [...5...]\",\"unresolved_spans\":[\"word 4: about 5 glyphs, reads like 'regēt' or 'recēpt', not determined\"]},{\"line\":2,\"text\":\"Qđ ſi fecerint et hoc fc̄m fuiſ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſe domino uolente ꝯſtit'it\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"poſt rem in examine iudia'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"apbatam domum ul̄ poſ\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ſeſſiōes in qua conuenerit\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"uel moāſt'ium eius ciuita\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tis orthodoxe ecc̄e in cuius\",\"unresolved_spans\":[]}],\n\"context_named\":\"A penalty clause against heretical meetings: if they meet with the owner's consent, the house or estate is forfeited to the orthodox church of the city. The rubric was not checked against the titulus bank, so no title is claimed.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſecte funeſtiſſime eōs [...5...]\",\"unresolved_spans\":[\"word 4, 5 glyphs\"]},{\"line\":2,\"text\":\"Qđ ſi fecerint et hoc fc̄m fuiſ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſe domino uolente ꝯſtit'it\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"poſt rem in examine iudia'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"apbatam domum ul̄ poſ\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ſeſſiōes in qua conuenerit\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"uel moāſt'ium eius ciuita\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tis orthodoxe ecc̄e in cuius\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"secte funestissime eos [...5...]\"},{\"line\":2,\"text\":\"Quod si fecerint et hoc factum fuis-\"},{\"line\":3,\"text\":\"se domino uolente con[...1...]stitit (mark after 'stit' not expanded)\"},{\"line\":4,\"text\":\"post rem in examine iudi[...2...] (final mark not expanded)\"},{\"line\":5,\"text\":\"approbatam domum uel pos-\"},{\"line\":6,\"text\":\"sessiones in qua conuenerit\"},{\"line\":7,\"text\":\"uel monasterium eius ciuita-\"},{\"line\":8,\"text\":\"tis orthodoxe ecclesie in cuius\"}],\n\"constrained_by_authority\":[{\"line\":2,\"form\":\"fc̄m\",\"authority\":\"lookup_abbreviation\",\"chosen\":\"factum\",\"rejected_rival\":\"confectum (needs ꝯ, which is not in the ink)\"},{\"line\":8,\"form\":\"ecc̄e\",\"authority\":\"lookup_abbreviation\",\"chosen\":\"ecclesiae / ecclesie\",\"rejected_rival\":\"none\"}],\n\"flags\":[\"L3 'ꝯſtit'it': the inventory does not have this form. The letters are clear, but the mark is left unexpanded. The context suggests 'constiterit', but I have not adopted it.\",\"L4 'iudia'': the mark is not expanded. The context suggests 'iudicii', but I have not adopted it.\",\"L1 last word unresolved at 5 glyphs.\",\"L5 'approbatam', L6 'sessiones', L7 'monasterium' and L2 'quod' are standard suspension or contraction expansions; I did not check them in the bank.\"],\n\"unclassified_marks\":[\"L1, end of line: a small hook at the right edge. It may be part of the abbreviation on the last word, or a stray stroke.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ſecte funeſtiſſime eōs [...5...]'\",\"L2 read as 'Qđ ſi fecerint et hoc fc̄m fuiſ'\",\"L3 read as 'ſe domino uolente ꝯſtit'it'\",\"L4 read as 'poſt rem in examine iudia''\",\"L5 read as 'apbatam domum ul̄ poſ'\",\"L6 read as 'ſeſſiōes in qua conuenerit'\",\"L7 read as 'uel moāſt'ium eius ciuita'\",\"L8 read as 'tis orthodoxe ecc̄e in cuius'\"],\"items\":[\"M1: read in line 2 as the large initial Q of 'Quod' (the dark ink, not the faint pale letter behind it, which is another region's ink)\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"qƺ alterum locum opatiri\",\"why_it_differs\":\"The second seat reads a line above L1. The only ink above L1 is cut-off descenders, outside this region's 8 lines.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"[...5...]\",\"constrained\":\"[...5...]\",\"second_seat\":\"regēt̄\",\"why_it_differs\":\"The second seat commits to a reading; I leave the word unresolved.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"Qđ ... fecerint ... fc̄m\",\"constrained\":\"Quod ... factum\",\"second_seat\":\"Poſt ... fecer̄int ... fr̄m\",\"why_it_differs\":\"The initial is Q, not P. The letters of the 5th word are f-c with a macron, not f-r. I see no mark on 'fecerint'.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"examine iudia'\",\"constrained\":\"examine iudi[...2...]\",\"second_seat\":\"exame urdia\",\"why_it_differs\":\"The ink shows the -in- in 'examine'. The 5th word starts i-u, not u-r.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"apbatam\",\"constrained\":\"approbatam\",\"second_seat\":\"appbatam\",\"why_it_differs\":\"We read the pro-stroke on the first p differently: one p carries the mark, not two separate p's.\"},{\"id\":\"D6\",\"line\":3,\"blind\":\"ꝯſtit'it\",\"constrained\":\"con[...1...]stitit\",\"second_seat\":\"ꝯſtitit\",\"why_it_differs\":\"The second seat leaves out the superscript mark after 'ſtit'.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"ecc̄e\",\"constrained\":\"ecclesie\",\"second_seat\":\"cec̄e\",\"why_it_differs\":\"The first letter is e, not c.\"},{\"id\":\"D8\",\"line\":9,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"interior in beatus. adeli ſi / uo ignorante domino ſciē\",\"why_it_differs\":\"These lines are outside this region (L1-L8 only). The cut-off tops below L8 are painted-out or other-region ink.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 3,
+     "mark": "macron/curl above the o of 'eos'"
+    },
+    {
+     "line": 1,
+     "word": 4,
+     "mark": "macron above, and a hooked stroke at the end of the last word"
+    },
+    {
+     "line": 2,
+     "word": 1,
+     "mark": "stroke through the ascender of the d after the large initial Q (M1)"
+    },
+    {
+     "line": 2,
+     "word": 5,
+     "mark": "macron above 'fcm'"
+    },
+    {
+     "line": 2,
+     "word": 6,
+     "mark": "line-end hook after 'fuiſ' (word continues on the next line)"
+    },
+    {
+     "line": 3,
+     "word": 4,
+     "mark": "con-sign ꝯ at the start; superscript hook after 'ſtit'"
+    },
+    {
+     "line": 4,
+     "word": 5,
+     "mark": "superscript hook at the end of 'iudia'"
+    },
+    {
+     "line": 5,
+     "word": 1,
+     "mark": "stroke below p (pro) in 'apbatam'"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "macron over the l of 'ul'"
+    },
+    {
+     "line": 5,
+     "word": 4,
+     "mark": "line-end hyphen stroke after 'poſ'"
+    },
+    {
+     "line": 6,
+     "word": 1,
+     "mark": "macron over the o of 'ſeſſioes'"
+    },
+    {
+     "line": 7,
+     "word": 2,
+     "mark": "macron over the a and an er/ter sign in 'moaſtium'"
+    },
+    {
+     "line": 8,
+     "word": 3,
+     "mark": "macron over the cc of 'ecce'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſecte funeſtiſſime eōs [...5...]",
+     "unresolved_spans": [
+      "word 4: about 5 glyphs, reads like 'regēt' or 'recēpt', not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "Qđ ſi fecerint et hoc fc̄m fuiſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſe domino uolente ꝯſtit'it",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "poſt rem in examine iudia'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "apbatam domum ul̄ poſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ſeſſiōes in qua conuenerit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "uel moāſt'ium eius ciuita",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tis orthodoxe ecc̄e in cuius",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A penalty clause against heretical meetings: if they meet with the owner's consent, the house or estate is forfeited to the orthodox church of the city. The rubric was not checked against the titulus bank, so no title is claimed.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſecte funeſtiſſime eōs [...5...]",
+     "unresolved_spans": [
+      "word 4, 5 glyphs"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "Qđ ſi fecerint et hoc fc̄m fuiſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſe domino uolente ꝯſtit'it",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "poſt rem in examine iudia'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "apbatam domum ul̄ poſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ſeſſiōes in qua conuenerit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "uel moāſt'ium eius ciuita",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tis orthodoxe ecc̄e in cuius",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "secte funestissime eos [...5...]"
+    },
+    {
+     "line": 2,
+     "text": "Quod si fecerint et hoc factum fuis-"
+    },
+    {
+     "line": 3,
+     "text": "se domino uolente con[...1...]stitit (mark after 'stit' not expanded)"
+    },
+    {
+     "line": 4,
+     "text": "post rem in examine iudi[...2...] (final mark not expanded)"
+    },
+    {
+     "line": 5,
+     "text": "approbatam domum uel pos-"
+    },
+    {
+     "line": 6,
+     "text": "sessiones in qua conuenerit"
+    },
+    {
+     "line": 7,
+     "text": "uel monasterium eius ciuita-"
+    },
+    {
+     "line": 8,
+     "text": "tis orthodoxe ecclesie in cuius"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 2,
+     "form": "fc̄m",
+     "authority": "lookup_abbreviation",
+     "chosen": "factum",
+     "rejected_rival": "confectum (needs ꝯ, which is not in the ink)"
+    },
+    {
+     "line": 8,
+     "form": "ecc̄e",
+     "authority": "lookup_abbreviation",
+     "chosen": "ecclesiae / ecclesie",
+     "rejected_rival": "none"
+    }
+   ],
+   "flags": [
+    "L3 'ꝯſtit'it': the inventory does not have this form. The letters are clear, but the mark is left unexpanded. The context suggests 'constiterit', but I have not adopted it.",
+    "L4 'iudia'': the mark is not expanded. The context suggests 'iudicii', but I have not adopted it.",
+    "L1 last word unresolved at 5 glyphs.",
+    "L5 'approbatam', L6 'sessiones', L7 'monasterium' and L2 'quod' are standard suspension or contraction expansions; I did not check them in the bank."
+   ],
+   "unclassified_marks": [
+    "L1, end of line: a small hook at the right edge. It may be part of the abbreviation on the last word, or a stray stroke."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ſecte funeſtiſſime eōs [...5...]'",
+     "L2 read as 'Qđ ſi fecerint et hoc fc̄m fuiſ'",
+     "L3 read as 'ſe domino uolente ꝯſtit'it'",
+     "L4 read as 'poſt rem in examine iudia''",
+     "L5 read as 'apbatam domum ul̄ poſ'",
+     "L6 read as 'ſeſſiōes in qua conuenerit'",
+     "L7 read as 'uel moāſt'ium eius ciuita'",
+     "L8 read as 'tis orthodoxe ecc̄e in cuius'"
+    ],
+    "items": [
+     "M1: read in line 2 as the large initial Q of 'Quod' (the dark ink, not the faint pale letter behind it, which is another region's ink)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "qƺ alterum locum opatiri",
+     "why_it_differs": "The second seat reads a line above L1. The only ink above L1 is cut-off descenders, outside this region's 8 lines."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...5...]",
+     "constrained": "[...5...]",
+     "second_seat": "regēt̄",
+     "why_it_differs": "The second seat commits to a reading; I leave the word unresolved."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "Qđ ... fecerint ... fc̄m",
+     "constrained": "Quod ... factum",
+     "second_seat": "Poſt ... fecer̄int ... fr̄m",
+     "why_it_differs": "The initial is Q, not P. The letters of the 5th word are f-c with a macron, not f-r. I see no mark on 'fecerint'."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "examine iudia'",
+     "constrained": "examine iudi[...2...]",
+     "second_seat": "exame urdia",
+     "why_it_differs": "The ink shows the -in- in 'examine'. The 5th word starts i-u, not u-r."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "apbatam",
+     "constrained": "approbatam",
+     "second_seat": "appbatam",
+     "why_it_differs": "We read the pro-stroke on the first p differently: one p carries the mark, not two separate p's."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "ꝯſtit'it",
+     "constrained": "con[...1...]stitit",
+     "second_seat": "ꝯſtitit",
+     "why_it_differs": "The second seat leaves out the superscript mark after 'ſtit'."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "ecc̄e",
+     "constrained": "ecclesie",
+     "second_seat": "cec̄e",
+     "why_it_differs": "The first letter is e, not c."
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "interior in beatus. adeli ſi / uo ignorante domino ſciē",
+     "why_it_differs": "These lines are outside this region (L1-L8 only). The cut-off tops below L8 are painted-out or other-region ink."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  62978,
+  11551,
+  32735
+ ],
+ "usd": 0.8117,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b03: 8 line(s), 1 item(s).\n  L1: rows 8-65 of the image\n  L2: rows 65-102 of the image\n  L3: rows 102-152 of the image\n  L4: rows 152-200 of the image\n  L5: rows 200-238 of the image\n  L6: rows 238-287 of the image\n  L7: rows 287-322 of the image\n  L8: rows 322-374 of the image\n  M1: large, at x 226-295, y 11-98 (30% across, 3% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"qƺ alterum locum opatiri\", \"why_it_differs\": \"The second seat reads a line above L1. The only ink above L1 is cut-off descenders, outside this region's 8 lines.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...5...]\", \"constrained\": \"[...5...]\", \"second_seat\": \"regēt̄\", \"why_it_differs\": \"The second seat commits to a reading; I leave the word unresolved.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"Qđ ... fecerint ... fc̄m\", \"constrained\": \"Quod ... factum\", \"second_seat\": \"Poſt ... fecer̄int ... fr̄m\", \"why_it_differs\": \"The initial is Q, not P. The letters of the 5th word are f-c with a macron, not f-r. I see no mark on 'fecerint'.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"examine iudia'\", \"constrained\": \"examine iudi[...2...]\", \"second_seat\": \"exame urdia\", \"why_it_differs\": \"The ink shows the -in- in 'examine'. The 5th word starts i-u, not u-r.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"apbatam\", \"constrained\": \"approbatam\", \"second_seat\": \"appbatam\", \"why_it_differs\": \"We read the pro-stroke on the first p differently: one p carries the mark, not two separate p's.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"ꝯſtit'it\", \"constrained\": \"con[...1...]stitit\", \"second_seat\": \"ꝯſtitit\", \"why_it_differs\": \"The second seat leaves out the superscript mark after 'ſtit'.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"ecc̄e\", \"constrained\": \"ecclesie\", \"second_seat\": \"cec̄e\", \"why_it_differs\": \"The first letter is e, not c.\"}, {\"id\": \"D8\", \"line\": 9, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"interior in beatus. adeli ſi / uo ignorante domino ſciē\", \"why_it_differs\": \"These lines are outside this region (L1-L8 only). The cut-off tops below L8 are painted-out or other-region ink.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01FornFxRGUfq2Esgzz6sZ12",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019Wnm93zaqCxandxk1Gbtkd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_011ZV9BH3pTjjB1vfJobuDfK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Dk3W4n9bNxUbcX8ZExec7a",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01WNsLNq6D7V3qaXHJXMP3P5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01EME4j68qC6s2unbiCbMvK2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FornFxRGUfq2Esgzz6sZ12",
+   "content": "line 1: rows 0-73, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019Wnm93zaqCxandxk1Gbtkd",
+   "content": "line 2: rows 57-110, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011ZV9BH3pTjjB1vfJobuDfK",
+   "content": "line 3: rows 94-160, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Dk3W4n9bNxUbcX8ZExec7a",
+   "content": "line 4: rows 144-208, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WNsLNq6D7V3qaXHJXMP3P5",
+   "content": "line 5: rows 192-246, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EME4j68qC6s2unbiCbMvK2",
+   "content": "line 8: rows 314-382, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b03__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

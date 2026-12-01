@@ -1,0 +1,549 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r07",
+ "unit": "g1r07_b07",
+ "first_line": 49,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b07: 8 line(s), 3 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-77 of the image; 2 small stroke(s) just off the line\n  L3: rows 77-107 of the image\n  L4: rows 107-138 of the image; 1 small stroke(s) just off the line\n  L5: rows 138-173 of the image; 1 small stroke(s) just off the line\n  L6: rows 173-206 of the image\n  L7: rows 206-238 of the image; 1 small stroke(s) just off the line\n  L8: rows 238-276 of the image; 1 small stroke(s) just off the line\n  M8: large, at x 345-379, y 14-71 (43% across, 5% down)\n  M9: large, at x 345-408, y 110-178 (43% across, 39% down)\n  M10: large, at x 446-467, y 182-236 (55% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Jo.\n  chamatici\n  pucerna\n  iſpiritu. theos\n  umatur inde\n  pucen. qui\n  ſpmen ſcmen ex\n  materie ipsa\n  preſſiſſe di\n  cebat defi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015rxZJ1TZtQFFM8gNk7xMNv",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"sp\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01TwTNAUhnu64M9AR8SPyCfc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"scm\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_0137xUsaq4MsS88EimRWSihw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"mancip\\u0101\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015rxZJ1TZtQFFM8gNk7xMNv",
+   "content": "{\"query\": \"spē\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"SPE\", \"expansions\": [\"Sanctus Petrus\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"Spe\", \"expansions\": [\"Speculum\", \"Speculator\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"spe\", \"expansions\": [\"specie\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"spe\", \"expansions\": [\"spem\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"spe\", \"expansions\": [\"speciem\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"spe\", \"expansions\": [\"speciem\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"spe\", \"expansions\": [\"spherae\"], \"mark_layer\": \"below:8\"}, {\"characters\": \"Sp[e]\", \"expansions\": [\"Sanctus Petrus\"], \"mark_layer\": \"above:3|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TwTNAUhnu64M9AR8SPyCfc",
+   "content": "{\"query\": \"scmē\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0137xUsaq4MsS88EimRWSihw",
+   "content": "{\"query\": \"mancipā\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"mark\":\"a comma-like stroke after 'pucuma', followed by a single minim 'ı'\",\"position\":\"on the baseline, near the end of the line\"},\n {\"line\":2,\"mark\":\"a bar over the 'e' of 'ſpe'\",\"position\":\"above the word, glyph 4\"},\n {\"line\":2,\"mark\":\"a point after 'ſpē'\",\"position\":\"on the baseline\"},\n {\"line\":2,\"mark\":\"a final 'ꝝ' (-rum sign) on 'thco'\",\"position\":\"on the baseline, at the end of the line\"},\n {\"line\":3,\"mark\":\"points between 'ı', 'ma', 't' and 'inte'\",\"position\":\"mid-line\"},\n {\"line\":4,\"mark\":\"a point after 'pucu'\",\"position\":\"on the baseline\"},\n {\"line\":5,\"mark\":\"a bar over 'ſpm'\",\"position\":\"above the word\"},\n {\"line\":5,\"mark\":\"a bar over 'ſcm'\",\"position\":\"above the word\"},\n {\"line\":6,\"mark\":\"a bar over the final 'a' of 'mancipa'\",\"position\":\"above the word, at the end\"},\n {\"line\":7,\"mark\":\"a p whose descender may be crossed or curled (possibly the 'pro' sign)\",\"position\":\"below the line, glyph 1\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\"pucuma, ı\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"ıſpē. thcoꝝ\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"ı. ma. t. inte\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"pucu. qui\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"ſpm̄ ſcm̄ ex\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"mancipā\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"pcessisse di\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"cebat desi\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"A gloss column, apparently on the forms of conveyance and the procedure of a case ('mancipa-', 'processisse dicebat'). Lines 1-2 and 4 do not make clear sense. The minim groups in 'pucuma' and 'pucu' allow more than one division, so I do not choose a word from the context.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"[...6...], ı\",\"unresolved_spans\":[\"[...6...]: the minim group read 'pucuma'. The letters might admit 'pincerna', but I cannot tell from the ink\"]},\n {\"line\":2,\"text\":\"ıſpē. [...4...]ꝝ\",\"unresolved_spans\":[\"[...4...]: read 'thco' or 'theo'. Undetermined\"]},\n {\"line\":3,\"text\":\"ı. ma. t. inte\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"[...4...]. qui\",\"unresolved_spans\":[\"[...4...]: read 'pucu' or 'puc(e)n'. Undetermined\"]},\n {\"line\":5,\"text\":\"ſpm̄ ſcm̄ ex\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"mancipā\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"pcessisse di\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"cebat desi\",\"unresolved_spans\":[]}\n],\n\"expansion\":[\n {\"line\":2,\"form\":\"ſpē\",\"expansion\":\"not expanded: the inventory gives 'spe' as specie, spem or speciem, and the letters alone cannot choose between them\"},\n {\"line\":5,\"form\":\"ſpm̄ ſcm̄\",\"expansion\":\"not expanded: the inventory has no entry for 'scmē'\"},\n {\"line\":6,\"form\":\"mancipā\",\"expansion\":\"not expanded: the inventory has no entry for 'mancipā'\"},\n {\"line\":7,\"form\":\"pcessisse\",\"expansion\":\"possibly 'processisse', if the mark on the p is the pro-sign; I have not confirmed this\"},\n {\"line\":8,\"form\":\"dicebat\",\"expansion\":\"di|cebat is carried over from line 7 to line 8; no expansion needed\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"'scmē' is not in the inventory, so it is flagged and left unexpanded\",\n \"'mancipā' is not in the inventory, so it is flagged and left unexpanded\",\n \"'spē' has several attested expansions and is left unexpanded\",\n \"Lines 1, 2 and 4 contain undetermined minim and letter groups\",\n \"No term-of-art or title lookup was used\"\n],\n\"unclassified_marks\":[\n \"Off line 4, to the right at about x 515-550: a short group of about 3 glyphs that looks like 'ꝛie' or 'c̄ie'. It may be a marginal note or a signe de renvoi (cross-reference mark). Recorded as [...3...], not transcribed\",\n \"Off line 8, to the left at about x 340, y 235: a curved hairline stroke. It may be a flourish or a paraph and does not appear to be writing\"\n],\n\"ink_checklist\":{\n \"lines\":[\n  \"L1: read as 'pucuma, ı'\",\n  \"L2: read as 'ıſpē. thcoꝝ'. The 2 small strokes just off the line are attached to 'ſpē' as its bar and point\",\n  \"L3: read as 'ı. ma. t. inte'\",\n  \"L4: read as 'pucu. qui'. The small stroke just off the line is the marginal group to the right (see unclassified_marks)\",\n  \"L5: read as 'ſpm̄ ſcm̄ ex'. The small stroke just off the line is attached to 'ſpm̄' as its bar\",\n  \"L6: read as 'mancipā'\",\n  \"L7: read as 'pcessisse di'. The small stroke just off the line is attached to the initial p as its descender mark\",\n  \"L8: read as 'cebat desi'. The small stroke just off the line is the hairline at the left (see unclassified_marks)\"\n ],\n \"items\":[\n  \"M8: read across lines 1-2 as the descender of the 'p' of 'pucuma' (line 1) together with the initial 'ı' of line 2\",\n  \"M9: read across lines 4-5 as the 'p' of 'pucu' (line 4) and the 'ſp' of 'ſpm̄' (line 5)\",\n  \"M10: read in line 6 as the 'ip' of 'mancipā', with the p descender running down to line 7\"\n ]\n},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":0,\"blind\":\"(nothing)\",\"constrained\":\"(nothing)\",\"second_seat\":\"Jo. / chamatici\",\"why_it_differs\":\"The second seat reads two extra lines above line 1. That ink is clipped or painted out at the top of the image, so I did not read it\"},\n {\"id\":\"D2\",\"line\":1,\"blind\":\"pucuma, ı\",\"constrained\":\"[...6...], ı\",\"second_seat\":\"pucerna\",\"why_it_differs\":\"The minim group can be divided in different ways, and the second seat leaves out the trailing ı\"},\n {\"id\":\"D3\",\"line\":2,\"blind\":\"ıſpē. thcoꝝ\",\"constrained\":\"ıſpē. [...4...]ꝝ\",\"second_seat\":\"iſpiritu. theos\",\"why_it_differs\":\"The second seat expands ſpē as 'spiritu', which the inventory does not attest. It also reads the final ꝝ as s\"},\n {\"id\":\"D4\",\"line\":3,\"blind\":\"ı. ma. t. inte\",\"constrained\":\"ı. ma. t. inte\",\"second_seat\":\"umatur inde\",\"why_it_differs\":\"The second seat joins the pointed pieces into one word and reads t as d\"},\n {\"id\":\"D5\",\"line\":4,\"blind\":\"pucu. qui\",\"constrained\":\"[...4...]. qui\",\"second_seat\":\"pucen. qui\",\"why_it_differs\":\"We read the minims after 'puc' differently\"},\n {\"id\":\"D6\",\"line\":5,\"blind\":\"ſpm̄ ſcm̄ ex\",\"constrained\":\"ſpm̄ ſcm̄ ex\",\"second_seat\":\"ſpmen ſcmen ex\",\"why_it_differs\":\"The second seat expands the bars as '-en', which is not attested\"},\n {\"id\":\"D7\",\"line\":6,\"blind\":\"mancipā\",\"constrained\":\"mancipā\",\"second_seat\":\"materie ipsa\",\"why_it_differs\":\"The letters are read differently: I see a single word, the second seat sees two\"},\n {\"id\":\"D8\",\"line\":7,\"blind\":\"pcessisse di\",\"constrained\":\"pcessisse di\",\"second_seat\":\"preſſiſſe di\",\"why_it_differs\":\"The mark on the p and the letters 'ce' versus 're' are read differently\"},\n {\"id\":\"D9\",\"line\":8,\"blind\":\"cebat desi\",\"constrained\":\"cebat desi\",\"second_seat\":\"cebat defi\",\"why_it_differs\":\"We disagree on whether the letter is long s or f\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r07 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r07_b07: 8 line(s), 3 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-77 of the image; 2 small stroke(s) just off the line\n  L3: rows 77-107 of the image\n  L4: rows 107-138 of the image; 1 small stroke(s) just off the line\n  L5: rows 138-173 of the image; 1 small stroke(s) just off the line\n  L6: rows 173-206 of the image\n  L7: rows 206-238 of the image; 1 small stroke(s) just off the line\n  L8: rows 238-276 of the image; 1 small stroke(s) just off the line\n  M8: large, at x 345-379, y 14-71 (43% across, 5% down)\n  M9: large, at x 345-408, y 110-178 (43% across, 39% down)\n  M10: large, at x 446-467, y 182-236 (55% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"Jo. / chamatici\", \"why_it_differs\": \"The second seat reads two extra lines above line 1. That ink is clipped or painted out at the top of the image, so I did not read it\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"pucuma, ı\", \"constrained\": \"[...6...], ı\", \"second_seat\": \"pucerna\", \"why_it_differs\": \"The minim group can be divided in different ways, and the second seat leaves out the trailing ı\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"ıſpē. thcoꝝ\", \"constrained\": \"ıſpē. [...4...]ꝝ\", \"second_seat\": \"iſpiritu. theos\", \"why_it_differs\": \"The second seat expands ſpē as 'spiritu', which the inventory does not attest. It also reads the final ꝝ as s\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"ı. ma. t. inte\", \"constrained\": \"ı. ma. t. inte\", \"second_seat\": \"umatur inde\", \"why_it_differs\": \"The second seat joins the pointed pieces into one word and reads t as d\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"pucu. qui\", \"constrained\": \"[...4...]. qui\", \"second_seat\": \"pucen. qui\", \"why_it_differs\": \"We read the minims after 'puc' differently\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"ſpm̄ ſcm̄ ex\", \"constrained\": \"ſpm̄ ſcm̄ ex\", \"second_seat\": \"ſpmen ſcmen ex\", \"why_it_differs\": \"The second seat expands the bars as '-en', which is not attested\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"mancipā\", \"constrained\": \"mancipā\", \"second_seat\": \"materie ipsa\", \"why_it_differs\": \"The letters are read differently: I see a single word, the second seat sees two\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"pcessisse di\", \"constrained\": \"pcessisse di\", \"second_seat\": \"preſſiſſe di\", \"why_it_differs\": \"The mark on the p and the letters 'ce' versus 're' are read differently\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"cebat desi\", \"constrained\": \"cebat desi\", \"second_seat\": \"cebat defi\", \"why_it_differs\": \"We disagree on whether the letter is long s or f\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01RTL57nUni3rPAGHHpSHz3Y",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_016dCtMmkUvxGwnGBk5GxdS3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01ADrmBLmKFDZAmz39ZrYdSd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WKQ9LeUUzPzjfeZAi9vy89",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01AsAPS85jmVeHd5xT9prJ3c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_016sxwsZM8XHRXaEmKiuYf77",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01FNF99bXmCDvfhGe8AmEky3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011wkzFKYVBNQqkQhEpDSZ9C",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RTL57nUni3rPAGHHpSHz3Y",
+   "content": "line 1: rows 0-49, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016dCtMmkUvxGwnGBk5GxdS3",
+   "content": "line 2: rows 33-85, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ADrmBLmKFDZAmz39ZrYdSd",
+   "content": "line 3: rows 69-115, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WKQ9LeUUzPzjfeZAi9vy89",
+   "content": "line 4: rows 99-146, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AsAPS85jmVeHd5xT9prJ3c",
+   "content": "line 5: rows 130-181, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016sxwsZM8XHRXaEmKiuYf77",
+   "content": "line 6: rows 165-214, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FNF99bXmCDvfhGe8AmEky3",
+   "content": "line 7: rows 198-246, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011wkzFKYVBNQqkQhEpDSZ9C",
+   "content": "line 8: rows 230-284, magnified x1.98; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r07_b07__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "a comma-like stroke after 'pucuma', followed by a single minim 'ı'",
+     "position": "on the baseline, near the end of the line"
+    },
+    {
+     "line": 2,
+     "mark": "a bar over the 'e' of 'ſpe'",
+     "position": "above the word, glyph 4"
+    },
+    {
+     "line": 2,
+     "mark": "a point after 'ſpē'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 2,
+     "mark": "a final 'ꝝ' (-rum sign) on 'thco'",
+     "position": "on the baseline, at the end of the line"
+    },
+    {
+     "line": 3,
+     "mark": "points between 'ı', 'ma', 't' and 'inte'",
+     "position": "mid-line"
+    },
+    {
+     "line": 4,
+     "mark": "a point after 'pucu'",
+     "position": "on the baseline"
+    },
+    {
+     "line": 5,
+     "mark": "a bar over 'ſpm'",
+     "position": "above the word"
+    },
+    {
+     "line": 5,
+     "mark": "a bar over 'ſcm'",
+     "position": "above the word"
+    },
+    {
+     "line": 6,
+     "mark": "a bar over the final 'a' of 'mancipa'",
+     "position": "above the word, at the end"
+    },
+    {
+     "line": 7,
+     "mark": "a p whose descender may be crossed or curled (possibly the 'pro' sign)",
+     "position": "below the line, glyph 1"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "pucuma, ı",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ıſpē. thcoꝝ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ı. ma. t. inte",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "pucu. qui",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ſpm̄ ſcm̄ ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "mancipā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pcessisse di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cebat desi",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss column, apparently on the forms of conveyance and the procedure of a case ('mancipa-', 'processisse dicebat'). Lines 1-2 and 4 do not make clear sense. The minim groups in 'pucuma' and 'pucu' allow more than one division, so I do not choose a word from the context.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...6...], ı",
+     "unresolved_spans": [
+      "[...6...]: the minim group read 'pucuma'. The letters might admit 'pincerna', but I cannot tell from the ink"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ıſpē. [...4...]ꝝ",
+     "unresolved_spans": [
+      "[...4...]: read 'thco' or 'theo'. Undetermined"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ı. ma. t. inte",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "[...4...]. qui",
+     "unresolved_spans": [
+      "[...4...]: read 'pucu' or 'puc(e)n'. Undetermined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "ſpm̄ ſcm̄ ex",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "mancipā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pcessisse di",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cebat desi",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "ſpē",
+     "expansion": "not expanded: the inventory gives 'spe' as specie, spem or speciem, and the letters alone cannot choose between them"
+    },
+    {
+     "line": 5,
+     "form": "ſpm̄ ſcm̄",
+     "expansion": "not expanded: the inventory has no entry for 'scmē'"
+    },
+    {
+     "line": 6,
+     "form": "mancipā",
+     "expansion": "not expanded: the inventory has no entry for 'mancipā'"
+    },
+    {
+     "line": 7,
+     "form": "pcessisse",
+     "expansion": "possibly 'processisse', if the mark on the p is the pro-sign; I have not confirmed this"
+    },
+    {
+     "line": 8,
+     "form": "dicebat",
+     "expansion": "di|cebat is carried over from line 7 to line 8; no expansion needed"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "'scmē' is not in the inventory, so it is flagged and left unexpanded",
+    "'mancipā' is not in the inventory, so it is flagged and left unexpanded",
+    "'spē' has several attested expansions and is left unexpanded",
+    "Lines 1, 2 and 4 contain undetermined minim and letter groups",
+    "No term-of-art or title lookup was used"
+   ],
+   "unclassified_marks": [
+    "Off line 4, to the right at about x 515-550: a short group of about 3 glyphs that looks like 'ꝛie' or 'c̄ie'. It may be a marginal note or a signe de renvoi (cross-reference mark). Recorded as [...3...], not transcribed",
+    "Off line 8, to the left at about x 340, y 235: a curved hairline stroke. It may be a flourish or a paraph and does not appear to be writing"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'pucuma, ı'",
+     "L2: read as 'ıſpē. thcoꝝ'. The 2 small strokes just off the line are attached to 'ſpē' as its bar and point",
+     "L3: read as 'ı. ma. t. inte'",
+     "L4: read as 'pucu. qui'. The small stroke just off the line is the marginal group to the right (see unclassified_marks)",
+     "L5: read as 'ſpm̄ ſcm̄ ex'. The small stroke just off the line is attached to 'ſpm̄' as its bar",
+     "L6: read as 'mancipā'",
+     "L7: read as 'pcessisse di'. The small stroke just off the line is attached to the initial p as its descender mark",
+     "L8: read as 'cebat desi'. The small stroke just off the line is the hairline at the left (see unclassified_marks)"
+    ],
+    "items": [
+     "M8: read across lines 1-2 as the descender of the 'p' of 'pucuma' (line 1) together with the initial 'ı' of line 2",
+     "M9: read across lines 4-5 as the 'p' of 'pucu' (line 4) and the 'ſp' of 'ſpm̄' (line 5)",
+     "M10: read in line 6 as the 'ip' of 'mancipā', with the p descender running down to line 7"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "Jo. / chamatici",
+     "why_it_differs": "The second seat reads two extra lines above line 1. That ink is clipped or painted out at the top of the image, so I did not read it"
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "pucuma, ı",
+     "constrained": "[...6...], ı",
+     "second_seat": "pucerna",
+     "why_it_differs": "The minim group can be divided in different ways, and the second seat leaves out the trailing ı"
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "ıſpē. thcoꝝ",
+     "constrained": "ıſpē. [...4...]ꝝ",
+     "second_seat": "iſpiritu. theos",
+     "why_it_differs": "The second seat expands ſpē as 'spiritu', which the inventory does not attest. It also reads the final ꝝ as s"
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "ı. ma. t. inte",
+     "constrained": "ı. ma. t. inte",
+     "second_seat": "umatur inde",
+     "why_it_differs": "The second seat joins the pointed pieces into one word and reads t as d"
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "pucu. qui",
+     "constrained": "[...4...]. qui",
+     "second_seat": "pucen. qui",
+     "why_it_differs": "We read the minims after 'puc' differently"
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "ſpm̄ ſcm̄ ex",
+     "constrained": "ſpm̄ ſcm̄ ex",
+     "second_seat": "ſpmen ſcmen ex",
+     "why_it_differs": "The second seat expands the bars as '-en', which is not attested"
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "mancipā",
+     "constrained": "mancipā",
+     "second_seat": "materie ipsa",
+     "why_it_differs": "The letters are read differently: I see a single word, the second seat sees two"
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "pcessisse di",
+     "constrained": "pcessisse di",
+     "second_seat": "preſſiſſe di",
+     "why_it_differs": "The mark on the p and the letters 'ce' versus 're' are read differently"
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "cebat desi",
+     "constrained": "cebat desi",
+     "second_seat": "cebat defi",
+     "why_it_differs": "We disagree on whether the letter is long s or f"
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  29850,
+  12696,
+  29892
+ ],
+ "usd": 0.6472,
+ "protocol": "compact-fresh-adj"
+}

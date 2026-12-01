@@ -1,0 +1,441 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r05",
+ "unit": "g1r05",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r05 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r05: 3 line(s), 11 item(s).\n  L1: rows 72-100 of the image; 2 small stroke(s) just off the line\n  L2: rows 100-121 of the image\n  L3: rows 121-153 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 204-207, y 34-37 (38% across, 18% down)\n  M2: isolated, at x 233-239, y 49-53 (43% across, 26% down)\n  M3: isolated, at x 96-127, y 56-68 (18% across, 30% down)\n  M4: interlinear, at x 75-82, y 74-78 (14% across, 39% down)\n  M5: interlinear, at x 165-172, y 75-82 (31% across, 40% down)\n  M6: interlinear, at x 126-153, y 76-82 (23% across, 40% down)\n  M7: interlinear, at x 236-247, y 79-84 (44% across, 42% down)\n  M8: large, at x 98-122, y 105-144 (18% across, 56% down)\n  M9: interlinear, at x 282-289, y 120-126 (52% across, 64% down)\n  M10: interlinear, at x 254-259, y 123-127 (47% across, 65% down)\n  M11: interlinear, at x 330-338, y 123-128 (61% across, 65% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ad Hreside po pu et adi\n  pu hereside po pu et adi\n  libus acupero hereside po pu et adi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0135qQEXVNhj1UkPvUMkDE26",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pu~\"}"
+     }
+    },
+    {
+     "id": "toolu_01N1ksQo11x33qYcC2i3xyid",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"lib;\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0135qQEXVNhj1UkPvUMkDE26",
+   "content": "{\"query\": \"pu~\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"pu\", \"expansions\": [\"proverbiorum liber\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"pu\", \"expansions\": [\"proverbiorum liber\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"pu\", \"expansions\": [\"prout\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"pu\", \"expansions\": [\"parum\"], \"mark_layer\": \"above:2|below:7\"}, {\"characters\": \"PU\", \"expansions\": [\"Praefectus urbi, -Praefectus vigilium\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"pu\", \"expansions\": [\"praevalet\"], \"mark_layer\": \"above:1|groundline:6|below:9\"}, {\"characters\": \"pu\", \"expansions\": [\"provsionis\"], \"mark_layer\": \"above:1,2|below:7\"}, {\"characters\": \"pu\", \"expansions\": [\"provisinorum denariorum\"], \"mark_layer\": \"groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01N1ksQo11x33qYcC2i3xyid",
+   "content": "{\"query\": \"lib;\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"lib\", \"expansions\": [\"Ad libitum\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"lib\", \"expansions\": [\"liber\"], \"mark_layer\": \"above:3|groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"where\": \"M5 (x165-172, y75-82), a short stroke above the word after 'h'\", \"kind\": \"suspension stroke above, not expanded\"},\n  {\"line\": 1, \"where\": \"M6 (x126-153, y76-82), above the second word\", \"kind\": \"stroke above (macron or hook), not expanded\"},\n  {\"line\": 1, \"where\": \"M7 (x236-247, y79-84), above 'pu'\", \"kind\": \"tilde or suspension above, not expanded\"},\n  {\"line\": 1, \"where\": \"after 'h' in the third word\", \"kind\": \"apostrophe-like hook, possibly the -er- mark, not expanded\"},\n  {\"line\": 1, \"where\": \"the 'e' standing alone before 'pu'\", \"kind\": \"bar above, not expanded\"},\n  {\"line\": 1, \"where\": \"the sign after 'pu'\", \"kind\": \"tironian et (⁊)\"},\n  {\"line\": 3, \"where\": \"after 'lib'\", \"kind\": \"semicolon-shaped mark (-us or -et), not expanded\"},\n  {\"line\": 3, \"where\": \"after 'h' and after 'd' near the end of the line\", \"kind\": \"apostrophe-like hooks, not expanded\"},\n  {\"line\": 3, \"where\": \"M9, M10, M11 (y120-128), above words in the right half of L3\", \"kind\": \"possible marks above words, not expanded\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"ad dne h'eside e pu ⁊ adi\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"unresolved_spans\": [\"[...1...] after the first letter\", \"[...2...] in the second word\", \"[...6...] in the middle (letters uncertain)\", \"[...14...] at the right end, ink very faded\"]},\n  {\"line\": 3, \"text\": \"lib; acusat e h' d' iar\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A marginal note on a Corpus iuris text. The 'a' above it (M3) looks like a reference sign tying the note to the main text. No title or term of art can be read for certain, so I did not use the titulus or term-of-art banks.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"ad dne h'eside e pu ⁊ adi\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"unresolved_spans\": [\"[...1...]\", \"[...2...]\", \"[...6...]\", \"[...14...]\"]},\n  {\"line\": 3, \"text\": \"lib; acusat e h' d' iar\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"ad dne h(er)eside e pu et adi\", \"note\": \"Only the tironian et and h' as h(er) are expanded. 'dne', 'e' and 'pu' are left as written because the letters do not settle them.\"},\n  {\"line\": 3, \"text\": \"lib(us) acusat e h' d' iar\", \"note\": \"-us is a guess based on context. The '-et' reading is just as possible.\"}\n],\n\"constrained_by_authority\": [\n  {\"span\": \"lib;\", \"authority\": \"lookup_abbreviation 'lib;'\", \"selected\": \"none\", \"rejected_rival\": \"liber / Ad libitum\", \"note\": \"Neither entry matches the semicolon mark, so the bank does not decide this word.\"},\n  {\"span\": \"pu~\", \"authority\": \"lookup_abbreviation 'pu~'\", \"selected\": \"none\", \"rejected_rival\": \"prout / parum / proverbiorum liber\", \"note\": \"Several entries fit and the letters do not choose between them, so I left it unexpanded.\"}\n],\n\"flags\": [\n  \"The second seat's lines 2 and 3 repeat the text of line 1. That is almost certainly a copying error by that reader, not a reading of the ink.\",\n  \"The right half of L2 is too faded to read and is marked as a gap with a glyph count.\",\n  \"Word division in L1 is uncertain between 'h'eside' and 'h'e side'.\"\n],\n\"unclassified_marks\": [\n  {\"item\": \"M1\", \"note\": \"not writing: a speck\"},\n  {\"item\": \"M2\", \"note\": \"not writing: a speck\"}\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": \"L1\", \"answer\": \"read in line 1. The 2 small strokes just off the line are the marks above, M6 and M7.\"},\n    {\"line\": \"L2\", \"answer\": \"partly read in line 2; the right side is a declared gap.\"},\n    {\"line\": \"L3\", \"answer\": \"read in line 3. The 2 small strokes just off the line are hooks above h' and d'.\"}\n  ],\n  \"items\": [\n    {\"item\": \"M1\", \"answer\": \"not writing: a speck in the blank area above\"},\n    {\"item\": \"M2\", \"answer\": \"not writing: a speck\"},\n    {\"item\": \"M3\", \"answer\": \"read as a letter 'a' above the note, probably a reference sign (signe de renvoi)\"},\n    {\"item\": \"M4\", \"answer\": \"attached to 'ad' (L1) as the top of the first letter\"},\n    {\"item\": \"M5\", \"answer\": \"attached to the word after 'h' in L1 as a mark above\"},\n    {\"item\": \"M6\", \"answer\": \"attached to the second word in L1 as a stroke above\"},\n    {\"item\": \"M7\", \"answer\": \"attached to 'pu' (L1) as a tilde above\"},\n    {\"item\": \"M8\", \"answer\": \"attached to the 'q' at the start of L2 as its long descender running into L3\"},\n    {\"item\": \"M9\", \"answer\": \"attached to the faded end of L2 or to the L3 words below as a mark; cannot say which\"},\n    {\"item\": \"M10\", \"answer\": \"attached to 'e' or 'h'' in L3 as a mark above\"},\n    {\"item\": \"M11\", \"answer\": \"attached to 'iar' in L3 as a mark above\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"ad dne h'eside e pu ⁊ adi\", \"constrained\": \"ad dne h'eside e pu ⁊ adi\", \"second_seat\": \"ad Hreside po pu et adi\", \"why_it_differs\": \"The second seat skips the second word 'dne' and reads the standalone 'e' as 'po'. The 'h' has an abbreviation hook, not a capital H.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"constrained\": \"same\", \"second_seat\": \"pu hereside po pu et adi\", \"why_it_differs\": \"The second seat repeats the end of line 1. The ink in line 2 does not match that text.\"},\n  {\"id\": \"D3\", \"line\": 3, \"blind\": \"lib; acusat e h' d' iar\", \"constrained\": \"same\", \"second_seat\": \"libus acupero hereside po pu et adi\", \"why_it_differs\": \"The second seat expands 'lib;' as 'libus' and then repeats line 1. The line ends at 'iar'.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r05 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r05: 3 line(s), 11 item(s).\n  L1: rows 72-100 of the image; 2 small stroke(s) just off the line\n  L2: rows 100-121 of the image\n  L3: rows 121-153 of the image; 2 small stroke(s) just off the line\n  M1: isolated, at x 204-207, y 34-37 (38% across, 18% down)\n  M2: isolated, at x 233-239, y 49-53 (43% across, 26% down)\n  M3: isolated, at x 96-127, y 56-68 (18% across, 30% down)\n  M4: interlinear, at x 75-82, y 74-78 (14% across, 39% down)\n  M5: interlinear, at x 165-172, y 75-82 (31% across, 40% down)\n  M6: interlinear, at x 126-153, y 76-82 (23% across, 40% down)\n  M7: interlinear, at x 236-247, y 79-84 (44% across, 42% down)\n  M8: large, at x 98-122, y 105-144 (18% across, 56% down)\n  M9: interlinear, at x 282-289, y 120-126 (52% across, 64% down)\n  M10: interlinear, at x 254-259, y 123-127 (47% across, 65% down)\n  M11: interlinear, at x 330-338, y 123-128 (61% across, 65% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ad dne h'eside e pu ⁊ adi\", \"constrained\": \"ad dne h'eside e pu ⁊ adi\", \"second_seat\": \"ad Hreside po pu et adi\", \"why_it_differs\": \"The second seat skips the second word 'dne' and reads the standalone 'e' as 'po'. The 'h' has an abbreviation hook, not a capital H.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"constrained\": \"same\", \"second_seat\": \"pu hereside po pu et adi\", \"why_it_differs\": \"The second seat repeats the end of line 1. The ink in line 2 does not match that text.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"lib; acusat e h' d' iar\", \"constrained\": \"same\", \"second_seat\": \"libus acupero hereside po pu et adi\", \"why_it_differs\": \"The second seat expands 'lib;' as 'libus' and then repeats line 1. The line ends at 'iar'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0124s63q81e4iix22TVL8HDX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01KD5pPG526JSow1Ftb4dfz9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01AyocAdrvLRmdaZgkTQTZBA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0124s63q81e4iix22TVL8HDX",
+   "content": "line 1: rows 64-108, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KD5pPG526JSow1Ftb4dfz9",
+   "content": "line 2: rows 92-129, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AyocAdrvLRmdaZgkTQTZBA",
+   "content": "line 3: rows 113-161, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r05__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r05__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r05__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "**Pass 5: adjudication**\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ad dne h'eside e pu ⁊ adi\", \"text\": \"ad dne h'eside e pu ⁊ adi\", \"evidence\": \"G\", \"why\": \"Ink shows a separate word after 'ad', a hooked h', and a lone 'e' with a stroke. It is not 'po'.\", \"authority\": null, \"rejected_rivals\": [\"ad Hreside po pu et adi\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"text\": \"q[...1...] h[...2...] [...6...] [...14...]\", \"evidence\": \"unresolved\", \"why\": \"Ink differs from line 1. After q and h the letters, and the faded right-hand span, are not determinable.\", \"authority\": null, \"rejected_rivals\": [\"pu hereside po pu et adi\"], \"glyph_count\": 23}, {\"id\": \"D3\", \"line\": 3, \"span\": \"lib; acusat e h' d' iar\", \"text\": \"lib; acusat e h' d' iar\", \"evidence\": \"G\", \"why\": \"Ink shows lib; then acusat e h' d' iar. The line ends at 'iar' and does not repeat line 1.\", \"authority\": null, \"rejected_rivals\": [\"libus acupero hereside po pu et adi\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "M5 (x165-172, y75-82), a short stroke above the word after 'h'",
+     "kind": "suspension stroke above, not expanded"
+    },
+    {
+     "line": 1,
+     "where": "M6 (x126-153, y76-82), above the second word",
+     "kind": "stroke above (macron or hook), not expanded"
+    },
+    {
+     "line": 1,
+     "where": "M7 (x236-247, y79-84), above 'pu'",
+     "kind": "tilde or suspension above, not expanded"
+    },
+    {
+     "line": 1,
+     "where": "after 'h' in the third word",
+     "kind": "apostrophe-like hook, possibly the -er- mark, not expanded"
+    },
+    {
+     "line": 1,
+     "where": "the 'e' standing alone before 'pu'",
+     "kind": "bar above, not expanded"
+    },
+    {
+     "line": 1,
+     "where": "the sign after 'pu'",
+     "kind": "tironian et (⁊)"
+    },
+    {
+     "line": 3,
+     "where": "after 'lib'",
+     "kind": "semicolon-shaped mark (-us or -et), not expanded"
+    },
+    {
+     "line": 3,
+     "where": "after 'h' and after 'd' near the end of the line",
+     "kind": "apostrophe-like hooks, not expanded"
+    },
+    {
+     "line": 3,
+     "where": "M9, M10, M11 (y120-128), above words in the right half of L3",
+     "kind": "possible marks above words, not expanded"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ad dne h'eside e pu ⁊ adi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "q[...1...] h[...2...] [...6...] [...14...]",
+     "unresolved_spans": [
+      "[...1...] after the first letter",
+      "[...2...] in the second word",
+      "[...6...] in the middle (letters uncertain)",
+      "[...14...] at the right end, ink very faded"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "lib; acusat e h' d' iar",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal note on a Corpus iuris text. The 'a' above it (M3) looks like a reference sign tying the note to the main text. No title or term of art can be read for certain, so I did not use the titulus or term-of-art banks.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ad dne h'eside e pu ⁊ adi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "q[...1...] h[...2...] [...6...] [...14...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...2...]",
+      "[...6...]",
+      "[...14...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "lib; acusat e h' d' iar",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "ad dne h(er)eside e pu et adi",
+     "note": "Only the tironian et and h' as h(er) are expanded. 'dne', 'e' and 'pu' are left as written because the letters do not settle them."
+    },
+    {
+     "line": 3,
+     "text": "lib(us) acusat e h' d' iar",
+     "note": "-us is a guess based on context. The '-et' reading is just as possible."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "lib;",
+     "authority": "lookup_abbreviation 'lib;'",
+     "selected": "none",
+     "rejected_rival": "liber / Ad libitum",
+     "note": "Neither entry matches the semicolon mark, so the bank does not decide this word."
+    },
+    {
+     "span": "pu~",
+     "authority": "lookup_abbreviation 'pu~'",
+     "selected": "none",
+     "rejected_rival": "prout / parum / proverbiorum liber",
+     "note": "Several entries fit and the letters do not choose between them, so I left it unexpanded."
+    }
+   ],
+   "flags": [
+    "The second seat's lines 2 and 3 repeat the text of line 1. That is almost certainly a copying error by that reader, not a reading of the ink.",
+    "The right half of L2 is too faded to read and is marked as a gap with a glyph count.",
+    "Word division in L1 is uncertain between 'h'eside' and 'h'e side'."
+   ],
+   "unclassified_marks": [
+    {
+     "item": "M1",
+     "note": "not writing: a speck"
+    },
+    {
+     "item": "M2",
+     "note": "not writing: a speck"
+    }
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1. The 2 small strokes just off the line are the marks above, M6 and M7."
+     },
+     {
+      "line": "L2",
+      "answer": "partly read in line 2; the right side is a declared gap."
+     },
+     {
+      "line": "L3",
+      "answer": "read in line 3. The 2 small strokes just off the line are hooks above h' and d'."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: a speck in the blank area above"
+     },
+     {
+      "item": "M2",
+      "answer": "not writing: a speck"
+     },
+     {
+      "item": "M3",
+      "answer": "read as a letter 'a' above the note, probably a reference sign (signe de renvoi)"
+     },
+     {
+      "item": "M4",
+      "answer": "attached to 'ad' (L1) as the top of the first letter"
+     },
+     {
+      "item": "M5",
+      "answer": "attached to the word after 'h' in L1 as a mark above"
+     },
+     {
+      "item": "M6",
+      "answer": "attached to the second word in L1 as a stroke above"
+     },
+     {
+      "item": "M7",
+      "answer": "attached to 'pu' (L1) as a tilde above"
+     },
+     {
+      "item": "M8",
+      "answer": "attached to the 'q' at the start of L2 as its long descender running into L3"
+     },
+     {
+      "item": "M9",
+      "answer": "attached to the faded end of L2 or to the L3 words below as a mark; cannot say which"
+     },
+     {
+      "item": "M10",
+      "answer": "attached to 'e' or 'h'' in L3 as a mark above"
+     },
+     {
+      "item": "M11",
+      "answer": "attached to 'iar' in L3 as a mark above"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ad dne h'eside e pu ⁊ adi",
+     "constrained": "ad dne h'eside e pu ⁊ adi",
+     "second_seat": "ad Hreside po pu et adi",
+     "why_it_differs": "The second seat skips the second word 'dne' and reads the standalone 'e' as 'po'. The 'h' has an abbreviation hook, not a capital H."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "q[...1...] h[...2...] [...6...] [...14...]",
+     "constrained": "same",
+     "second_seat": "pu hereside po pu et adi",
+     "why_it_differs": "The second seat repeats the end of line 1. The ink in line 2 does not match that text."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "lib; acusat e h' d' iar",
+     "constrained": "same",
+     "second_seat": "libus acupero hereside po pu et adi",
+     "why_it_differs": "The second seat expands 'lib;' as 'libus' and then repeats line 1. The line ends at 'iar'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ad dne h'eside e pu ⁊ adi",
+     "text": "ad dne h'eside e pu ⁊ adi",
+     "evidence": "G",
+     "why": "Ink shows a separate word after 'ad', a hooked h', and a lone 'e' with a stroke. It is not 'po'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ad Hreside po pu et adi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "q[...1...] h[...2...] [...6...] [...14...]",
+     "text": "q[...1...] h[...2...] [...6...] [...14...]",
+     "evidence": "unresolved",
+     "why": "Ink differs from line 1. After q and h the letters, and the faded right-hand span, are not determinable.",
+     "authority": null,
+     "rejected_rivals": [
+      "pu hereside po pu et adi"
+     ],
+     "glyph_count": 23
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "lib; acusat e h' d' iar",
+     "text": "lib; acusat e h' d' iar",
+     "evidence": "G",
+     "why": "Ink shows lib; then acusat e h' d' iar. The line ends at 'iar' and does not repeat line 1.",
+     "authority": null,
+     "rejected_rivals": [
+      "libus acupero hereside po pu et adi"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4396,
+  4485,
+  8403
+ ],
+ "usd": 0.1106,
+ "protocol": "compact-fresh-adj"
+}

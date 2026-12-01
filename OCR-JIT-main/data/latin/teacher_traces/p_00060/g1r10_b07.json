@@ -1,0 +1,675 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b07",
+ "first_line": 49,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b07: 8 line(s), 3 item(s).\n  L1: rows 8-40 of the image\n  L2: rows 40-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-112 of the image\n  L4: rows 112-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-178 of the image; 1 small stroke(s) just off the line\n  L6: rows 178-215 of the image\n  L7: rows 215-245 of the image; 1 small stroke(s) just off the line\n  L8: rows 245-279 of the image; 1 small stroke(s) just off the line\n  M12: large, at x 245-323, y -28-38 (49% across, -10% down)\n  M13: large, at x 299-320, y 151-210 (60% across, 53% down)\n  M14: large, at x 339-364, y 183-241 (68% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  eu. fu. u̾ fi\n  ꝯ. sercũm\n  antiquiti.\n  d.\n  Dedit ꝙ\n  pot̾ aut̃ ff\n  de testa tu\n  pat̾ ⁊ inst̃\n  depu. sub\n  ꝯ. nõ solũ.\n  1.\n  2.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_016FQbvSwqf8K6KwTA14obV1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua759\"}"
+     }
+    },
+    {
+     "id": "toolu_01Bx9P3Y2AZWeaHtZv5v1XtT",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"serc\\u0169m\"}"
+     }
+    },
+    {
+     "id": "toolu_01YB7pkuXSPd2EbVdQhFM6uK",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pot\\u033e\"}"
+     }
+    },
+    {
+     "id": "toolu_01QxGSFVP1TtLVFzcn72yvg4",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de testa tu\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016FQbvSwqf8K6KwTA14obV1",
+   "content": "{\"query\": \"ꝙ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \"ͻ\", \"expansions\": [\"con...\"], \"mark_layer\": \"groundline:4|below:7\"}, {\"characters\": \"ͻ\", \"expansions\": [\"Cum\"], \"mark_layer\": \"groundline:4\"}, {\"characters\": \">\", \"expansions\": [\"2\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Bx9P3Y2AZWeaHtZv5v1XtT",
+   "content": "{\"query\": \"sercũm\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YB7pkuXSPd2EbVdQhFM6uK",
+   "content": "{\"query\": \"pot̾\", \"n_hits\": 6, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"pot\", \"expansions\": [\"pontificatus\"], \"mark_layer\": \"above:1,3|groundline:6|below:9\"}, {\"characters\": \"pot\", \"expansions\": [\"potest\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}, {\"characters\": \"pot\", \"expansions\": [\"potest\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"pot\", \"expansions\": [\"potestas\", \"potuit\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"po[t]\", \"expansions\": [\"positis, -potentis\"], \"mark_layer\": \"above:2,3|groundline:6\"}, {\"characters\": \"po[t]\", \"expansions\": [\"ponit\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QxGSFVP1TtLVFzcn72yvg4",
+   "content": "{\"query\": \"de testa tu\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"TE DEGUNT\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"C 10.40\"]}, {\"rubric\": \"tum petetur et de condictione\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 12.1\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.6\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.9\"]}], \"decision_rule\": \"margin between best and second best is 0.114. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"line\": 1, \"mark\": \"points after 'ter' and 'vo'\", \"position\": \"groundline\"},\n    {\"line\": 1, \"mark\": \"the tops of the strokes are cut off at the upper edge (M12)\", \"position\": \"above the line, outside the frame\"},\n    {\"line\": 2, \"mark\": \"stroke above the second minim group of 'ub..' (a tilde or i-strokes)\", \"position\": \"above\"},\n    {\"line\": 2, \"mark\": \"points after 'ub..' and 'j'\", \"position\": \"groundline\"},\n    {\"line\": 3, \"mark\": \"points after 'eu', 'fu' and 'l'\", \"position\": \"groundline\"},\n    {\"line\": 4, \"mark\": \"con-sign ꝯ at the start of the line, followed by a point\", \"position\": \"groundline\"},\n    {\"line\": 4, \"mark\": \"tilde over the 'u' of 'sercum'\", \"position\": \"above\"},\n    {\"line\": 4, \"mark\": \"comma-like stroke after 'sercum'\", \"position\": \"groundline/just off the line\"},\n    {\"line\": 5, \"mark\": \"point after 'antiquiti'\", \"position\": \"groundline\"},\n    {\"line\": 6, \"mark\": \"point after the marginal 'd'\", \"position\": \"groundline\"},\n    {\"line\": 6, \"mark\": \"grey-washed paraph or initial stroke before 'Dedit'\", \"position\": \"left of the word\"},\n    {\"line\": 6, \"mark\": \"q with a stroke through the descender (ꝙ-type)\", \"position\": \"descender\"},\n    {\"line\": 7, \"mark\": \"superscript or crossbar mark on the final t of 'pot'\", \"position\": \"above\"},\n    {\"line\": 7, \"mark\": \"tilde over the t of 'aut'\", \"position\": \"above\"},\n    {\"line\": 7, \"mark\": \"'ff' with a point (Digest siglum)\", \"position\": \"groundline\"},\n    {\"line\": 8, \"mark\": \"point after 'testa'\", \"position\": \"groundline\"}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"[...1...]ter. vo. ad\", \"unresolved_spans\": [\"first glyph: top cut off, 1 glyph\"]},\n    {\"line\": 2, \"text\": \"ub[...2...]. j. ec\", \"unresolved_spans\": [\"2 minims after 'ub': 'ii' or 'n' with a tilde\"]},\n    {\"line\": 3, \"text\": \"eu. fu. l. fi\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"ꝯ. sercũm,\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"antiquiti.\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"d. Dedit ꝙ\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"pot̾. aut̃. ff.\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"de testa. tu\", \"unresolved_spans\": []}\n  ],\n  \"context_named\": \"A marginal gloss in a column of short lines. Line 6 opens a new gloss: the marginal letter 'd.' is a lemma or sigla marker and comes before 'Dedit' with its paraph. Line 7 has the Digest siglum 'ff.', and line 8 'de testa. tu' looks like the start of a title rubric ('de testa[mentaria] tu[tela]'-type), cut off at the bottom of this block. The rubric lookup did not reach a usable title: the best hit, 'TE DEGUNT', does not fit the letters, so the citation stays unresolved.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"[...1...]ter. vo. ad\", \"unresolved_spans\": [\"1 glyph, top cut\"]},\n    {\"line\": 2, \"text\": \"ub[...2...]. j. ec\", \"unresolved_spans\": [\"2 glyphs\"]},\n    {\"line\": 3, \"text\": \"eu. fu. l. fi\", \"unresolved_spans\": []},\n    {\"line\": 4, \"text\": \"ꝯ. sercũm,\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"antiquiti.\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"d. Dedit ꝙ\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"pot̾. aut̃. ff.\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"de testa. tu\", \"unresolved_spans\": []}\n  ],\n  \"expansion\": [\n    {\"line\": 4, \"form\": \"ꝯ.\", \"expansion\": \"con[...] (the inventory gives con-/cum; the word is not determined)\"},\n    {\"line\": 4, \"form\": \"sercũm\", \"expansion\": \"[...6...] (form absent from the inventory, not expanded)\"},\n    {\"line\": 6, \"form\": \"ꝙ\", \"expansion\": \"unresolved: the inventory returned only con-/cum entries for ꝙ, and the letters show q, not ꝯ\"},\n    {\"line\": 7, \"form\": \"pot̾\", \"expansion\": \"potest / potestas / potuit (inventory admits all three; not decided)\"},\n    {\"line\": 7, \"form\": \"aut̃\", \"expansion\": \"aut[em] (expected; not confirmed by the bank)\"},\n    {\"line\": 7, \"form\": \"ff.\", \"expansion\": \"Digesta (siglum)\"}\n  ],\n  \"constrained_by_authority\": [],\n  \"flags\": [\n    \"L4 'sercũm' is ABSENT from the abbreviation inventory: either a misreading or an unattested form. Left unexpanded.\",\n    \"L6 'ꝙ': the lookup returned no q-with-stroke entry, only con-/cum. The expansion is left open.\",\n    \"L7 'pot̾': the inventory admits potest, potestas and potuit. Not decided.\",\n    \"L8 rubric 'de testa tu': the title lookup gave no fitting candidate. Citation unresolved.\"\n  ],\n  \"unclassified_marks\": [\n    \"M12: ink cut by the upper frame edge above L1. These are the tops of L1's letters plus a stroke from the line above; not readable as writing in this block.\",\n    \"The 'l.' at the far right top (x≈440) is outside the column. Probably a foliation or neighbouring-column mark; not this region's text.\"\n  ],\n  \"ink_checklist\": {\n    \"lines\": [\n      \"L1 read as '[...1...]ter. vo. ad'\",\n      \"L2 read as 'ub[...2...]. j. ec'; the small stroke off the line is the mark above the minims\",\n      \"L3 read as 'eu. fu. l. fi'\",\n      \"L4 read as 'ꝯ. sercũm,'; the small stroke is the comma-like stroke after 'sercum'\",\n      \"L5 read as 'antiquiti.'; the small stroke is the final point or i-stroke\",\n      \"L6 read as 'd. Dedit ꝙ'\",\n      \"L7 read as 'pot̾. aut̃. ff.'; the small stroke is the abbreviation mark over 'pot'\",\n      \"L8 read as 'de testa. tu'; the small stroke is the point after 'testa'\"\n    ],\n    \"items\": [\n      \"M12: not writing in this block: tops of letters cut by the frame above L1 (see unclassified_marks)\",\n      \"M13: attached to 'antiquiti.' (L5) as the descender/ascender of the 'q' running down toward L6\",\n      \"M14: attached to 'ꝙ' at the end of L6 as its descender with the cross-stroke, running toward L7\"\n    ]\n  },\n  \"disagreements\": [\n    {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]ter. vo. ad\", \"constrained\": \"[...1...]ter. vo. ad\", \"second_seat\": \"(no line)\", \"why_it_differs\": \"The second seat starts two lines lower, so its line 1 is my L3. It left out L1 and L2.\"},\n    {\"id\": \"D2\", \"line\": 2, \"blind\": \"ub[...2...]. j. ec\", \"constrained\": \"ub[...2...]. j. ec\", \"second_seat\": \"(no line)\", \"why_it_differs\": \"Same line offset: the second seat has no reading for L2.\"},\n    {\"id\": \"D3\", \"line\": 3, \"blind\": \"eu. fu. l. fi\", \"constrained\": \"eu. fu. l. fi\", \"second_seat\": \"eu. fu. u̾ fi\", \"why_it_differs\": \"The third word: I read 'l.' with a point; the second seat reads u with a superscript mark. Needs zoom_line on L3.\"},\n    {\"id\": \"D4\", \"line\": 4, \"blind\": \"ꝯ. sercũm,\", \"constrained\": \"ꝯ. sercũm,\", \"second_seat\": \"ꝯ. sercũm\", \"why_it_differs\": \"I report a comma-like stroke after the word (it fits the checklist's small stroke); the second seat leaves it out.\"},\n    {\"id\": \"D5\", \"line\": 6, \"blind\": \"d. Dedit ꝙ\", \"constrained\": \"d. Dedit ꝙ\", \"second_seat\": \"d. / Dedit ꝙ\", \"why_it_differs\": \"The second seat splits the marginal 'd.' and 'Dedit ꝙ' into two lines. I see them on one baseline (rows 178-215).\"},\n    {\"id\": \"D6\", \"line\": 7, \"blind\": \"pot̾. aut̃. ff.\", \"constrained\": \"pot̾. aut̃. ff.\", \"second_seat\": \"pot̾ aut̃ ff\", \"why_it_differs\": \"Only the points differ: I record points after each word; the second seat drops them.\"},\n    {\"id\": \"D7\", \"line\": 8, \"blind\": \"de testa. tu\", \"constrained\": \"de testa. tu\", \"second_seat\": \"de testa tu\", \"why_it_differs\": \"Only the point after 'testa' differs.\"},\n    {\"id\": \"D8\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"pat̾ ⁊ inst̃ / depu. sub / ꝯ. nõ solũ. / 1. / 2.\", \"why_it_differs\": \"The second seat reads lines this block does not have. The checklist gives only 8 lines, ending at row 279, and no ink for these is visible, so they come from neighbouring lines or other regions.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b07: 8 line(s), 3 item(s).\n  L1: rows 8-40 of the image\n  L2: rows 40-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-112 of the image\n  L4: rows 112-148 of the image; 1 small stroke(s) just off the line\n  L5: rows 148-178 of the image; 1 small stroke(s) just off the line\n  L6: rows 178-215 of the image\n  L7: rows 215-245 of the image; 1 small stroke(s) just off the line\n  L8: rows 245-279 of the image; 1 small stroke(s) just off the line\n  M12: large, at x 245-323, y -28-38 (49% across, -10% down)\n  M13: large, at x 299-320, y 151-210 (60% across, 53% down)\n  M14: large, at x 339-364, y 183-241 (68% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]ter. vo. ad\", \"constrained\": \"[...1...]ter. vo. ad\", \"second_seat\": \"(no line)\", \"why_it_differs\": \"The second seat starts two lines lower, so its line 1 is my L3. It left out L1 and L2.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ub[...2...]. j. ec\", \"constrained\": \"ub[...2...]. j. ec\", \"second_seat\": \"(no line)\", \"why_it_differs\": \"Same line offset: the second seat has no reading for L2.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"eu. fu. l. fi\", \"constrained\": \"eu. fu. l. fi\", \"second_seat\": \"eu. fu. u̾ fi\", \"why_it_differs\": \"The third word: I read 'l.' with a point; the second seat reads u with a superscript mark. Needs zoom_line on L3.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ꝯ. sercũm,\", \"constrained\": \"ꝯ. sercũm,\", \"second_seat\": \"ꝯ. sercũm\", \"why_it_differs\": \"I report a comma-like stroke after the word (it fits the checklist's small stroke); the second seat leaves it out.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"d. Dedit ꝙ\", \"constrained\": \"d. Dedit ꝙ\", \"second_seat\": \"d. / Dedit ꝙ\", \"why_it_differs\": \"The second seat splits the marginal 'd.' and 'Dedit ꝙ' into two lines. I see them on one baseline (rows 178-215).\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"pot̾. aut̃. ff.\", \"constrained\": \"pot̾. aut̃. ff.\", \"second_seat\": \"pot̾ aut̃ ff\", \"why_it_differs\": \"Only the points differ: I record points after each word; the second seat drops them.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"de testa. tu\", \"constrained\": \"de testa. tu\", \"second_seat\": \"de testa tu\", \"why_it_differs\": \"Only the point after 'testa' differs.\"}, {\"id\": \"D8\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"pat̾ ⁊ inst̃ / depu. sub / ꝯ. nõ solũ. / 1. / 2.\", \"why_it_differs\": \"The second seat reads lines this block does not have. The checklist gives only 8 lines, ending at row 279, and no ink for these is visible, so they come from neighbouring lines or other regions.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QDWGQXWkds1QULPmrVrx1b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WmqB4qMuQq2KxQCVdN5kuE",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01VRxH4xcefC8tZ1TNEhBXHG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01PppJqyRqG6n97s1rv89gDB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011yqUDGvg83oSe5nNaTNKyB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    },
+    {
+     "id": "toolu_01T7da1vYHgQbQBP23NP35FZ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_016Pw45uXFQw2TiZ6r3TcqTz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QDWGQXWkds1QULPmrVrx1b",
+   "content": "line 3: rows 69-120, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WmqB4qMuQq2KxQCVdN5kuE",
+   "content": "line 4: rows 104-156, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VRxH4xcefC8tZ1TNEhBXHG",
+   "content": "line 6: rows 170-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PppJqyRqG6n97s1rv89gDB",
+   "content": "line 7: rows 207-253, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011yqUDGvg83oSe5nNaTNKyB",
+   "content": "line 8: rows 237-287, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T7da1vYHgQbQBP23NP35FZ",
+   "content": "line 1: rows 0-48, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016Pw45uXFQw2TiZ6r3TcqTz",
+   "content": "line 2: rows 32-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b07__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled all eight items from the zoomed crops, so nothing needed the reference banks. The one change to the text is dropping the final point after \"ff.\" in line 7. D1 and D2 keep their declared gaps, because the second seat simply had no reading for lines 1–2 and the ink doesn't settle those letters. D8 adds nothing: the checklist and image end at line 8 (row 279).\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]ter. vo. ad\", \"text\": \"[...1...]ter. vo. ad\", \"evidence\": \"unresolved\", \"why\": \"Second seat lacks this line. In the crop, ter. vo. ad is clear but the opening h-like letter with a hooked tail stays ambiguous.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 2, \"span\": \"ub[...2...]. j. ec\", \"text\": \"ub[...2...]. j. ec\", \"evidence\": \"unresolved\", \"why\": \"No rival reading exists; the two letters after ub could be n or ri, so the gap stays.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 3, \"span\": \"l.\", \"text\": \"l.\", \"evidence\": \"G\", \"why\": \"Zoom shows a tall straight l followed by a point; there is no u-shape or superscript mark.\", \"authority\": null, \"rejected_rivals\": [\"u̾\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \",\", \"text\": \",\", \"evidence\": \"G\", \"why\": \"A clear comma-like stroke follows sercũm at the right edge, matching the checklist's small stroke.\", \"authority\": null, \"rejected_rivals\": [\"(no stroke)\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 6, \"span\": \"d. Dedit ꝙ\", \"text\": \"d. Dedit ꝙ\", \"evidence\": \"G\", \"why\": \"In the crop, d. and Dedit ꝙ sit on one shared baseline.\", \"authority\": null, \"rejected_rivals\": [\"d. / Dedit ꝙ\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 7, \"span\": \"pot̾. aut̃. ff.\", \"text\": \"pot̾. aut̃. ff\", \"evidence\": \"G\", \"why\": \"Points are visible after pot and after aut; no point is visible after ff.\", \"authority\": null, \"rejected_rivals\": [\"pot̾ aut̃ ff\", \"pot̾. aut̃. ff.\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 8, \"span\": \"de testa. tu\", \"text\": \"de testa. tu\", \"evidence\": \"G\", \"why\": \"Zoom shows a distinct point between testa and tu.\", \"authority\": null, \"rejected_rivals\": [\"de testa tu\"], \"glyph_count\": null}, {\"id\": \"D8\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region ends at row 279 with line 8; there is no ink below that for the second seat's extra lines.\", \"authority\": null, \"rejected_rivals\": [\"pat̾ ⁊ inst̃ / depu. sub / ꝯ. nõ solũ. / 1. / 2.\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "points after 'ter' and 'vo'",
+     "position": "groundline"
+    },
+    {
+     "line": 1,
+     "mark": "the tops of the strokes are cut off at the upper edge (M12)",
+     "position": "above the line, outside the frame"
+    },
+    {
+     "line": 2,
+     "mark": "stroke above the second minim group of 'ub..' (a tilde or i-strokes)",
+     "position": "above"
+    },
+    {
+     "line": 2,
+     "mark": "points after 'ub..' and 'j'",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "mark": "points after 'eu', 'fu' and 'l'",
+     "position": "groundline"
+    },
+    {
+     "line": 4,
+     "mark": "con-sign ꝯ at the start of the line, followed by a point",
+     "position": "groundline"
+    },
+    {
+     "line": 4,
+     "mark": "tilde over the 'u' of 'sercum'",
+     "position": "above"
+    },
+    {
+     "line": 4,
+     "mark": "comma-like stroke after 'sercum'",
+     "position": "groundline/just off the line"
+    },
+    {
+     "line": 5,
+     "mark": "point after 'antiquiti'",
+     "position": "groundline"
+    },
+    {
+     "line": 6,
+     "mark": "point after the marginal 'd'",
+     "position": "groundline"
+    },
+    {
+     "line": 6,
+     "mark": "grey-washed paraph or initial stroke before 'Dedit'",
+     "position": "left of the word"
+    },
+    {
+     "line": 6,
+     "mark": "q with a stroke through the descender (ꝙ-type)",
+     "position": "descender"
+    },
+    {
+     "line": 7,
+     "mark": "superscript or crossbar mark on the final t of 'pot'",
+     "position": "above"
+    },
+    {
+     "line": 7,
+     "mark": "tilde over the t of 'aut'",
+     "position": "above"
+    },
+    {
+     "line": 7,
+     "mark": "'ff' with a point (Digest siglum)",
+     "position": "groundline"
+    },
+    {
+     "line": 8,
+     "mark": "point after 'testa'",
+     "position": "groundline"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...]ter. vo. ad",
+     "unresolved_spans": [
+      "first glyph: top cut off, 1 glyph"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ub[...2...]. j. ec",
+     "unresolved_spans": [
+      "2 minims after 'ub': 'ii' or 'n' with a tilde"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "eu. fu. l. fi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ꝯ. sercũm,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "antiquiti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d. Dedit ꝙ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pot̾. aut̃. ff.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "de testa. tu",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal gloss in a column of short lines. Line 6 opens a new gloss: the marginal letter 'd.' is a lemma or sigla marker and comes before 'Dedit' with its paraph. Line 7 has the Digest siglum 'ff.', and line 8 'de testa. tu' looks like the start of a title rubric ('de testa[mentaria] tu[tela]'-type), cut off at the bottom of this block. The rubric lookup did not reach a usable title: the best hit, 'TE DEGUNT', does not fit the letters, so the citation stays unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...]ter. vo. ad",
+     "unresolved_spans": [
+      "1 glyph, top cut"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ub[...2...]. j. ec",
+     "unresolved_spans": [
+      "2 glyphs"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "eu. fu. l. fi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ꝯ. sercũm,",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "antiquiti.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d. Dedit ꝙ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "pot̾. aut̃. ff.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "de testa. tu",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "form": "ꝯ.",
+     "expansion": "con[...] (the inventory gives con-/cum; the word is not determined)"
+    },
+    {
+     "line": 4,
+     "form": "sercũm",
+     "expansion": "[...6...] (form absent from the inventory, not expanded)"
+    },
+    {
+     "line": 6,
+     "form": "ꝙ",
+     "expansion": "unresolved: the inventory returned only con-/cum entries for ꝙ, and the letters show q, not ꝯ"
+    },
+    {
+     "line": 7,
+     "form": "pot̾",
+     "expansion": "potest / potestas / potuit (inventory admits all three; not decided)"
+    },
+    {
+     "line": 7,
+     "form": "aut̃",
+     "expansion": "aut[em] (expected; not confirmed by the bank)"
+    },
+    {
+     "line": 7,
+     "form": "ff.",
+     "expansion": "Digesta (siglum)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L4 'sercũm' is ABSENT from the abbreviation inventory: either a misreading or an unattested form. Left unexpanded.",
+    "L6 'ꝙ': the lookup returned no q-with-stroke entry, only con-/cum. The expansion is left open.",
+    "L7 'pot̾': the inventory admits potest, potestas and potuit. Not decided.",
+    "L8 rubric 'de testa tu': the title lookup gave no fitting candidate. Citation unresolved."
+   ],
+   "unclassified_marks": [
+    "M12: ink cut by the upper frame edge above L1. These are the tops of L1's letters plus a stroke from the line above; not readable as writing in this block.",
+    "The 'l.' at the far right top (x≈440) is outside the column. Probably a foliation or neighbouring-column mark; not this region's text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as '[...1...]ter. vo. ad'",
+     "L2 read as 'ub[...2...]. j. ec'; the small stroke off the line is the mark above the minims",
+     "L3 read as 'eu. fu. l. fi'",
+     "L4 read as 'ꝯ. sercũm,'; the small stroke is the comma-like stroke after 'sercum'",
+     "L5 read as 'antiquiti.'; the small stroke is the final point or i-stroke",
+     "L6 read as 'd. Dedit ꝙ'",
+     "L7 read as 'pot̾. aut̃. ff.'; the small stroke is the abbreviation mark over 'pot'",
+     "L8 read as 'de testa. tu'; the small stroke is the point after 'testa'"
+    ],
+    "items": [
+     "M12: not writing in this block: tops of letters cut by the frame above L1 (see unclassified_marks)",
+     "M13: attached to 'antiquiti.' (L5) as the descender/ascender of the 'q' running down toward L6",
+     "M14: attached to 'ꝙ' at the end of L6 as its descender with the cross-stroke, running toward L7"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]ter. vo. ad",
+     "constrained": "[...1...]ter. vo. ad",
+     "second_seat": "(no line)",
+     "why_it_differs": "The second seat starts two lines lower, so its line 1 is my L3. It left out L1 and L2."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ub[...2...]. j. ec",
+     "constrained": "ub[...2...]. j. ec",
+     "second_seat": "(no line)",
+     "why_it_differs": "Same line offset: the second seat has no reading for L2."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "eu. fu. l. fi",
+     "constrained": "eu. fu. l. fi",
+     "second_seat": "eu. fu. u̾ fi",
+     "why_it_differs": "The third word: I read 'l.' with a point; the second seat reads u with a superscript mark. Needs zoom_line on L3."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ꝯ. sercũm,",
+     "constrained": "ꝯ. sercũm,",
+     "second_seat": "ꝯ. sercũm",
+     "why_it_differs": "I report a comma-like stroke after the word (it fits the checklist's small stroke); the second seat leaves it out."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "d. Dedit ꝙ",
+     "constrained": "d. Dedit ꝙ",
+     "second_seat": "d. / Dedit ꝙ",
+     "why_it_differs": "The second seat splits the marginal 'd.' and 'Dedit ꝙ' into two lines. I see them on one baseline (rows 178-215)."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "pot̾. aut̃. ff.",
+     "constrained": "pot̾. aut̃. ff.",
+     "second_seat": "pot̾ aut̃ ff",
+     "why_it_differs": "Only the points differ: I record points after each word; the second seat drops them."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "de testa. tu",
+     "constrained": "de testa. tu",
+     "second_seat": "de testa tu",
+     "why_it_differs": "Only the point after 'testa' differs."
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "pat̾ ⁊ inst̃ / depu. sub / ꝯ. nõ solũ. / 1. / 2.",
+     "why_it_differs": "The second seat reads lines this block does not have. The checklist gives only 8 lines, ending at row 279, and no ink for these is visible, so they come from neighbouring lines or other regions."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]ter. vo. ad",
+     "text": "[...1...]ter. vo. ad",
+     "evidence": "unresolved",
+     "why": "Second seat lacks this line. In the crop, ter. vo. ad is clear but the opening h-like letter with a hooked tail stays ambiguous.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ub[...2...]. j. ec",
+     "text": "ub[...2...]. j. ec",
+     "evidence": "unresolved",
+     "why": "No rival reading exists; the two letters after ub could be n or ri, so the gap stays.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "l.",
+     "text": "l.",
+     "evidence": "G",
+     "why": "Zoom shows a tall straight l followed by a point; there is no u-shape or superscript mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "u̾"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": ",",
+     "text": ",",
+     "evidence": "G",
+     "why": "A clear comma-like stroke follows sercũm at the right edge, matching the checklist's small stroke.",
+     "authority": null,
+     "rejected_rivals": [
+      "(no stroke)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "d. Dedit ꝙ",
+     "text": "d. Dedit ꝙ",
+     "evidence": "G",
+     "why": "In the crop, d. and Dedit ꝙ sit on one shared baseline.",
+     "authority": null,
+     "rejected_rivals": [
+      "d. / Dedit ꝙ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "pot̾. aut̃. ff.",
+     "text": "pot̾. aut̃. ff",
+     "evidence": "G",
+     "why": "Points are visible after pot and after aut; no point is visible after ff.",
+     "authority": null,
+     "rejected_rivals": [
+      "pot̾ aut̃ ff",
+      "pot̾. aut̃. ff."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "de testa. tu",
+     "text": "de testa. tu",
+     "evidence": "G",
+     "why": "Zoom shows a distinct point between testa and tu.",
+     "authority": null,
+     "rejected_rivals": [
+      "de testa tu"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region ends at row 279 with line 8; there is no ink below that for the second seat's extra lines.",
+     "authority": null,
+     "rejected_rivals": [
+      "pat̾ ⁊ inst̃ / depu. sub / ꝯ. nõ solũ. / 1. / 2."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6894,
+  8905,
+  16793
+ ],
+ "usd": 0.2124,
+ "protocol": "compact-fresh-adj"
+}

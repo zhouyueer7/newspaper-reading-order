@@ -1,0 +1,511 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r06",
+ "unit": "g1r06_b02",
+ "first_line": 9,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 0 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-75 of the image; 1 small stroke(s) just off the line\n  L3: rows 75-113 of the image\n  L4: rows 113-146 of the image\n  L5: rows 146-182 of the image; 3 small stroke(s) just off the line\n  L6: rows 182-214 of the image; 2 small stroke(s) just off the line\n  L7: rows 214-246 of the image\n  L8: rows 246-281 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  uſtas ut poſ\n  ſicꝰſtini cuꝫ\n  nbo ꝙphibe\n  mus. accur.\n  a.\n  Vnuiſi al\n  terinō. alter\n  num detn̄bꝰ\n  dici aut .j. d̄fi\n  nis l.ancille\n  ⁊ff. locati hoc\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01JLx3FFxhHjvpVoh1Tm9oBT",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"locati\"}"
+     }
+    },
+    {
+     "id": "toolu_01AB1oRqnVLC5orznQ4gQzxB",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"detnb;\"}"
+     }
+    },
+    {
+     "id": "toolu_01WvasVeVnjukct3y9Jw7jni",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua759phibe\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JLx3FFxhHjvpVoh1Tm9oBT",
+   "content": "{\"query\": \"locati\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"LOCATI CONDUCTI\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"running-head\", \"citations\": [\"D 19.2\"]}, {\"rubric\": \"locati conducti\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"derived-from-legum\", \"citations\": [\"D 19.2\"]}, {\"rubric\": \"Locato et conducto\", \"particle\": \"de\", \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"C 4.65\"]}, {\"rubric\": \"Locato et conducto\", \"particle\": \"de\", \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"X 3.18\"]}, {\"rubric\": \"in ius vocati ut eant\", \"particle\": null, \"jaccard\": 0.167, \"quality\": \"derived-from-legum\", \"citations\": [\"D 2.6\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AB1oRqnVLC5orznQ4gQzxB",
+   "content": "{\"query\": \"detnb;\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WvasVeVnjukct3y9Jw7jni",
+   "content": "{\"query\": \"ꝙphibe\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I could not read all of this region with confidence. The two extra lines the second seat reads above my line 1 are not in this image. In line 5, one word is left as a declared gap. Line 8 names the title \"locati\", but the authority bank would not decide which part of the Corpus it refers to.\n\n```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"ꝙ (q with stroke through descender)\",\"position\":\"word 2, initial\"},{\"line\":2,\"mark\":\"point after 'mus'; point after 'accur' (abbreviation by truncation)\",\"position\":\"line end\"},{\"line\":3,\"mark\":\"'a.' marginal siglum with point\",\"position\":\"left margin, outside text block\"},{\"line\":4,\"mark\":\"macron over o in 'nō'\",\"position\":\"word 1 end\"},{\"line\":4,\"mark\":\"point after 'nō'\",\"position\":\"mid-line\"},{\"line\":5,\"mark\":\"macron over n, final ꝫ/ꝰ-type sign\",\"position\":\"word 2\"},{\"line\":6,\"mark\":\"points around 'j'; macron over d in 'dfi'\",\"position\":\"mid and end of line\"},{\"line\":7,\"mark\":\"point after 'l'\",\"position\":\"word 2\"},{\"line\":8,\"mark\":\"tironian ⁊; 'ff' with point\",\"position\":\"line start\"}],\n\"blind\":[{\"line\":1,\"text\":\"nbo ꝙphibe\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"mus. accur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"a. Vnuiſi al\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"terinō. alter\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"num detn̄bꝫ\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"dici. aut .j. d̄fi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"nis l. ancille\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"⁊ff. locati hoc\",\"unresolved_spans\":[]}],\n\"context_named\":\"Marginal gloss signed 'accur.' (Accursius) ending one note. A new note follows, marked 'a.', with a painted initial V. It discusses 'alterinō'/'alternum', cites a lex beginning 'ancille', and ends with a reference to the title 'locati'.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"nbo ꝙphibe\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"mus. accur.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"a. Vnuiſi al\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"terinō. alter\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"num [...7...]\",\"unresolved_spans\":[\"word 2: letter shapes look like d-e-t-n̄-b-ꝫ, but the inventory does not attest this form\"]},{\"line\":6,\"text\":\"dici. aut .j. d̄fi\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"nis l. ancille\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"⁊ff. locati hoc\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"abbr\":\"accur.\",\"expanded\":\"accur(sius)\"},{\"line\":6,\"abbr\":\".j.\",\"expanded\":\"i(d est)\"},{\"line\":6,\"abbr\":\"d̄fi|nis\",\"expanded\":\"d(e)finis\"},{\"line\":7,\"abbr\":\"l.\",\"expanded\":\"l(ege)\"},{\"line\":8,\"abbr\":\"⁊ff.\",\"expanded\":\"et ff. (Digestum)\"}],\n\"constrained_by_authority\":[{\"line\":8,\"span\":\"locati\",\"authority\":\"lookup_titulus\",\"result\":\"Refused: LOCATI CONDUCTI (D 19.2) ties with Locato et conducto (C 4.65 / X 3.18), margin 0.000\",\"rejected_rival\":\"No choice made; the citation stays unresolved\"}],\n\"flags\":[\"L1 'ꝙphibe': the inventory does not attest this form. I read the letters as written and did not expand them.\",\"L5 word 2: the inventory does not attest this form, so I declared it a gap of 7 glyphs.\",\"L8: the title 'locati' is read, but the Corpus citation is left unresolved because the bank refused to choose.\",\"L3: the initial V is a painted (grey-filled) initial.\"],\n\"unclassified_marks\":[\"L2: a small stroke just off the line, not writing (a pen tick).\",\"L5: three small strokes in the left margin. They look like a bracket or reference tick and are not writing.\",\"L6: two small strokes off the line. They may be the 'ꝫ/et'-like sign at the right edge near L6-L7 in another hand, or a tick in the left margin. I am not reading them into the text.\",\"At the bottom edge: the tops of letters from the next line, outside this region.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'nbo ꝙphibe'\",\"L2 read as 'mus. accur.'\",\"L3 read as 'a. Vnuiſi al'\",\"L4 read as 'terinō. alter'\",\"L5 read as 'num [...7...]'\",\"L6 read as 'dici. aut .j. d̄fi'\",\"L7 read as 'nis l. ancille'\",\"L8 read as '⁊ff. locati hoc'\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"uſtas ut poſ / ſicꝰſtini cuꝫ\",\"why_it_differs\":\"The second seat reads two lines that are not in this image. They belong to lines 7-8 of the region, which are painted out here.\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"a. Vnuiſi al\",\"constrained\":\"a. Vnuiſi al\",\"second_seat\":\"a. / Vnuiſi al\",\"why_it_differs\":\"The second seat puts the marginal siglum 'a.' on its own line. I place it in the left margin of L3.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"num detn̄bꝫ\",\"constrained\":\"num [...7...]\",\"second_seat\":\"num detn̄bꝰ\",\"why_it_differs\":\"The two readers differ on the final sign (ꝫ or ꝰ). I declared the span a gap because the inventory does not attest the form.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"dici. aut .j. d̄fi\",\"constrained\":\"dici. aut .j. d̄fi\",\"second_seat\":\"dici aut .j. d̄fi\",\"why_it_differs\":\"The second seat leaves out the point after 'dici'.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"nis l. ancille\",\"constrained\":\"nis l. ancille\",\"second_seat\":\"nis l.ancille\",\"why_it_differs\":\"Word spacing only.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "ꝙ (q with stroke through descender)",
+     "position": "word 2, initial"
+    },
+    {
+     "line": 2,
+     "mark": "point after 'mus'; point after 'accur' (abbreviation by truncation)",
+     "position": "line end"
+    },
+    {
+     "line": 3,
+     "mark": "'a.' marginal siglum with point",
+     "position": "left margin, outside text block"
+    },
+    {
+     "line": 4,
+     "mark": "macron over o in 'nō'",
+     "position": "word 1 end"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'nō'",
+     "position": "mid-line"
+    },
+    {
+     "line": 5,
+     "mark": "macron over n, final ꝫ/ꝰ-type sign",
+     "position": "word 2"
+    },
+    {
+     "line": 6,
+     "mark": "points around 'j'; macron over d in 'dfi'",
+     "position": "mid and end of line"
+    },
+    {
+     "line": 7,
+     "mark": "point after 'l'",
+     "position": "word 2"
+    },
+    {
+     "line": 8,
+     "mark": "tironian ⁊; 'ff' with point",
+     "position": "line start"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "nbo ꝙphibe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "mus. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "a. Vnuiſi al",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "terinō. alter",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "num detn̄bꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "dici. aut .j. d̄fi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "nis l. ancille",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "⁊ff. locati hoc",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Marginal gloss signed 'accur.' (Accursius) ending one note. A new note follows, marked 'a.', with a painted initial V. It discusses 'alterinō'/'alternum', cites a lex beginning 'ancille', and ends with a reference to the title 'locati'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "nbo ꝙphibe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "mus. accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "a. Vnuiſi al",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "terinō. alter",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "num [...7...]",
+     "unresolved_spans": [
+      "word 2: letter shapes look like d-e-t-n̄-b-ꝫ, but the inventory does not attest this form"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "dici. aut .j. d̄fi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "nis l. ancille",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "⁊ff. locati hoc",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "abbr": "accur.",
+     "expanded": "accur(sius)"
+    },
+    {
+     "line": 6,
+     "abbr": ".j.",
+     "expanded": "i(d est)"
+    },
+    {
+     "line": 6,
+     "abbr": "d̄fi|nis",
+     "expanded": "d(e)finis"
+    },
+    {
+     "line": 7,
+     "abbr": "l.",
+     "expanded": "l(ege)"
+    },
+    {
+     "line": 8,
+     "abbr": "⁊ff.",
+     "expanded": "et ff. (Digestum)"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 8,
+     "span": "locati",
+     "authority": "lookup_titulus",
+     "result": "Refused: LOCATI CONDUCTI (D 19.2) ties with Locato et conducto (C 4.65 / X 3.18), margin 0.000",
+     "rejected_rival": "No choice made; the citation stays unresolved"
+    }
+   ],
+   "flags": [
+    "L1 'ꝙphibe': the inventory does not attest this form. I read the letters as written and did not expand them.",
+    "L5 word 2: the inventory does not attest this form, so I declared it a gap of 7 glyphs.",
+    "L8: the title 'locati' is read, but the Corpus citation is left unresolved because the bank refused to choose.",
+    "L3: the initial V is a painted (grey-filled) initial."
+   ],
+   "unclassified_marks": [
+    "L2: a small stroke just off the line, not writing (a pen tick).",
+    "L5: three small strokes in the left margin. They look like a bracket or reference tick and are not writing.",
+    "L6: two small strokes off the line. They may be the 'ꝫ/et'-like sign at the right edge near L6-L7 in another hand, or a tick in the left margin. I am not reading them into the text.",
+    "At the bottom edge: the tops of letters from the next line, outside this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'nbo ꝙphibe'",
+     "L2 read as 'mus. accur.'",
+     "L3 read as 'a. Vnuiſi al'",
+     "L4 read as 'terinō. alter'",
+     "L5 read as 'num [...7...]'",
+     "L6 read as 'dici. aut .j. d̄fi'",
+     "L7 read as 'nis l. ancille'",
+     "L8 read as '⁊ff. locati hoc'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "uſtas ut poſ / ſicꝰſtini cuꝫ",
+     "why_it_differs": "The second seat reads two lines that are not in this image. They belong to lines 7-8 of the region, which are painted out here."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "a. Vnuiſi al",
+     "constrained": "a. Vnuiſi al",
+     "second_seat": "a. / Vnuiſi al",
+     "why_it_differs": "The second seat puts the marginal siglum 'a.' on its own line. I place it in the left margin of L3."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "num detn̄bꝫ",
+     "constrained": "num [...7...]",
+     "second_seat": "num detn̄bꝰ",
+     "why_it_differs": "The two readers differ on the final sign (ꝫ or ꝰ). I declared the span a gap because the inventory does not attest the form."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "dici. aut .j. d̄fi",
+     "constrained": "dici. aut .j. d̄fi",
+     "second_seat": "dici aut .j. d̄fi",
+     "why_it_differs": "The second seat leaves out the point after 'dici'."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "nis l. ancille",
+     "constrained": "nis l. ancille",
+     "second_seat": "nis l.ancille",
+     "why_it_differs": "Word spacing only."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines from the second reader are painted out of this image; nothing of them shows here.",
+     "authority": null,
+     "rejected_rivals": [
+      "uſtas ut poſ / ſicꝰſtini cuꝫ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "a. Vnuiſi al",
+     "text": "a. Vnuiſi al",
+     "evidence": "G",
+     "why": "Zoom shows siglum 'a.' in left margin on the same baseline as 'Vnuiſi al'.",
+     "authority": null,
+     "rejected_rivals": [
+      "a. / Vnuiſi al"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "[...7...]",
+     "text": "detn[...1...]bꝫ",
+     "evidence": "unresolved",
+     "why": "Final sign drops below the line as a 3-shape, so ꝫ, not ꝰ. Mark over n can't be confirmed in zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "detn̄bꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "dici. aut",
+     "text": "dici. aut",
+     "evidence": "G",
+     "why": "Zoom shows a clear point after 'dici' before 'aut'.",
+     "authority": null,
+     "rejected_rivals": [
+      "dici aut"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "nis l. ancille",
+     "text": "nis l. ancille",
+     "evidence": "G",
+     "why": "Point after l is visible; ink can't show whether words are separated, so line left as is.",
+     "authority": null,
+     "rejected_rivals": [
+      "nis l.ancille"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  51638,
+  9416,
+  31773
+ ],
+ "usd": 0.4788,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 0 item(s).\n  L1: rows 8-45 of the image\n  L2: rows 45-75 of the image; 1 small stroke(s) just off the line\n  L3: rows 75-113 of the image\n  L4: rows 113-146 of the image\n  L5: rows 146-182 of the image; 3 small stroke(s) just off the line\n  L6: rows 182-214 of the image; 2 small stroke(s) just off the line\n  L7: rows 214-246 of the image\n  L8: rows 246-281 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"uſtas ut poſ / ſicꝰſtini cuꝫ\", \"why_it_differs\": \"The second seat reads two lines that are not in this image. They belong to lines 7-8 of the region, which are painted out here.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"a. Vnuiſi al\", \"constrained\": \"a. Vnuiſi al\", \"second_seat\": \"a. / Vnuiſi al\", \"why_it_differs\": \"The second seat puts the marginal siglum 'a.' on its own line. I place it in the left margin of L3.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"num detn̄bꝫ\", \"constrained\": \"num [...7...]\", \"second_seat\": \"num detn̄bꝰ\", \"why_it_differs\": \"The two readers differ on the final sign (ꝫ or ꝰ). I declared the span a gap because the inventory does not attest the form.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"dici. aut .j. d̄fi\", \"constrained\": \"dici. aut .j. d̄fi\", \"second_seat\": \"dici aut .j. d̄fi\", \"why_it_differs\": \"The second seat leaves out the point after 'dici'.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"nis l. ancille\", \"constrained\": \"nis l. ancille\", \"second_seat\": \"nis l.ancille\", \"why_it_differs\": \"Word spacing only.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TZEmm741DUZ6amCg9fAXmz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_011EodJE1DVHS86Gy9o14jCa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019kzMjcNY2TMZG8wZSnnJsV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_019vQZL5aPZKn7PVc81B4W9H",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TZEmm741DUZ6amCg9fAXmz",
+   "content": "line 3: rows 67-121, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011EodJE1DVHS86Gy9o14jCa",
+   "content": "line 5: rows 138-190, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019kzMjcNY2TMZG8wZSnnJsV",
+   "content": "line 6: rows 174-222, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019vQZL5aPZKn7PVc81B4W9H",
+   "content": "line 7: rows 206-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b02__adj__zoom104.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled four of the five items from the ink. D3 is only partly settled: the end of the word is clear, but I can't confirm the mark over the n, so it stays a one-glyph gap.\n\n- **D1:** Nothing added. The second reader's two lines belong to lines 7–8 of the region, which are painted out of this image.\n- **D2:** Line 3 stays as it is. The \"a.\" is in the left margin on the same baseline as \"Vnuiſi al\", not on its own line.\n- **D3:** The last sign drops below the line and has the 3-shape of ꝫ. It is not the raised ꝰ, so I rejected that reading. The blind reading has a mark over the n, but I can't see it clearly in the zoom, so that one glyph stays unresolved. I added no new authority-bank checks.\n- **D4:** The zoom shows a clear point after \"dici\", so it stays.\n- **D5:** The point after \"l\" is there. I can't tell from the ink whether \"l.\" and \"ancille\" are separate words, so I left the line as it is.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines from the second reader are painted out of this image; nothing of them shows here.\", \"authority\": null, \"rejected_rivals\": [\"uſtas ut poſ / ſicꝰſtini cuꝫ\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"a. Vnuiſi al\", \"text\": \"a. Vnuiſi al\", \"evidence\": \"G\", \"why\": \"Zoom shows siglum 'a.' in left margin on the same baseline as 'Vnuiſi al'.\", \"authority\": null, \"rejected_rivals\": [\"a. / Vnuiſi al\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"[...7...]\", \"text\": \"detn[...1...]bꝫ\", \"evidence\": \"unresolved\", \"why\": \"Final sign drops below the line as a 3-shape, so ꝫ, not ꝰ. Mark over n can't be confirmed in zoom.\", \"authority\": null, \"rejected_rivals\": [\"detn̄bꝰ\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"dici. aut\", \"text\": \"dici. aut\", \"evidence\": \"G\", \"why\": \"Zoom shows a clear point after 'dici' before 'aut'.\", \"authority\": null, \"rejected_rivals\": [\"dici aut\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"nis l. ancille\", \"text\": \"nis l. ancille\", \"evidence\": \"G\", \"why\": \"Point after l is visible; ink can't show whether words are separated, so line left as is.\", \"authority\": null, \"rejected_rivals\": [\"nis l.ancille\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

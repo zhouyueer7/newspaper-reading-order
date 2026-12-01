@@ -1,0 +1,779 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r16",
+ "unit": "g1r16_b01",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-5 of the 10-line region g1r16 of leaf p_00063 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r16_b01: 5 line(s), 6 item(s).\n  L1: rows 8-54 of the image\n  L2: rows 54-77 of the image\n  L3: rows 77-105 of the image\n  L4: rows 105-129 of the image; 1 small stroke(s) just off the line\n  L5: rows 129-153 of the image; 3 small stroke(s) just off the line\n  M1: large, at x 62-222, y 18-199 (10% across, 11% down)\n  M2: large, at x 250-296, y 20-135 (40% across, 12% down)\n  M3: large, at x 311-402, y 27-206 (50% across, 17% down)\n  M4: large, at x 433-522, y 28-81 (69% across, 17% down)\n  M5: large, at x 553-576, y 57-93 (89% across, 35% down)\n  M6: interlinear, at x 562-585, y 113-120 (90% across, 70% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Il per observentiam prestat an her lex qui nõ miles nõ per facere mili\n  tẽ dñi tũ nõ hęat dupionitãte ad hoc facit atque lex\n  aliem̃a .q. quia per R. di. sancti gregorii pro s. filii E. ad mace. ad quas\n  facit .i. per tñ. eo. ł si habam̃di atque hęret dupionitãte pronõ\n  eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac\n  tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01DE1WrRNqHjmBhNtyyvGfm4",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304stat\"}"
+     }
+    },
+    {
+     "id": "toolu_01J3Q36fiQRMVc34RLK8wDtG",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"h\\u1ebdat\"}"
+     }
+    },
+    {
+     "id": "toolu_01Vigdo2RxkcNF9a6Ps1msww",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"ad mace.\"}"
+     }
+    },
+    {
+     "id": "toolu_01SmttcfQZN958Hf6YbbhyH9",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"dup[...]nitate\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DE1WrRNqHjmBhNtyyvGfm4",
+   "content": "{\"query\": \"p̄stat\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"pst[a]t\", \"expansions\": [\"prostratus\"], \"mark_layer\": \"above:2|groundline:4,6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01J3Q36fiQRMVc34RLK8wDtG",
+   "content": "{\"query\": \"hẽat\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"heat\", \"expansions\": [\"habeant\"], \"mark_layer\": \"above:1,2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vigdo2RxkcNF9a6Ps1msww",
+   "content": "{\"query\": \"ad mace.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"ad exhibendum\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"derived-from-legum\", \"citations\": [\"C 3.42\"]}, {\"rubric\": \"Ad legem Aquiliam\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"D 9.2\"]}, {\"rubric\": \"Ad legem Fabiam\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"C 9.20\"]}, {\"rubric\": \"Ad legem Viselliam\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"C 9.21\"]}, {\"rubric\": \"ad extraneum transferre\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 11.56\"]}], \"decision_rule\": \"margin between best and second best is 0.083. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SmttcfQZN958Hf6YbbhyH9",
+   "content": "{\"query\": \"dup[...]nitate\", \"n_hits\": 15, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"consanguinitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Consanguinitate et affinitate\", \"consanguinitate et affin\"]}, {\"form\": \"dignitates\", \"source\": \"title rubric\", \"in_rubrics\": [\"aliquas consecuti sunt dignitates\", \"dignitates\"]}, {\"form\": \"immunitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"Decretis decurionum super immunitate quibusdam concedenda\", \"Immunitate ecclesiarum\", \"Immunitate nemini concedenda\"]}, {\"form\": \"dignitatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"et de servis ad militiam vel dignitatem adspirantibus et ut nemo duplici militia vel dignitate et militia simul utatur\"]}, {\"form\": \"dignitate\", \"source\": \"title rubric\", \"in_rubrics\": [\"DIGNITATE\", \"DIGNITATE ET MILITIA SIMUL UTATUR\", \"Equestri dignitate\"]}, {\"form\": \"ditate\", \"source\": \"title rubric\", \"in_rubrics\": [\"ditate\"]}, {\"form\": \"tatem\", \"source\": \"title rubric\", \"in_rubrics\": [\"TATEM PERVENIRE\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ıta\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"word\":\"·i l.\",\"mark\":\"stroke through the l-ascender (l.)\"},\n{\"line\":1,\"word\":\"obs\",\"mark\":\"macron over the b-s\"},\n{\"line\":1,\"word\":\"p̄stat\",\"mark\":\"bar over p\"},\n{\"line\":1,\"word\":\"an.\",\"mark\":\"suspension point\"},\n{\"line\":1,\"word\":\"q̄\",\"mark\":\"bar over q\"},\n{\"line\":1,\"word\":\"nõ\",\"mark\":\"tilde over o (twice)\"},\n{\"line\":1,\"word\":\"p̄\",\"mark\":\"bar through the p descender\"},\n{\"line\":2,\"word\":\"dñi\",\"mark\":\"tilde over n\"},\n{\"line\":2,\"word\":\"tũ\",\"mark\":\"tilde over u\"},\n{\"line\":2,\"word\":\"nõ\",\"mark\":\"tilde over o\"},\n{\"line\":2,\"word\":\"hẽat\",\"mark\":\"tilde over e\"},\n{\"line\":2,\"word\":\"ar.\",\"mark\":\"suspension point / r-hook\"},\n{\"line\":3,\"word\":\".q.\",\"mark\":\"pointed siglum\"},\n{\"line\":3,\"word\":\"ff. (x3)\",\"mark\":\"crossed double f, the Digest siglum\"},\n{\"line\":3,\"word\":\"mace.\",\"mark\":\"suspension point\"},\n{\"line\":3,\"word\":\"p̄\",\"mark\":\"bar over p at line end\"},\n{\"line\":4,\"word\":\"tñ\",\"mark\":\"tilde over n\"},\n{\"line\":4,\"word\":\"co. l.\",\"mark\":\"suspension points, crossed l\"},\n{\"line\":4,\"word\":\"ar.\",\"mark\":\"suspension\"},\n{\"line\":4,\"word\":\"p̄ nõ\",\"mark\":\"bar over p, tilde over o (interlinear stroke M6)\"},\n{\"line\":5,\"word\":\"eet\",\"mark\":\"bar over e-e\"},\n{\"line\":5,\"word\":\"dup.\",\"mark\":\"suspension stroke\"},\n{\"line\":5,\"word\":\"tñ\",\"mark\":\"tilde\"},\n{\"line\":5,\"word\":\"ꝙ\",\"mark\":\"crossed q\"},\n{\"line\":5,\"word\":\"usꝗ\",\"mark\":\"que-mark on q\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"·i l. obs p̄stat an. hec lex q̄ nõ miles nõ p̄ facere mili\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"te dñi tũ nõ hẽat d[...3...]nitate ad hoc facit ar. lex\",\"unresolved_spans\":[\"d[...3...]nitate: the minims and the descender after d are ambiguous (p or g)\"]},\n{\"line\":3,\"text\":\"aliena .q. [...3...] ff. d. [...4...] ff. s. filii ff. ad mace. ad p̄\",\"unresolved_spans\":[\"[...3...] after .q.\",\"[...4...] after ff. d.\"]},\n{\"line\":4,\"text\":\"fiat .i. [...2...] co. l. si habundi ar. heret d[...3...]nitate p̄ nõ\",\"unresolved_spans\":[\"[...2...] after .i.\",\"d[...3...]nitate\"]},\n{\"line\":5,\"text\":\"eet miles dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\",\"unresolved_spans\":[\"[...4...] after dup.\",\"[...3...] after tñ\",\"[...4...] after heret\"]}],\n\"context_named\":\"Marginal gloss on whether a man who is not a knight (miles) may make a knight, and whether he holds a dignitas; it cites the Digest (ff.), including ad Macedonianum.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"·i l. obs p̄stat an. hec lex q̄ nõ miles nõ p̄ facere mili\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"te dñi tũ nõ hẽat d[...3...]nitate ad hoc facit ar. lex\",\"unresolved_spans\":[\"d[...3...]nitate\"]},\n{\"line\":3,\"text\":\"aliena .q. [...3...] ff. d. [...4...] ff. s. filii ff. ad mace. ad p̄\",\"unresolved_spans\":[\"[...3...]\",\"[...4...]\"]},\n{\"line\":4,\"text\":\"fiat .i. [...2...] co. l. si habundi ar. heret d[...3...]nitate p̄ nõ\",\"unresolved_spans\":[\"[...2...]\",\"d[...3...]nitate\"]},\n{\"line\":5,\"text\":\"eet miles dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\",\"unresolved_spans\":[\"[...4...]\",\"[...3...]\",\"[...4...]\"]}],\n\"expansion\":[\n{\"line\":1,\"text\":\"i(n) l(ege) obs(ervantiam?) prestat an hec lex que non miles non p(otest) facere mili-\"},\n{\"line\":2,\"text\":\"-te(m) domini tum non habeat d[...3...]nitate ad hoc facit ar(gumentum) lex\"},\n{\"line\":3,\"text\":\"aliena q(uestio) [...3...] ff. d. [...4...] ff. s. filii ff. ad Mace(donianum) ad p(ro?)\"},\n{\"line\":4,\"text\":\"fiat i(nfra) [...2...] co(dem) l(ex) si habundi ar(gumentum) heret d[...3...]nitate pro non\"},\n{\"line\":5,\"text\":\"esset miles dup. [...4...] tamen [...3...] posset quod heret [...4...] usque ac\"}],\n\"constrained_by_authority\":[\n{\"span\":\"ad mace.\",\"authority\":\"lookup_titulus\",\"result\":\"no title for Macedonianum was returned, and the best hits ('ad exhibendum', 'Ad legem Aquiliam') are not admitted by the letters\",\"action\":\"rubric kept as read, citation unresolved\"}],\n\"flags\":[\n\"p̄stat: the abbreviation bank's only entry is 'prostratus', which the letters and context do not admit. Kept as p̄stat; 'prestat' is not confirmed by the bank.\",\n\"hẽat: the bank gives 'habeant', but the letters show a singular -at. Expanded as 'habeat' by context only; rival 'habeant' rejected.\",\n\"d[...3...]nitate (L2, L4): the term-of-art bank offers 'dignitate', with rivals 'immunitate' and 'consanguinitate'. The letters do not determine 'dig'. Left unresolved and NOT constrained; the second seat's 'dupionitãte' is not attested as a term.\",\n\"There is a sixth partial line at the bottom of the image (below row 153). It is outside the L1-L5 checklist and belongs to the region's lines 6-10, so it is not read here.\"],\n\"unclassified_marks\":[\"The paragraph mark/stroke before '·i' at the start of L1 is a rubrication sign, not a letter.\"],\n\"ink_checklist\":{\n\"lines\":[\n{\"id\":\"L1\",\"answer\":\"read in line 1 as above\"},\n{\"id\":\"L2\",\"answer\":\"read in line 2 as above\"},\n{\"id\":\"L3\",\"answer\":\"read in line 3 as above\"},\n{\"id\":\"L4\",\"answer\":\"read in line 4; the small off-line stroke is attached to 'nõ' at line end as its tilde\"},\n{\"id\":\"L5\",\"answer\":\"read in line 5; the 3 off-line strokes are attached to 'eet' (bar), 'dup.' (suspension) and 'usꝗ' (que-mark)\"}],\n\"items\":[\n{\"id\":\"M1\",\"answer\":\"read in lines 1-5 as the left word column ('·i l. obs p̄stat' / 'te dñi tũ' / 'aliena .q.' / 'fiat .i.' / 'eet miles')\"},\n{\"id\":\"M2\",\"answer\":\"read in lines 1-3 as 'an. hec' / 'nõ hẽat' / 'ff. d.'\"},\n{\"id\":\"M3\",\"answer\":\"read in lines 1-5 as 'lex q̄ nõ miles' / 'd[...3...]nitate' and the corresponding spans below\"},\n{\"id\":\"M4\",\"answer\":\"read in lines 1-2 as 'nõ p̄ facere' / 'ad hoc facit'\"},\n{\"id\":\"M5\",\"answer\":\"read in lines 2-3 as 'lex' / 'ad p̄' at line end\"},\n{\"id\":\"M6\",\"answer\":\"attached to 'nõ' at the end of line 4 as its tilde\"}]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"·i l. obs\",\"constrained\":\"·i l. obs\",\"second_seat\":\"Il per observentiam\",\"why_it_differs\":\"The second seat expands 'obs' to 'per observentiam' and reads 'i l.' as 'Il'. Our pass only transcribes the marks.\"},\n{\"id\":\"D2\",\"line\":1,\"blind\":\"nõ p̄ facere\",\"constrained\":\"non p(otest) facere\",\"second_seat\":\"nõ per facere\",\"why_it_differs\":\"The p̄ bar is read as per by the second seat and as potest by context. Needs a zoom on the bar's position.\"},\n{\"id\":\"D3\",\"line\":2,\"blind\":\"d[...3...]nitate\",\"constrained\":\"d[...3...]nitate (unresolved)\",\"second_seat\":\"dupionitãte\",\"why_it_differs\":\"Descender/minim ambiguity: 'dup...' versus 'dig...'. The bank rival 'dignitate' is not accepted without zoom.\"},\n{\"id\":\"D4\",\"line\":2,\"blind\":\"ar. lex\",\"constrained\":\"ar(gumentum) lex\",\"second_seat\":\"atque lex\",\"why_it_differs\":\"The 'ar.' suspension is read as 'atque' by the second seat.\"},\n{\"id\":\"D5\",\"line\":3,\"blind\":\"aliena .q. [...3...] ff. d. [...4...] ff. s.\",\"constrained\":\"same, gaps declared\",\"second_seat\":\"aliem̃a .q. quia per R. di. sancti gregorii pro s.\",\"why_it_differs\":\"The second seat fills the gaps and reads 'ff.' as 'per'/'pro'. We read the ff. siglum and keep the gaps.\"},\n{\"id\":\"D6\",\"line\":3,\"blind\":\"ff. ad mace. ad p̄\",\"constrained\":\"citation unresolved\",\"second_seat\":\"E. ad mace. ad quas\",\"why_it_differs\":\"ff. versus E., and p̄ versus 'quas' at line end.\"},\n{\"id\":\"D7\",\"line\":4,\"blind\":\"fiat .i. [...2...] co. l. si habundi ar. heret\",\"constrained\":\"same\",\"second_seat\":\"facit .i. per tñ. eo. ł si habam̃di atque hęret\",\"why_it_differs\":\"fiat/facit, co./eo., l./ł, habundi/habam̃di, ar./atque\"},\n{\"id\":\"D8\",\"line\":4,\"blind\":\"p̄ nõ\",\"constrained\":\"pro non\",\"second_seat\":\"pronõ\",\"why_it_differs\":\"Word division only.\"},\n{\"id\":\"D9\",\"line\":5,\"blind\":\"dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\",\"constrained\":\"gaps declared\",\"second_seat\":\"dupionitãte tñ cõbñ posset quod hęret aliud usque ac\",\"why_it_differs\":\"The second seat fills the gaps ('cõbñ', 'aliud') and expands 'dup.' in full.\"},\n{\"id\":\"D10\",\"line\":6,\"blind\":\"(not read: outside the L1-L5 checklist)\",\"constrained\":\"(not read)\",\"second_seat\":\"tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ\",\"why_it_differs\":\"The second seat reads a sixth line that belongs to the region's lines 6-10, outside this ink checklist.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-5 of the 10-line region g1r16 of leaf p_00063 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r16_b01: 5 line(s), 6 item(s).\n  L1: rows 8-54 of the image\n  L2: rows 54-77 of the image\n  L3: rows 77-105 of the image\n  L4: rows 105-129 of the image; 1 small stroke(s) just off the line\n  L5: rows 129-153 of the image; 3 small stroke(s) just off the line\n  M1: large, at x 62-222, y 18-199 (10% across, 11% down)\n  M2: large, at x 250-296, y 20-135 (40% across, 12% down)\n  M3: large, at x 311-402, y 27-206 (50% across, 17% down)\n  M4: large, at x 433-522, y 28-81 (69% across, 17% down)\n  M5: large, at x 553-576, y 57-93 (89% across, 35% down)\n  M6: interlinear, at x 562-585, y 113-120 (90% across, 70% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"·i l. obs\", \"constrained\": \"·i l. obs\", \"second_seat\": \"Il per observentiam\", \"why_it_differs\": \"The second seat expands 'obs' to 'per observentiam' and reads 'i l.' as 'Il'. Our pass only transcribes the marks.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"nõ p̄ facere\", \"constrained\": \"non p(otest) facere\", \"second_seat\": \"nõ per facere\", \"why_it_differs\": \"The p̄ bar is read as per by the second seat and as potest by context. Needs a zoom on the bar's position.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"d[...3...]nitate\", \"constrained\": \"d[...3...]nitate (unresolved)\", \"second_seat\": \"dupionitãte\", \"why_it_differs\": \"Descender/minim ambiguity: 'dup...' versus 'dig...'. The bank rival 'dignitate' is not accepted without zoom.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"ar. lex\", \"constrained\": \"ar(gumentum) lex\", \"second_seat\": \"atque lex\", \"why_it_differs\": \"The 'ar.' suspension is read as 'atque' by the second seat.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"aliena .q. [...3...] ff. d. [...4...] ff. s.\", \"constrained\": \"same, gaps declared\", \"second_seat\": \"aliem̃a .q. quia per R. di. sancti gregorii pro s.\", \"why_it_differs\": \"The second seat fills the gaps and reads 'ff.' as 'per'/'pro'. We read the ff. siglum and keep the gaps.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"ff. ad mace. ad p̄\", \"constrained\": \"citation unresolved\", \"second_seat\": \"E. ad mace. ad quas\", \"why_it_differs\": \"ff. versus E., and p̄ versus 'quas' at line end.\"}, {\"id\": \"D7\", \"line\": 4, \"blind\": \"fiat .i. [...2...] co. l. si habundi ar. heret\", \"constrained\": \"same\", \"second_seat\": \"facit .i. per tñ. eo. ł si habam̃di atque hęret\", \"why_it_differs\": \"fiat/facit, co./eo., l./ł, habundi/habam̃di, ar./atque\"}, {\"id\": \"D8\", \"line\": 4, \"blind\": \"p̄ nõ\", \"constrained\": \"pro non\", \"second_seat\": \"pronõ\", \"why_it_differs\": \"Word division only.\"}, {\"id\": \"D9\", \"line\": 5, \"blind\": \"dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\", \"constrained\": \"gaps declared\", \"second_seat\": \"dupionitãte tñ cõbñ posset quod hęret aliud usque ac\", \"why_it_differs\": \"The second seat fills the gaps ('cõbñ', 'aliud') and expands 'dup.' in full.\"}, {\"id\": \"D10\", \"line\": 6, \"blind\": \"(not read: outside the L1-L5 checklist)\", \"constrained\": \"(not read)\", \"second_seat\": \"tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ\", \"why_it_differs\": \"The second seat reads a sixth line that belongs to the region's lines 6-10, outside this ink checklist.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011PiWW7u6cXHzwKBrrpan3h",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01U2766xQZisrbDbgYC3ihQD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01BGvyDjRQ39aJ738LDtsYo2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01RtDXLYw8FCmUxeeovM2vXy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01CNWSTnQY6v6n3vR9BfxBUS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011PiWW7u6cXHzwKBrrpan3h",
+   "content": "line 1: rows 0-62, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U2766xQZisrbDbgYC3ihQD",
+   "content": "line 2: rows 46-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BGvyDjRQ39aJ738LDtsYo2",
+   "content": "line 3: rows 69-113, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RtDXLYw8FCmUxeeovM2vXy",
+   "content": "line 4: rows 97-137, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CNWSTnQY6v6n3vR9BfxBUS",
+   "content": "line 5: rows 121-161, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b01__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_012UqnoL9gCDiVAmhjyWjYwL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ar.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012UqnoL9gCDiVAmhjyWjYwL",
+   "content": "{\"query\": \"ar.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"a[r]\", \"expansions\": [\"maior\", \"aliter\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ar\", \"expansions\": [\"arguitur\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"a[r]\", \"expansions\": [\"aliter\"], \"mark_layer\": \"above:1,2|groundline:4\"}, {\"characters\": \"AR\", \"expansions\": [\"Anno Regni\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"AR\", \"expansions\": [\"Arelatensis\"], \"mark_layer\": \"groundline:5|below:8\"}, {\"characters\": \"Ar\", \"expansions\": [\"argumentum\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"Ar\", \"expansions\": [\"Ardizione Jacopo di\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ar\", \"expansions\": [\"aratoria terra\"], \"mark_layer\": \"above:2|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I made a decision on all 10 items. Only one could be read from the ink alone (D10). D4 needed the abbreviation bank, and the other eight stay unresolved or keep a mark unexpanded. I did not look up `obs`, the `p̄` mark, `co.`/`eo.`, the `ff.` siglum or the rubric `ad mace.` in the banks. Every decision is based only on the zoomed lines.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"·i l. obs\", \"text\": \"·i l. obs\", \"evidence\": \"unresolved\", \"why\": \"Ink shows a point, i, l., then underlined obs with a mark. The ink doesn't settle the expansion; 'per observentiam' left out.\", \"authority\": null, \"rejected_rivals\": [\"Il per observentiam\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"p̄\", \"text\": \"p̄\", \"evidence\": \"unresolved\", \"why\": \"Zoom can't tell if the stroke sits above or through the descender. Neither per nor potest is supported; mark kept unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"per\", \"potest\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 2, \"span\": \"d[...3...]nitate\", \"text\": \"d[...3...]nitate\", \"evidence\": \"unresolved\", \"why\": \"The descender could be p or g, and the middle minims are unclear. No bank lookup made; dignitate not accepted.\", \"authority\": null, \"rejected_rivals\": [\"dupionitãte\", \"dignitate\"], \"glyph_count\": 3}, {\"id\": \"D4\", \"line\": 2, \"span\": \"ar.\", \"text\": \"ar(gumentum)\", \"evidence\": \"external\", \"why\": \"The letters admit only a-r plus a mark. The bank lists Ar = argumentum; 'atque' doesn't fit the letters.\", \"authority\": \"lookup_abbreviation: Ar -> argumentum\", \"rejected_rivals\": [\"atque\", \"arguitur\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 3, \"span\": \"aliena .q. [...3...] ff. d. [...4...] ff. s.\", \"text\": \"aliena .q. [...3...] ff. d. [...4...] ff. s.\", \"evidence\": \"unresolved\", \"why\": \"Ink shows ff. siglum shape, not 'per'/'pro'. Both gaps unreadable (3 and 4 glyphs); second-seat fill not accepted.\", \"authority\": null, \"rejected_rivals\": [\"quia per R. di. sancti gregorii pro s.\"], \"glyph_count\": 7}, {\"id\": \"D6\", \"line\": 3, \"span\": \"ff. ad mace. ad p̄\", \"text\": \"ff. ad mace. ad [...2...]\", \"evidence\": \"unresolved\", \"why\": \"Ink shows the ff. siglum shape, not 'E.'. Last two glyphs unclear; neither p̄ nor quas determined.\", \"authority\": null, \"rejected_rivals\": [\"E.\", \"quas\"], \"glyph_count\": 2}, {\"id\": \"D7\", \"line\": 4, \"span\": \"fiat .i. [...2...] co. l. si habundi ar. heret\", \"text\": \"fiat .i. [...2...] [...1...]o. l. si ha[...3...]di ar. heret\", \"evidence\": \"unresolved\", \"why\": \"fiat has four glyphs, not facit. c/e can't be told apart, and the middle of habundi is unclear.\", \"authority\": null, \"rejected_rivals\": [\"facit\", \"eo.\", \"ł\", \"habam̃di\", \"atque\"], \"glyph_count\": 6}, {\"id\": \"D8\", \"line\": 4, \"span\": \"p̄ nõ\", \"text\": \"p̄ nõ\", \"evidence\": \"unresolved\", \"why\": \"Spacing in the zoom doesn't decide the word division. Mark left unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"pronõ\", \"pro non\"], \"glyph_count\": 2}, {\"id\": \"D9\", \"line\": 5, \"span\": \"dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\", \"text\": \"dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac\", \"evidence\": \"unresolved\", \"why\": \"Gaps can't be read in the zoom. Second-seat fills 'cõbñ', 'aliud' and the full expansion of dup. not accepted.\", \"authority\": null, \"rejected_rivals\": [\"dupionitãte\", \"cõbñ\", \"aliud\"], \"glyph_count\": 11}, {\"id\": \"D10\", \"line\": 6, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 6 is outside the L1–L5 checklist, so it isn't read here.\", \"authority\": null, \"rejected_rivals\": [\"tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "·i l.",
+     "mark": "stroke through the l-ascender (l.)"
+    },
+    {
+     "line": 1,
+     "word": "obs",
+     "mark": "macron over the b-s"
+    },
+    {
+     "line": 1,
+     "word": "p̄stat",
+     "mark": "bar over p"
+    },
+    {
+     "line": 1,
+     "word": "an.",
+     "mark": "suspension point"
+    },
+    {
+     "line": 1,
+     "word": "q̄",
+     "mark": "bar over q"
+    },
+    {
+     "line": 1,
+     "word": "nõ",
+     "mark": "tilde over o (twice)"
+    },
+    {
+     "line": 1,
+     "word": "p̄",
+     "mark": "bar through the p descender"
+    },
+    {
+     "line": 2,
+     "word": "dñi",
+     "mark": "tilde over n"
+    },
+    {
+     "line": 2,
+     "word": "tũ",
+     "mark": "tilde over u"
+    },
+    {
+     "line": 2,
+     "word": "nõ",
+     "mark": "tilde over o"
+    },
+    {
+     "line": 2,
+     "word": "hẽat",
+     "mark": "tilde over e"
+    },
+    {
+     "line": 2,
+     "word": "ar.",
+     "mark": "suspension point / r-hook"
+    },
+    {
+     "line": 3,
+     "word": ".q.",
+     "mark": "pointed siglum"
+    },
+    {
+     "line": 3,
+     "word": "ff. (x3)",
+     "mark": "crossed double f, the Digest siglum"
+    },
+    {
+     "line": 3,
+     "word": "mace.",
+     "mark": "suspension point"
+    },
+    {
+     "line": 3,
+     "word": "p̄",
+     "mark": "bar over p at line end"
+    },
+    {
+     "line": 4,
+     "word": "tñ",
+     "mark": "tilde over n"
+    },
+    {
+     "line": 4,
+     "word": "co. l.",
+     "mark": "suspension points, crossed l"
+    },
+    {
+     "line": 4,
+     "word": "ar.",
+     "mark": "suspension"
+    },
+    {
+     "line": 4,
+     "word": "p̄ nõ",
+     "mark": "bar over p, tilde over o (interlinear stroke M6)"
+    },
+    {
+     "line": 5,
+     "word": "eet",
+     "mark": "bar over e-e"
+    },
+    {
+     "line": 5,
+     "word": "dup.",
+     "mark": "suspension stroke"
+    },
+    {
+     "line": 5,
+     "word": "tñ",
+     "mark": "tilde"
+    },
+    {
+     "line": 5,
+     "word": "ꝙ",
+     "mark": "crossed q"
+    },
+    {
+     "line": 5,
+     "word": "usꝗ",
+     "mark": "que-mark on q"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "·i l. obs p̄stat an. hec lex q̄ nõ miles nõ p̄ facere mili",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "te dñi tũ nõ hẽat d[...3...]nitate ad hoc facit ar. lex",
+     "unresolved_spans": [
+      "d[...3...]nitate: the minims and the descender after d are ambiguous (p or g)"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "aliena .q. [...3...] ff. d. [...4...] ff. s. filii ff. ad mace. ad p̄",
+     "unresolved_spans": [
+      "[...3...] after .q.",
+      "[...4...] after ff. d."
+     ]
+    },
+    {
+     "line": 4,
+     "text": "fiat .i. [...2...] co. l. si habundi ar. heret d[...3...]nitate p̄ nõ",
+     "unresolved_spans": [
+      "[...2...] after .i.",
+      "d[...3...]nitate"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "eet miles dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac",
+     "unresolved_spans": [
+      "[...4...] after dup.",
+      "[...3...] after tñ",
+      "[...4...] after heret"
+     ]
+    }
+   ],
+   "context_named": "Marginal gloss on whether a man who is not a knight (miles) may make a knight, and whether he holds a dignitas; it cites the Digest (ff.), including ad Macedonianum.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "·i l. obs p̄stat an. hec lex q̄ nõ miles nõ p̄ facere mili",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "te dñi tũ nõ hẽat d[...3...]nitate ad hoc facit ar. lex",
+     "unresolved_spans": [
+      "d[...3...]nitate"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "aliena .q. [...3...] ff. d. [...4...] ff. s. filii ff. ad mace. ad p̄",
+     "unresolved_spans": [
+      "[...3...]",
+      "[...4...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "fiat .i. [...2...] co. l. si habundi ar. heret d[...3...]nitate p̄ nõ",
+     "unresolved_spans": [
+      "[...2...]",
+      "d[...3...]nitate"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "eet miles dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac",
+     "unresolved_spans": [
+      "[...4...]",
+      "[...3...]",
+      "[...4...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "i(n) l(ege) obs(ervantiam?) prestat an hec lex que non miles non p(otest) facere mili-"
+    },
+    {
+     "line": 2,
+     "text": "-te(m) domini tum non habeat d[...3...]nitate ad hoc facit ar(gumentum) lex"
+    },
+    {
+     "line": 3,
+     "text": "aliena q(uestio) [...3...] ff. d. [...4...] ff. s. filii ff. ad Mace(donianum) ad p(ro?)"
+    },
+    {
+     "line": 4,
+     "text": "fiat i(nfra) [...2...] co(dem) l(ex) si habundi ar(gumentum) heret d[...3...]nitate pro non"
+    },
+    {
+     "line": 5,
+     "text": "esset miles dup. [...4...] tamen [...3...] posset quod heret [...4...] usque ac"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "ad mace.",
+     "authority": "lookup_titulus",
+     "result": "no title for Macedonianum was returned, and the best hits ('ad exhibendum', 'Ad legem Aquiliam') are not admitted by the letters",
+     "action": "rubric kept as read, citation unresolved"
+    }
+   ],
+   "flags": [
+    "p̄stat: the abbreviation bank's only entry is 'prostratus', which the letters and context do not admit. Kept as p̄stat; 'prestat' is not confirmed by the bank.",
+    "hẽat: the bank gives 'habeant', but the letters show a singular -at. Expanded as 'habeat' by context only; rival 'habeant' rejected.",
+    "d[...3...]nitate (L2, L4): the term-of-art bank offers 'dignitate', with rivals 'immunitate' and 'consanguinitate'. The letters do not determine 'dig'. Left unresolved and NOT constrained; the second seat's 'dupionitãte' is not attested as a term.",
+    "There is a sixth partial line at the bottom of the image (below row 153). It is outside the L1-L5 checklist and belongs to the region's lines 6-10, so it is not read here."
+   ],
+   "unclassified_marks": [
+    "The paragraph mark/stroke before '·i' at the start of L1 is a rubrication sign, not a letter."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "id": "L1",
+      "answer": "read in line 1 as above"
+     },
+     {
+      "id": "L2",
+      "answer": "read in line 2 as above"
+     },
+     {
+      "id": "L3",
+      "answer": "read in line 3 as above"
+     },
+     {
+      "id": "L4",
+      "answer": "read in line 4; the small off-line stroke is attached to 'nõ' at line end as its tilde"
+     },
+     {
+      "id": "L5",
+      "answer": "read in line 5; the 3 off-line strokes are attached to 'eet' (bar), 'dup.' (suspension) and 'usꝗ' (que-mark)"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "read in lines 1-5 as the left word column ('·i l. obs p̄stat' / 'te dñi tũ' / 'aliena .q.' / 'fiat .i.' / 'eet miles')"
+     },
+     {
+      "id": "M2",
+      "answer": "read in lines 1-3 as 'an. hec' / 'nõ hẽat' / 'ff. d.'"
+     },
+     {
+      "id": "M3",
+      "answer": "read in lines 1-5 as 'lex q̄ nõ miles' / 'd[...3...]nitate' and the corresponding spans below"
+     },
+     {
+      "id": "M4",
+      "answer": "read in lines 1-2 as 'nõ p̄ facere' / 'ad hoc facit'"
+     },
+     {
+      "id": "M5",
+      "answer": "read in lines 2-3 as 'lex' / 'ad p̄' at line end"
+     },
+     {
+      "id": "M6",
+      "answer": "attached to 'nõ' at the end of line 4 as its tilde"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "·i l. obs",
+     "constrained": "·i l. obs",
+     "second_seat": "Il per observentiam",
+     "why_it_differs": "The second seat expands 'obs' to 'per observentiam' and reads 'i l.' as 'Il'. Our pass only transcribes the marks."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "nõ p̄ facere",
+     "constrained": "non p(otest) facere",
+     "second_seat": "nõ per facere",
+     "why_it_differs": "The p̄ bar is read as per by the second seat and as potest by context. Needs a zoom on the bar's position."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "d[...3...]nitate",
+     "constrained": "d[...3...]nitate (unresolved)",
+     "second_seat": "dupionitãte",
+     "why_it_differs": "Descender/minim ambiguity: 'dup...' versus 'dig...'. The bank rival 'dignitate' is not accepted without zoom."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "ar. lex",
+     "constrained": "ar(gumentum) lex",
+     "second_seat": "atque lex",
+     "why_it_differs": "The 'ar.' suspension is read as 'atque' by the second seat."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "aliena .q. [...3...] ff. d. [...4...] ff. s.",
+     "constrained": "same, gaps declared",
+     "second_seat": "aliem̃a .q. quia per R. di. sancti gregorii pro s.",
+     "why_it_differs": "The second seat fills the gaps and reads 'ff.' as 'per'/'pro'. We read the ff. siglum and keep the gaps."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "ff. ad mace. ad p̄",
+     "constrained": "citation unresolved",
+     "second_seat": "E. ad mace. ad quas",
+     "why_it_differs": "ff. versus E., and p̄ versus 'quas' at line end."
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "blind": "fiat .i. [...2...] co. l. si habundi ar. heret",
+     "constrained": "same",
+     "second_seat": "facit .i. per tñ. eo. ł si habam̃di atque hęret",
+     "why_it_differs": "fiat/facit, co./eo., l./ł, habundi/habam̃di, ar./atque"
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "blind": "p̄ nõ",
+     "constrained": "pro non",
+     "second_seat": "pronõ",
+     "why_it_differs": "Word division only."
+    },
+    {
+     "id": "D9",
+     "line": 5,
+     "blind": "dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac",
+     "constrained": "gaps declared",
+     "second_seat": "dupionitãte tñ cõbñ posset quod hęret aliud usque ac",
+     "why_it_differs": "The second seat fills the gaps ('cõbñ', 'aliud') and expands 'dup.' in full."
+    },
+    {
+     "id": "D10",
+     "line": 6,
+     "blind": "(not read: outside the L1-L5 checklist)",
+     "constrained": "(not read)",
+     "second_seat": "tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ",
+     "why_it_differs": "The second seat reads a sixth line that belongs to the region's lines 6-10, outside this ink checklist."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "·i l. obs",
+     "text": "·i l. obs",
+     "evidence": "unresolved",
+     "why": "Ink shows a point, i, l., then underlined obs with a mark. The ink doesn't settle the expansion; 'per observentiam' left out.",
+     "authority": null,
+     "rejected_rivals": [
+      "Il per observentiam"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "p̄",
+     "text": "p̄",
+     "evidence": "unresolved",
+     "why": "Zoom can't tell if the stroke sits above or through the descender. Neither per nor potest is supported; mark kept unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "per",
+      "potest"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "d[...3...]nitate",
+     "text": "d[...3...]nitate",
+     "evidence": "unresolved",
+     "why": "The descender could be p or g, and the middle minims are unclear. No bank lookup made; dignitate not accepted.",
+     "authority": null,
+     "rejected_rivals": [
+      "dupionitãte",
+      "dignitate"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "ar.",
+     "text": "ar(gumentum)",
+     "evidence": "external",
+     "why": "The letters admit only a-r plus a mark. The bank lists Ar = argumentum; 'atque' doesn't fit the letters.",
+     "authority": "lookup_abbreviation: Ar -> argumentum",
+     "rejected_rivals": [
+      "atque",
+      "arguitur"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "aliena .q. [...3...] ff. d. [...4...] ff. s.",
+     "text": "aliena .q. [...3...] ff. d. [...4...] ff. s.",
+     "evidence": "unresolved",
+     "why": "Ink shows ff. siglum shape, not 'per'/'pro'. Both gaps unreadable (3 and 4 glyphs); second-seat fill not accepted.",
+     "authority": null,
+     "rejected_rivals": [
+      "quia per R. di. sancti gregorii pro s."
+     ],
+     "glyph_count": 7
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "ff. ad mace. ad p̄",
+     "text": "ff. ad mace. ad [...2...]",
+     "evidence": "unresolved",
+     "why": "Ink shows the ff. siglum shape, not 'E.'. Last two glyphs unclear; neither p̄ nor quas determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "E.",
+      "quas"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "span": "fiat .i. [...2...] co. l. si habundi ar. heret",
+     "text": "fiat .i. [...2...] [...1...]o. l. si ha[...3...]di ar. heret",
+     "evidence": "unresolved",
+     "why": "fiat has four glyphs, not facit. c/e can't be told apart, and the middle of habundi is unclear.",
+     "authority": null,
+     "rejected_rivals": [
+      "facit",
+      "eo.",
+      "ł",
+      "habam̃di",
+      "atque"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "span": "p̄ nõ",
+     "text": "p̄ nõ",
+     "evidence": "unresolved",
+     "why": "Spacing in the zoom doesn't decide the word division. Mark left unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "pronõ",
+      "pro non"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D9",
+     "line": 5,
+     "span": "dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac",
+     "text": "dup. [...4...] tñ [...3...] posset ꝙ heret [...4...] usꝗ ac",
+     "evidence": "unresolved",
+     "why": "Gaps can't be read in the zoom. Second-seat fills 'cõbñ', 'aliud' and the full expansion of dup. not accepted.",
+     "authority": null,
+     "rejected_rivals": [
+      "dupionitãte",
+      "cõbñ",
+      "aliud"
+     ],
+     "glyph_count": 11
+    },
+    {
+     "id": "D10",
+     "line": 6,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 6 is outside the L1–L5 checklist, so it isn't read here.",
+     "authority": null,
+     "rejected_rivals": [
+      "tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  10337,
+  11142,
+  16351
+ ],
+ "usd": 0.2707,
+ "protocol": "compact-fresh-adj"
+}

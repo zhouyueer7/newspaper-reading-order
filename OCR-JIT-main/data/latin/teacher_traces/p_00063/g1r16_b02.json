@@ -1,0 +1,674 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r16",
+ "unit": "g1r16_b02",
+ "first_line": 6,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 6-10 of the 10-line region g1r16 of leaf p_00063 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r16_b02: 5 line(s), 1 item(s).\n  L1: rows 8-34 of the image; 3 small stroke(s) just off the line\n  L2: rows 34-59 of the image; 2 small stroke(s) just off the line\n  L3: rows 59-83 of the image; 1 small stroke(s) just off the line\n  L4: rows 83-115 of the image; 1 small stroke(s) just off the line\n  L5: rows 115-153 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 414-500, y -23-81 (66% across, -14% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac\n  tñ dupionitãte an E. dñi uil. f. si quod nõ uis protea inde nõ\n  per eẽ tabellio. quia dñi de curia ł uobisso at tñ per facere tab\n  ellione per her dupionitãte i eo. ł .v. dñi .x. et qui per sit\n  facere tabellionẽ dñi nõ .i. specie nõ dñi istiu\n  edi per restat vide re .v. s. quod per facere\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GHbyvzxZMiKBMkrkfspuZB",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"d. usuf.\"}"
+     }
+    },
+    {
+     "id": "toolu_01FGQXokjZ1mK7WxnAHtCyEs",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"d. decur.\"}"
+     }
+    },
+    {
+     "id": "toolu_01PHtLCHomBKiCiMq1d72SaL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ar.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GHbyvzxZMiKBMkrkfspuZB",
+   "content": "{\"query\": \"d. usuf.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE USU FRUCTU ADCRESCENDO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 7.2\"]}, {\"rubric\": \"Usu fructu\", \"particle\": \"de\", \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"I 2.4\"]}, {\"rubric\": \"v<;nditionem\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 8.28\"]}, {\"rubric\": \"usu consumuntur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 7.5\"]}, {\"rubric\": \"usu consumuntur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 7.5\"]}], \"decision_rule\": \"margin between best and second best is 0.083. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FGQXokjZ1mK7WxnAHtCyEs",
+   "content": "{\"query\": \"d. decur.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"hereqitatibus decur\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 6.62\"]}, {\"rubric\": \"v<;nditionem\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 8.28\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}], \"decision_rule\": \"margin between best and second best is 0.083. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PHtLCHomBKiCiMq1d72SaL",
+   "content": "{\"query\": \"ar.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"a[r]\", \"expansions\": [\"maior\", \"aliter\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ar\", \"expansions\": [\"arguitur\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"a[r]\", \"expansions\": [\"aliter\"], \"mark_layer\": \"above:1,2|groundline:4\"}, {\"characters\": \"AR\", \"expansions\": [\"Anno Regni\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"AR\", \"expansions\": [\"Arelatensis\"], \"mark_layer\": \"groundline:5|below:8\"}, {\"characters\": \"Ar\", \"expansions\": [\"argumentum\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"Ar\", \"expansions\": [\"Ardizione Jacopo di\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ar\", \"expansions\": [\"aratoria terra\"], \"mark_layer\": \"above:2|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"line\": 1, \"at\": \"tu\", \"mark\": \"small stroke over u (possible suspension)\"},\n    {\"line\": 1, \"at\": \"dupionitate\", \"mark\": \"stroke over final -te\"},\n    {\"line\": 1, \"at\": \"ar\", \"mark\": \"point after it (suspension)\"},\n    {\"line\": 1, \"at\": \"ff\", \"mark\": \"crossed double f with a point after it (Digest sign)\"},\n    {\"line\": 1, \"at\": \"d\", \"mark\": \"point after it\"},\n    {\"line\": 1, \"at\": \"usuf\", \"mark\": \"point after it (truncation)\"},\n    {\"line\": 1, \"at\": \"l\", \"mark\": \"point after it\"},\n    {\"line\": 1, \"at\": \"si\", \"mark\": \"point after it\"},\n    {\"line\": 1, \"at\": \"qd\", \"mark\": \"stroke through the descender of q\"},\n    {\"line\": 1, \"at\": \"nuq\", \"mark\": \"line over u and tail on q\"},\n    {\"line\": 1, \"at\": \"no\", \"mark\": \"line over it (at the right edge)\"},\n    {\"line\": 2, \"at\": \"p\", \"mark\": \"stroke through the descender\"},\n    {\"line\": 2, \"at\": \"tabellio\", \"mark\": \"point after it\"},\n    {\"line\": 2, \"at\": \"ff\", \"mark\": \"crossed double f with a point after it\"},\n    {\"line\": 2, \"at\": \"decur\", \"mark\": \"point after it\"},\n    {\"line\": 2, \"at\": \"l\", \"mark\": \"point after it\"},\n    {\"line\": 2, \"at\": \"vnusqsq\", \"mark\": \"q-marks inside the word\"},\n    {\"line\": 2, \"at\": \"p (before facere)\", \"mark\": \"stroke through the descender\"},\n    {\"line\": 3, \"at\": \"p\", \"mark\": \"stroke through the descender\"},\n    {\"line\": 3, \"at\": \"dupionitate\", \"mark\": \"line over the end\"},\n    {\"line\": 3, \"at\": \"eo\", \"mark\": \"point after it\"},\n    {\"line\": 3, \"at\": \"l / ff (second-seat ł)\", \"mark\": \"crossed stroke with a point\"},\n    {\"line\": 3, \"at\": \"span after d.\", \"mark\": \"points, with underlining or a stroke\"},\n    {\"line\": 3, \"at\": \"z\", \"mark\": \"et-sign (tironian 7/z)\"},\n    {\"line\": 3, \"at\": \"qd\", \"mark\": \"stroke on q\"},\n    {\"line\": 4, \"at\": \"tabellione\", \"mark\": \"line over the final -e\"},\n    {\"line\": 4, \"at\": \"d'\", \"mark\": \"apostrophe-like mark after d (twice)\"},\n    {\"line\": 4, \"at\": \"no\", \"mark\": \"point after it, and line over it (twice)\"},\n    {\"line\": 4, \"at\": \"i\", \"mark\": \"points either side\"},\n    {\"line\": 4, \"at\": \"spem\", \"mark\": \"line over it\"},\n    {\"line\": 5, \"at\": \"p\", \"mark\": \"stroke through the descender (twice)\"},\n    {\"line\": 5, \"at\": \"testam\", \"mark\": \"line or loop after it\"},\n    {\"line\": 5, \"at\": \"r\", \"mark\": \"point after it\"},\n    {\"line\": 5, \"at\": \"qd\", \"mark\": \"stroke on q\"}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"tu dupionitate ar. ff. d. usuf. l. si. qd nuq [...4...] inde no\", \"unresolved_spans\": [\"[...4...] after nuq: protea / pt?a\"]},\n    {\"line\": 2, \"text\": \"p cc tabellio. ff. de decur. l. vnusqsq ar. tu p facere tab\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"ellione p her dupionitate i eo. [...2...] d. [...5...] z qd possit\", \"unresolved_spans\": [\"[...2...] after eo.\", \"[...5...] after d.\"]},\n    {\"line\": 4, \"text\": \"facere tabellione d'ut no. i. spem no. d' istu\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"edi p testam vide [...4...] d. qd p facere\", \"unresolved_spans\": [\"[...4...] after vide\"]}\n  ],\n  \"context_named\": \"A marginal gloss on whether someone can create a notary (tabellio). It gives allegations (citations) to the Digest using the sign ff.: 'de usufructu, l. si ...' and 'de decurionibus, l. unusquisque', each introduced by 'ar.' (argumentum, 'by analogy'). The sense of 'dupionitate' cannot be confirmed; its letters are kept as written.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"tu dupionitate ar. ff. d. usuf. l. si. qd nuq [...4...] inde no\", \"unresolved_spans\": [\"[...4...]\"]},\n    {\"line\": 2, \"text\": \"p cc tabellio. ff. de decur. l. vnusqsq ar. tu p facere tab\", \"unresolved_spans\": []},\n    {\"line\": 3, \"text\": \"ellione p her dupionitate i eo. [...2...] d. [...5...] z qd possit\", \"unresolved_spans\": [\"[...2...]\", \"[...5...]\"]},\n    {\"line\": 4, \"text\": \"facere tabellione d'ut no. i. spem no. d' istu\", \"unresolved_spans\": []},\n    {\"line\": 5, \"text\": \"edi p testam vide [...4...] d. qd p facere\", \"unresolved_spans\": [\"[...4...]\"]}\n  ],\n  \"expansion\": [\n    \"L1: tu(m) dupionitate ar(gumentum) ff. de usuf(ructu) l(ege) si quid num(quam) [...4...] inde no(n)\",\n    \"L2: p(er) cc tabellio(nem) ff. de decur(ionibus) l(ege) unusquisq(ue) ar(gumentum) tu(m) p(otest) facere tab-\",\n    \"L3: -ellione(m) p(er) her(edem?) dupionitate in eo [...2...] d. [...5...] et quod possit\",\n    \"L4: facere tabellione(m) d(eb)et ut no(tatur) i(d est) spe(ciale)m no(tatur) d(e) istu(s)?\",\n    \"L5: edi p(er) testam(entum) vide [...4...] d. quod p(otest) facere\"\n  ],\n  \"constrained_by_authority\": [\n    {\"span\": \"ar.\", \"authority\": \"lookup_abbreviation 'ar.'\", \"chosen\": \"argumentum (the 'Ar' entry)\", \"rejected_rival\": \"aliter / arguitur. Before an allegation with ff., argumentum is the use in a gloss; this is a doctrinal choice.\"}\n  ],\n  \"flags\": [\n    \"The rubrics 'd. usuf.' and 'de decur.' were READ off the page. lookup_titulus gave margins of 0.083, above the refusal threshold, but the best entries are a running head (D 7.2) and a suspect wrap-tail (C 6.62) that do not match the reading 'de decur(ionibus)'. The citations are left unresolved at the title level.\",\n    \"'dupionitate' (lines 1 and 3) is kept letter by letter. The word is not confirmed.\",\n    \"Line 4 'd'' is read as d plus a mark; whether it expands to d(eb)et or d(e) is uncertain.\"\n  ],\n  \"unclassified_marks\": [\n    \"Above line 1 (y about 0-12) there are cut-off letter tops reading roughly 'p heret aliqd usq ar'. They are the descenders and remnants of the region's preceding line (line 5 of g1r16), not part of lines 6-10, and are not transcribed into the reading.\"\n  ],\n  \"ink_checklist\": {\n    \"lines\": [\n      {\"line\": 1, \"answer\": \"Read as 'tu dupionitate ... inde no'. The 3 off-line strokes are attached to tu (suspension), to nuq (macron) and to no (macron).\"},\n      {\"line\": 2, \"answer\": \"Read as 'p cc tabellio ... tab'. The 2 off-line strokes are the descender stroke of the first p and the descender stroke of the p before facere.\"},\n      {\"line\": 3, \"answer\": \"Read as 'ellione ... possit'. The 1 off-line stroke is the macron over dupionitate.\"},\n      {\"line\": 4, \"answer\": \"Read as 'facere tabellione ... istu'. The 1 off-line stroke is the macron over spem.\"},\n      {\"line\": 5, \"answer\": \"Read as 'edi p testam ... facere'. The 1 off-line stroke is the descender of the final p, together with the closing flourish after facere.\"}\n    ],\n    \"items\": [\n      {\"id\": \"M7\", \"answer\": \"Not writing of this region as a separate item. It is the vertical cluster at x 414-500 that runs from the cut-off line above (part of 'aliqd') down through line 1 'l. si. qd' and the tall strokes of line 2 'vnusqsq'. It is reported in unclassified_marks, and its in-line parts are read in lines 1-2.\"}\n    ]\n  },\n  \"disagreements\": [\n    {\"id\": \"D1\", \"line\": 0, \"blind\": \"(remnant, not transcribed)\", \"constrained\": \"(remnant)\", \"second_seat\": \"eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac\", \"why_it_differs\": \"The second seat transcribed the cut-off line above as part of this region. In this image only its tops are visible.\"},\n    {\"id\": \"D2\", \"line\": 1, \"blind\": \"ar. ff. d. usuf.\", \"constrained\": \"ar. ff. d. usuf.\", \"second_seat\": \"an E. dñi uil.\", \"why_it_differs\": \"The second seat read the Digest sign ff. as E and the 'ar' as 'an'. 'usuf' versus 'uil' needs a zoom.\"},\n    {\"id\": \"D3\", \"line\": 1, \"blind\": \"qd nuq [...4...]\", \"constrained\": \"qd nuq [...4...]\", \"second_seat\": \"quod nõ uis protea\", \"why_it_differs\": \"Different segmentation of the minims in 'nuq'. The second seat filled the gap with 'protea'.\"},\n    {\"id\": \"D4\", \"line\": 2, \"blind\": \"p cc tabellio. ff. de decur. l. vnusqsq ar.\", \"constrained\": \"same\", \"second_seat\": \"per eẽ tabellio. quia dñi de curia ł uobisso at\", \"why_it_differs\": \"The second seat read ff. as 'quia', took 'de decur.' as 'dñi de curia', and read 'vnusqsq' as 'uobisso'.\"},\n    {\"id\": \"D5\", \"line\": 3, \"blind\": \"i eo. [...2...] d. [...5...] z qd possit\", \"constrained\": \"same\", \"second_seat\": \"i eo. ł .v. dñi .x. et qui per sit\", \"why_it_differs\": \"The second seat resolved the allegation span that this reading leaves as a gap. It also read 'possit' as 'qui per sit'.\"},\n    {\"id\": \"D6\", \"line\": 4, \"blind\": \"d'ut no. i. spem no. d' istu\", \"constrained\": \"same\", \"second_seat\": \"dñi nõ .i. specie nõ dñi istiu\", \"why_it_differs\": \"The d-plus-mark is expanded differently (dñi versus d'); 'ut' is missing in the second seat; 'spem' versus 'specie'.\"},\n    {\"id\": \"D7\", \"line\": 5, \"blind\": \"p testam vide [...4...] d. qd p facere\", \"constrained\": \"same\", \"second_seat\": \"per restat vide re .v. s. quod per facere\", \"why_it_differs\": \"t versus r in 'testam'. The second seat resolved the gap after 'vide'.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 6-10 of the 10-line region g1r16 of leaf p_00063 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r16_b02: 5 line(s), 1 item(s).\n  L1: rows 8-34 of the image; 3 small stroke(s) just off the line\n  L2: rows 34-59 of the image; 2 small stroke(s) just off the line\n  L3: rows 59-83 of the image; 1 small stroke(s) just off the line\n  L4: rows 83-115 of the image; 1 small stroke(s) just off the line\n  L5: rows 115-153 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 414-500, y -23-81 (66% across, -14% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(remnant, not transcribed)\", \"constrained\": \"(remnant)\", \"second_seat\": \"eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac\", \"why_it_differs\": \"The second seat transcribed the cut-off line above as part of this region. In this image only its tops are visible.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ar. ff. d. usuf.\", \"constrained\": \"ar. ff. d. usuf.\", \"second_seat\": \"an E. dñi uil.\", \"why_it_differs\": \"The second seat read the Digest sign ff. as E and the 'ar' as 'an'. 'usuf' versus 'uil' needs a zoom.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"qd nuq [...4...]\", \"constrained\": \"qd nuq [...4...]\", \"second_seat\": \"quod nõ uis protea\", \"why_it_differs\": \"Different segmentation of the minims in 'nuq'. The second seat filled the gap with 'protea'.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"p cc tabellio. ff. de decur. l. vnusqsq ar.\", \"constrained\": \"same\", \"second_seat\": \"per eẽ tabellio. quia dñi de curia ł uobisso at\", \"why_it_differs\": \"The second seat read ff. as 'quia', took 'de decur.' as 'dñi de curia', and read 'vnusqsq' as 'uobisso'.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"i eo. [...2...] d. [...5...] z qd possit\", \"constrained\": \"same\", \"second_seat\": \"i eo. ł .v. dñi .x. et qui per sit\", \"why_it_differs\": \"The second seat resolved the allegation span that this reading leaves as a gap. It also read 'possit' as 'qui per sit'.\"}, {\"id\": \"D6\", \"line\": 4, \"blind\": \"d'ut no. i. spem no. d' istu\", \"constrained\": \"same\", \"second_seat\": \"dñi nõ .i. specie nõ dñi istiu\", \"why_it_differs\": \"The d-plus-mark is expanded differently (dñi versus d'); 'ut' is missing in the second seat; 'spem' versus 'specie'.\"}, {\"id\": \"D7\", \"line\": 5, \"blind\": \"p testam vide [...4...] d. qd p facere\", \"constrained\": \"same\", \"second_seat\": \"per restat vide re .v. s. quod per facere\", \"why_it_differs\": \"t versus r in 'testam'. The second seat resolved the gap after 'vide'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01FFvm94sHxvUCV8mSCAHR4n",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_016nK6UnfbLCK78KDwrSFZN7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01KG5JUAwK7152fFTpriiwJo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01U9wMLb54DZkG6ujQngqmqq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01CBk737uGiaTfhNytQFsXYd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FFvm94sHxvUCV8mSCAHR4n",
+   "content": "line 1: rows 0-42, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016nK6UnfbLCK78KDwrSFZN7",
+   "content": "line 2: rows 26-67, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KG5JUAwK7152fFTpriiwJo",
+   "content": "line 3: rows 51-91, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U9wMLb54DZkG6ujQngqmqq",
+   "content": "line 4: rows 75-123, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CBk737uGiaTfhNytQFsXYd",
+   "content": "line 5: rows 107-161, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r16_b02__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I adjudicated all seven items after zooming each line. Five are settled from the ink alone, one keeps the reading as it stands, and two gain an extra gap. The line I give for D1 is my own placement: the item is set at line 0, which this region doesn't have. No authority bank was used to choose any reading.\n\n- **Settled from the ink:** the remnant at the top belongs to the line above (D1), the two \"ff.\" signs (D2, D4), \"possit\" (D5) and \"ut\" (D6).\n- **New gaps:** the end of \"usuf.\" in line 1, and \"testam\" in line 5, where the first letter isn't clearly a t.\n- **Gaps kept as they were:** the spans in D3, D5 and D7 that the second seat filled in.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only the tops of the cut-off line above are visible; that writing is outside this region, so nothing is transcribed.\", \"authority\": null, \"rejected_rivals\": [\"eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"usuf.\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows ar. and the clear ff. sign; the letters after d. could be usuf or usil.\", \"authority\": null, \"rejected_rivals\": [\"uil.\", \"an\", \"E\"], \"glyph_count\": 4},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Four glyphs that look like p-t-e-a, but the mark on p could stand for pro, per or prae.\", \"authority\": null, \"rejected_rivals\": [\"protea\", \"nõ uis\"], \"glyph_count\": 4},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"ff. de decur. l. vnusqsq ar.\", \"text\": \"ff. de decur. l. vnusqsq ar.\", \"evidence\": \"G\", \"why\": \"The ff. sign, d. decur., l. and vnusqsq are clear in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"quia dñi de curia ł uobisso at\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 3, \"span\": \"z qd possit\", \"text\": \"z qd possit\", \"evidence\": \"G\", \"why\": \"possit is one connected word; the earlier gap stays because those letters can't be read.\", \"authority\": null, \"rejected_rivals\": [\"et qui per sit\", \"ł .v. dñi .x.\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 4, \"span\": \"d'ut no. i. spem no. d' istu\", \"text\": \"d'ut no. i. spem no. d' istu\", \"evidence\": \"G\", \"why\": \"ut is in the ink after d'; spem ends with m, not -cie.\", \"authority\": null, \"rejected_rivals\": [\"dñi nõ .i. specie nõ dñi istiu\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 5, \"span\": \"testam\", \"text\": \"[...6...]\", \"evidence\": \"unresolved\", \"why\": \"The first letter's loop could be v or r, not clearly t; the gap after vide also stays.\", \"authority\": null, \"rejected_rivals\": [\"restat\", \"testam\"], \"glyph_count\": 6}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "at": "tu",
+     "mark": "small stroke over u (possible suspension)"
+    },
+    {
+     "line": 1,
+     "at": "dupionitate",
+     "mark": "stroke over final -te"
+    },
+    {
+     "line": 1,
+     "at": "ar",
+     "mark": "point after it (suspension)"
+    },
+    {
+     "line": 1,
+     "at": "ff",
+     "mark": "crossed double f with a point after it (Digest sign)"
+    },
+    {
+     "line": 1,
+     "at": "d",
+     "mark": "point after it"
+    },
+    {
+     "line": 1,
+     "at": "usuf",
+     "mark": "point after it (truncation)"
+    },
+    {
+     "line": 1,
+     "at": "l",
+     "mark": "point after it"
+    },
+    {
+     "line": 1,
+     "at": "si",
+     "mark": "point after it"
+    },
+    {
+     "line": 1,
+     "at": "qd",
+     "mark": "stroke through the descender of q"
+    },
+    {
+     "line": 1,
+     "at": "nuq",
+     "mark": "line over u and tail on q"
+    },
+    {
+     "line": 1,
+     "at": "no",
+     "mark": "line over it (at the right edge)"
+    },
+    {
+     "line": 2,
+     "at": "p",
+     "mark": "stroke through the descender"
+    },
+    {
+     "line": 2,
+     "at": "tabellio",
+     "mark": "point after it"
+    },
+    {
+     "line": 2,
+     "at": "ff",
+     "mark": "crossed double f with a point after it"
+    },
+    {
+     "line": 2,
+     "at": "decur",
+     "mark": "point after it"
+    },
+    {
+     "line": 2,
+     "at": "l",
+     "mark": "point after it"
+    },
+    {
+     "line": 2,
+     "at": "vnusqsq",
+     "mark": "q-marks inside the word"
+    },
+    {
+     "line": 2,
+     "at": "p (before facere)",
+     "mark": "stroke through the descender"
+    },
+    {
+     "line": 3,
+     "at": "p",
+     "mark": "stroke through the descender"
+    },
+    {
+     "line": 3,
+     "at": "dupionitate",
+     "mark": "line over the end"
+    },
+    {
+     "line": 3,
+     "at": "eo",
+     "mark": "point after it"
+    },
+    {
+     "line": 3,
+     "at": "l / ff (second-seat ł)",
+     "mark": "crossed stroke with a point"
+    },
+    {
+     "line": 3,
+     "at": "span after d.",
+     "mark": "points, with underlining or a stroke"
+    },
+    {
+     "line": 3,
+     "at": "z",
+     "mark": "et-sign (tironian 7/z)"
+    },
+    {
+     "line": 3,
+     "at": "qd",
+     "mark": "stroke on q"
+    },
+    {
+     "line": 4,
+     "at": "tabellione",
+     "mark": "line over the final -e"
+    },
+    {
+     "line": 4,
+     "at": "d'",
+     "mark": "apostrophe-like mark after d (twice)"
+    },
+    {
+     "line": 4,
+     "at": "no",
+     "mark": "point after it, and line over it (twice)"
+    },
+    {
+     "line": 4,
+     "at": "i",
+     "mark": "points either side"
+    },
+    {
+     "line": 4,
+     "at": "spem",
+     "mark": "line over it"
+    },
+    {
+     "line": 5,
+     "at": "p",
+     "mark": "stroke through the descender (twice)"
+    },
+    {
+     "line": 5,
+     "at": "testam",
+     "mark": "line or loop after it"
+    },
+    {
+     "line": 5,
+     "at": "r",
+     "mark": "point after it"
+    },
+    {
+     "line": 5,
+     "at": "qd",
+     "mark": "stroke on q"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tu dupionitate ar. ff. d. usuf. l. si. qd nuq [...4...] inde no",
+     "unresolved_spans": [
+      "[...4...] after nuq: protea / pt?a"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "p cc tabellio. ff. de decur. l. vnusqsq ar. tu p facere tab",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ellione p her dupionitate i eo. [...2...] d. [...5...] z qd possit",
+     "unresolved_spans": [
+      "[...2...] after eo.",
+      "[...5...] after d."
+     ]
+    },
+    {
+     "line": 4,
+     "text": "facere tabellione d'ut no. i. spem no. d' istu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "edi p testam vide [...4...] d. qd p facere",
+     "unresolved_spans": [
+      "[...4...] after vide"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss on whether someone can create a notary (tabellio). It gives allegations (citations) to the Digest using the sign ff.: 'de usufructu, l. si ...' and 'de decurionibus, l. unusquisque', each introduced by 'ar.' (argumentum, 'by analogy'). The sense of 'dupionitate' cannot be confirmed; its letters are kept as written.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tu dupionitate ar. ff. d. usuf. l. si. qd nuq [...4...] inde no",
+     "unresolved_spans": [
+      "[...4...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "p cc tabellio. ff. de decur. l. vnusqsq ar. tu p facere tab",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ellione p her dupionitate i eo. [...2...] d. [...5...] z qd possit",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...5...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "facere tabellione d'ut no. i. spem no. d' istu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "edi p testam vide [...4...] d. qd p facere",
+     "unresolved_spans": [
+      "[...4...]"
+     ]
+    }
+   ],
+   "expansion": [
+    "L1: tu(m) dupionitate ar(gumentum) ff. de usuf(ructu) l(ege) si quid num(quam) [...4...] inde no(n)",
+    "L2: p(er) cc tabellio(nem) ff. de decur(ionibus) l(ege) unusquisq(ue) ar(gumentum) tu(m) p(otest) facere tab-",
+    "L3: -ellione(m) p(er) her(edem?) dupionitate in eo [...2...] d. [...5...] et quod possit",
+    "L4: facere tabellione(m) d(eb)et ut no(tatur) i(d est) spe(ciale)m no(tatur) d(e) istu(s)?",
+    "L5: edi p(er) testam(entum) vide [...4...] d. quod p(otest) facere"
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "ar.",
+     "authority": "lookup_abbreviation 'ar.'",
+     "chosen": "argumentum (the 'Ar' entry)",
+     "rejected_rival": "aliter / arguitur. Before an allegation with ff., argumentum is the use in a gloss; this is a doctrinal choice."
+    }
+   ],
+   "flags": [
+    "The rubrics 'd. usuf.' and 'de decur.' were READ off the page. lookup_titulus gave margins of 0.083, above the refusal threshold, but the best entries are a running head (D 7.2) and a suspect wrap-tail (C 6.62) that do not match the reading 'de decur(ionibus)'. The citations are left unresolved at the title level.",
+    "'dupionitate' (lines 1 and 3) is kept letter by letter. The word is not confirmed.",
+    "Line 4 'd'' is read as d plus a mark; whether it expands to d(eb)et or d(e) is uncertain."
+   ],
+   "unclassified_marks": [
+    "Above line 1 (y about 0-12) there are cut-off letter tops reading roughly 'p heret aliqd usq ar'. They are the descenders and remnants of the region's preceding line (line 5 of g1r16), not part of lines 6-10, and are not transcribed into the reading."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "Read as 'tu dupionitate ... inde no'. The 3 off-line strokes are attached to tu (suspension), to nuq (macron) and to no (macron)."
+     },
+     {
+      "line": 2,
+      "answer": "Read as 'p cc tabellio ... tab'. The 2 off-line strokes are the descender stroke of the first p and the descender stroke of the p before facere."
+     },
+     {
+      "line": 3,
+      "answer": "Read as 'ellione ... possit'. The 1 off-line stroke is the macron over dupionitate."
+     },
+     {
+      "line": 4,
+      "answer": "Read as 'facere tabellione ... istu'. The 1 off-line stroke is the macron over spem."
+     },
+     {
+      "line": 5,
+      "answer": "Read as 'edi p testam ... facere'. The 1 off-line stroke is the descender of the final p, together with the closing flourish after facere."
+     }
+    ],
+    "items": [
+     {
+      "id": "M7",
+      "answer": "Not writing of this region as a separate item. It is the vertical cluster at x 414-500 that runs from the cut-off line above (part of 'aliqd') down through line 1 'l. si. qd' and the tall strokes of line 2 'vnusqsq'. It is reported in unclassified_marks, and its in-line parts are read in lines 1-2."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(remnant, not transcribed)",
+     "constrained": "(remnant)",
+     "second_seat": "eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac",
+     "why_it_differs": "The second seat transcribed the cut-off line above as part of this region. In this image only its tops are visible."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ar. ff. d. usuf.",
+     "constrained": "ar. ff. d. usuf.",
+     "second_seat": "an E. dñi uil.",
+     "why_it_differs": "The second seat read the Digest sign ff. as E and the 'ar' as 'an'. 'usuf' versus 'uil' needs a zoom."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "qd nuq [...4...]",
+     "constrained": "qd nuq [...4...]",
+     "second_seat": "quod nõ uis protea",
+     "why_it_differs": "Different segmentation of the minims in 'nuq'. The second seat filled the gap with 'protea'."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "p cc tabellio. ff. de decur. l. vnusqsq ar.",
+     "constrained": "same",
+     "second_seat": "per eẽ tabellio. quia dñi de curia ł uobisso at",
+     "why_it_differs": "The second seat read ff. as 'quia', took 'de decur.' as 'dñi de curia', and read 'vnusqsq' as 'uobisso'."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "i eo. [...2...] d. [...5...] z qd possit",
+     "constrained": "same",
+     "second_seat": "i eo. ł .v. dñi .x. et qui per sit",
+     "why_it_differs": "The second seat resolved the allegation span that this reading leaves as a gap. It also read 'possit' as 'qui per sit'."
+    },
+    {
+     "id": "D6",
+     "line": 4,
+     "blind": "d'ut no. i. spem no. d' istu",
+     "constrained": "same",
+     "second_seat": "dñi nõ .i. specie nõ dñi istiu",
+     "why_it_differs": "The d-plus-mark is expanded differently (dñi versus d'); 'ut' is missing in the second seat; 'spem' versus 'specie'."
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "blind": "p testam vide [...4...] d. qd p facere",
+     "constrained": "same",
+     "second_seat": "per restat vide re .v. s. quod per facere",
+     "why_it_differs": "t versus r in 'testam'. The second seat resolved the gap after 'vide'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only the tops of the cut-off line above are visible; that writing is outside this region, so nothing is transcribed.",
+     "authority": null,
+     "rejected_rivals": [
+      "eet miles dupionitãte tñ cõbñ posset quod hęret aliud usque ac"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "usuf.",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows ar. and the clear ff. sign; the letters after d. could be usuf or usil.",
+     "authority": null,
+     "rejected_rivals": [
+      "uil.",
+      "an",
+      "E"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Four glyphs that look like p-t-e-a, but the mark on p could stand for pro, per or prae.",
+     "authority": null,
+     "rejected_rivals": [
+      "protea",
+      "nõ uis"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "ff. de decur. l. vnusqsq ar.",
+     "text": "ff. de decur. l. vnusqsq ar.",
+     "evidence": "G",
+     "why": "The ff. sign, d. decur., l. and vnusqsq are clear in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "quia dñi de curia ł uobisso at"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "z qd possit",
+     "text": "z qd possit",
+     "evidence": "G",
+     "why": "possit is one connected word; the earlier gap stays because those letters can't be read.",
+     "authority": null,
+     "rejected_rivals": [
+      "et qui per sit",
+      "ł .v. dñi .x."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 4,
+     "span": "d'ut no. i. spem no. d' istu",
+     "text": "d'ut no. i. spem no. d' istu",
+     "evidence": "G",
+     "why": "ut is in the ink after d'; spem ends with m, not -cie.",
+     "authority": null,
+     "rejected_rivals": [
+      "dñi nõ .i. specie nõ dñi istiu"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "span": "testam",
+     "text": "[...6...]",
+     "evidence": "unresolved",
+     "why": "The first letter's loop could be v or r, not clearly t; the gap after vide also stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "restat",
+      "testam"
+     ],
+     "glyph_count": 6
+    }
+   ]
+  }
+ },
+ "usage": [
+  6012,
+  10097,
+  8610
+ ],
+ "usd": 0.2294,
+ "protocol": "compact-fresh-adj"
+}

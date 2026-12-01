@@ -1,0 +1,580 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 8 line(s), 1 item(s).\n  L1: rows 8-65 of the image\n  L2: rows 65-97 of the image\n  L3: rows 97-133 of the image\n  L4: rows 133-169 of the image; 2 small stroke(s) just off the line\n  L5: rows 169-206 of the image\n  L6: rows 206-242 of the image\n  L7: rows 242-274 of the image; 1 small stroke(s) just off the line\n  L8: rows 274-309 of the image\n  M2: large, at x 412-561, y 196-348 (59% across, 62% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .a\n  De herticias\n  mas. demi\n  nistus catho\n  licus fidei ⁊ cor\n  poralijs ⁊ nue\n  de quis roinẽ\n  s amis ⁊ coruʒ\n  permisꝯcit.\n  S\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_016m4CtvBveqdHJ985vEcg2i",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"De hereticis\"}"
+     }
+    },
+    {
+     "id": "toolu_01T7KWM8F4vAgiFrNA5mHTtg",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p'uilijs\"}"
+     }
+    },
+    {
+     "id": "toolu_01CDZAG3DrQusMwA3ctcD8rn",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76ftin\\u1ebd\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016m4CtvBveqdHJ985vEcg2i",
+   "content": "{\"query\": \"De hereticis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T7KWM8F4vAgiFrNA5mHTtg",
+   "content": "{\"query\": \"p'uilijs\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CDZAG3DrQusMwA3ctcD8rn",
+   "content": "{\"query\": \"ꝯtinẽ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"mark\": \"a paragraph or reference sign before the initial, read as '.a'\", \"position\": \"left margin, before the D\"}, {\"line\": 1, \"mark\": \"possible suspension over the h of 'he/hr'\", \"position\": \"word 2, after h\"}, {\"line\": 1, \"mark\": \"punctus\", \"position\": \"end of line\"}, {\"line\": 2, \"mark\": \"punctus on each side of 's'\", \"position\": \"middle of line\"}, {\"line\": 4, \"mark\": \"tironian et '⁊'\", \"position\": \"before 'cor'\"}, {\"line\": 5, \"mark\": \"stroke through or over the descender of p\", \"position\": \"start of line\"}, {\"line\": 5, \"mark\": \"tironian et '⁊'\", \"position\": \"near end of line\"}, {\"line\": 5, \"mark\": \"macron over the final minims\", \"position\": \"end of line\"}, {\"line\": 6, \"mark\": \"overline or tittle on the last letters\", \"position\": \"end of line\"}, {\"line\": 6, \"mark\": \"possible 'ꝯ'-shaped stroke\", \"position\": \"middle of line\"}, {\"line\": 7, \"mark\": \"tironian et '⁊'\", \"position\": \"middle of line\"}, {\"line\": 7, \"mark\": \"z-shaped final\", \"position\": \"end of line\"}, {\"line\": 8, \"mark\": \"'ꝯ'-shaped stroke\", \"position\": \"middle of word\"}, {\"line\": 8, \"mark\": \"punctus\", \"position\": \"end of line\"}], \"blind\": [{\"line\": 1, \"text\": \".a Dehrticis.\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"ma. s. demi\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"nistris catho\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"lice fidei ⁊ cor\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"p[...5...]lis ⁊ m̄\", \"unresolved_spans\": [\"[...5...] after p\"]}, {\"line\": 6, \"text\": \"[...3...]is [...5...]\", \"unresolved_spans\": [\"[...3...] at start\", \"[...5...] at end\"]}, {\"line\": 7, \"text\": \"sanis ⁊ co[...3...]\", \"unresolved_spans\": [\"[...3...] at end\"]}, {\"line\": 8, \"text\": \"p[...6...]cit.\", \"unresolved_spans\": [\"[...6...] in the middle\"]}], \"context_named\": \"A gloss-column rubric or gloss with a marginal sign '.a'. Line 1 looks like 'De h(er)eticis', but I did not look up the title to fix a citation. The text talks about 'ministris catholice fidei' (ministers of the Catholic faith) and the 'cor-' spans. Where the letters are unclear, the span stays as a gap.\", \"diplomatic\": [{\"line\": 1, \"text\": \".a De h'eticis.\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"ma. s. demi\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"nistris catho\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"lice fidei ⁊ cor\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"p[...5...]lis ⁊ m̄\", \"unresolved_spans\": [\"[...5...]\"]}, {\"line\": 6, \"text\": \"[...3...]is [...5...]\", \"unresolved_spans\": [\"[...3...]\", \"[...5...]\"]}, {\"line\": 7, \"text\": \"sanis ⁊ co[...3...]\", \"unresolved_spans\": [\"[...3...]\"]}, {\"line\": 8, \"text\": \"p[...6...]cit.\", \"unresolved_spans\": [\"[...6...]\"]}], \"expansion\": [{\"line\": 1, \"form\": \"h'eticis\", \"expanded\": \"hereticis\", \"basis\": \"letters plus the suspension mark; not checked against the bank\"}, {\"line\": 3, \"form\": \"ministris\", \"expanded\": \"ministris\"}, {\"line\": 4, \"form\": \"⁊\", \"expanded\": \"et\"}, {\"line\": 5, \"form\": \"⁊\", \"expanded\": \"et\"}, {\"line\": 7, \"form\": \"⁊\", \"expanded\": \"et\"}], \"constrained_by_authority\": [], \"flags\": [\"L1: the title bank refused 'De hereticis' (tie between the top matches, margin 0.000; none of them fit the letters). The citation stays unresolved and the rubric is reported only as read.\", \"L5: the bank does not list 'p'uilijs'. 'priuilegiis/prinilijs' is not adopted, so the span is a gap.\", \"L6: the bank does not list 'ꝯtinẽ'. The end of the line is a gap.\", \"L1: whether 'h'eticis' is 'hereticis' depends on reading the mark over h, which is uncertain.\"], \"unclassified_marks\": [\"L4: 2 small strokes just off the line, probably the tops of letters from line 5 or stray marks; not writing.\", \"L7: 1 small stroke just off the line, probably the end of the flourish from the decorated initial; not writing.\", \"Left margin, line 1: a 'k'-like scribble outside the column; not counted as text.\"], \"ink_checklist\": {\"lines\": [\"L1 read as '.a De h'eticis.'\", \"L2 read as 'ma. s. demi'\", \"L3 read as 'nistris catho'\", \"L4 read as 'lice fidei ⁊ cor' (2 strokes off the line: not writing)\", \"L5 read with a gap\", \"L6 read with gaps\", \"L7 read with a gap (1 stroke off the line: not writing)\", \"L8 read with a gap\"], \"items\": [\"M2: not writing in this gloss. It is a large decorated initial 'S' that belongs to the text-column decoration. It is not read as part of the gloss, and I did not add the second seat's 'S'.\"]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"Dehrticis\", \"constrained\": \"De h'eticis\", \"second_seat\": \"De herticias\", \"why_it_differs\": \"The second seat reads the final letters as 'ias'. I see 'cis' plus a punctus, and the mark over h is uncertain.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ma. s. demi\", \"constrained\": \"ma. s. demi\", \"second_seat\": \"mas. demi\", \"why_it_differs\": \"Whether there is a punctus between 'ma' and 's'.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"nistris\", \"constrained\": \"nistris\", \"second_seat\": \"nistus\", \"why_it_differs\": \"'ri' vs 'u': the minims are ambiguous.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"lice\", \"constrained\": \"lice\", \"second_seat\": \"licus\", \"why_it_differs\": \"The ending 'e' vs 'us'.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"p[...5...]lis ⁊ m̄\", \"constrained\": \"p[...5...]lis ⁊ m̄\", \"second_seat\": \"poralijs ⁊ nue\", \"why_it_differs\": \"The second seat gives a full word where I leave a gap. The last letters are read as m̄ vs 'nue'.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...3...]is [...5...]\", \"constrained\": \"same\", \"second_seat\": \"de quis roinẽ\", \"why_it_differs\": \"The second seat's reading cannot be checked against the letters, and the bank does not list the form.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"sanis ⁊ co[...3...]\", \"constrained\": \"same\", \"second_seat\": \"s amis ⁊ coruʒ\", \"why_it_differs\": \"How the words are split ('sanis' vs 's amis'), and whether the line-end is filled in.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"p[...6...]cit.\", \"constrained\": \"same\", \"second_seat\": \"permisꝯcit.\", \"why_it_differs\": \"The second seat fills the middle with 'ermisꝯ', which I left as a gap.\"}, {\"id\": \"D9\", \"line\": \"M2\", \"blind\": \"(not writing in this gloss)\", \"constrained\": \"(not writing in this gloss)\", \"second_seat\": \"S\", \"why_it_differs\": \"The second seat counts the decorated initial as text in this region.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 8 line(s), 1 item(s).\n  L1: rows 8-65 of the image\n  L2: rows 65-97 of the image\n  L3: rows 97-133 of the image\n  L4: rows 133-169 of the image; 2 small stroke(s) just off the line\n  L5: rows 169-206 of the image\n  L6: rows 206-242 of the image\n  L7: rows 242-274 of the image; 1 small stroke(s) just off the line\n  L8: rows 274-309 of the image\n  M2: large, at x 412-561, y 196-348 (59% across, 62% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"Dehrticis\", \"constrained\": \"De h'eticis\", \"second_seat\": \"De herticias\", \"why_it_differs\": \"The second seat reads the final letters as 'ias'. I see 'cis' plus a punctus, and the mark over h is uncertain.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ma. s. demi\", \"constrained\": \"ma. s. demi\", \"second_seat\": \"mas. demi\", \"why_it_differs\": \"Whether there is a punctus between 'ma' and 's'.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"nistris\", \"constrained\": \"nistris\", \"second_seat\": \"nistus\", \"why_it_differs\": \"'ri' vs 'u': the minims are ambiguous.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"lice\", \"constrained\": \"lice\", \"second_seat\": \"licus\", \"why_it_differs\": \"The ending 'e' vs 'us'.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"p[...5...]lis ⁊ m̄\", \"constrained\": \"p[...5...]lis ⁊ m̄\", \"second_seat\": \"poralijs ⁊ nue\", \"why_it_differs\": \"The second seat gives a full word where I leave a gap. The last letters are read as m̄ vs 'nue'.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...3...]is [...5...]\", \"constrained\": \"same\", \"second_seat\": \"de quis roinẽ\", \"why_it_differs\": \"The second seat's reading cannot be checked against the letters, and the bank does not list the form.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"sanis ⁊ co[...3...]\", \"constrained\": \"same\", \"second_seat\": \"s amis ⁊ coruʒ\", \"why_it_differs\": \"How the words are split ('sanis' vs 's amis'), and whether the line-end is filled in.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"p[...6...]cit.\", \"constrained\": \"same\", \"second_seat\": \"permisꝯcit.\", \"why_it_differs\": \"The second seat fills the middle with 'ermisꝯ', which I left as a gap.\"}, {\"id\": \"D9\", \"line\": \"M2\", \"blind\": \"(not writing in this gloss)\", \"constrained\": \"(not writing in this gloss)\", \"second_seat\": \"S\", \"why_it_differs\": \"The second seat counts the decorated initial as text in this region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015JPzwJe8pWYdUVaET2iLu9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01KxAQxnpyHSwF5qWQ4Fo4pt",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_013R3zoVwea1Q1DqYc1UXXZd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01SDBQF8GfFKy6ifqfLFXyg4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01FreMkK5YiwVyW34obVb2m2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_016cy3rDDeEAW3xFhRga4F2D",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01NYTcVG3tfR767oeSymgApn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0174rLoWTRSZm2oKEbs9Sy2u",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015JPzwJe8pWYdUVaET2iLu9",
+   "content": "line 1: rows 0-73, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KxAQxnpyHSwF5qWQ4Fo4pt",
+   "content": "line 2: rows 57-105, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013R3zoVwea1Q1DqYc1UXXZd",
+   "content": "line 3: rows 89-141, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SDBQF8GfFKy6ifqfLFXyg4",
+   "content": "line 4: rows 125-177, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FreMkK5YiwVyW34obVb2m2",
+   "content": "line 5: rows 161-214, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016cy3rDDeEAW3xFhRga4F2D",
+   "content": "line 6: rows 198-250, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NYTcVG3tfR767oeSymgApn",
+   "content": "line 7: rows 234-282, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0174rLoWTRSZm2oKEbs9Sy2u",
+   "content": "line 8: rows 266-317, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b01__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "a paragraph or reference sign before the initial, read as '.a'",
+     "position": "left margin, before the D"
+    },
+    {
+     "line": 1,
+     "mark": "possible suspension over the h of 'he/hr'",
+     "position": "word 2, after h"
+    },
+    {
+     "line": 1,
+     "mark": "punctus",
+     "position": "end of line"
+    },
+    {
+     "line": 2,
+     "mark": "punctus on each side of 's'",
+     "position": "middle of line"
+    },
+    {
+     "line": 4,
+     "mark": "tironian et '⁊'",
+     "position": "before 'cor'"
+    },
+    {
+     "line": 5,
+     "mark": "stroke through or over the descender of p",
+     "position": "start of line"
+    },
+    {
+     "line": 5,
+     "mark": "tironian et '⁊'",
+     "position": "near end of line"
+    },
+    {
+     "line": 5,
+     "mark": "macron over the final minims",
+     "position": "end of line"
+    },
+    {
+     "line": 6,
+     "mark": "overline or tittle on the last letters",
+     "position": "end of line"
+    },
+    {
+     "line": 6,
+     "mark": "possible 'ꝯ'-shaped stroke",
+     "position": "middle of line"
+    },
+    {
+     "line": 7,
+     "mark": "tironian et '⁊'",
+     "position": "middle of line"
+    },
+    {
+     "line": 7,
+     "mark": "z-shaped final",
+     "position": "end of line"
+    },
+    {
+     "line": 8,
+     "mark": "'ꝯ'-shaped stroke",
+     "position": "middle of word"
+    },
+    {
+     "line": 8,
+     "mark": "punctus",
+     "position": "end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".a Dehrticis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ma. s. demi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nistris catho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lice fidei ⁊ cor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "p[...5...]lis ⁊ m̄",
+     "unresolved_spans": [
+      "[...5...] after p"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...3...]is [...5...]",
+     "unresolved_spans": [
+      "[...3...] at start",
+      "[...5...] at end"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "sanis ⁊ co[...3...]",
+     "unresolved_spans": [
+      "[...3...] at end"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "p[...6...]cit.",
+     "unresolved_spans": [
+      "[...6...] in the middle"
+     ]
+    }
+   ],
+   "context_named": "A gloss-column rubric or gloss with a marginal sign '.a'. Line 1 looks like 'De h(er)eticis', but I did not look up the title to fix a citation. The text talks about 'ministris catholice fidei' (ministers of the Catholic faith) and the 'cor-' spans. Where the letters are unclear, the span stays as a gap.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".a De h'eticis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ma. s. demi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nistris catho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lice fidei ⁊ cor",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "p[...5...]lis ⁊ m̄",
+     "unresolved_spans": [
+      "[...5...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...3...]is [...5...]",
+     "unresolved_spans": [
+      "[...3...]",
+      "[...5...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "sanis ⁊ co[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "p[...6...]cit.",
+     "unresolved_spans": [
+      "[...6...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "form": "h'eticis",
+     "expanded": "hereticis",
+     "basis": "letters plus the suspension mark; not checked against the bank"
+    },
+    {
+     "line": 3,
+     "form": "ministris",
+     "expanded": "ministris"
+    },
+    {
+     "line": 4,
+     "form": "⁊",
+     "expanded": "et"
+    },
+    {
+     "line": 5,
+     "form": "⁊",
+     "expanded": "et"
+    },
+    {
+     "line": 7,
+     "form": "⁊",
+     "expanded": "et"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the title bank refused 'De hereticis' (tie between the top matches, margin 0.000; none of them fit the letters). The citation stays unresolved and the rubric is reported only as read.",
+    "L5: the bank does not list 'p'uilijs'. 'priuilegiis/prinilijs' is not adopted, so the span is a gap.",
+    "L6: the bank does not list 'ꝯtinẽ'. The end of the line is a gap.",
+    "L1: whether 'h'eticis' is 'hereticis' depends on reading the mark over h, which is uncertain."
+   ],
+   "unclassified_marks": [
+    "L4: 2 small strokes just off the line, probably the tops of letters from line 5 or stray marks; not writing.",
+    "L7: 1 small stroke just off the line, probably the end of the flourish from the decorated initial; not writing.",
+    "Left margin, line 1: a 'k'-like scribble outside the column; not counted as text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as '.a De h'eticis.'",
+     "L2 read as 'ma. s. demi'",
+     "L3 read as 'nistris catho'",
+     "L4 read as 'lice fidei ⁊ cor' (2 strokes off the line: not writing)",
+     "L5 read with a gap",
+     "L6 read with gaps",
+     "L7 read with a gap (1 stroke off the line: not writing)",
+     "L8 read with a gap"
+    ],
+    "items": [
+     "M2: not writing in this gloss. It is a large decorated initial 'S' that belongs to the text-column decoration. It is not read as part of the gloss, and I did not add the second seat's 'S'."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "Dehrticis",
+     "constrained": "De h'eticis",
+     "second_seat": "De herticias",
+     "why_it_differs": "The second seat reads the final letters as 'ias'. I see 'cis' plus a punctus, and the mark over h is uncertain."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ma. s. demi",
+     "constrained": "ma. s. demi",
+     "second_seat": "mas. demi",
+     "why_it_differs": "Whether there is a punctus between 'ma' and 's'."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "nistris",
+     "constrained": "nistris",
+     "second_seat": "nistus",
+     "why_it_differs": "'ri' vs 'u': the minims are ambiguous."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "lice",
+     "constrained": "lice",
+     "second_seat": "licus",
+     "why_it_differs": "The ending 'e' vs 'us'."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "p[...5...]lis ⁊ m̄",
+     "constrained": "p[...5...]lis ⁊ m̄",
+     "second_seat": "poralijs ⁊ nue",
+     "why_it_differs": "The second seat gives a full word where I leave a gap. The last letters are read as m̄ vs 'nue'."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "[...3...]is [...5...]",
+     "constrained": "same",
+     "second_seat": "de quis roinẽ",
+     "why_it_differs": "The second seat's reading cannot be checked against the letters, and the bank does not list the form."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "sanis ⁊ co[...3...]",
+     "constrained": "same",
+     "second_seat": "s amis ⁊ coruʒ",
+     "why_it_differs": "How the words are split ('sanis' vs 's amis'), and whether the line-end is filled in."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "p[...6...]cit.",
+     "constrained": "same",
+     "second_seat": "permisꝯcit.",
+     "why_it_differs": "The second seat fills the middle with 'ermisꝯ', which I left as a gap."
+    },
+    {
+     "id": "D9",
+     "line": "M2",
+     "blind": "(not writing in this gloss)",
+     "constrained": "(not writing in this gloss)",
+     "second_seat": "S",
+     "why_it_differs": "The second seat counts the decorated initial as text in this region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  26754,
+  10866,
+  35413
+ ],
+ "usd": 0.7356,
+ "protocol": "compact-fresh-adj"
+}

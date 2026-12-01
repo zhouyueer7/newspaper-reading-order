@@ -1,0 +1,580 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r13",
+ "unit": "g1r13",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 8 line(s), 7 item(s).\n  L1: rows 127-143 of the image\n  L2: rows 143-168 of the image\n  L3: rows 168-186 of the image\n  L4: rows 186-223 of the image\n  L5: rows 223-244 of the image; 1 small stroke(s) just off the line\n  L6: rows 244-276 of the image\n  L7: rows 276-295 of the image\n  L8: rows 295-319 of the image\n  M1: isolated, at x 115-122, y 112-121 (45% across, 25% down)\n  M2: isolated, at x 127-132, y 114-118 (49% across, 26% down)\n  M3: isolated, at x 112-115, y 117-122 (44% across, 26% down)\n  M4: isolated, at x 149-154, y 119-123 (58% across, 27% down)\n  M5: interlinear, at x 139-143, y 125-134 (54% across, 28% down)\n  M6: interlinear, at x 118-151, y 246-263 (46% across, 55% down)\n  M7: interlinear, at x 118-129, y 247-256 (46% across, 55% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  an .p\n  +oo\n  ſꝗ ſi\n  iglignu\n  ane paū\n  ūtꝑ\n  uis q̄\n  ut\n  ſpaūetibꝰ\n  edigitū\n  ꝑſi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"where\":\"above line 1, over the 'oo' group (item M5)\",\"mark\":\"short stroke above the line, possibly a signe de renvoi or a general abbreviation stroke; not expanded\"},{\"where\":\"line 2, after the first letter group 'ſq'\",\"mark\":\"q with a stroke through the descender (ꝗ-type); not expanded\"},{\"where\":\"line 4a, over the 'i' of 'pri-'\",\"mark\":\"macron or suspension stroke\"},{\"where\":\"line 4a, over the final 'e'\",\"mark\":\"short stroke, which could be a macron\"},{\"where\":\"line 4b, over the initial 'u'\",\"mark\":\"macron\"},{\"where\":\"line 4b, final letter\",\"mark\":\"p with a stroke through the descender (ꝑ)\"},{\"where\":\"line 5, over 'q'\",\"mark\":\"macron (q̄)\"},{\"where\":\"line 5, just off the line\",\"mark\":\"small stroke whose function is not clear\"},{\"where\":\"line 6a ('ut ꝑ', items M6/M7)\",\"mark\":\"ꝑ, p with a stroke through the descender\"},{\"where\":\"line 6b, final letters\",\"mark\":\"the ending '-bu' may carry an us-sign (ꝰ); I cannot tell at this resolution\"},{\"where\":\"line 8, first letter\",\"mark\":\"ꝑ, p with a stroke through the descender\"}],\n\"blind\":[{\"line\":1,\"text\":\"+oo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſꝗ ſi l\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...2...]lignu\",\"unresolved_spans\":[\"first 2 glyphs: i/ꝗ + g?\"]},{\"line\":4,\"text\":\"ane prīuē / ūrꝑ\",\"unresolved_spans\":[\"the second row inside L4 ('ūrꝑ'): r or t is ambiguous\"]},{\"line\":5,\"text\":\"uis q̄\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ut ꝑ / ipaue[...1...]ibu\",\"unresolved_spans\":[\"the glyph after 'ipaue': n or t is ambiguous\"]},{\"line\":7,\"text\":\"edu[...2...]n\",\"unresolved_spans\":[\"2 glyphs: f+e or ſ+e, or 'gite'\"]},{\"line\":8,\"text\":\"ꝑ ſi\",\"unresolved_spans\":[]}],\n\"context_named\":\"This is a short marginal note in a narrow column, with words broken across lines. The recurring words appear to be 'si … lignu(m) … ꝑ …', and line 7 could plausibly be 'edific-'. Together these would point to a subject about wood or building, but the letters do not establish a title. I made no titulus lookup because no rubric can be read. I did not consult any bank, and nothing here is constrained by an authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"+oo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſꝗ ſi l\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...2...]lignu\",\"unresolved_spans\":[\"2 initial glyphs\"]},{\"line\":4,\"text\":\"ane prīuē / ū[...1...]ꝑ\",\"unresolved_spans\":[\"r/t\"]},{\"line\":5,\"text\":\"uis q̄\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ut ꝑ / ipaue[...1...]ibu\",\"unresolved_spans\":[\"n/t\"]},{\"line\":7,\"text\":\"edu[...2...]n\",\"unresolved_spans\":[\"2 glyphs\"]},{\"line\":8,\"text\":\"ꝑ ſi\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"text\":\"ſꝗ (unexpanded) si l\"},{\"line\":3,\"text\":\"[...2...]lignu(m)?\"},{\"line\":4,\"text\":\"ane pri(…)e / [...3...]\"},{\"line\":5,\"text\":\"uis q(ue)/q(uod)? — left unexpanded\"},{\"line\":6,\"text\":\"ut p(er)/p(ro)? / ipaue[...1...]ibu(s)?\"},{\"line\":7,\"text\":\"edu[...2...]n\"},{\"line\":8,\"text\":\"p(er) si\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 4 as listed in the checklist (rows 186-223) contains two written rows: 'ane prīuē' and 'ū?ꝑ'.\",\"Line 6 (rows 244-276) contains two rows: 'ut ꝑ', which is the same ink as interlinear items M6/M7, and 'ipaue?ibu'.\",\"No bank lookup was made, so no reading is doctrinally constrained.\",\"Line 7 might be 'edific-', but the letters do not determine it, so the span is left as a gap.\"],\n\"unclassified_marks\":[\"M1-M3: dots or strokes that together look like '.n.' above line 1. This could be a siglum or a mark of reference; I have not read it as text.\",\"M4: an angled stroke to the right of '.n.' that is not writing, possibly a hook or pointer.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as '+oo'\",\"L2 read as 'ſꝗ ſi l'\",\"L3 read as '[...2...]lignu'\",\"L4 read as two rows: 'ane prīuē' and 'ū[...1...]ꝑ'\",\"L5 read as 'uis q̄'; the small off-line stroke is listed in mark_layer as of uncertain function\",\"L6 read as 'ut ꝑ' and 'ipaue[...1...]ibu'\",\"L7 read as 'edu[...2...]n'\",\"L8 read as 'ꝑ ſi'\"],\"items\":[\"M1: not writing that I can read; part of the '.n.' group (siglum?)\",\"M2: not writing that I can read; part of the '.n.' group\",\"M3: not writing that I can read; the point before 'n'\",\"M4: not writing; an angled pointer stroke\",\"M5: attached to L1 'oo' as a supralinear stroke\",\"M6: read in L6 as 'ut ꝑ'\",\"M7: attached to M6 as its 'ut'\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(not read: M1-M4)\",\"constrained\":\"(not read)\",\"second_seat\":\"an .p\",\"why_it_differs\":\"The second reader treated the isolated marks as text. I left them unclassified.\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"[...2...]lignu\",\"constrained\":\"[...2...]lignu\",\"second_seat\":\"iglignu\",\"why_it_differs\":\"The opening could be 'ig' or 'ꝗ'. The ink does not decide it.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"ane prīuē\",\"constrained\":\"ane prīuē\",\"second_seat\":\"ane paū\",\"why_it_differs\":\"I read 'pri' plus a stroke and then 'ue'. The second reader read 'pa' plus a macron and 'u'.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"ūrꝑ\",\"constrained\":\"ū[...1...]ꝑ\",\"second_seat\":\"ūtꝑ\",\"why_it_differs\":\"r or t is ambiguous.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"ut ꝑ\",\"constrained\":\"ut ꝑ\",\"second_seat\":\"ut\",\"why_it_differs\":\"The second reader left out the final ꝑ.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"ipaue[...1...]ibu\",\"constrained\":\"ipaue[...1...]ibu\",\"second_seat\":\"ſpaūetibꝰ\",\"why_it_differs\":\"The disputed points are the first letter (i or ſ), a macron on u, n or t, and whether the ending carries an us-sign.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"edu[...2...]n\",\"constrained\":\"edu[...2...]n\",\"second_seat\":\"edigitū\",\"why_it_differs\":\"I read 'du' where the second reader read 'di'. The middle glyphs are undetermined, and the final letter is n or ū.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"ꝑ ſi\",\"constrained\":\"ꝑ ſi\",\"second_seat\":\"ꝑſi\",\"why_it_differs\":\"The only difference is word spacing.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 8 line(s), 7 item(s).\n  L1: rows 127-143 of the image\n  L2: rows 143-168 of the image\n  L3: rows 168-186 of the image\n  L4: rows 186-223 of the image\n  L5: rows 223-244 of the image; 1 small stroke(s) just off the line\n  L6: rows 244-276 of the image\n  L7: rows 276-295 of the image\n  L8: rows 295-319 of the image\n  M1: isolated, at x 115-122, y 112-121 (45% across, 25% down)\n  M2: isolated, at x 127-132, y 114-118 (49% across, 26% down)\n  M3: isolated, at x 112-115, y 117-122 (44% across, 26% down)\n  M4: isolated, at x 149-154, y 119-123 (58% across, 27% down)\n  M5: interlinear, at x 139-143, y 125-134 (54% across, 28% down)\n  M6: interlinear, at x 118-151, y 246-263 (46% across, 55% down)\n  M7: interlinear, at x 118-129, y 247-256 (46% across, 55% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(not read: M1-M4)\", \"constrained\": \"(not read)\", \"second_seat\": \"an .p\", \"why_it_differs\": \"The second reader treated the isolated marks as text. I left them unclassified.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"[...2...]lignu\", \"constrained\": \"[...2...]lignu\", \"second_seat\": \"iglignu\", \"why_it_differs\": \"The opening could be 'ig' or 'ꝗ'. The ink does not decide it.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"ane prīuē\", \"constrained\": \"ane prīuē\", \"second_seat\": \"ane paū\", \"why_it_differs\": \"I read 'pri' plus a stroke and then 'ue'. The second reader read 'pa' plus a macron and 'u'.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"ūrꝑ\", \"constrained\": \"ū[...1...]ꝑ\", \"second_seat\": \"ūtꝑ\", \"why_it_differs\": \"r or t is ambiguous.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"ut ꝑ\", \"constrained\": \"ut ꝑ\", \"second_seat\": \"ut\", \"why_it_differs\": \"The second reader left out the final ꝑ.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"ipaue[...1...]ibu\", \"constrained\": \"ipaue[...1...]ibu\", \"second_seat\": \"ſpaūetibꝰ\", \"why_it_differs\": \"The disputed points are the first letter (i or ſ), a macron on u, n or t, and whether the ending carries an us-sign.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"edu[...2...]n\", \"constrained\": \"edu[...2...]n\", \"second_seat\": \"edigitū\", \"why_it_differs\": \"I read 'du' where the second reader read 'di'. The middle glyphs are undetermined, and the final letter is n or ū.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"ꝑ ſi\", \"constrained\": \"ꝑ ſi\", \"second_seat\": \"ꝑſi\", \"why_it_differs\": \"The only difference is word spacing.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I'll start by zooming every disputed line.",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01MzuATAVzMMJVqpg44i3Dmj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01WqR3Dya98P8f28cAvkTAkN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01L7dTziyuEd8q2eoSnv2n42",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01Gwowd7udyjTBjphxwWXpEF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_0169avzH7ibqA4H2ADHAEJr2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01BmxeNKEtPfuAAzFexUNTHg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MzuATAVzMMJVqpg44i3Dmj",
+   "content": "line 1: rows 119-151, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WqR3Dya98P8f28cAvkTAkN",
+   "content": "line 3: rows 160-194, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L7dTziyuEd8q2eoSnv2n42",
+   "content": "line 4: rows 178-231, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Gwowd7udyjTBjphxwWXpEF",
+   "content": "line 6: rows 236-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0169avzH7ibqA4H2ADHAEJr2",
+   "content": "line 7: rows 268-303, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BmxeNKEtPfuAAzFexUNTHg",
+   "content": "line 8: rows 287-327, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r13__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed every line with a disputed reading. Only D8 is settled by the ink. Every other item stays unresolved: neither reading fits the ink well enough, and no reference list could pick one honestly.\n\n- **D1 (marks M1–M4):** I could not count the glyphs: these marks may not be writing at all, so no number is reliable.\n- **D2, D4, D6, D7:** the ink narrows the choice but does not settle it.\n- **D3 and D5:** I set aside the second reader's version, and also my own earlier letters, because the ink does not support them.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Faint isolated specks above L1; letter forms are not legible, so 'an .p' cannot be confirmed.\", \"authority\": null, \"rejected_rivals\": [\"an .p\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 3, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The opening strokes fit both 'ig' and ꝗ with a descender; the ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"ig\", \"ꝗ\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 4, \"span\": \"prīuē\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"Too many strokes for 'paū'; the letters after p are not clear enough to confirm 'prīuē'.\", \"authority\": null, \"rejected_rivals\": [\"paū\", \"prīuē\"], \"glyph_count\": 5}, {\"id\": \"D4\", \"line\": 4, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The letter after ū has a short shaft and shoulder that fit both r and t.\", \"authority\": null, \"rejected_rivals\": [\"r\", \"t\"], \"glyph_count\": 1}, {\"id\": \"D5\", \"line\": 6, \"span\": \"ꝑ\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"A tall stroke clearly follows 'ut', so it can't be left out; its form isn't clearly ꝑ.\", \"authority\": null, \"rejected_rivals\": [\"ꝑ\", \"(omission)\"], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 6, \"span\": \"ipaue[...1...]ibu\", \"text\": \"[...1...]paue[...1...]ibu\", \"evidence\": \"unresolved\", \"why\": \"The first stroke reaches below the line, i or ſ; the middle glyph is undetermined; no clear us-sign at the end.\", \"authority\": null, \"rejected_rivals\": [\"i\", \"ſ\", \"ſpaūetibꝰ\"], \"glyph_count\": 1}, {\"id\": \"D7\", \"line\": 7, \"span\": \"edu[...2...]n\", \"text\": \"edu[...2...]n\", \"evidence\": \"unresolved\", \"why\": \"Ink shows u, not i, then ſ-like strokes rather than g; the middle two glyphs are still undetermined.\", \"authority\": null, \"rejected_rivals\": [\"edigitū\"], \"glyph_count\": 2}, {\"id\": \"D8\", \"line\": 8, \"span\": \"ꝑ ſi\", \"text\": \"ꝑ ſi\", \"evidence\": \"G\", \"why\": \"A visible gap separates ꝑ from ſ in the crop.\", \"authority\": null, \"rejected_rivals\": [\"ꝑſi\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "where": "above line 1, over the 'oo' group (item M5)",
+     "mark": "short stroke above the line, possibly a signe de renvoi or a general abbreviation stroke; not expanded"
+    },
+    {
+     "where": "line 2, after the first letter group 'ſq'",
+     "mark": "q with a stroke through the descender (ꝗ-type); not expanded"
+    },
+    {
+     "where": "line 4a, over the 'i' of 'pri-'",
+     "mark": "macron or suspension stroke"
+    },
+    {
+     "where": "line 4a, over the final 'e'",
+     "mark": "short stroke, which could be a macron"
+    },
+    {
+     "where": "line 4b, over the initial 'u'",
+     "mark": "macron"
+    },
+    {
+     "where": "line 4b, final letter",
+     "mark": "p with a stroke through the descender (ꝑ)"
+    },
+    {
+     "where": "line 5, over 'q'",
+     "mark": "macron (q̄)"
+    },
+    {
+     "where": "line 5, just off the line",
+     "mark": "small stroke whose function is not clear"
+    },
+    {
+     "where": "line 6a ('ut ꝑ', items M6/M7)",
+     "mark": "ꝑ, p with a stroke through the descender"
+    },
+    {
+     "where": "line 6b, final letters",
+     "mark": "the ending '-bu' may carry an us-sign (ꝰ); I cannot tell at this resolution"
+    },
+    {
+     "where": "line 8, first letter",
+     "mark": "ꝑ, p with a stroke through the descender"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "+oo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſꝗ ſi l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...2...]lignu",
+     "unresolved_spans": [
+      "first 2 glyphs: i/ꝗ + g?"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ane prīuē / ūrꝑ",
+     "unresolved_spans": [
+      "the second row inside L4 ('ūrꝑ'): r or t is ambiguous"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "uis q̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ut ꝑ / ipaue[...1...]ibu",
+     "unresolved_spans": [
+      "the glyph after 'ipaue': n or t is ambiguous"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "edu[...2...]n",
+     "unresolved_spans": [
+      "2 glyphs: f+e or ſ+e, or 'gite'"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ꝑ ſi",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a short marginal note in a narrow column, with words broken across lines. The recurring words appear to be 'si … lignu(m) … ꝑ …', and line 7 could plausibly be 'edific-'. Together these would point to a subject about wood or building, but the letters do not establish a title. I made no titulus lookup because no rubric can be read. I did not consult any bank, and nothing here is constrained by an authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "+oo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſꝗ ſi l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...2...]lignu",
+     "unresolved_spans": [
+      "2 initial glyphs"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ane prīuē / ū[...1...]ꝑ",
+     "unresolved_spans": [
+      "r/t"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "uis q̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ut ꝑ / ipaue[...1...]ibu",
+     "unresolved_spans": [
+      "n/t"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "edu[...2...]n",
+     "unresolved_spans": [
+      "2 glyphs"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ꝑ ſi",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "ſꝗ (unexpanded) si l"
+    },
+    {
+     "line": 3,
+     "text": "[...2...]lignu(m)?"
+    },
+    {
+     "line": 4,
+     "text": "ane pri(…)e / [...3...]"
+    },
+    {
+     "line": 5,
+     "text": "uis q(ue)/q(uod)? — left unexpanded"
+    },
+    {
+     "line": 6,
+     "text": "ut p(er)/p(ro)? / ipaue[...1...]ibu(s)?"
+    },
+    {
+     "line": 7,
+     "text": "edu[...2...]n"
+    },
+    {
+     "line": 8,
+     "text": "p(er) si"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 4 as listed in the checklist (rows 186-223) contains two written rows: 'ane prīuē' and 'ū?ꝑ'.",
+    "Line 6 (rows 244-276) contains two rows: 'ut ꝑ', which is the same ink as interlinear items M6/M7, and 'ipaue?ibu'.",
+    "No bank lookup was made, so no reading is doctrinally constrained.",
+    "Line 7 might be 'edific-', but the letters do not determine it, so the span is left as a gap."
+   ],
+   "unclassified_marks": [
+    "M1-M3: dots or strokes that together look like '.n.' above line 1. This could be a siglum or a mark of reference; I have not read it as text.",
+    "M4: an angled stroke to the right of '.n.' that is not writing, possibly a hook or pointer."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as '+oo'",
+     "L2 read as 'ſꝗ ſi l'",
+     "L3 read as '[...2...]lignu'",
+     "L4 read as two rows: 'ane prīuē' and 'ū[...1...]ꝑ'",
+     "L5 read as 'uis q̄'; the small off-line stroke is listed in mark_layer as of uncertain function",
+     "L6 read as 'ut ꝑ' and 'ipaue[...1...]ibu'",
+     "L7 read as 'edu[...2...]n'",
+     "L8 read as 'ꝑ ſi'"
+    ],
+    "items": [
+     "M1: not writing that I can read; part of the '.n.' group (siglum?)",
+     "M2: not writing that I can read; part of the '.n.' group",
+     "M3: not writing that I can read; the point before 'n'",
+     "M4: not writing; an angled pointer stroke",
+     "M5: attached to L1 'oo' as a supralinear stroke",
+     "M6: read in L6 as 'ut ꝑ'",
+     "M7: attached to M6 as its 'ut'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read: M1-M4)",
+     "constrained": "(not read)",
+     "second_seat": "an .p",
+     "why_it_differs": "The second reader treated the isolated marks as text. I left them unclassified."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "[...2...]lignu",
+     "constrained": "[...2...]lignu",
+     "second_seat": "iglignu",
+     "why_it_differs": "The opening could be 'ig' or 'ꝗ'. The ink does not decide it."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "ane prīuē",
+     "constrained": "ane prīuē",
+     "second_seat": "ane paū",
+     "why_it_differs": "I read 'pri' plus a stroke and then 'ue'. The second reader read 'pa' plus a macron and 'u'."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ūrꝑ",
+     "constrained": "ū[...1...]ꝑ",
+     "second_seat": "ūtꝑ",
+     "why_it_differs": "r or t is ambiguous."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "ut ꝑ",
+     "constrained": "ut ꝑ",
+     "second_seat": "ut",
+     "why_it_differs": "The second reader left out the final ꝑ."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "ipaue[...1...]ibu",
+     "constrained": "ipaue[...1...]ibu",
+     "second_seat": "ſpaūetibꝰ",
+     "why_it_differs": "The disputed points are the first letter (i or ſ), a macron on u, n or t, and whether the ending carries an us-sign."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "edu[...2...]n",
+     "constrained": "edu[...2...]n",
+     "second_seat": "edigitū",
+     "why_it_differs": "I read 'du' where the second reader read 'di'. The middle glyphs are undetermined, and the final letter is n or ū."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "ꝑ ſi",
+     "constrained": "ꝑ ſi",
+     "second_seat": "ꝑſi",
+     "why_it_differs": "The only difference is word spacing."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Faint isolated specks above L1; letter forms are not legible, so 'an .p' cannot be confirmed.",
+     "authority": null,
+     "rejected_rivals": [
+      "an .p"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The opening strokes fit both 'ig' and ꝗ with a descender; the ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "ig",
+      "ꝗ"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "prīuē",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Too many strokes for 'paū'; the letters after p are not clear enough to confirm 'prīuē'.",
+     "authority": null,
+     "rejected_rivals": [
+      "paū",
+      "prīuē"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The letter after ū has a short shaft and shoulder that fit both r and t.",
+     "authority": null,
+     "rejected_rivals": [
+      "r",
+      "t"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "ꝑ",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "A tall stroke clearly follows 'ut', so it can't be left out; its form isn't clearly ꝑ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑ",
+      "(omission)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "ipaue[...1...]ibu",
+     "text": "[...1...]paue[...1...]ibu",
+     "evidence": "unresolved",
+     "why": "The first stroke reaches below the line, i or ſ; the middle glyph is undetermined; no clear us-sign at the end.",
+     "authority": null,
+     "rejected_rivals": [
+      "i",
+      "ſ",
+      "ſpaūetibꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "edu[...2...]n",
+     "text": "edu[...2...]n",
+     "evidence": "unresolved",
+     "why": "Ink shows u, not i, then ſ-like strokes rather than g; the middle two glyphs are still undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "edigitū"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "ꝑ ſi",
+     "text": "ꝑ ſi",
+     "evidence": "G",
+     "why": "A visible gap separates ꝑ from ſ in the crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑſi"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14683,
+  10645,
+  25663
+ ],
+ "usd": 0.3707,
+ "protocol": "compact-fresh-adj"
+}

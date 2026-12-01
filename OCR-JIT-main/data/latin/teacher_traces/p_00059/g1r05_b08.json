@@ -1,0 +1,703 @@
+{
+ "leaf": "p_00059",
+ "region": "g1r05",
+ "unit": "g1r05_b08",
+ "first_line": 57,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 79-line region g1r05 of leaf p_00059 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b08: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image\n  L3: rows 77-110 of the image\n  L4: rows 110-144 of the image\n  L5: rows 144-176 of the image; 1 small stroke(s) just off the line\n  L6: rows 176-208 of the image\n  L7: rows 208-247 of the image; 6 small stroke(s) just off the line\n  L8: rows 247-316 of the image; 4 small stroke(s) just off the line\n  M16: large, at x 123-141, y 16-73 (13% across, 5% down)\n  M17: large, at x 54-85, y 114-176 (6% across, 35% down)\n  M19: large, at x 156-187, y 217-278 (16% across, 67% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\n  ſed ut q̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_017UTfR69ZkGpa6Kx837y8wK",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"quibus modis ius patrie potestatis solvitur\"}"
+     }
+    },
+    {
+     "id": "toolu_01Bu7TZ9CNMoroKJ8QEJczru",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017UTfR69ZkGpa6Kx837y8wK",
+   "content": "{\"query\": \"quibus modis ius patrie potestatis solvitur\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Quibus modis ius potestatis (v=ius patriae potestatis) solvitur\", \"particle\": null, \"jaccard\": 0.75, \"quality\": \"ok\", \"citations\": [\"I 1.12\"]}, {\"rubric\": \"quibus modis ius pot\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"derived-from-legum-SINGLE-VOTE\", \"citations\": [\"I 1.9\"]}, {\"rubric\": \"quibus modis ius pot\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"derived-from-legum\", \"citations\": [\"I 1.10\"]}, {\"rubric\": \"Quibus modis obligatio tollitur\", \"particle\": null, \"jaccard\": 0.375, \"quality\": \"ok\", \"citations\": [\"I 3.29\"]}, {\"rubric\": \"potestatis) solvitur\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 1.7\"]}], \"decision_rule\": \"margin between best and second best is 0.321. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Bu7TZ9CNMoroKJ8QEJczru",
+   "content": "{\"query\": \"ff.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"mark\":\"stroke or point after 'q', reading uncertain\",\"word\":\"q[.]s\"},\n{\"line\":1,\"mark\":\"punctus\",\"after\":\"q[.]s\"},\n{\"line\":1,\"mark\":\"punctus between 'i' and 'pa', and a final punctus\",\"word\":\"i.pa.\"},\n{\"line\":2,\"mark\":\"punctus after 'ma', after 'l' and after 'fi'\",\"word\":\"ma.l.fi.\"},\n{\"line\":2,\"mark\":\"double ff with a crossing stroke and a final punctus\",\"word\":\"ff.\"},\n{\"line\":3,\"mark\":\"suspension at the end of the line, after 'opti'\",\"word\":\"opti\"},\n{\"line\":4,\"mark\":\"suspension mark after 'pub'\",\"word\":\"pub\"},\n{\"line\":4,\"mark\":\"suspension or superscript after 'leg' and 'fr' at the end of the line\",\"word\":\"legfr\"},\n{\"line\":5,\"mark\":\"final punctus\",\"word\":\"gilantis.\"},\n{\"line\":6,\"mark\":\"punctus after 'it', after 'insti' and after 'q'\",\"word\":\"it.insti.q.\"},\n{\"line\":7,\"mark\":\"punctus after 'mo', after 'ius' and after 'pi'\",\"word\":\"mo.ius.pi.\"},\n{\"line\":7,\"mark\":\"long horizontal stroke ending in a loop, written to the right of 'pi.'\",\"position\":\"x~190-230\"},\n{\"line\":8,\"mark\":\"punctus after 'po', after 'sol', after 'l' and after 'fi'\",\"word\":\"po.sol.l.fi.\"},\n{\"line\":8,\"mark\":\"stroke or flourish after 'fi.'\",\"position\":\"x~185-200\"}\n],\n\"blind\":[\n{\"line\":1,\"text\":\"q[...1...]s.i.pa.\",\"unresolved_spans\":[\"[...1...] after q: an abbreviated letter or mark I cannot determine\"]},\n{\"line\":2,\"text\":\"ma.l.fi.ff.\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"deadopti\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"sipublegfr\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"gilantis.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"it.insti.q.\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"mo.ius.pi. [...6...] [...14...]\",\"unresolved_spans\":[\"[...6...] small cursive group to the right at about row 215\",\"[...14...] small cursive group at about row 238, ending 'at. al'\"]},\n{\"line\":8,\"text\":\"po.sol.l.fi.[...1...] Decem [...40...] [...35...] [...30...]\",\"unresolved_spans\":[\"[...1...] stroke after 'fi.'\",\"[...40...] small gloss line at about row 265 ('-÷- cuius ... adnotatur ... xpianus')\",\"[...35...] small gloss line at about row 285\",\"[...30...] small gloss line at about row 305\",\"a small 'ff.' at about x 500, row 240\"]}\n],\n\"context_named\":\"This is a chain of allegations in the gloss column. Lines 6-8 cite the Institutes title 'Quibus modis ius patrie potestatis solvitur' (I 1.12, resolved with a margin of 0.321) and its last law. Lines 2-3 open a Digest allegation, 'ff. de adopti(onibus)'. The large 'Decem' in line 8 is the opening of the next unit.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"q[...1...]s.i.pa.\",\"unresolved_spans\":[\"[...1...]\"]},\n{\"line\":2,\"text\":\"ma.l.fi.ff.\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"de adopti\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"si pub leg fr\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"gilantis.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"it. insti. q.\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"mo. ius. pi. [...6...] [...14...]\",\"unresolved_spans\":[\"[...6...]\",\"[...14...]\"]},\n{\"line\":8,\"text\":\"po. sol. l. fi. [...1...] Decem [...40...] [...35...] [...30...]\",\"unresolved_spans\":[\"[...1...]\",\"[...40...]\",\"[...35...]\",\"[...30...]\"]}\n],\n\"expansion\":[\n{\"line\":2,\"text\":\"ma. l(ege) fi(nali) ff(=Digesto)\"},\n{\"line\":3,\"text\":\"de adopti(onibus)\"},\n{\"line\":4,\"text\":\"si pub(lic-) leg- fr-  (expansion not determined)\"},\n{\"line\":6,\"text\":\"it(em) insti(tutionibus) q(uibus)\"},\n{\"line\":7,\"text\":\"mo(dis) ius p(atr)i(e)\"},\n{\"line\":8,\"text\":\"po(testatis) sol(vitur) l(ege) fi(nali)\"}\n],\n\"constrained_by_authority\":[\n{\"span\":\"q. mo. ius. pi. po. sol.\",\"authority\":\"lookup_titulus -> I 1.12 'Quibus modis ius patriae potestatis solvitur'\",\"rejected_rival\":\"I 1.9 / I 1.10 'quibus modis ius pot' (derived-from-legum, single vote, jaccard 0.429)\"},\n{\"span\":\"ff.\",\"authority\":\"lookup_abbreviation -> ff = Digestum / Pandectae\",\"rejected_rival\":\"ff = fratres; filius familias (the context is a legal allegation)\"}\n],\n\"flags\":[\n\"The second seat is degenerate: it gives 27 identical lines 'ſed ut q̄' against 8 lines in the checklist, and its letters match nothing in the ink. I reject it as a reading.\",\n\"Lines 1-5 may continue a citation that begins above this region. 'pa.ma.' and 'gilantis' are left unexpanded.\",\n\"The small gloss writing to the right of lines 7-8 is too small and faded to read. It is declared as gaps with estimated glyph counts.\",\n\"Line 8 covers both 'po.sol.l.fi.' and the large 'Decem' below it. I am not sure where the line division falls.\"\n],\n\"unclassified_marks\":[\n\"Arrow mark '-o' at the left margin, at the height of line 7 (x~30)\",\n\"'-b' at the left margin, at the height of line 8 (x~20)\",\n\"Paragraph sign '-÷-' at the start of the small gloss line at about row 265\"\n],\n\"ink_checklist\":{\n\"lines\":[\n\"L1: read as 'q[...1...]s.i.pa.'\",\n\"L2: read as 'ma.l.fi.ff.'\",\n\"L3: read as 'deadopti'\",\n\"L4: read as 'sipublegfr'\",\n\"L5: read as 'gilantis.'; the 1 small stroke just off the line is the final punctus or a mark of a neighbouring descender\",\n\"L6: read as 'it.insti.q.'\",\n\"L7: read as 'mo.ius.pi.'; the 6 small strokes are the loop stroke and the small cursive glosses to the right, declared as gaps\",\n\"L8: read as 'po.sol.l.fi.' and 'Decem'; the 4 small strokes are the small gloss lines, declared as gaps\"\n],\n\"items\":[\n\"M16: attached to 'ff.' in line 2 as the tall ff shafts; the extent (y16-73) also covers line 1\",\n\"M17: attached to 'si' in line 4 and 'gilantis' in line 5 as the long-s and g strokes on the left\",\n\"M19: attached to 'pi.' in line 7 and 'fi.' in line 8 as descenders/flourish at the end of the line\"\n]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"q[...1...]s.i.pa.\",\"constrained\":\"q[...1...]s.i.pa.\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"The second seat repeats one formula that the letters do not admit.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"ma.l.fi.ff.\",\"constrained\":\"ma.l.fi.ff.\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"Same degenerate output from the second seat.\"},\n{\"id\":\"D3\",\"line\":3,\"blind\":\"deadopti\",\"constrained\":\"de adopti\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"Blind and diplomatic differ only in word division. The second seat is degenerate.\"},\n{\"id\":\"D4\",\"line\":4,\"blind\":\"sipublegfr\",\"constrained\":\"si pub leg fr\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"Word division only. The second seat is degenerate.\"},\n{\"id\":\"D5\",\"line\":5,\"blind\":\"gilantis.\",\"constrained\":\"gilantis.\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"The second seat is degenerate.\"},\n{\"id\":\"D6\",\"line\":6,\"blind\":\"it.insti.q.\",\"constrained\":\"it. insti. q.\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"The second seat is degenerate. The bank confirms 'q.' as 'quibus' for the title.\"},\n{\"id\":\"D7\",\"line\":7,\"blind\":\"mo.ius.pi. [...6...] [...14...]\",\"constrained\":\"mo. ius. pi. [...6...] [...14...]\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"The second seat is degenerate. The small gloss is unresolved in both of my readings.\"},\n{\"id\":\"D8\",\"line\":8,\"blind\":\"po.sol.l.fi.[...1...] Decem ...\",\"constrained\":\"po. sol. l. fi. [...1...] Decem ...\",\"second_seat\":\"ſed ut q̄\",\"why_it_differs\":\"The second seat is degenerate. Where the line boundary falls between 'po.sol.' and 'Decem' is unclear.\"},\n{\"id\":\"D9\",\"line\":0,\"blind\":\"8 lines\",\"constrained\":\"8 lines\",\"second_seat\":\"27 lines\",\"why_it_differs\":\"The second seat has the wrong line count (27 against the checklist's 8).\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 79-line region g1r05 of leaf p_00059 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b08: 8 line(s), 3 item(s).\n  L1: rows 8-43 of the image\n  L2: rows 43-77 of the image\n  L3: rows 77-110 of the image\n  L4: rows 110-144 of the image\n  L5: rows 144-176 of the image; 1 small stroke(s) just off the line\n  L6: rows 176-208 of the image\n  L7: rows 208-247 of the image; 6 small stroke(s) just off the line\n  L8: rows 247-316 of the image; 4 small stroke(s) just off the line\n  M16: large, at x 123-141, y 16-73 (13% across, 5% down)\n  M17: large, at x 54-85, y 114-176 (6% across, 35% down)\n  M19: large, at x 156-187, y 217-278 (16% across, 67% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"q[...1...]s.i.pa.\", \"constrained\": \"q[...1...]s.i.pa.\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"The second seat repeats one formula that the letters do not admit.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ma.l.fi.ff.\", \"constrained\": \"ma.l.fi.ff.\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"Same degenerate output from the second seat.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"deadopti\", \"constrained\": \"de adopti\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"Blind and diplomatic differ only in word division. The second seat is degenerate.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"sipublegfr\", \"constrained\": \"si pub leg fr\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"Word division only. The second seat is degenerate.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"gilantis.\", \"constrained\": \"gilantis.\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"The second seat is degenerate.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"it.insti.q.\", \"constrained\": \"it. insti. q.\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"The second seat is degenerate. The bank confirms 'q.' as 'quibus' for the title.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"mo.ius.pi. [...6...] [...14...]\", \"constrained\": \"mo. ius. pi. [...6...] [...14...]\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"The second seat is degenerate. The small gloss is unresolved in both of my readings.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"po.sol.l.fi.[...1...] Decem ...\", \"constrained\": \"po. sol. l. fi. [...1...] Decem ...\", \"second_seat\": \"ſed ut q̄\", \"why_it_differs\": \"The second seat is degenerate. Where the line boundary falls between 'po.sol.' and 'Decem' is unclear.\"}, {\"id\": \"D9\", \"line\": 0, \"blind\": \"8 lines\", \"constrained\": \"8 lines\", \"second_seat\": \"27 lines\", \"why_it_differs\": \"The second seat has the wrong line count (27 against the checklist's 8).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Qr29kM3ho2cLv9StVxe8P8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_013n9GvbHVoj6NEtjPphhAto",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01CYpTEbHM2JBZd9Y2wXV5KJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01W3bCreSY8ve5YWF5a2Py4v",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_016wL88RNLS2pbnEWivTfFLo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019936w2LAEeMW2X9SdHot5W",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_011KZtEzGmvM5aVvoNjmpMQe",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01X1rCGcY9FBuW36XHWv15jg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Qr29kM3ho2cLv9StVxe8P8",
+   "content": "line 1: rows 0-51, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013n9GvbHVoj6NEtjPphhAto",
+   "content": "line 2: rows 35-85, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CYpTEbHM2JBZd9Y2wXV5KJ",
+   "content": "line 3: rows 69-118, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01W3bCreSY8ve5YWF5a2Py4v",
+   "content": "line 4: rows 102-152, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016wL88RNLS2pbnEWivTfFLo",
+   "content": "line 5: rows 136-184, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019936w2LAEeMW2X9SdHot5W",
+   "content": "line 6: rows 168-216, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011KZtEzGmvM5aVvoNjmpMQe",
+   "content": "line 7: rows 200-255, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X1rCGcY9FBuW36XHWv15jg",
+   "content": "line 8: rows 239-324, magnified x1.63; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r05_b08__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"q[...1...]s.i.pa.\", \"text\": \"q[...1...]s.i.pa.\", \"evidence\": \"unresolved\", \"why\": \"Minim run after q is ambiguous (ui/m/in). It is kept as a one-glyph gap. 'ſed ut q̄' is not in the ink.\", \"authority\": null, \"rejected_rivals\": [\"ſed ut q̄\", \"quis.i.pa.\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"ma.l.fi.ff.\", \"text\": \"ma.l.fi.[...1...]ff.\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows a 9-shaped mark between fi. and ff. that the reading had left out. It may be con or et, so it stays undetermined.\", \"authority\": null, \"rejected_rivals\": [\"ma.l.fi.ff.\", \"ſed ut q̄\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"de adopti\", \"text\": \"deadopti\", \"evidence\": \"G\", \"why\": \"The ink is continuous with no space. Splitting it into words would be editorial.\", \"authority\": null, \"rejected_rivals\": [\"de adopti\", \"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"si pub leg fr\", \"text\": \"sipublegfr\", \"evidence\": \"G\", \"why\": \"The letters are written solid with no spaces. Word division is not in the ink.\", \"authority\": null, \"rejected_rivals\": [\"si pub leg fr\", \"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"gilantis.\", \"text\": \"gilantis.\", \"evidence\": \"G\", \"why\": \"Zoom gives g-i-l-a-n-t-i-s with a final point. Only this reading fits.\", \"authority\": null, \"rejected_rivals\": [\"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"it. insti. q.\", \"text\": \"it.insti.q.\", \"evidence\": \"G\", \"why\": \"Letters are clear and written solid. The trailing squiggle off the line is a reference stroke, not writing.\", \"authority\": null, \"rejected_rivals\": [\"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"mo. ius. pi.\", \"text\": \"mo.ius.pi.\", \"evidence\": \"G\", \"why\": \"The main text is clear in the zoom. The two lines of tiny interlinear gloss stay as gaps of 6 and 14 glyphs.\", \"authority\": null, \"rejected_rivals\": [\"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"po. sol. l. fi.\", \"text\": \"po.sol.l.fi.\", \"evidence\": \"G\", \"why\": \"po.sol.l.fi. and Decem both sit within rows 247-316, so both belong to line 8.\", \"authority\": null, \"rejected_rivals\": [\"ſed ut q̄\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 0, \"span\": \"\", \"text\": \"8 lines\", \"evidence\": \"G\", \"why\": \"The checklist and the image both show eight lines. The second seat's 27 lines is wrong.\", \"authority\": null, \"rejected_rivals\": [\"27 lines\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke or point after 'q', reading uncertain",
+     "word": "q[.]s"
+    },
+    {
+     "line": 1,
+     "mark": "punctus",
+     "after": "q[.]s"
+    },
+    {
+     "line": 1,
+     "mark": "punctus between 'i' and 'pa', and a final punctus",
+     "word": "i.pa."
+    },
+    {
+     "line": 2,
+     "mark": "punctus after 'ma', after 'l' and after 'fi'",
+     "word": "ma.l.fi."
+    },
+    {
+     "line": 2,
+     "mark": "double ff with a crossing stroke and a final punctus",
+     "word": "ff."
+    },
+    {
+     "line": 3,
+     "mark": "suspension at the end of the line, after 'opti'",
+     "word": "opti"
+    },
+    {
+     "line": 4,
+     "mark": "suspension mark after 'pub'",
+     "word": "pub"
+    },
+    {
+     "line": 4,
+     "mark": "suspension or superscript after 'leg' and 'fr' at the end of the line",
+     "word": "legfr"
+    },
+    {
+     "line": 5,
+     "mark": "final punctus",
+     "word": "gilantis."
+    },
+    {
+     "line": 6,
+     "mark": "punctus after 'it', after 'insti' and after 'q'",
+     "word": "it.insti.q."
+    },
+    {
+     "line": 7,
+     "mark": "punctus after 'mo', after 'ius' and after 'pi'",
+     "word": "mo.ius.pi."
+    },
+    {
+     "line": 7,
+     "mark": "long horizontal stroke ending in a loop, written to the right of 'pi.'",
+     "position": "x~190-230"
+    },
+    {
+     "line": 8,
+     "mark": "punctus after 'po', after 'sol', after 'l' and after 'fi'",
+     "word": "po.sol.l.fi."
+    },
+    {
+     "line": 8,
+     "mark": "stroke or flourish after 'fi.'",
+     "position": "x~185-200"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "q[...1...]s.i.pa.",
+     "unresolved_spans": [
+      "[...1...] after q: an abbreviated letter or mark I cannot determine"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ma.l.fi.ff.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "deadopti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "sipublegfr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "gilantis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "it.insti.q.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mo.ius.pi. [...6...] [...14...]",
+     "unresolved_spans": [
+      "[...6...] small cursive group to the right at about row 215",
+      "[...14...] small cursive group at about row 238, ending 'at. al'"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "po.sol.l.fi.[...1...] Decem [...40...] [...35...] [...30...]",
+     "unresolved_spans": [
+      "[...1...] stroke after 'fi.'",
+      "[...40...] small gloss line at about row 265 ('-÷- cuius ... adnotatur ... xpianus')",
+      "[...35...] small gloss line at about row 285",
+      "[...30...] small gloss line at about row 305",
+      "a small 'ff.' at about x 500, row 240"
+     ]
+    }
+   ],
+   "context_named": "This is a chain of allegations in the gloss column. Lines 6-8 cite the Institutes title 'Quibus modis ius patrie potestatis solvitur' (I 1.12, resolved with a margin of 0.321) and its last law. Lines 2-3 open a Digest allegation, 'ff. de adopti(onibus)'. The large 'Decem' in line 8 is the opening of the next unit.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "q[...1...]s.i.pa.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ma.l.fi.ff.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "de adopti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "si pub leg fr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "gilantis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "it. insti. q.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mo. ius. pi. [...6...] [...14...]",
+     "unresolved_spans": [
+      "[...6...]",
+      "[...14...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "po. sol. l. fi. [...1...] Decem [...40...] [...35...] [...30...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...40...]",
+      "[...35...]",
+      "[...30...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "ma. l(ege) fi(nali) ff(=Digesto)"
+    },
+    {
+     "line": 3,
+     "text": "de adopti(onibus)"
+    },
+    {
+     "line": 4,
+     "text": "si pub(lic-) leg- fr-  (expansion not determined)"
+    },
+    {
+     "line": 6,
+     "text": "it(em) insti(tutionibus) q(uibus)"
+    },
+    {
+     "line": 7,
+     "text": "mo(dis) ius p(atr)i(e)"
+    },
+    {
+     "line": 8,
+     "text": "po(testatis) sol(vitur) l(ege) fi(nali)"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "q. mo. ius. pi. po. sol.",
+     "authority": "lookup_titulus -> I 1.12 'Quibus modis ius patriae potestatis solvitur'",
+     "rejected_rival": "I 1.9 / I 1.10 'quibus modis ius pot' (derived-from-legum, single vote, jaccard 0.429)"
+    },
+    {
+     "span": "ff.",
+     "authority": "lookup_abbreviation -> ff = Digestum / Pandectae",
+     "rejected_rival": "ff = fratres; filius familias (the context is a legal allegation)"
+    }
+   ],
+   "flags": [
+    "The second seat is degenerate: it gives 27 identical lines 'ſed ut q̄' against 8 lines in the checklist, and its letters match nothing in the ink. I reject it as a reading.",
+    "Lines 1-5 may continue a citation that begins above this region. 'pa.ma.' and 'gilantis' are left unexpanded.",
+    "The small gloss writing to the right of lines 7-8 is too small and faded to read. It is declared as gaps with estimated glyph counts.",
+    "Line 8 covers both 'po.sol.l.fi.' and the large 'Decem' below it. I am not sure where the line division falls."
+   ],
+   "unclassified_marks": [
+    "Arrow mark '-o' at the left margin, at the height of line 7 (x~30)",
+    "'-b' at the left margin, at the height of line 8 (x~20)",
+    "Paragraph sign '-÷-' at the start of the small gloss line at about row 265"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'q[...1...]s.i.pa.'",
+     "L2: read as 'ma.l.fi.ff.'",
+     "L3: read as 'deadopti'",
+     "L4: read as 'sipublegfr'",
+     "L5: read as 'gilantis.'; the 1 small stroke just off the line is the final punctus or a mark of a neighbouring descender",
+     "L6: read as 'it.insti.q.'",
+     "L7: read as 'mo.ius.pi.'; the 6 small strokes are the loop stroke and the small cursive glosses to the right, declared as gaps",
+     "L8: read as 'po.sol.l.fi.' and 'Decem'; the 4 small strokes are the small gloss lines, declared as gaps"
+    ],
+    "items": [
+     "M16: attached to 'ff.' in line 2 as the tall ff shafts; the extent (y16-73) also covers line 1",
+     "M17: attached to 'si' in line 4 and 'gilantis' in line 5 as the long-s and g strokes on the left",
+     "M19: attached to 'pi.' in line 7 and 'fi.' in line 8 as descenders/flourish at the end of the line"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "q[...1...]s.i.pa.",
+     "constrained": "q[...1...]s.i.pa.",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "The second seat repeats one formula that the letters do not admit."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ma.l.fi.ff.",
+     "constrained": "ma.l.fi.ff.",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "Same degenerate output from the second seat."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "deadopti",
+     "constrained": "de adopti",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "Blind and diplomatic differ only in word division. The second seat is degenerate."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "sipublegfr",
+     "constrained": "si pub leg fr",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "Word division only. The second seat is degenerate."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "gilantis.",
+     "constrained": "gilantis.",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "The second seat is degenerate."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "it.insti.q.",
+     "constrained": "it. insti. q.",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "The second seat is degenerate. The bank confirms 'q.' as 'quibus' for the title."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "mo.ius.pi. [...6...] [...14...]",
+     "constrained": "mo. ius. pi. [...6...] [...14...]",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "The second seat is degenerate. The small gloss is unresolved in both of my readings."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "po.sol.l.fi.[...1...] Decem ...",
+     "constrained": "po. sol. l. fi. [...1...] Decem ...",
+     "second_seat": "ſed ut q̄",
+     "why_it_differs": "The second seat is degenerate. Where the line boundary falls between 'po.sol.' and 'Decem' is unclear."
+    },
+    {
+     "id": "D9",
+     "line": 0,
+     "blind": "8 lines",
+     "constrained": "8 lines",
+     "second_seat": "27 lines",
+     "why_it_differs": "The second seat has the wrong line count (27 against the checklist's 8)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "q[...1...]s.i.pa.",
+     "text": "q[...1...]s.i.pa.",
+     "evidence": "unresolved",
+     "why": "Minim run after q is ambiguous (ui/m/in). It is kept as a one-glyph gap. 'ſed ut q̄' is not in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſed ut q̄",
+      "quis.i.pa."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ma.l.fi.ff.",
+     "text": "ma.l.fi.[...1...]ff.",
+     "evidence": "unresolved",
+     "why": "Zoom shows a 9-shaped mark between fi. and ff. that the reading had left out. It may be con or et, so it stays undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "ma.l.fi.ff.",
+      "ſed ut q̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "de adopti",
+     "text": "deadopti",
+     "evidence": "G",
+     "why": "The ink is continuous with no space. Splitting it into words would be editorial.",
+     "authority": null,
+     "rejected_rivals": [
+      "de adopti",
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "si pub leg fr",
+     "text": "sipublegfr",
+     "evidence": "G",
+     "why": "The letters are written solid with no spaces. Word division is not in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "si pub leg fr",
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "gilantis.",
+     "text": "gilantis.",
+     "evidence": "G",
+     "why": "Zoom gives g-i-l-a-n-t-i-s with a final point. Only this reading fits.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "it. insti. q.",
+     "text": "it.insti.q.",
+     "evidence": "G",
+     "why": "Letters are clear and written solid. The trailing squiggle off the line is a reference stroke, not writing.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "mo. ius. pi.",
+     "text": "mo.ius.pi.",
+     "evidence": "G",
+     "why": "The main text is clear in the zoom. The two lines of tiny interlinear gloss stay as gaps of 6 and 14 glyphs.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "po. sol. l. fi.",
+     "text": "po.sol.l.fi.",
+     "evidence": "G",
+     "why": "po.sol.l.fi. and Decem both sit within rows 247-316, so both belong to line 8.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſed ut q̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 0,
+     "span": "",
+     "text": "8 lines",
+     "evidence": "G",
+     "why": "The checklist and the image both show eight lines. The second seat's 27 lines is wrong.",
+     "authority": null,
+     "rejected_rivals": [
+      "27 lines"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  12279,
+  12996,
+  28419
+ ],
+ "usd": 0.3204,
+ "protocol": "compact-fresh-adj"
+}

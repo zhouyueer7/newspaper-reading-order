@@ -1,0 +1,551 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b05",
+ "first_line": 33,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b05: 8 line(s), 0 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-79 of the image\n  L3: rows 79-111 of the image; 2 small stroke(s) just off the line\n  L4: rows 111-140 of the image\n  L5: rows 140-182 of the image\n  L6: rows 182-215 of the image\n  L7: rows 215-247 of the image\n  L8: rows 247-283 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  lum c̄iſa\n  en ficantꝰ\n  commenc\n  unt utqꝫ.\n  depigatꝰ\n  nis. la. s.\n  m. Chunn\n  cante. ſic.\n  s. ca. ma\n  themati\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":2,\"mark\":\"semicolon-shaped mark (;) after 'ut'\",\"position\":\"end of line, followed by a point\",\"expanded\":false},{\"line\":3,\"mark\":\"2 small strokes just off the line, above the letters after 'de'\",\"position\":\"above line 3\",\"expanded\":false},{\"line\":3,\"mark\":\"final s with a long tail\",\"position\":\"end of line\",\"expanded\":false},{\"line\":4,\"mark\":\"points between letters (n i s . l . a . s .)\",\"position\":\"in line, after 'nis', 'l', 'a' and 's'\",\"expanded\":false},{\"line\":4,\"mark\":\"long curving stroke from the last letter\",\"position\":\"end of line 4, running toward line 5\",\"expanded\":false},{\"line\":5,\"mark\":\"point after 'm'\",\"position\":\"left edge, before the large C\",\"expanded\":false},{\"line\":5,\"mark\":\"large decorated capital C with a flourish\",\"position\":\"start of the second word in line 5\",\"expanded\":false},{\"line\":6,\"mark\":\"points after 'cante' and 'sic'\",\"position\":\"in line\",\"expanded\":false},{\"line\":7,\"mark\":\"points after 's', 'c' and 'l'\",\"position\":\"in line\",\"expanded\":false}],\n\"blind\":[{\"line\":1,\"text\":\"conuene\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nnt.ut;.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"dep[...5...]s\",\"unresolved_spans\":[\"[...5...] between 'dep' and the final s; the letters may be r/e/i/u/n minims\"]},{\"line\":4,\"text\":\"nis.l.a.s.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"m. Chun[...2...]\",\"unresolved_spans\":[\"[...2...] at the end: minims plus a final s-shape (letters like 'is' or 'us')\"]},{\"line\":6,\"text\":\"cante.sic.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"s.c.l.ma\",\"unresolved_spans\":[\"the second and third letters could be c/e and l/t\"]},{\"line\":8,\"text\":\"[...2...]enati\",\"unresolved_spans\":[\"[...2...] at the start: a d- or th-like shape followed by x or e; a minim stroke may follow the final i\"]}],\n\"context_named\":\"This is a marginal gloss of short citations, with sigla separated by points ('l.', 's.', 'C.'). Lines 7-8 'ma|...enati' look like they could be a word split across the line break, such as 'mathematici', but the start of line 8 does not clearly show 'th' or the '-m-'. I am not supplying that word on context alone. Line 1 joined to line 2 looks like the verb 'conuene|[ru]nt' (they agreed). The ink, though, gives only minims 'nnt' in line 2. I did not consult the reference banks, so no reading here depends on them.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"conuene\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[...3...]t.ut;.\",\"unresolved_spans\":[\"[...3...] minim group: 'nn' or 'run'\"]},{\"line\":3,\"text\":\"dep[...5...]s\",\"unresolved_spans\":[\"[...5...]\"]},{\"line\":4,\"text\":\"nis.l.a.s.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"m. Chun[...2...]\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":6,\"text\":\"cante. sic.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"s.[...1...].[...1...].ma\",\"unresolved_spans\":[\"c or e\",\"l or t\"]},{\"line\":8,\"text\":\"[...2...]enati\",\"unresolved_spans\":[\"[...2...]\"]}],\n\"expansion\":[{\"line\":\"1-2\",\"text\":\"conuene[...3...]t\",\"note\":\"'conuenerunt' would be the expected word, but it is not confirmed by the ink\"},{\"line\":2,\"text\":\"ut [...1...]\",\"note\":\"the ';' mark is not expanded: it could be -que, -et or a -us ending\"},{\"line\":4,\"text\":\"nis. l. a. s.\",\"note\":\"'l.' is probably lex; 'a.' and 's.' are left unexpanded\"},{\"line\":\"7-8\",\"text\":\"ma[...2...]enati\",\"note\":\"no expansion given\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank was consulted, so no reading is constrained by doctrine or by a bank.\",\"Lines 7-8 'ma|...enati': 'mathematici' (cf. the title de maleficis et mathematicis) was considered and not adopted, because the opening glyphs of line 8 do not determine 'th'.\",\"Line 5, the large C: it could be a C. siglum for Codex or the capital of a word; this is undecided.\"],\n\"unclassified_marks\":[\"Partial letters at the very top and bottom edges of the image (above row 8 and below row 283) belong to neighbouring lines outside this checklist and were not read.\",\"Line 3: two small strokes just off the line, probably suspension or overline marks; I did not classify them further.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'conuene'\",\"L2 read as '[...3...]t.ut;.'\",\"L3 read as 'dep[...5...]s'; 2 small strokes off the line: abbreviation-type marks above the letters after 'dep', not expanded\",\"L4 read as 'nis.l.a.s.'\",\"L5 read as 'm. Chun[...2...]'\",\"L6 read as 'cante. sic.'\",\"L7 read as 's.[...1...].[...1...].ma'\",\"L8 read as '[...2...]enati'\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"lum c̄iſa / en ficantꝰ\",\"why_it_differs\":\"The second seat gives two extra lines before 'commenc'. Neither is inside this region's checklisted rows; they may belong to the lines above (31-32).\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"conuene\",\"constrained\":\"conuene\",\"second_seat\":\"commenc\",\"why_it_differs\":\"Reading 'u' vs 'm' and 'e' vs 'c' at the end; the minim count.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"nnt.ut;.\",\"constrained\":\"[...3...]t.ut;.\",\"second_seat\":\"unt utqꝫ.\",\"why_it_differs\":\"The first minim group ('nn' vs 'un' vs 'run'), and how to read the ';' mark ('qꝫ' vs an undetermined mark).\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"dep[...5...]s\",\"constrained\":\"dep[...5...]s\",\"second_seat\":\"depigatꝰ\",\"why_it_differs\":\"The second seat reads the middle letters as 'igat' and the final as the -us mark; I left them undetermined.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"m. Chun[...2...]\",\"constrained\":\"m. Chun[...2...]\",\"second_seat\":\"m. Chunn\",\"why_it_differs\":\"The final glyphs: an s-shape vs 'n'.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"s.c.l.ma\",\"constrained\":\"s.[...1...].[...1...].ma\",\"second_seat\":\"s. ca. ma\",\"why_it_differs\":\"The second seat reads 'ca.' as one siglum; I read separate points with c/e and l/t undecided.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"[...2...]enati\",\"constrained\":\"[...2...]enati\",\"second_seat\":\"themati\",\"why_it_differs\":\"The second seat reads 'th' and 'm' where I see uncertain glyphs and 'en'; the glyph counts differ.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "mark": "semicolon-shaped mark (;) after 'ut'",
+     "position": "end of line, followed by a point",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "mark": "2 small strokes just off the line, above the letters after 'de'",
+     "position": "above line 3",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "mark": "final s with a long tail",
+     "position": "end of line",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "mark": "points between letters (n i s . l . a . s .)",
+     "position": "in line, after 'nis', 'l', 'a' and 's'",
+     "expanded": false
+    },
+    {
+     "line": 4,
+     "mark": "long curving stroke from the last letter",
+     "position": "end of line 4, running toward line 5",
+     "expanded": false
+    },
+    {
+     "line": 5,
+     "mark": "point after 'm'",
+     "position": "left edge, before the large C",
+     "expanded": false
+    },
+    {
+     "line": 5,
+     "mark": "large decorated capital C with a flourish",
+     "position": "start of the second word in line 5",
+     "expanded": false
+    },
+    {
+     "line": 6,
+     "mark": "points after 'cante' and 'sic'",
+     "position": "in line",
+     "expanded": false
+    },
+    {
+     "line": 7,
+     "mark": "points after 's', 'c' and 'l'",
+     "position": "in line",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "conuene",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nnt.ut;.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "dep[...5...]s",
+     "unresolved_spans": [
+      "[...5...] between 'dep' and the final s; the letters may be r/e/i/u/n minims"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nis.l.a.s.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "m. Chun[...2...]",
+     "unresolved_spans": [
+      "[...2...] at the end: minims plus a final s-shape (letters like 'is' or 'us')"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "cante.sic.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "s.c.l.ma",
+     "unresolved_spans": [
+      "the second and third letters could be c/e and l/t"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "[...2...]enati",
+     "unresolved_spans": [
+      "[...2...] at the start: a d- or th-like shape followed by x or e; a minim stroke may follow the final i"
+     ]
+    }
+   ],
+   "context_named": "This is a marginal gloss of short citations, with sigla separated by points ('l.', 's.', 'C.'). Lines 7-8 'ma|...enati' look like they could be a word split across the line break, such as 'mathematici', but the start of line 8 does not clearly show 'th' or the '-m-'. I am not supplying that word on context alone. Line 1 joined to line 2 looks like the verb 'conuene|[ru]nt' (they agreed). The ink, though, gives only minims 'nnt' in line 2. I did not consult the reference banks, so no reading here depends on them.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "conuene",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...3...]t.ut;.",
+     "unresolved_spans": [
+      "[...3...] minim group: 'nn' or 'run'"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "dep[...5...]s",
+     "unresolved_spans": [
+      "[...5...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nis.l.a.s.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "m. Chun[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "cante. sic.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "s.[...1...].[...1...].ma",
+     "unresolved_spans": [
+      "c or e",
+      "l or t"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "[...2...]enati",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": "1-2",
+     "text": "conuene[...3...]t",
+     "note": "'conuenerunt' would be the expected word, but it is not confirmed by the ink"
+    },
+    {
+     "line": 2,
+     "text": "ut [...1...]",
+     "note": "the ';' mark is not expanded: it could be -que, -et or a -us ending"
+    },
+    {
+     "line": 4,
+     "text": "nis. l. a. s.",
+     "note": "'l.' is probably lex; 'a.' and 's.' are left unexpanded"
+    },
+    {
+     "line": "7-8",
+     "text": "ma[...2...]enati",
+     "note": "no expansion given"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted, so no reading is constrained by doctrine or by a bank.",
+    "Lines 7-8 'ma|...enati': 'mathematici' (cf. the title de maleficis et mathematicis) was considered and not adopted, because the opening glyphs of line 8 do not determine 'th'.",
+    "Line 5, the large C: it could be a C. siglum for Codex or the capital of a word; this is undecided."
+   ],
+   "unclassified_marks": [
+    "Partial letters at the very top and bottom edges of the image (above row 8 and below row 283) belong to neighbouring lines outside this checklist and were not read.",
+    "Line 3: two small strokes just off the line, probably suspension or overline marks; I did not classify them further."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'conuene'",
+     "L2 read as '[...3...]t.ut;.'",
+     "L3 read as 'dep[...5...]s'; 2 small strokes off the line: abbreviation-type marks above the letters after 'dep', not expanded",
+     "L4 read as 'nis.l.a.s.'",
+     "L5 read as 'm. Chun[...2...]'",
+     "L6 read as 'cante. sic.'",
+     "L7 read as 's.[...1...].[...1...].ma'",
+     "L8 read as '[...2...]enati'"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "lum c̄iſa / en ficantꝰ",
+     "why_it_differs": "The second seat gives two extra lines before 'commenc'. Neither is inside this region's checklisted rows; they may belong to the lines above (31-32)."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "conuene",
+     "constrained": "conuene",
+     "second_seat": "commenc",
+     "why_it_differs": "Reading 'u' vs 'm' and 'e' vs 'c' at the end; the minim count."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "nnt.ut;.",
+     "constrained": "[...3...]t.ut;.",
+     "second_seat": "unt utqꝫ.",
+     "why_it_differs": "The first minim group ('nn' vs 'un' vs 'run'), and how to read the ';' mark ('qꝫ' vs an undetermined mark)."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "dep[...5...]s",
+     "constrained": "dep[...5...]s",
+     "second_seat": "depigatꝰ",
+     "why_it_differs": "The second seat reads the middle letters as 'igat' and the final as the -us mark; I left them undetermined."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "m. Chun[...2...]",
+     "constrained": "m. Chun[...2...]",
+     "second_seat": "m. Chunn",
+     "why_it_differs": "The final glyphs: an s-shape vs 'n'."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "s.c.l.ma",
+     "constrained": "s.[...1...].[...1...].ma",
+     "second_seat": "s. ca. ma",
+     "why_it_differs": "The second seat reads 'ca.' as one siglum; I read separate points with c/e and l/t undecided."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "[...2...]enati",
+     "constrained": "[...2...]enati",
+     "second_seat": "themati",
+     "why_it_differs": "The second seat reads 'th' and 'm' where I see uncertain glyphs and 'en'; the glyph counts differ."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink in checklisted rows for these lines; they belong to lines 31-32 above.",
+     "authority": null,
+     "rejected_rivals": [
+      "lum c̄iſa / en ficantꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "conuene",
+     "text": "[...7...]",
+     "evidence": "unresolved",
+     "why": "Minim run after 'co' admits nue or mme; final e/c undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "conuene",
+      "commenc"
+     ],
+     "glyph_count": 7
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...3...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Four minims make two letters: nn, un or uu not distinguishable.",
+     "authority": null,
+     "rejected_rivals": [
+      "nn",
+      "un"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "[...5...]",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Middle has more ink than 'igat'; letters not determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "igatꝰ"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "[...2...]",
+     "text": "[...1...]ſ",
+     "evidence": "G",
+     "why": "Final glyph is clearly an s-shape, not n; minim before it undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "n"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "[...1...].[...1...]",
+     "text": "[...1...].[...1...]",
+     "evidence": "unresolved",
+     "why": "Separate point and stroke visible; c/e and l/t not decided by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "ca."
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "[...2...]enati",
+     "text": "[...2...]enati",
+     "evidence": "unresolved",
+     "why": "First two glyphs may be 'th'; en/m minims ambiguous.",
+     "authority": null,
+     "rejected_rivals": [
+      "themati"
+     ],
+     "glyph_count": 7
+    }
+   ]
+  }
+ },
+ "usage": [
+  39871,
+  6524,
+  21848
+ ],
+ "usd": 0.447,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b05: 8 line(s), 0 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-79 of the image\n  L3: rows 79-111 of the image; 2 small stroke(s) just off the line\n  L4: rows 111-140 of the image\n  L5: rows 140-182 of the image\n  L6: rows 182-215 of the image\n  L7: rows 215-247 of the image\n  L8: rows 247-283 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"lum c̄iſa / en ficantꝰ\", \"why_it_differs\": \"The second seat gives two extra lines before 'commenc'. Neither is inside this region's checklisted rows; they may belong to the lines above (31-32).\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"conuene\", \"constrained\": \"conuene\", \"second_seat\": \"commenc\", \"why_it_differs\": \"Reading 'u' vs 'm' and 'e' vs 'c' at the end; the minim count.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"nnt.ut;.\", \"constrained\": \"[...3...]t.ut;.\", \"second_seat\": \"unt utqꝫ.\", \"why_it_differs\": \"The first minim group ('nn' vs 'un' vs 'run'), and how to read the ';' mark ('qꝫ' vs an undetermined mark).\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"dep[...5...]s\", \"constrained\": \"dep[...5...]s\", \"second_seat\": \"depigatꝰ\", \"why_it_differs\": \"The second seat reads the middle letters as 'igat' and the final as the -us mark; I left them undetermined.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"m. Chun[...2...]\", \"constrained\": \"m. Chun[...2...]\", \"second_seat\": \"m. Chunn\", \"why_it_differs\": \"The final glyphs: an s-shape vs 'n'.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"s.c.l.ma\", \"constrained\": \"s.[...1...].[...1...].ma\", \"second_seat\": \"s. ca. ma\", \"why_it_differs\": \"The second seat reads 'ca.' as one siglum; I read separate points with c/e and l/t undecided.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"[...2...]enati\", \"constrained\": \"[...2...]enati\", \"second_seat\": \"themati\", \"why_it_differs\": \"The second seat reads 'th' and 'm' where I see uncertain glyphs and 'en'; the glyph counts differ.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015YuQ1bRmnEjB1RyKz1KX4Q",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VFuvFc7iw2NdXpqez7TR9P",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Auw6eVptBBXASoBzuM6uZc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_016y5ZpFDTLuA1cpkj5BN9Yu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01PiukUNHiopcqjDKicBXtto",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_014M1LXJujSYX43FQf5oo4rQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015YuQ1bRmnEjB1RyKz1KX4Q",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VFuvFc7iw2NdXpqez7TR9P",
+   "content": "line 2: rows 33-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Auw6eVptBBXASoBzuM6uZc",
+   "content": "line 3: rows 71-119, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016y5ZpFDTLuA1cpkj5BN9Yu",
+   "content": "line 5: rows 132-190, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PiukUNHiopcqjDKicBXtto",
+   "content": "line 7: rows 207-255, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014M1LXJujSYX43FQf5oo4rQ",
+   "content": "line 8: rows 239-291, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b05__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked all seven work items against the line crops. Two are decided from the ink (D1, D5) and five stay unresolved. No authority bank was used, because none of the disputed spans had candidates for a bank to choose between.\n\n- **D1:** The second seat's two extra lines are not in this region's checklisted rows (L1 starts at row 8), so nothing is inserted.\n- **D2:** The minims after \"co\" can be read as \"nue\" or \"mme\", and the last letter as \"e\" or \"c\", so line 1 stays unresolved at 7 glyphs.\n- **D3:** The opening is four minims, which is two letters (\"nn\", \"un\" or \"uu\"), not three. I changed the gap to 2 glyphs. The \";\" mark and the rest of the span are not changed.\n- **D4:** The middle of the word has more ink than \"igat\" accounts for, so it stays unresolved at 5 glyphs.\n- **D5:** The last glyph is clearly an s-shape, not \"n\", so I took that from the ink. The minim before it still can't be read and stays as a 1-glyph gap.\n- **D6:** The point after \"c\" and the separate stroke both stand, so \"ca.\" as one siglum is not supported. The c/e and l/t choices are still undecided.\n- **D7:** The first two glyphs may be \"th\", and the minims after \"e\" may be \"n\" or \"m\", so the line stays unresolved.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink in checklisted rows for these lines; they belong to lines 31-32 above.\", \"authority\": null, \"rejected_rivals\": [\"lum c̄iſa / en ficantꝰ\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"conuene\", \"text\": \"[...7...]\", \"evidence\": \"unresolved\", \"why\": \"Minim run after 'co' admits nue or mme; final e/c undetermined.\", \"authority\": null, \"rejected_rivals\": [\"conuene\", \"commenc\"], \"glyph_count\": 7},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"[...3...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Four minims make two letters: nn, un or uu not distinguishable.\", \"authority\": null, \"rejected_rivals\": [\"nn\", \"un\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"[...5...]\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"Middle has more ink than 'igat'; letters not determined.\", \"authority\": null, \"rejected_rivals\": [\"igatꝰ\"], \"glyph_count\": 5},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"[...2...]\", \"text\": \"[...1...]ſ\", \"evidence\": \"G\", \"why\": \"Final glyph is clearly an s-shape, not n; minim before it undetermined.\", \"authority\": null, \"rejected_rivals\": [\"n\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"[...1...].[...1...]\", \"text\": \"[...1...].[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Separate point and stroke visible; c/e and l/t not decided by the ink.\", \"authority\": null, \"rejected_rivals\": [\"ca.\"], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": 8, \"span\": \"[...2...]enati\", \"text\": \"[...2...]enati\", \"evidence\": \"unresolved\", \"why\": \"First two glyphs may be 'th'; en/m minims ambiguous.\", \"authority\": null, \"rejected_rivals\": [\"themati\"], \"glyph_count\": 7}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ]
+}

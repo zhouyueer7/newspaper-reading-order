@@ -1,0 +1,421 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r14",
+ "unit": "g1r14",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 2 line(s), 2 item(s).\n  L1: rows 42-63 of the image; 1 small stroke(s) just off the line\n  L2: rows 63-88 of the image\n  M1: isolated, at x 30-61, y 30-40 (16% across, 27% down)\n  M2: isolated, at x 78-83, y 36-41 (42% across, 32% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cmo peruerit pulchra\n  id habens v\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SLctssqDfVwGuuZxhiuqPJ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304uilegia\"}"
+     }
+    },
+    {
+     "id": "toolu_01S8SY3BrShRtc2R8pNZfEVc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cui9\"}"
+     }
+    },
+    {
+     "id": "toolu_01QRvZvarKwg4pVzXf8cLpUL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"n\\u014d\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SLctssqDfVwGuuZxhiuqPJ",
+   "content": "{\"query\": \"p̄uilegia\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S8SY3BrShRtc2R8pNZfEVc",
+   "content": "{\"query\": \"cui9\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QRvZvarKwg4pVzXf8cLpUL",
+   "content": "{\"query\": \"nō\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nocturno\"], \"mark_layer\": \"above:2|groundline:4,5\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nonas\"], \"mark_layer\": \"above:1|groundline:4,5\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nullo\", \"numero\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nostro\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"numero\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"No\", \"expansions\": [\"Nota\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word_position\":1,\"mark\":\"superscript 9-shaped mark (con/us) after the third letter of word 1\",\"sits\":\"above, right of the third glyph\"},{\"line\":1,\"word_position\":2,\"mark\":\"small stroke or dot (M2, x78-83, y36-41) over the start of word 2\",\"sits\":\"above the first glyph, p; it could be an abbreviation mark or an i-dot and the ink does not decide\"},{\"line\":2,\"word_position\":1,\"mark\":\"stroke over or joined to word 1\",\"sits\":\"above or through the 2-glyph word\"},{\"item\":\"M1\",\"mark\":\"horizontal stroke, x30-61, y30-40, clear above line 1\",\"sits\":\"over word 1 of line 1 but separate from it\"}],\"blind\":[{\"line\":1,\"text\":\"cu[...1...]ꝰ p[...2...]legia\",\"unresolved_spans\":[\"L1 w1 glyph 3: one minim-shaped letter, i or another minim letter\",\"L1 w2 glyphs 2-3: after p, two narrow letters (ri / n / u are all possible)\"]},{\"line\":2,\"text\":\"[...2...] habent v\",\"unresolved_spans\":[\"L2 w1: two glyphs with a stroke above. n+o or i+d; the ink does not decide\"]}],\"context_named\":\"A marginal note on privileges: '(someone) whose privileges ... do not have ...'. The middle word of line 1 most likely ends in -legia, which favours priuilegia. 'habent' (3rd plural) agrees with plural 'priuilegia'. The final 'v' may be a numeral (v = 5) or a cross-reference letter. I did not call lookup_term_of_art, so this reading is not constrained by authority.\",\"diplomatic\":[{\"line\":1,\"text\":\"cuiꝰ p[...2...]legia\",\"unresolved_spans\":[\"L1 w2 glyphs 2-3: the letters admit pri/pn/pu, so I leave them undetermined. Context favours 'priuilegia' but the ink does not prove it\"]},{\"line\":2,\"text\":\"[...2...] habent v\",\"unresolved_spans\":[\"L2 w1: n+o (nō) or i+d; 2 glyphs\"]}],\"expansion\":[{\"line\":1,\"diplomatic\":\"cuiꝰ\",\"expanded\":\"cuius\",\"basis\":\"Read from the letter shapes: the superscript 9 stands for -us. The bank does not have this form (lookup returned 0 hits), so this is flagged.\"},{\"line\":1,\"diplomatic\":\"p[...2...]legia\",\"expanded\":\"[not expanded]\",\"basis\":\"The bank has no 'p̄uilegia' (0 hits), so I am not expanding it.\"},{\"line\":2,\"diplomatic\":\"[...2...]\",\"expanded\":\"[not expanded]\",\"basis\":\"If the letters are nō, the bank gives Nota/Noster/nullo/numero/nostro but not 'non'. The ink is also uncertain, so the span stays unresolved.\"}],\"constrained_by_authority\":[],\"flags\":[\"The bank has no form 'cui9'. 'cuius' rests only on the letter shapes.\",\"The bank has no form 'p̄uilegia'. My context reading 'priuilegia' is not confirmed, so the span stays a gap.\",\"For L2 w1, the bank's entries for nō do not include 'non', which context would expect, so I do not resolve it.\",\"L2 'habent' and 'habens' (second seat) differ in the last glyph. I read t, but the stroke is faint.\"],\"unclassified_marks\":[\"M1: a horizontal stroke clear above line 1. It may be a signe de renvoi or a ruling or connecting stroke, not a letter. Its function is not determined.\"],\"ink_checklist\":{\"lines\":[\"L1 (rows 42-63): read as 'cuiꝰ p[...2...]legia'. The small stroke just off the line is M2, attached to word 2 as a stroke over p.\",\"L2 (rows 63-88): read as '[...2...] habent v'.\"],\"items\":[\"M1 (x30-61, y30-40): not writing. A horizontal stroke above line 1, probably a reference or connecting mark; listed in unclassified_marks.\",\"M2 (x78-83, y36-41): attached to 'p[...2...]legia' (L1 w2) as a mark above the first glyph, either an abbreviation stroke or an i-dot.\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"cu[...1...]ꝰ\",\"constrained\":\"cuiꝰ\",\"second_seat\":\"cmo\",\"why_it_differs\":\"The second seat reads 3 letters, c-m-o. I read c-u-minim plus a superscript 9. The count of minims after c and whether the final mark is 9 or o need checking.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"p[...2...]legia\",\"constrained\":\"p[...2...]legia\",\"second_seat\":\"peruerit pulchra\",\"why_it_differs\":\"The second seat reads two words, 'peruerit pulchra'. I see one word ending -legia. The question is how many words there are, and whether the ending is -legia or -lchra.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"[...2...]\",\"constrained\":\"[...2...]\",\"second_seat\":\"id\",\"why_it_differs\":\"The second seat reads 'id', and nō is the other possibility. Neither reading of the first glyph (i or n) or the second (d or o with a stroke) is settled.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"habent\",\"constrained\":\"habent\",\"second_seat\":\"habens\",\"why_it_differs\":\"The last glyph could be t or a long or round s.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 2 line(s), 2 item(s).\n  L1: rows 42-63 of the image; 1 small stroke(s) just off the line\n  L2: rows 63-88 of the image\n  M1: isolated, at x 30-61, y 30-40 (16% across, 27% down)\n  M2: isolated, at x 78-83, y 36-41 (42% across, 32% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"cu[...1...]ꝰ\", \"constrained\": \"cuiꝰ\", \"second_seat\": \"cmo\", \"why_it_differs\": \"The second seat reads 3 letters, c-m-o. I read c-u-minim plus a superscript 9. The count of minims after c and whether the final mark is 9 or o need checking.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"p[...2...]legia\", \"constrained\": \"p[...2...]legia\", \"second_seat\": \"peruerit pulchra\", \"why_it_differs\": \"The second seat reads two words, 'peruerit pulchra'. I see one word ending -legia. The question is how many words there are, and whether the ending is -legia or -lchra.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"id\", \"why_it_differs\": \"The second seat reads 'id', and nō is the other possibility. Neither reading of the first glyph (i or n) or the second (d or o with a stroke) is settled.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"habent\", \"constrained\": \"habent\", \"second_seat\": \"habens\", \"why_it_differs\": \"The last glyph could be t or a long or round s.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01B8bwQSBoETw64Z9sPUwaqS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01CETZaCVrxDkz3ai236RocA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01B8bwQSBoETw64Z9sPUwaqS",
+   "content": "line 1: rows 34-71, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CETZaCVrxDkz3ai236RocA",
+   "content": "line 2: rows 55-96, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r14__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r14__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 4,
+   "tool_calls": [
+    {
+     "id": "toolu_015Wnm2KDdxnhYd8iHRJmWz3",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304uilegia\"}"
+     }
+    },
+    {
+     "id": "toolu_01HcphkfAeyXb2hChptYrPiD",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"p..legia\"}"
+     }
+    },
+    {
+     "id": "toolu_01F8mJgH5beYN2xraFvAupDD",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"cui\\ua770\"}"
+     }
+    },
+    {
+     "id": "toolu_0141JWCBG3QDonptqW6iQVX3",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"n\\u014d\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015Wnm2KDdxnhYd8iHRJmWz3",
+   "content": "{\"query\": \"p̄uilegia\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HcphkfAeyXb2hChptYrPiD",
+   "content": "{\"query\": \"p..legia\", \"n_hits\": 13, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"privilegiatorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"Privilegiis et excessibus privilegiatorum\"]}, {\"form\": \"collegiatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"collegiatis\"]}, {\"form\": \"plagiariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE LEGE FABIA DE PLAGIARIIS\", \"Lege Fabia de plagiariis\"]}, {\"form\": \"regia\", \"source\": \"title rubric\", \"in_rubrics\": [\"nemo privatus titulos praediis suis vel alienis imponat vel vela regalia (v=regia) suspendat\"]}, {\"form\": \"legit\", \"source\": \"title rubric\", \"in_rubrics\": [\"suis et legit. lib\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"l.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"l\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"ē.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F8mJgH5beYN2xraFvAupDD",
+   "content": "{\"query\": \"cuiꝰ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"cui\", \"expansions\": [\"cuius\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0141JWCBG3QDonptqW6iQVX3",
+   "content": "{\"query\": \"nō\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Noster\", \"Nota\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nocturno\"], \"mark_layer\": \"above:2|groundline:4,5\"}, {\"characters\": \"N[o]\", \"expansions\": [\"Nonas\"], \"mark_layer\": \"above:1|groundline:4,5\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nullo\", \"numero\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"nostro\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"n[o]\", \"expansions\": [\"numero\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"No\", \"expansions\": [\"Nota\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I could settle D1 and D4. The ink alone doesn't settle the two letters in D2 or the whole of D3, so they stay as gaps with their glyph counts.\n\n- **D1:** The letters admit two readings, so the abbreviation bank chose between them. After *c* there are three minims, which can be read as *ui* or as *m*. The final mark is raised and shaped like a 9 (ꝰ), so it is not an *o*. The bank has *cuiꝰ* (= *cuius*) but has no form *cmo*. I took *cuiꝰ*.\n- **D2:** One word, not two, and it ends *-legia* with a clear *g*. That rules out \"peruerit pulchra\". After the *p*, which has a stroke through it, the minims don't fix the letters. The obvious expansion *p̄uilegia* is not in the abbreviation bank, and the term-of-art bank only gives *privilegiatorum*. So the two letters stay as a gap.\n- **D3:** The first glyph could be *i* or *n*, and the second could be *d* or *o* under a stroke. Nothing in the banks decides between *nō* and *id*, so the span stays as a gap.\n- **D4:** The last glyph has a crossbar at the top, so it is *t*. *habent* stands.\n\nThe four disagreements were the only items here. The checklist marks M1 and M2 are not covered in these decisions.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"cu[...1...]ꝰ\", \"text\": \"cuiꝰ\", \"evidence\": \"external\", \"why\": \"Three minims after c fit ui or m; final mark is raised ꝰ, not o; bank attests cuiꝰ only.\", \"authority\": \"lookup_abbreviation (Cappelli inventory): cuiꝰ = cuius\", \"rejected_rivals\": [\"cmo\"]}, {\"id\": \"D2\", \"line\": 1, \"span\": \"p[...2...]legia\", \"text\": \"p[...2...]legia\", \"evidence\": \"unresolved\", \"why\": \"One word ending -legia, two words ruled out; minims after barred p not determinable; p̄uilegia not in inventory.\", \"authority\": null, \"rejected_rivals\": [\"peruerit pulchra\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 2, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"First glyph i or n, second d or barred o; no bank selects between them.\", \"authority\": null, \"rejected_rivals\": [\"id\", \"nō\"], \"glyph_count\": 2}, {\"id\": \"D4\", \"line\": 2, \"span\": \"habent\", \"text\": \"habent\", \"evidence\": \"G\", \"why\": \"Final glyph has a visible top crossbar: t, not long or round s.\", \"authority\": null, \"rejected_rivals\": [\"habens\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word_position": 1,
+     "mark": "superscript 9-shaped mark (con/us) after the third letter of word 1",
+     "sits": "above, right of the third glyph"
+    },
+    {
+     "line": 1,
+     "word_position": 2,
+     "mark": "small stroke or dot (M2, x78-83, y36-41) over the start of word 2",
+     "sits": "above the first glyph, p; it could be an abbreviation mark or an i-dot and the ink does not decide"
+    },
+    {
+     "line": 2,
+     "word_position": 1,
+     "mark": "stroke over or joined to word 1",
+     "sits": "above or through the 2-glyph word"
+    },
+    {
+     "item": "M1",
+     "mark": "horizontal stroke, x30-61, y30-40, clear above line 1",
+     "sits": "over word 1 of line 1 but separate from it"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "cu[...1...]ꝰ p[...2...]legia",
+     "unresolved_spans": [
+      "L1 w1 glyph 3: one minim-shaped letter, i or another minim letter",
+      "L1 w2 glyphs 2-3: after p, two narrow letters (ri / n / u are all possible)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...2...] habent v",
+     "unresolved_spans": [
+      "L2 w1: two glyphs with a stroke above. n+o or i+d; the ink does not decide"
+     ]
+    }
+   ],
+   "context_named": "A marginal note on privileges: '(someone) whose privileges ... do not have ...'. The middle word of line 1 most likely ends in -legia, which favours priuilegia. 'habent' (3rd plural) agrees with plural 'priuilegia'. The final 'v' may be a numeral (v = 5) or a cross-reference letter. I did not call lookup_term_of_art, so this reading is not constrained by authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "cuiꝰ p[...2...]legia",
+     "unresolved_spans": [
+      "L1 w2 glyphs 2-3: the letters admit pri/pn/pu, so I leave them undetermined. Context favours 'priuilegia' but the ink does not prove it"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...2...] habent v",
+     "unresolved_spans": [
+      "L2 w1: n+o (nō) or i+d; 2 glyphs"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "cuiꝰ",
+     "expanded": "cuius",
+     "basis": "Read from the letter shapes: the superscript 9 stands for -us. The bank does not have this form (lookup returned 0 hits), so this is flagged."
+    },
+    {
+     "line": 1,
+     "diplomatic": "p[...2...]legia",
+     "expanded": "[not expanded]",
+     "basis": "The bank has no 'p̄uilegia' (0 hits), so I am not expanding it."
+    },
+    {
+     "line": 2,
+     "diplomatic": "[...2...]",
+     "expanded": "[not expanded]",
+     "basis": "If the letters are nō, the bank gives Nota/Noster/nullo/numero/nostro but not 'non'. The ink is also uncertain, so the span stays unresolved."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The bank has no form 'cui9'. 'cuius' rests only on the letter shapes.",
+    "The bank has no form 'p̄uilegia'. My context reading 'priuilegia' is not confirmed, so the span stays a gap.",
+    "For L2 w1, the bank's entries for nō do not include 'non', which context would expect, so I do not resolve it.",
+    "L2 'habent' and 'habens' (second seat) differ in the last glyph. I read t, but the stroke is faint."
+   ],
+   "unclassified_marks": [
+    "M1: a horizontal stroke clear above line 1. It may be a signe de renvoi or a ruling or connecting stroke, not a letter. Its function is not determined."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 42-63): read as 'cuiꝰ p[...2...]legia'. The small stroke just off the line is M2, attached to word 2 as a stroke over p.",
+     "L2 (rows 63-88): read as '[...2...] habent v'."
+    ],
+    "items": [
+     "M1 (x30-61, y30-40): not writing. A horizontal stroke above line 1, probably a reference or connecting mark; listed in unclassified_marks.",
+     "M2 (x78-83, y36-41): attached to 'p[...2...]legia' (L1 w2) as a mark above the first glyph, either an abbreviation stroke or an i-dot."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "cu[...1...]ꝰ",
+     "constrained": "cuiꝰ",
+     "second_seat": "cmo",
+     "why_it_differs": "The second seat reads 3 letters, c-m-o. I read c-u-minim plus a superscript 9. The count of minims after c and whether the final mark is 9 or o need checking."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "p[...2...]legia",
+     "constrained": "p[...2...]legia",
+     "second_seat": "peruerit pulchra",
+     "why_it_differs": "The second seat reads two words, 'peruerit pulchra'. I see one word ending -legia. The question is how many words there are, and whether the ending is -legia or -lchra."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "[...2...]",
+     "constrained": "[...2...]",
+     "second_seat": "id",
+     "why_it_differs": "The second seat reads 'id', and nō is the other possibility. Neither reading of the first glyph (i or n) or the second (d or o with a stroke) is settled."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "habent",
+     "constrained": "habent",
+     "second_seat": "habens",
+     "why_it_differs": "The last glyph could be t or a long or round s."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "cu[...1...]ꝰ",
+     "text": "cuiꝰ",
+     "evidence": "external",
+     "why": "Three minims after c fit ui or m; final mark is raised ꝰ, not o; bank attests cuiꝰ only.",
+     "authority": "lookup_abbreviation (Cappelli inventory): cuiꝰ = cuius",
+     "rejected_rivals": [
+      "cmo"
+     ]
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "p[...2...]legia",
+     "text": "p[...2...]legia",
+     "evidence": "unresolved",
+     "why": "One word ending -legia, two words ruled out; minims after barred p not determinable; p̄uilegia not in inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "peruerit pulchra"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "First glyph i or n, second d or barred o; no bank selects between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "id",
+      "nō"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "habent",
+     "text": "habent",
+     "evidence": "G",
+     "why": "Final glyph has a visible top crossbar: t, not long or round s.",
+     "authority": null,
+     "rejected_rivals": [
+      "habens"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  7175,
+  6868,
+  20392
+ ],
+ "usd": 0.1742,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,330 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r18",
+ "unit": "g1r18",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r18__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r18 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r18: 1 line(s), 4 item(s).\n  L1: rows 60-120 of the image\n  M1: isolated, at x 40-48, y 161-181 (9% across, 67% down)\n  M2: isolated, at x 90-93, y 176-182 (19% across, 73% down)\n  M3: isolated, at x 51-56, y 200-223 (11% across, 83% down)\n  M4: isolated, at x 37-40, y 221-228 (8% across, 91% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  bet .ꝓ. Aphigouio .ꝓresta\n  ibi .iio: ꝓresta\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"where\": \"interlinear addition above the right half of L1 (x≈200-285, y≈62-78)\", \"mark\": \"a looped q-shaped first letter with a cross-stroke through the descender (ꝙ-like or ꝗ-like), then a p with a stroke above it or through the bowl (p̄ or ꝓ, I cannot tell which), then 'sta' with a possible flat stroke above\"},\n  {\"line\": 1, \"where\": \"main row, after the first word, between two points (x≈118-128)\", \"mark\": \"a looped letter with a stroke through the descender, between points: ꝙ or ꝓ\"},\n  {\"line\": 1, \"where\": \"main row, the 'ap' group (x≈130-145)\", \"mark\": \"an apostrophe-like hook after the p (p')\"},\n  {\"line\": 1, \"where\": \"main row, x≈225-245\", \"mark\": \"a looped letter with a flat stroke above the word (ꝯ + macron?)\"},\n  {\"line\": 1, \"where\": \"main row, end (x≈290-318)\", \"mark\": \"a doubled-f sign with a horizontal cross-stroke, read as a sign (ff)\"},\n  {\"line\": 1, \"where\": \"second written row, after 'ibi' (x≈95-112)\", \"mark\": \"a stroke above 'no' (n̄o), with points on either side\"},\n  {\"line\": 1, \"where\": \"second written row, final word (x≈118-165)\", \"mark\": \"a looped first letter with a stroke through the descender, plus a flourish above the word (ꝗ-like)\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[interlinear: ꝙ p̄sta] bet .ꝙ. ap'iabuio [...3...] ꝯtē ff / ibi .n̄o. [...4...]\", \"unresolved_spans\": [\"[...3...] main row, x≈205-222: three minim-like letters\", \"[...4...] second row, final word: looped letter + about 3 letters, not determined\"]}\n],\n\"context_named\": \"A short marginal note to a Corpus iuris text. It seems to cross-refer ('ibi', 'no(tatur)', the ff sign = Digest). The letters do not fix the content. No bank was consulted. Nothing is supplied from an edition.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[interlinear: ꝙ p̄sta] bet .ꝙ. ap'iabuio [...3...] ꝯtē ff / ibi .n̄o. [...4...]\", \"unresolved_spans\": [\"[...3...]\", \"[...4...]\"]}\n],\n\"expansion\": [\n  \"ibi .n̄o. → ibi no(tatur)? (tentative, not checked against the bank)\",\n  \"ff → Digest sign (tentative)\",\n  \"all other marks left unexpanded\"\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The checklist gives 1 line (rows 60-120). The ink in that band falls into three tiers: an interlinear addition, the main row and a second row. I report them inside line 1, separated by '/' and '[interlinear: ]'.\",\n  \"The first word reads 'bet' by the letter shapes. 'uel' is possible but the letters do not decide it.\",\n  \"'ap'iabuio' is a non-word. I left it as written.\",\n  \"The final word of the second row is not determined: [...4...].\"\n],\n\"unclassified_marks\": [\n  \"M1: curved stroke (a bracket-like ')'). Not writing as far as I can tell.\",\n  \"M2: small dot. Not writing: a speck.\",\n  \"M3: vertical stroke. Not writing: a stray stroke or bracket.\",\n  \"M4: small mark. Not writing: a speck.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\"L1: read in line 1 as above, in three tiers (interlinear, main row, second row)\"],\n  \"items\": [\n    \"M1: not writing: a curved bracket-like stroke\",\n    \"M2: not writing: a dot or speck\",\n    \"M3: not writing: a vertical stray stroke\",\n    \"M4: not writing: a speck\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"ꝙ p̄sta (interlinear)\", \"constrained\": \"ꝙ p̄sta\", \"second_seat\": \".ꝓresta (placed at the end of the main row)\", \"why_it_differs\": \"The seats disagree on the p mark (p̄ or ꝓ), on whether the looped sign belongs to this word, and on where it sits: the second seat put the interlinear word into the main row.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \".ꝙ.\", \"constrained\": \".ꝙ.\", \"second_seat\": \".ꝓ.\", \"why_it_differs\": \"The stroke through the looped letter's descender could be read as q-bar or as pro.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"ap'iabuio\", \"constrained\": \"ap'iabuio\", \"second_seat\": \"Aphigouio\", \"why_it_differs\": \"The seats split the minims differently, and the second seat reads h/g where I read the abbreviation hook and 'ab'.\"},\n  {\"id\": \"D4\", \"line\": 1, \"blind\": \"[...3...] ꝯtē ff\", \"constrained\": \"[...3...] ꝯtē ff\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no reading for the end of the main row or the ff sign.\"},\n  {\"id\": \"D5\", \"line\": 1, \"blind\": \"ibi .n̄o.\", \"constrained\": \"ibi .n̄o.\", \"second_seat\": \"ibi .iio:\", \"why_it_differs\": \"The minims could be n or ii, and the stroke above could be a macron or a colon.\"},\n  {\"id\": \"D6\", \"line\": 1, \"blind\": \"[...4...]\", \"constrained\": \"[...4...]\", \"second_seat\": \"ꝓresta\", \"why_it_differs\": \"The final word of the second row is a different shape from the interlinear 'p̄sta'. The second seat looks to have repeated the interlinear word here.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r18__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r18 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r18: 1 line(s), 4 item(s).\n  L1: rows 60-120 of the image\n  M1: isolated, at x 40-48, y 161-181 (9% across, 67% down)\n  M2: isolated, at x 90-93, y 176-182 (19% across, 73% down)\n  M3: isolated, at x 51-56, y 200-223 (11% across, 83% down)\n  M4: isolated, at x 37-40, y 221-228 (8% across, 91% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ꝙ p̄sta (interlinear)\", \"constrained\": \"ꝙ p̄sta\", \"second_seat\": \".ꝓresta (placed at the end of the main row)\", \"why_it_differs\": \"The seats disagree on the p mark (p̄ or ꝓ), on whether the looped sign belongs to this word, and on where it sits: the second seat put the interlinear word into the main row.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \".ꝙ.\", \"constrained\": \".ꝙ.\", \"second_seat\": \".ꝓ.\", \"why_it_differs\": \"The stroke through the looped letter's descender could be read as q-bar or as pro.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"ap'iabuio\", \"constrained\": \"ap'iabuio\", \"second_seat\": \"Aphigouio\", \"why_it_differs\": \"The seats split the minims differently, and the second seat reads h/g where I read the abbreviation hook and 'ab'.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"[...3...] ꝯtē ff\", \"constrained\": \"[...3...] ꝯtē ff\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat has no reading for the end of the main row or the ff sign.\"}, {\"id\": \"D5\", \"line\": 1, \"blind\": \"ibi .n̄o.\", \"constrained\": \"ibi .n̄o.\", \"second_seat\": \"ibi .iio:\", \"why_it_differs\": \"The minims could be n or ii, and the stroke above could be a macron or a colon.\"}, {\"id\": \"D6\", \"line\": 1, \"blind\": \"[...4...]\", \"constrained\": \"[...4...]\", \"second_seat\": \"ꝓresta\", \"why_it_differs\": \"The final word of the second row is a different shape from the interlinear 'p̄sta'. The second seat looks to have repeated the interlinear word here.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013qQ4w41PF4txcrmTJPQU2r",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013qQ4w41PF4txcrmTJPQU2r",
+   "content": "line 1: rows 52-128, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r18__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ꝙ p̄sta\", \"text\": \"[...1...] [...6...]\", \"evidence\": \"unresolved\", \"why\": \"Word sits above main row, after a gap from looped sign; mark vs spelled 'resta' not determinable.\", \"authority\": null, \"rejected_rivals\": [\"ꝙ p̄sta\", \".ꝓresta\"], \"glyph_count\": 7}, {\"id\": \"D2\", \"line\": 1, \"span\": \".ꝙ.\", \"text\": \".[...1...].\", \"evidence\": \"unresolved\", \"why\": \"Stroke crosses looped descender; ink does not distinguish q-bar from pro loop.\", \"authority\": null, \"rejected_rivals\": [\".ꝙ.\", \".ꝓ.\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 1, \"span\": \"ap'iabuio\", \"text\": \"[...9...]\", \"evidence\": \"unresolved\", \"why\": \"Ascender letter admits b or h; minim division uncertain; no bank can choose.\", \"authority\": null, \"rejected_rivals\": [\"ap'iabuio\", \"Aphigouio\"], \"glyph_count\": 9}, {\"id\": \"D4\", \"line\": 1, \"span\": \"[...3...] ꝯtē ff\", \"text\": \"[...3...] [...3...] ff\", \"evidence\": \"unresolved\", \"why\": \"Ink exists and the ff sign is clear; middle group does not settle as ꝯtē.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\", \"ꝯtē\"], \"glyph_count\": 6}, {\"id\": \"D5\", \"line\": 1, \"span\": \".n̄o.\", \"text\": \".[...2...].\", \"evidence\": \"unresolved\", \"why\": \"Minims admit n or ii; stroke above could be macron or points.\", \"authority\": null, \"rejected_rivals\": [\".n̄o.\", \".iio:\"], \"glyph_count\": 2}, {\"id\": \"D6\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Underlined word is shaped differently from interlinear word; the ink does not support repeating it.\", \"authority\": null, \"rejected_rivals\": [\"ꝓresta\"], \"glyph_count\": 4}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "interlinear addition above the right half of L1 (x≈200-285, y≈62-78)",
+     "mark": "a looped q-shaped first letter with a cross-stroke through the descender (ꝙ-like or ꝗ-like), then a p with a stroke above it or through the bowl (p̄ or ꝓ, I cannot tell which), then 'sta' with a possible flat stroke above"
+    },
+    {
+     "line": 1,
+     "where": "main row, after the first word, between two points (x≈118-128)",
+     "mark": "a looped letter with a stroke through the descender, between points: ꝙ or ꝓ"
+    },
+    {
+     "line": 1,
+     "where": "main row, the 'ap' group (x≈130-145)",
+     "mark": "an apostrophe-like hook after the p (p')"
+    },
+    {
+     "line": 1,
+     "where": "main row, x≈225-245",
+     "mark": "a looped letter with a flat stroke above the word (ꝯ + macron?)"
+    },
+    {
+     "line": 1,
+     "where": "main row, end (x≈290-318)",
+     "mark": "a doubled-f sign with a horizontal cross-stroke, read as a sign (ff)"
+    },
+    {
+     "line": 1,
+     "where": "second written row, after 'ibi' (x≈95-112)",
+     "mark": "a stroke above 'no' (n̄o), with points on either side"
+    },
+    {
+     "line": 1,
+     "where": "second written row, final word (x≈118-165)",
+     "mark": "a looped first letter with a stroke through the descender, plus a flourish above the word (ꝗ-like)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[interlinear: ꝙ p̄sta] bet .ꝙ. ap'iabuio [...3...] ꝯtē ff / ibi .n̄o. [...4...]",
+     "unresolved_spans": [
+      "[...3...] main row, x≈205-222: three minim-like letters",
+      "[...4...] second row, final word: looped letter + about 3 letters, not determined"
+     ]
+    }
+   ],
+   "context_named": "A short marginal note to a Corpus iuris text. It seems to cross-refer ('ibi', 'no(tatur)', the ff sign = Digest). The letters do not fix the content. No bank was consulted. Nothing is supplied from an edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[interlinear: ꝙ p̄sta] bet .ꝙ. ap'iabuio [...3...] ꝯtē ff / ibi .n̄o. [...4...]",
+     "unresolved_spans": [
+      "[...3...]",
+      "[...4...]"
+     ]
+    }
+   ],
+   "expansion": [
+    "ibi .n̄o. → ibi no(tatur)? (tentative, not checked against the bank)",
+    "ff → Digest sign (tentative)",
+    "all other marks left unexpanded"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The checklist gives 1 line (rows 60-120). The ink in that band falls into three tiers: an interlinear addition, the main row and a second row. I report them inside line 1, separated by '/' and '[interlinear: ]'.",
+    "The first word reads 'bet' by the letter shapes. 'uel' is possible but the letters do not decide it.",
+    "'ap'iabuio' is a non-word. I left it as written.",
+    "The final word of the second row is not determined: [...4...]."
+   ],
+   "unclassified_marks": [
+    "M1: curved stroke (a bracket-like ')'). Not writing as far as I can tell.",
+    "M2: small dot. Not writing: a speck.",
+    "M3: vertical stroke. Not writing: a stray stroke or bracket.",
+    "M4: small mark. Not writing: a speck."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as above, in three tiers (interlinear, main row, second row)"
+    ],
+    "items": [
+     "M1: not writing: a curved bracket-like stroke",
+     "M2: not writing: a dot or speck",
+     "M3: not writing: a vertical stray stroke",
+     "M4: not writing: a speck"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ꝙ p̄sta (interlinear)",
+     "constrained": "ꝙ p̄sta",
+     "second_seat": ".ꝓresta (placed at the end of the main row)",
+     "why_it_differs": "The seats disagree on the p mark (p̄ or ꝓ), on whether the looped sign belongs to this word, and on where it sits: the second seat put the interlinear word into the main row."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": ".ꝙ.",
+     "constrained": ".ꝙ.",
+     "second_seat": ".ꝓ.",
+     "why_it_differs": "The stroke through the looped letter's descender could be read as q-bar or as pro."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "ap'iabuio",
+     "constrained": "ap'iabuio",
+     "second_seat": "Aphigouio",
+     "why_it_differs": "The seats split the minims differently, and the second seat reads h/g where I read the abbreviation hook and 'ab'."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "[...3...] ꝯtē ff",
+     "constrained": "[...3...] ꝯtē ff",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat has no reading for the end of the main row or the ff sign."
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "blind": "ibi .n̄o.",
+     "constrained": "ibi .n̄o.",
+     "second_seat": "ibi .iio:",
+     "why_it_differs": "The minims could be n or ii, and the stroke above could be a macron or a colon."
+    },
+    {
+     "id": "D6",
+     "line": 1,
+     "blind": "[...4...]",
+     "constrained": "[...4...]",
+     "second_seat": "ꝓresta",
+     "why_it_differs": "The final word of the second row is a different shape from the interlinear 'p̄sta'. The second seat looks to have repeated the interlinear word here."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ꝙ p̄sta",
+     "text": "[...1...] [...6...]",
+     "evidence": "unresolved",
+     "why": "Word sits above main row, after a gap from looped sign; mark vs spelled 'resta' not determinable.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝙ p̄sta",
+      ".ꝓresta"
+     ],
+     "glyph_count": 7
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": ".ꝙ.",
+     "text": ".[...1...].",
+     "evidence": "unresolved",
+     "why": "Stroke crosses looped descender; ink does not distinguish q-bar from pro loop.",
+     "authority": null,
+     "rejected_rivals": [
+      ".ꝙ.",
+      ".ꝓ."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "ap'iabuio",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "Ascender letter admits b or h; minim division uncertain; no bank can choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "ap'iabuio",
+      "Aphigouio"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "[...3...] ꝯtē ff",
+     "text": "[...3...] [...3...] ff",
+     "evidence": "unresolved",
+     "why": "Ink exists and the ff sign is clear; middle group does not settle as ꝯtē.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)",
+      "ꝯtē"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D5",
+     "line": 1,
+     "span": ".n̄o.",
+     "text": ".[...2...].",
+     "evidence": "unresolved",
+     "why": "Minims admit n or ii; stroke above could be macron or points.",
+     "authority": null,
+     "rejected_rivals": [
+      ".n̄o.",
+      ".iio:"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Underlined word is shaped differently from interlinear word; the ink does not support repeating it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝓresta"
+     ],
+     "glyph_count": 4
+    }
+   ]
+  }
+ },
+ "usage": [
+  4427,
+  7960,
+  20460
+ ],
+ "usd": 0.1851,
+ "protocol": "compact-fresh-adj"
+}

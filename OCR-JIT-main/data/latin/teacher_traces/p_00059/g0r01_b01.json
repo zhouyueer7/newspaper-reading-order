@@ -1,0 +1,609 @@
+{
+ "leaf": "p_00059",
+ "region": "g0r01",
+ "unit": "g0r01_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00059 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 6 item(s).\n  L1: rows 8-102 of the image; 5 small stroke(s) just off the line\n  L2: rows 102-144 of the image; 2 small stroke(s) just off the line\n  L3: rows 144-187 of the image\n  L4: rows 187-227 of the image; 1 small stroke(s) just off the line\n  L5: rows 227-273 of the image; 1 small stroke(s) just off the line\n  L6: rows 273-313 of the image; 3 small stroke(s) just off the line\n  L7: rows 313-354 of the image; 1 small stroke(s) just off the line\n  L8: rows 354-396 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 367-402, y 18-36 (41% across, 4% down)\n  M2: isolated, at x 539-543, y 23-27 (60% across, 6% down)\n  M3: large, at x 601-684, y 107-190 (67% across, 26% down)\n  M4: interlinear, at x 690-706, y 265-279 (77% across, 66% down)\n  M5: large, at x 170-237, y 282-473 (19% across, 70% down)\n  M6: interlinear, at x 651-670, y 354-365 (72% across, 88% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .v̄coi ai\n  ar. d. oſialius beate male retert. ſi n\n  bat auiue ſtate q̄ lat. tēo .p. li. p. q. p̄di p̄\n  .cc. medim. qd. telligo v̄uere accedēte ai .p. s.\n  No tenet nemo miris\n  uel dampnis afficiat. Ipr.\n  Nenōnes patres uel domu\n  ni ſuis filiabꝰ uel ancillis\n  peccandi nec ītem impoſsi\n  erint licet filiabꝰ uel ancil\n  lis epōrum implorato ſuf\n  frasio coniūri fiarum noī\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"where\":\"gloss sub-line a, over 'v' of the lemma '.v̄coi'\",\"mark\":\"horizontal bar (suspension)\"},\n {\"line\":1,\"where\":\"gloss sub-line c, over 'q' in 'q̄' (also read 'qd.')\",\"mark\":\"bar / ligatured d with stroke\"},\n {\"line\":1,\"where\":\"gloss sub-line c, over 'e' of 'accedēte'\",\"mark\":\"bar\"},\n {\"line\":1,\"where\":\"gloss sub-line b, 'tēo' and 'p̄di'\",\"mark\":\"bars\"},\n {\"line\":1,\"where\":\"gloss, several dotted sigla '.p.', 'li.', '.cc.', 'ai'\",\"mark\":\"suspension points\"},\n {\"line\":3,\"where\":\"after 'afficiat'\",\"mark\":\"punctus; no visible -ur sign\"},\n {\"line\":3,\"where\":\"after the large I, 'pr.'\",\"mark\":\"suspension point\"},\n {\"line\":4,\"where\":\"over 'o' of 'lenones'\",\"mark\":\"bar/curl (uncertain if abbreviation)\"},\n {\"line\":5,\"where\":\"after 'filiab'\",\"mark\":\"ꝰ (us-sign)\"},\n {\"line\":6,\"where\":\"'nccitatem', c-c group\",\"mark\":\"no clear bar; contracted spelling\"},\n {\"line\":7,\"where\":\"after 'filiab'\",\"mark\":\"ꝰ (us-sign)\"},\n {\"line\":8,\"where\":\"over 'o' of 'epōrum'\",\"mark\":\"bar\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\".v̄coi ai / ar. d. [...6...] be[...1...]e male retert. ſi n / bat auiue ſtate q̄ [...3...] tēo .p. li. p. [...1...] p̄di p̄ / .cc. medim. qd. telligo [...6...] accedēte ai .p. [...1...]\",\"unresolved_spans\":[\"[...6...] in sub-line a\",\"[...1...] in 'be?e'\",\"[...3...] in sub-line b\",\"[...1...] sub-line b\",\"[...6...] in sub-line c\",\"[...1...] at end\"]},\n {\"line\":2,\"text\":\"io tencat nemo miuriſ\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"uel dampnis afficiat. I pr.\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ſi lenōnes patres uel domi\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"ni ſuis filiabꝰ uel ancillis\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"peccandi nccitatem impoſi\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"[...1...]eint licet filiabꝰ uel ancil\",\"unresolved_spans\":[\"[...1...] first letter: 'c' or 'u' with a stroke\"]},\n {\"line\":8,\"text\":\"lis epōrum implorato ſuf\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"Main text: a constitution on keepers of prostitutes (lenones) who force daughters or slave-women to sin. The women may appeal to the bishops. The rubric ending in L2 is followed by the opening of the text at the 'I pr.' marker. The interlinear gloss block is in L1.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\".v̄coi ai / ar. d. [...6...] be[...1...]e male retert. ſi n / bat auiue ſtate q̄ [...3...] tēo .p. li. p. [...1...] p̄di p̄ / .cc. medim. qd. telligo [...6...] accedēte ai .p. [...1...]\",\"unresolved_spans\":[\"as blind\"]},\n {\"line\":2,\"text\":\"io teneat nemo iniuriſ\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"uel dampnis afficiat. I pr.\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"Si lenōnes patres uel domi\",\"unresolved_spans\":[]},\n {\"line\":5,\"text\":\"ni ſuis filiabꝰ uel ancillis\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"peccandi nccitatem impoſi\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"[...1...]eint licet filiabꝰ uel ancil\",\"unresolved_spans\":[\"[...1...]\"]},\n {\"line\":8,\"text\":\"lis epōrum implorato ſuf\",\"unresolved_spans\":[]}\n],\n\"expansion\":[\n {\"line\":3,\"text\":\"uel dampnis afficiat(ur). I pr(incipium?)\"},\n {\"line\":4,\"text\":\"Si lenones patres uel domi-\"},\n {\"line\":5,\"text\":\"ni suis filiab(us) uel ancillis\"},\n {\"line\":6,\"text\":\"peccandi n(e)c(essi)tatem impos-\"},\n {\"line\":7,\"text\":\"[...1...]erint licet filiab(us) uel ancil-\"},\n {\"line\":8,\"text\":\"lis ep(iscop)orum implorato suf-\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"No bank was consulted. Every expansion comes from the letter shapes only and is unconfirmed.\",\n \"L2 'tencat': I read the 4th letter as c and took it as e ('teneat') from context. The letters allow both.\",\n \"L2 'miuriſ': the minim group is read as 'iniuriſ'; the ink shows no second i.\",\n \"L3 'afficiat': no -ur mark is visible. The expansion (ur) is supplied by grammar.\",\n \"L3 'I pr.': the 'I' is the large grey initial (M3). 'pr.' is left unexpanded.\",\n \"L6 'nccitatem' as necessitatem is an expansion, not something read off the ink.\",\n \"L7 first glyph is undetermined, so 'uerint' is not asserted.\"\n],\n\"unclassified_marks\":[\n \"M2: an isolated dot at the right of the first gloss sub-line, possibly a punctus.\",\n \"M6: a small stroke above L8 near 'ſuf', possibly a stray descender. Unclassified.\"\n],\n\"ink_checklist\":{\n \"lines\":[\n  \"L1: read as 4 gloss sub-lines; its 5 off-line strokes are dots and sigla within the gloss\",\n  \"L2: read; its 2 off-line strokes are the marks at the right edge after 'iniuriſ'\",\n  \"L3: read\",\n  \"L4: read; its 1 off-line stroke is the right-margin note 'ſ. e[...]l / do'\",\n  \"L5: read; its 1 off-line stroke belongs to the same margin note\",\n  \"L6: read; its 3 off-line strokes are pen strokes of the manicule (M5)\",\n  \"L7: read; its 1 off-line stroke is part of the manicule\",\n  \"L8: read; its 1 off-line stroke is M6\"\n ],\n \"items\":[\n  \"M1: read in line 1 as the gloss lemma '.v̄coi ai'\",\n  \"M2: not writing: an isolated dot (possible punctus)\",\n  \"M3: read in line 3 as the large rubricated initial 'I'\",\n  \"M4: read as part of the right-margin note beside L5 ('do'/'ſſ'), not resolved\",\n  \"M5: not writing: a drawn manicule (pointing hand) in the left margin, L6-L8\",\n  \"M6: not writing / unclassified stroke above L8\"\n ]\n},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":1,\"blind\":\"ar. d. [...6...] be[...1...]e\",\"constrained\":\"same\",\"second_seat\":\"ar. d. oſialius beate\",\"why_it_differs\":\"I left the gloss letters as a gap; the second seat filled them.\"},\n {\"id\":\"D2\",\"line\":1,\"blind\":\"q̄ [...3...]\",\"constrained\":\"same\",\"second_seat\":\"q̄ lat.\",\"why_it_differs\":\"The second seat supplies a word I left undetermined.\"},\n {\"id\":\"D3\",\"line\":1,\"blind\":\"telligo [...6...]\",\"constrained\":\"same\",\"second_seat\":\"telligo v̄uere\",\"why_it_differs\":\"The second seat supplies a word I left undetermined.\"},\n {\"id\":\"D4\",\"line\":2,\"blind\":\"io tencat nemo miuriſ\",\"constrained\":\"io teneat nemo iniuriſ\",\"second_seat\":\"No tenet nemo miris\",\"why_it_differs\":\"The first letter is read as i, not N. Fourth letter: c vs e. There is a missing 'a' in 'tenet'. The minim count in iniuriis is in doubt.\"},\n {\"id\":\"D5\",\"line\":4,\"blind\":\"ſi lenōnes\",\"constrained\":\"Si lenōnes\",\"second_seat\":\"Nenōnes\",\"why_it_differs\":\"The second seat reads the initial S plus l as N.\"},\n {\"id\":\"D6\",\"line\":6,\"blind\":\"nccitatem impoſi\",\"constrained\":\"nccitatem impoſi\",\"second_seat\":\"nec ītem impoſsi\",\"why_it_differs\":\"The c-c group and the mark are segmented differently.\"},\n {\"id\":\"D7\",\"line\":7,\"blind\":\"[...1...]eint\",\"constrained\":\"[...1...]eint\",\"second_seat\":\"erint\",\"why_it_differs\":\"First glyph is undetermined; the second seat reads 'er' with no doubtful glyph.\"},\n {\"id\":\"D8\",\"line\":8,\"blind\":\"lis epōrum implorato ſuf\",\"constrained\":\"same\",\"second_seat\":\"lis epōrum implorato ſuf + extra line 'frasio coniūri fiarum noī'\",\"why_it_differs\":\"The second seat adds a 9th line that is outside this 8-line block (it falls below row 396).\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00059 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 6 item(s).\n  L1: rows 8-102 of the image; 5 small stroke(s) just off the line\n  L2: rows 102-144 of the image; 2 small stroke(s) just off the line\n  L3: rows 144-187 of the image\n  L4: rows 187-227 of the image; 1 small stroke(s) just off the line\n  L5: rows 227-273 of the image; 1 small stroke(s) just off the line\n  L6: rows 273-313 of the image; 3 small stroke(s) just off the line\n  L7: rows 313-354 of the image; 1 small stroke(s) just off the line\n  L8: rows 354-396 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 367-402, y 18-36 (41% across, 4% down)\n  M2: isolated, at x 539-543, y 23-27 (60% across, 6% down)\n  M3: large, at x 601-684, y 107-190 (67% across, 26% down)\n  M4: interlinear, at x 690-706, y 265-279 (77% across, 66% down)\n  M5: large, at x 170-237, y 282-473 (19% across, 70% down)\n  M6: interlinear, at x 651-670, y 354-365 (72% across, 88% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ar. d. [...6...] be[...1...]e\", \"constrained\": \"same\", \"second_seat\": \"ar. d. oſialius beate\", \"why_it_differs\": \"I left the gloss letters as a gap; the second seat filled them.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"q̄ [...3...]\", \"constrained\": \"same\", \"second_seat\": \"q̄ lat.\", \"why_it_differs\": \"The second seat supplies a word I left undetermined.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"telligo [...6...]\", \"constrained\": \"same\", \"second_seat\": \"telligo v̄uere\", \"why_it_differs\": \"The second seat supplies a word I left undetermined.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"io tencat nemo miuriſ\", \"constrained\": \"io teneat nemo iniuriſ\", \"second_seat\": \"No tenet nemo miris\", \"why_it_differs\": \"The first letter is read as i, not N. Fourth letter: c vs e. There is a missing 'a' in 'tenet'. The minim count in iniuriis is in doubt.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"ſi lenōnes\", \"constrained\": \"Si lenōnes\", \"second_seat\": \"Nenōnes\", \"why_it_differs\": \"The second seat reads the initial S plus l as N.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"nccitatem impoſi\", \"constrained\": \"nccitatem impoſi\", \"second_seat\": \"nec ītem impoſsi\", \"why_it_differs\": \"The c-c group and the mark are segmented differently.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"[...1...]eint\", \"constrained\": \"[...1...]eint\", \"second_seat\": \"erint\", \"why_it_differs\": \"First glyph is undetermined; the second seat reads 'er' with no doubtful glyph.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"lis epōrum implorato ſuf\", \"constrained\": \"same\", \"second_seat\": \"lis epōrum implorato ſuf + extra line 'frasio coniūri fiarum noī'\", \"why_it_differs\": \"The second seat adds a 9th line that is outside this 8-line block (it falls below row 396).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01L1Sr7aJYoZoKb3h7BbxfoY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01NWuW6xG225Xknc7f1izhun",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_012J36gF94dr1oZKR2N221ez",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01VyZkBBW8GRPLHXwuYatPVH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01X2xyeftaTyU6nauBS2qFGV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011d2vL7dxLMWahX4Dmy2FWd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L1Sr7aJYoZoKb3h7BbxfoY",
+   "content": "line 1: rows 0-110, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NWuW6xG225Xknc7f1izhun",
+   "content": "line 2: rows 94-152, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012J36gF94dr1oZKR2N221ez",
+   "content": "line 4: rows 179-235, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VyZkBBW8GRPLHXwuYatPVH",
+   "content": "line 6: rows 265-321, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01X2xyeftaTyU6nauBS2qFGV",
+   "content": "line 7: rows 305-362, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011d2vL7dxLMWahX4Dmy2FWd",
+   "content": "line 8: rows 346-404, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b01__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_019USmDRzXmCctcdQGTeDJeF",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"teneat nemo iniuris\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019USmDRzXmCctcdQGTeDJeF",
+   "content": "{\"query\": \"teneat nemo iniuris\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"manumissionem teneatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"An servus ex (v=pra) suo facto post manumissionem teneatur\", \"POST MANUMISSIONEM TENEATUR\"]}, {\"form\": \"praescriptionem\", \"source\": \"title rubric\", \"in_rubrics\": [\"praescriptionem centum annorum locis venede His qui in ecclesiis manumittuntur\"]}, {\"form\": \"negotiatores ne\", \"source\": \"title rubric\", \"in_rubrics\": [\"Negotiatores ne militent\"]}, {\"form\": \"in possessionem\", \"source\": \"title rubric\", \"in_rubrics\": [\"Eo qui mittitur in possessionem causa rei servandae\", \"Quibus ex causis in possessionem eatur\", \"Si ventris nomine rouliere in possessionem missa eadem possessio dolo malo ad alium translata esse dicatur\"]}, {\"form\": \"contestationem\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quando libellus p:rincipi datus litis contestationem facit (v=faciat)\"]}, {\"form\": \"manumissionem\", \"source\": \"title rubric\", \"in_rubrics\": [\"An servus ex (v=pra) suo facto post manumissionem teneatur\", \"POST MANUMISSIONEM TENEATUR\"]}, {\"form\": \"in posesionem\", \"source\": \"title rubric\", \"in_rubrics\": [\"in posesionem legatorum vel fideicommissorum servandorum causa mittatur et quando satisdari debet (v=debeat)\"]}, {\"form\": \"adrogationem\", \"source\": \"title rubric\", \"in_rubrics\": [\"Adquisitione per adrogationem\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ne\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ea\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...6...] be[...1...]e\", \"text\": \"[...6...] be[...1...]e\", \"evidence\": \"unresolved\", \"why\": \"Zoomed gloss: the letters are cramped and could be read several ways. 'oſialius beate' is not fixed by the ink.\", \"authority\": null, \"rejected_rivals\": [\"oſialius beate\"], \"glyph_count\": 6},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"q̄ [...3...]\", \"text\": \"q̄ [...3...]\", \"evidence\": \"unresolved\", \"why\": \"Three glyphs after q̄ are not clear enough to give 'lat.'; no bank selects among the possible readings.\", \"authority\": null, \"rejected_rivals\": [\"q̄ lat.\"], \"glyph_count\": 3},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"telligo [...6...]\", \"text\": \"telligo [...6...]\", \"evidence\": \"unresolved\", \"why\": \"Word after telligo has an abbreviation mark and could be read several ways; v̄uere is not fixed by the ink.\", \"authority\": null, \"rejected_rivals\": [\"v̄uere\"], \"glyph_count\": 6},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"io tencat nemo miuriſ\", \"text\": \"io ten[...1...]at nemo [...2...]iuriſ\", \"evidence\": \"unresolved\", \"why\": \"First glyph is a short i with no N bow. c/e and m/in minims are undecided; term bank selected nothing.\", \"authority\": null, \"rejected_rivals\": [\"No tenet nemo miris\", \"io teneat nemo iniuriſ\"], \"glyph_count\": 3},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"ſi lenōnes\", \"text\": \"[...1...]lenōnes\", \"evidence\": \"unresolved\", \"why\": \"Two tall strokes come before 'enōnes', the second being l. The first is not N and not clearly ſ.\", \"authority\": null, \"rejected_rivals\": [\"Nenōnes\", \"Si lenōnes\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"nccitatem impoſi\", \"text\": \"nccitatem impoſi\", \"evidence\": \"G\", \"why\": \"Zoom shows n, c, c, i, t, a, t, e, m in a row. No word break or mark fits 'nec ītem'.\", \"authority\": null, \"rejected_rivals\": [\"nec ītem impoſsi\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"[...1...]eint\", \"text\": \"[...1...]eint\", \"evidence\": \"unresolved\", \"why\": \"The first glyph is round; it could be c or an er-form, and the ink cannot decide.\", \"authority\": null, \"rejected_rivals\": [\"erint\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"lis epōrum implorato ſuf\", \"text\": \"lis epōrum implorato ſuf\", \"evidence\": \"G\", \"why\": \"The added line lies below row 396, outside this 8-line block. Line 8 ink matches as read.\", \"authority\": null, \"rejected_rivals\": [\"extra line 'frasio coniūri fiarum noī'\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "gloss sub-line a, over 'v' of the lemma '.v̄coi'",
+     "mark": "horizontal bar (suspension)"
+    },
+    {
+     "line": 1,
+     "where": "gloss sub-line c, over 'q' in 'q̄' (also read 'qd.')",
+     "mark": "bar / ligatured d with stroke"
+    },
+    {
+     "line": 1,
+     "where": "gloss sub-line c, over 'e' of 'accedēte'",
+     "mark": "bar"
+    },
+    {
+     "line": 1,
+     "where": "gloss sub-line b, 'tēo' and 'p̄di'",
+     "mark": "bars"
+    },
+    {
+     "line": 1,
+     "where": "gloss, several dotted sigla '.p.', 'li.', '.cc.', 'ai'",
+     "mark": "suspension points"
+    },
+    {
+     "line": 3,
+     "where": "after 'afficiat'",
+     "mark": "punctus; no visible -ur sign"
+    },
+    {
+     "line": 3,
+     "where": "after the large I, 'pr.'",
+     "mark": "suspension point"
+    },
+    {
+     "line": 4,
+     "where": "over 'o' of 'lenones'",
+     "mark": "bar/curl (uncertain if abbreviation)"
+    },
+    {
+     "line": 5,
+     "where": "after 'filiab'",
+     "mark": "ꝰ (us-sign)"
+    },
+    {
+     "line": 6,
+     "where": "'nccitatem', c-c group",
+     "mark": "no clear bar; contracted spelling"
+    },
+    {
+     "line": 7,
+     "where": "after 'filiab'",
+     "mark": "ꝰ (us-sign)"
+    },
+    {
+     "line": 8,
+     "where": "over 'o' of 'epōrum'",
+     "mark": "bar"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".v̄coi ai / ar. d. [...6...] be[...1...]e male retert. ſi n / bat auiue ſtate q̄ [...3...] tēo .p. li. p. [...1...] p̄di p̄ / .cc. medim. qd. telligo [...6...] accedēte ai .p. [...1...]",
+     "unresolved_spans": [
+      "[...6...] in sub-line a",
+      "[...1...] in 'be?e'",
+      "[...3...] in sub-line b",
+      "[...1...] sub-line b",
+      "[...6...] in sub-line c",
+      "[...1...] at end"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "io tencat nemo miuriſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "uel dampnis afficiat. I pr.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ſi lenōnes patres uel domi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ni ſuis filiabꝰ uel ancillis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "peccandi nccitatem impoſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "[...1...]eint licet filiabꝰ uel ancil",
+     "unresolved_spans": [
+      "[...1...] first letter: 'c' or 'u' with a stroke"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "lis epōrum implorato ſuf",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Main text: a constitution on keepers of prostitutes (lenones) who force daughters or slave-women to sin. The women may appeal to the bishops. The rubric ending in L2 is followed by the opening of the text at the 'I pr.' marker. The interlinear gloss block is in L1.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".v̄coi ai / ar. d. [...6...] be[...1...]e male retert. ſi n / bat auiue ſtate q̄ [...3...] tēo .p. li. p. [...1...] p̄di p̄ / .cc. medim. qd. telligo [...6...] accedēte ai .p. [...1...]",
+     "unresolved_spans": [
+      "as blind"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "io teneat nemo iniuriſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "uel dampnis afficiat. I pr.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Si lenōnes patres uel domi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ni ſuis filiabꝰ uel ancillis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "peccandi nccitatem impoſi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "[...1...]eint licet filiabꝰ uel ancil",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "lis epōrum implorato ſuf",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "text": "uel dampnis afficiat(ur). I pr(incipium?)"
+    },
+    {
+     "line": 4,
+     "text": "Si lenones patres uel domi-"
+    },
+    {
+     "line": 5,
+     "text": "ni suis filiab(us) uel ancillis"
+    },
+    {
+     "line": 6,
+     "text": "peccandi n(e)c(essi)tatem impos-"
+    },
+    {
+     "line": 7,
+     "text": "[...1...]erint licet filiab(us) uel ancil-"
+    },
+    {
+     "line": 8,
+     "text": "lis ep(iscop)orum implorato suf-"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was consulted. Every expansion comes from the letter shapes only and is unconfirmed.",
+    "L2 'tencat': I read the 4th letter as c and took it as e ('teneat') from context. The letters allow both.",
+    "L2 'miuriſ': the minim group is read as 'iniuriſ'; the ink shows no second i.",
+    "L3 'afficiat': no -ur mark is visible. The expansion (ur) is supplied by grammar.",
+    "L3 'I pr.': the 'I' is the large grey initial (M3). 'pr.' is left unexpanded.",
+    "L6 'nccitatem' as necessitatem is an expansion, not something read off the ink.",
+    "L7 first glyph is undetermined, so 'uerint' is not asserted."
+   ],
+   "unclassified_marks": [
+    "M2: an isolated dot at the right of the first gloss sub-line, possibly a punctus.",
+    "M6: a small stroke above L8 near 'ſuf', possibly a stray descender. Unclassified."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 4 gloss sub-lines; its 5 off-line strokes are dots and sigla within the gloss",
+     "L2: read; its 2 off-line strokes are the marks at the right edge after 'iniuriſ'",
+     "L3: read",
+     "L4: read; its 1 off-line stroke is the right-margin note 'ſ. e[...]l / do'",
+     "L5: read; its 1 off-line stroke belongs to the same margin note",
+     "L6: read; its 3 off-line strokes are pen strokes of the manicule (M5)",
+     "L7: read; its 1 off-line stroke is part of the manicule",
+     "L8: read; its 1 off-line stroke is M6"
+    ],
+    "items": [
+     "M1: read in line 1 as the gloss lemma '.v̄coi ai'",
+     "M2: not writing: an isolated dot (possible punctus)",
+     "M3: read in line 3 as the large rubricated initial 'I'",
+     "M4: read as part of the right-margin note beside L5 ('do'/'ſſ'), not resolved",
+     "M5: not writing: a drawn manicule (pointing hand) in the left margin, L6-L8",
+     "M6: not writing / unclassified stroke above L8"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ar. d. [...6...] be[...1...]e",
+     "constrained": "same",
+     "second_seat": "ar. d. oſialius beate",
+     "why_it_differs": "I left the gloss letters as a gap; the second seat filled them."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "q̄ [...3...]",
+     "constrained": "same",
+     "second_seat": "q̄ lat.",
+     "why_it_differs": "The second seat supplies a word I left undetermined."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "telligo [...6...]",
+     "constrained": "same",
+     "second_seat": "telligo v̄uere",
+     "why_it_differs": "The second seat supplies a word I left undetermined."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "io tencat nemo miuriſ",
+     "constrained": "io teneat nemo iniuriſ",
+     "second_seat": "No tenet nemo miris",
+     "why_it_differs": "The first letter is read as i, not N. Fourth letter: c vs e. There is a missing 'a' in 'tenet'. The minim count in iniuriis is in doubt."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "ſi lenōnes",
+     "constrained": "Si lenōnes",
+     "second_seat": "Nenōnes",
+     "why_it_differs": "The second seat reads the initial S plus l as N."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "nccitatem impoſi",
+     "constrained": "nccitatem impoſi",
+     "second_seat": "nec ītem impoſsi",
+     "why_it_differs": "The c-c group and the mark are segmented differently."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "[...1...]eint",
+     "constrained": "[...1...]eint",
+     "second_seat": "erint",
+     "why_it_differs": "First glyph is undetermined; the second seat reads 'er' with no doubtful glyph."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "lis epōrum implorato ſuf",
+     "constrained": "same",
+     "second_seat": "lis epōrum implorato ſuf + extra line 'frasio coniūri fiarum noī'",
+     "why_it_differs": "The second seat adds a 9th line that is outside this 8-line block (it falls below row 396)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...6...] be[...1...]e",
+     "text": "[...6...] be[...1...]e",
+     "evidence": "unresolved",
+     "why": "Zoomed gloss: the letters are cramped and could be read several ways. 'oſialius beate' is not fixed by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "oſialius beate"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "q̄ [...3...]",
+     "text": "q̄ [...3...]",
+     "evidence": "unresolved",
+     "why": "Three glyphs after q̄ are not clear enough to give 'lat.'; no bank selects among the possible readings.",
+     "authority": null,
+     "rejected_rivals": [
+      "q̄ lat."
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "telligo [...6...]",
+     "text": "telligo [...6...]",
+     "evidence": "unresolved",
+     "why": "Word after telligo has an abbreviation mark and could be read several ways; v̄uere is not fixed by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "v̄uere"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "io tencat nemo miuriſ",
+     "text": "io ten[...1...]at nemo [...2...]iuriſ",
+     "evidence": "unresolved",
+     "why": "First glyph is a short i with no N bow. c/e and m/in minims are undecided; term bank selected nothing.",
+     "authority": null,
+     "rejected_rivals": [
+      "No tenet nemo miris",
+      "io teneat nemo iniuriſ"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "ſi lenōnes",
+     "text": "[...1...]lenōnes",
+     "evidence": "unresolved",
+     "why": "Two tall strokes come before 'enōnes', the second being l. The first is not N and not clearly ſ.",
+     "authority": null,
+     "rejected_rivals": [
+      "Nenōnes",
+      "Si lenōnes"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "nccitatem impoſi",
+     "text": "nccitatem impoſi",
+     "evidence": "G",
+     "why": "Zoom shows n, c, c, i, t, a, t, e, m in a row. No word break or mark fits 'nec ītem'.",
+     "authority": null,
+     "rejected_rivals": [
+      "nec ītem impoſsi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "[...1...]eint",
+     "text": "[...1...]eint",
+     "evidence": "unresolved",
+     "why": "The first glyph is round; it could be c or an er-form, and the ink cannot decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "erint"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "lis epōrum implorato ſuf",
+     "text": "lis epōrum implorato ſuf",
+     "evidence": "G",
+     "why": "The added line lies below row 396, outside this 8-line block. Line 8 ink matches as read.",
+     "authority": null,
+     "rejected_rivals": [
+      "extra line 'frasio coniūri fiarum noī'"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  26981,
+  11089,
+  27370
+ ],
+ "usd": 0.5222,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,491 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r07",
+ "unit": "g1r07",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r07: 3 line(s), 7 item(s).\n  L1: rows 97-148 of the image; 1 small stroke(s) just off the line\n  L2: rows 148-186 of the image\n  L3: rows 186-286 of the image\n  M1: isolated, at x 111-131, y 33-45 (34% across, 12% down)\n  M2: isolated, at x 127-131, y 44-49 (39% across, 15% down)\n  M3: isolated, at x 122-127, y 50-53 (38% across, 18% down)\n  M4: isolated, at x 105-112, y 84-94 (32% across, 30% down)\n  M5: large, at x 114-230, y 120-197 (35% across, 42% down)\n  M6: isolated, at x 196-236, y 237-270 (60% across, 83% down)\n  M7: isolated, at x 162-191, y 252-262 (50% across, 89% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Pp̄ncītate.\n  Cerplō ecuū.\n  —o ꝟē difenci\n  atꝰ ꝟalus m\n  m̄ iuſtā\n  re .p.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EQ3oeJj8EXaBBEgLN7f5Wc",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pp\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01EKqiXeywF4sekCrPJieGai",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua75f\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01H6oEMLuAubJTnVvFDDU7V9",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \".p.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EQ3oeJj8EXaBBEgLN7f5Wc",
+   "content": "{\"query\": \"pp̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"PP\", \"expansions\": [\"Papa\", \"Patres\", \"Populus\", \"Perpetuus\", \"Praefectus Praetorius\", \"Praepositus\", \"Praesentes\"], \"mark_layer\": null}, {\"characters\": \"PP\", \"expansions\": [\"Padri\"], \"mark_layer\": null}, {\"characters\": \"PP\", \"expansions\": [\"Praemissis praemittendis\", \"Pertinet pertinebit\", \"Praesens praesentibus\", \"Pater patriae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"pp\", \"expansions\": [\"pater patriae\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"pp\", \"expansions\": [\"parte praesente\", \"proximi praeteriti\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"pp\", \"expansions\": [\"propter\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"pp\", \"expansions\": [\"propter\"], \"mark_layer\": \"below:7,8\"}, {\"characters\": \"PP\", \"expansions\": [\"perpetuo\"], \"mark_layer\": \"above:2|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EKqiXeywF4sekCrPJieGai",
+   "content": "{\"query\": \"ꝟē\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻe\", \"expansions\": [\"commune\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"E\", \"expansions\": [\"Oboli quinque\"], \"mark_layer\": null}, {\"characters\": \"E\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"e\", \"expansions\": [\"est\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H6oEMLuAubJTnVvFDDU7V9",
+   "content": "{\"query\": \".p.\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"p\", \"expansions\": [\"pupilla\"], \"mark_layer\": null}, {\"characters\": \"P\", \"expansions\": [\"Pater\", \"Praesidi\", \"Ponto\", \"Pandectae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Principe\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Placentinus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"Aqua pluvialis\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"p\", \"expansions\": [\"Solutio\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"publicus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"P\", \"expansions\": [\"Psalmus\"], \"mark_layer\": \"groundline:4,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"where\": \"over the 2nd letter of the opening 'pp'\", \"mark\": \"horizontal stroke (macron)\"},\n {\"line\": 1, \"where\": \"over the 'n' after 'pp'\", \"mark\": \"a short stroke that may be a macron or the top of an r; not settled\"},\n {\"line\": 1, \"where\": \"end of line\", \"mark\": \"punctus\"},\n {\"line\": 2, \"where\": \"after the isolated 'v'\", \"mark\": \"punctus\"},\n {\"line\": 2, \"where\": \"over the final 'o' of word 2\", \"mark\": \"possible macron (faint)\"},\n {\"line\": 2, \"where\": \"end of line\", \"mark\": \"punctus\"},\n {\"line\": 3, \"where\": \"start of gloss line a\", \"mark\": \"long horizontal dash before 'o'\"},\n {\"line\": 3, \"where\": \"gloss line a, 1st sign after the dash\", \"mark\": \"v-shaped sign with a crossing stroke (ꝟ-type), with a stroke over the following e\"},\n {\"line\": 3, \"where\": \"gloss line b, sign before 'alus'\", \"mark\": \"the same ꝟ-type crossed sign\"},\n {\"line\": 3, \"where\": \"gloss line b, after 'at'\", \"mark\": \"possible superscript hook (ꝰ-type); not settled\"},\n {\"line\": 3, \"where\": \"gloss line c, over the first m\", \"mark\": \"possible macron\"},\n {\"line\": 3, \"where\": \"gloss line d, around 'p'\", \"mark\": \"a punctus on each side of the p\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"pp̄[...1...]cecitate.\", \"unresolved_spans\": [\"[...1...] after pp̄: n with a stroke, or r+n; the count is uncertain (1-2)\"]},\n {\"line\": 2, \"text\": \"v. Ce[...1...]plo ecu[...1...].\", \"unresolved_spans\": [\"3rd letter of word 2: x or r\", \"last letter of word 3: n or u with a mark\"]},\n {\"line\": 3, \"text\": \"—o ꝟē difenci / at[...1...] ꝟalus m / m[...1...] iusta / [...1...]e .p.\", \"unresolved_spans\": [\"hook after 'at'\", \"the letter or mark after the first m of gloss line c\", \"the letter before 'e' in gloss line d: r, c or i\"]}\n],\n\"context_named\": \"Two lines of main text in a larger script, then a 4-line interlinear/marginal gloss in a small cursive hand. Line 1 might be an abbreviated 'propter necessitate(m)'. The bank lists pp̄ = propter, which fits the letter shapes, but the expansion stays tentative because the second word is spelled 'cecitate' and has no n̄. Line 2 'C?plo' could be 'exemplo', but that needs an x reading the letters only partly allow. No rubric was read, so no titulus lookup was made.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"pp̄[...1...]cecitate.\", \"unresolved_spans\": [\"[...1...]\"]},\n {\"line\": 2, \"text\": \"v. Ce[...1...]plo ecu[...1...].\", \"unresolved_spans\": [\"[...1...] x/r\", \"[...1...] n/ū\"]},\n {\"line\": 3, \"text\": \"—o ꝟē difenci / at[...1...] ꝟalus m / m[...1...] iusta / [...1...]e .p.\", \"unresolved_spans\": [\"[...1...]\", \"[...1...]\", \"[...1...]\"]}\n],\n\"expansion\": [\n {\"line\": 1, \"text\": \"p(ro)p(ter) [...1...]cecitate\", \"note\": \"pp̄ = propter is an attested entry (mark above). The rest is not expanded.\"},\n {\"line\": 2, \"text\": \"v. Ce[...1...]plo ecu[...1...]\", \"note\": \"Not expanded.\"},\n {\"line\": 3, \"text\": \"—o ꝟē difenci at[...1...] ꝟalus m m[...1...] iusta [...1...]e .p.\", \"note\": \"I could not settle what ꝟ stands for. The only bank hit for ē is 'est', which needs a mark over a bare e, and the letters do not show that clearly. .p. has several readings in the inventory and is left unexpanded.\"}\n],\n\"constrained_by_authority\": [\n {\"span\": \"pp̄ (L1)\", \"authority\": \"lookup_abbreviation: pp with a mark above = propter\", \"rejected_rival\": \"pp = pater patriae (also a mark above). Rejected only on context, and only tentatively.\"}\n],\n\"flags\": [\n \"The checklist gives 3 lines, but the ink shows 6 written lines. L3 (rows 186-286) holds 4 gloss lines, and I report them as a single L3.\",\n \"pp̄ → propter is tentative. Rival: pater patriae.\",\n \"The second seat's 'Pp̄ncītate' depends on reading the stroke over n. I did not read the n̄ and ī marks it gives.\",\n \"The ꝟ sign in the gloss is not resolved.\"\n],\n\"unclassified_marks\": [\n \"M1-M3 (top, y 33-53): a small curl and dots. Not writing: stray marks or show-through.\",\n \"M4 (y 84-94): a small c-shaped stroke above line 1. Not writing: a stray mark or the stroke just off L1.\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read in line 1 as 'pp̄[...1...]cecitate.'; the small stroke just off the line is M4.\",\n  \"L2: read in line 2 as 'v. Ce[...1...]plo ecu[...1...].'\",\n  \"L3: read as the 4-line gloss block given in line 3.\"\n ],\n \"items\": [\n  \"M1: not writing: a curl-shaped stray mark\",\n  \"M2: not writing: a dot\",\n  \"M3: not writing: a dot\",\n  \"M4: not writing: a small c-shaped stray stroke just off L1\",\n  \"M5: read in lines 1-2: the main-text letters, including the large initial C\",\n  \"M6: read in line 3 (gloss lines c-d) as 'iusta' / 'e .p.'\",\n  \"M7: read in line 3 (gloss line d) as the letter before 'e', with the opening punctus of '.p.'\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"pp̄[...1...]cecitate.\", \"constrained\": \"pp̄[...1...]cecitate.\", \"second_seat\": \"Pp̄ncītate.\", \"why_it_differs\": \"The second seat reads 'n' plus ī and drops the 'ce'. I see 'cecitate' and leave the letter after pp̄ undetermined.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"v. Ce[...1...]plo\", \"constrained\": \"v. Ce[...1...]plo\", \"second_seat\": \"Cerplō\", \"why_it_differs\": \"The second seat leaves out the initial 'v.', reads r where I have x/r unresolved, and adds a macron over the o.\"},\n {\"id\": \"D3\", \"line\": 2, \"blind\": \"ecu[...1...].\", \"constrained\": \"ecu[...1...].\", \"second_seat\": \"ecuū.\", \"why_it_differs\": \"For the last letter, the second seat reads u with a macron where I have n/ū undecided.\"},\n {\"id\": \"D4\", \"line\": 3, \"blind\": \"at[...1...] ꝟalus m\", \"constrained\": \"at[...1...] ꝟalus m\", \"second_seat\": \"atꝰ ꝟalus m\", \"why_it_differs\": \"The second seat reads the hook as ꝰ. I left it undetermined.\"},\n {\"id\": \"D5\", \"line\": 3, \"blind\": \"m[...1...] iusta\", \"constrained\": \"m[...1...] iusta\", \"second_seat\": \"m̄ iustā\", \"why_it_differs\": \"The second seat puts a macron on the m and the final a. I see an undetermined sign after the m and no mark over the a.\"},\n {\"id\": \"D6\", \"line\": 3, \"blind\": \"[...1...]e .p.\", \"constrained\": \"[...1...]e .p.\", \"second_seat\": \"re .p.\", \"why_it_differs\": \"The second seat reads the first letter as r. I see r, c or i and cannot decide.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r07 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r07: 3 line(s), 7 item(s).\n  L1: rows 97-148 of the image; 1 small stroke(s) just off the line\n  L2: rows 148-186 of the image\n  L3: rows 186-286 of the image\n  M1: isolated, at x 111-131, y 33-45 (34% across, 12% down)\n  M2: isolated, at x 127-131, y 44-49 (39% across, 15% down)\n  M3: isolated, at x 122-127, y 50-53 (38% across, 18% down)\n  M4: isolated, at x 105-112, y 84-94 (32% across, 30% down)\n  M5: large, at x 114-230, y 120-197 (35% across, 42% down)\n  M6: isolated, at x 196-236, y 237-270 (60% across, 83% down)\n  M7: isolated, at x 162-191, y 252-262 (50% across, 89% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"pp̄[...1...]cecitate.\", \"constrained\": \"pp̄[...1...]cecitate.\", \"second_seat\": \"Pp̄ncītate.\", \"why_it_differs\": \"The second seat reads 'n' plus ī and drops the 'ce'. I see 'cecitate' and leave the letter after pp̄ undetermined.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"v. Ce[...1...]plo\", \"constrained\": \"v. Ce[...1...]plo\", \"second_seat\": \"Cerplō\", \"why_it_differs\": \"The second seat leaves out the initial 'v.', reads r where I have x/r unresolved, and adds a macron over the o.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"ecu[...1...].\", \"constrained\": \"ecu[...1...].\", \"second_seat\": \"ecuū.\", \"why_it_differs\": \"For the last letter, the second seat reads u with a macron where I have n/ū undecided.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"at[...1...] ꝟalus m\", \"constrained\": \"at[...1...] ꝟalus m\", \"second_seat\": \"atꝰ ꝟalus m\", \"why_it_differs\": \"The second seat reads the hook as ꝰ. I left it undetermined.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"m[...1...] iusta\", \"constrained\": \"m[...1...] iusta\", \"second_seat\": \"m̄ iustā\", \"why_it_differs\": \"The second seat puts a macron on the m and the final a. I see an undetermined sign after the m and no mark over the a.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"[...1...]e .p.\", \"constrained\": \"[...1...]e .p.\", \"second_seat\": \"re .p.\", \"why_it_differs\": \"The second seat reads the first letter as r. I see r, c or i and cannot decide.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QL3DAkG8giDmkVDRVrfiGs",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Ud693bGX6JYjErbXpGZ5bz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_016UMwG3kPrCearHfigbyYgu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QL3DAkG8giDmkVDRVrfiGs",
+   "content": "line 1: rows 89-156, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ud693bGX6JYjErbXpGZ5bz",
+   "content": "line 2: rows 140-194, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016UMwG3kPrCearHfigbyYgu",
+   "content": "line 3: rows 178-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r07__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r07__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r07__adj__zoom103.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The ink after pp̄ shows one glyph with a mark above that I cannot identify. 'ce' is clearly present.\", \"authority\": null, \"rejected_rivals\": [\"n\", \"t'\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"'v.' is clearly in the ink. The third glyph could be x or r. I see no macron over the final o.\", \"authority\": null, \"rejected_rivals\": [\"r\", \"x\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The final glyph before the point could be n, ū or r. The ink does not settle it.\", \"authority\": null, \"rejected_rivals\": [\"ū\", \"n\"], \"glyph_count\": 1}, {\"id\": \"D4\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The stroke after 'at' could be a hook or a dash. I can't confirm the ꝰ shape.\", \"authority\": null, \"rejected_rivals\": [\"ꝰ\"], \"glyph_count\": 1}, {\"id\": \"D5\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The sign after m could be m, a macron or a separate word. I see no clear macron over the final a.\", \"authority\": null, \"rejected_rivals\": [\"m̄\", \"iustā\"], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The first stroke looks like i, but the ink cannot rule out r or c.\", \"authority\": null, \"rejected_rivals\": [\"r\", \"i\", \"c\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "where": "over the 2nd letter of the opening 'pp'",
+     "mark": "horizontal stroke (macron)"
+    },
+    {
+     "line": 1,
+     "where": "over the 'n' after 'pp'",
+     "mark": "a short stroke that may be a macron or the top of an r; not settled"
+    },
+    {
+     "line": 1,
+     "where": "end of line",
+     "mark": "punctus"
+    },
+    {
+     "line": 2,
+     "where": "after the isolated 'v'",
+     "mark": "punctus"
+    },
+    {
+     "line": 2,
+     "where": "over the final 'o' of word 2",
+     "mark": "possible macron (faint)"
+    },
+    {
+     "line": 2,
+     "where": "end of line",
+     "mark": "punctus"
+    },
+    {
+     "line": 3,
+     "where": "start of gloss line a",
+     "mark": "long horizontal dash before 'o'"
+    },
+    {
+     "line": 3,
+     "where": "gloss line a, 1st sign after the dash",
+     "mark": "v-shaped sign with a crossing stroke (ꝟ-type), with a stroke over the following e"
+    },
+    {
+     "line": 3,
+     "where": "gloss line b, sign before 'alus'",
+     "mark": "the same ꝟ-type crossed sign"
+    },
+    {
+     "line": 3,
+     "where": "gloss line b, after 'at'",
+     "mark": "possible superscript hook (ꝰ-type); not settled"
+    },
+    {
+     "line": 3,
+     "where": "gloss line c, over the first m",
+     "mark": "possible macron"
+    },
+    {
+     "line": 3,
+     "where": "gloss line d, around 'p'",
+     "mark": "a punctus on each side of the p"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "pp̄[...1...]cecitate.",
+     "unresolved_spans": [
+      "[...1...] after pp̄: n with a stroke, or r+n; the count is uncertain (1-2)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "v. Ce[...1...]plo ecu[...1...].",
+     "unresolved_spans": [
+      "3rd letter of word 2: x or r",
+      "last letter of word 3: n or u with a mark"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "—o ꝟē difenci / at[...1...] ꝟalus m / m[...1...] iusta / [...1...]e .p.",
+     "unresolved_spans": [
+      "hook after 'at'",
+      "the letter or mark after the first m of gloss line c",
+      "the letter before 'e' in gloss line d: r, c or i"
+     ]
+    }
+   ],
+   "context_named": "Two lines of main text in a larger script, then a 4-line interlinear/marginal gloss in a small cursive hand. Line 1 might be an abbreviated 'propter necessitate(m)'. The bank lists pp̄ = propter, which fits the letter shapes, but the expansion stays tentative because the second word is spelled 'cecitate' and has no n̄. Line 2 'C?plo' could be 'exemplo', but that needs an x reading the letters only partly allow. No rubric was read, so no titulus lookup was made.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "pp̄[...1...]cecitate.",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "v. Ce[...1...]plo ecu[...1...].",
+     "unresolved_spans": [
+      "[...1...] x/r",
+      "[...1...] n/ū"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "—o ꝟē difenci / at[...1...] ꝟalus m / m[...1...] iusta / [...1...]e .p.",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...1...]",
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "p(ro)p(ter) [...1...]cecitate",
+     "note": "pp̄ = propter is an attested entry (mark above). The rest is not expanded."
+    },
+    {
+     "line": 2,
+     "text": "v. Ce[...1...]plo ecu[...1...]",
+     "note": "Not expanded."
+    },
+    {
+     "line": 3,
+     "text": "—o ꝟē difenci at[...1...] ꝟalus m m[...1...] iusta [...1...]e .p.",
+     "note": "I could not settle what ꝟ stands for. The only bank hit for ē is 'est', which needs a mark over a bare e, and the letters do not show that clearly. .p. has several readings in the inventory and is left unexpanded."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "pp̄ (L1)",
+     "authority": "lookup_abbreviation: pp with a mark above = propter",
+     "rejected_rival": "pp = pater patriae (also a mark above). Rejected only on context, and only tentatively."
+    }
+   ],
+   "flags": [
+    "The checklist gives 3 lines, but the ink shows 6 written lines. L3 (rows 186-286) holds 4 gloss lines, and I report them as a single L3.",
+    "pp̄ → propter is tentative. Rival: pater patriae.",
+    "The second seat's 'Pp̄ncītate' depends on reading the stroke over n. I did not read the n̄ and ī marks it gives.",
+    "The ꝟ sign in the gloss is not resolved."
+   ],
+   "unclassified_marks": [
+    "M1-M3 (top, y 33-53): a small curl and dots. Not writing: stray marks or show-through.",
+    "M4 (y 84-94): a small c-shaped stroke above line 1. Not writing: a stray mark or the stroke just off L1."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as 'pp̄[...1...]cecitate.'; the small stroke just off the line is M4.",
+     "L2: read in line 2 as 'v. Ce[...1...]plo ecu[...1...].'",
+     "L3: read as the 4-line gloss block given in line 3."
+    ],
+    "items": [
+     "M1: not writing: a curl-shaped stray mark",
+     "M2: not writing: a dot",
+     "M3: not writing: a dot",
+     "M4: not writing: a small c-shaped stray stroke just off L1",
+     "M5: read in lines 1-2: the main-text letters, including the large initial C",
+     "M6: read in line 3 (gloss lines c-d) as 'iusta' / 'e .p.'",
+     "M7: read in line 3 (gloss line d) as the letter before 'e', with the opening punctus of '.p.'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "pp̄[...1...]cecitate.",
+     "constrained": "pp̄[...1...]cecitate.",
+     "second_seat": "Pp̄ncītate.",
+     "why_it_differs": "The second seat reads 'n' plus ī and drops the 'ce'. I see 'cecitate' and leave the letter after pp̄ undetermined."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "v. Ce[...1...]plo",
+     "constrained": "v. Ce[...1...]plo",
+     "second_seat": "Cerplō",
+     "why_it_differs": "The second seat leaves out the initial 'v.', reads r where I have x/r unresolved, and adds a macron over the o."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "ecu[...1...].",
+     "constrained": "ecu[...1...].",
+     "second_seat": "ecuū.",
+     "why_it_differs": "For the last letter, the second seat reads u with a macron where I have n/ū undecided."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "at[...1...] ꝟalus m",
+     "constrained": "at[...1...] ꝟalus m",
+     "second_seat": "atꝰ ꝟalus m",
+     "why_it_differs": "The second seat reads the hook as ꝰ. I left it undetermined."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "m[...1...] iusta",
+     "constrained": "m[...1...] iusta",
+     "second_seat": "m̄ iustā",
+     "why_it_differs": "The second seat puts a macron on the m and the final a. I see an undetermined sign after the m and no mark over the a."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "[...1...]e .p.",
+     "constrained": "[...1...]e .p.",
+     "second_seat": "re .p.",
+     "why_it_differs": "The second seat reads the first letter as r. I see r, c or i and cannot decide."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The ink after pp̄ shows one glyph with a mark above that I cannot identify. 'ce' is clearly present.",
+     "authority": null,
+     "rejected_rivals": [
+      "n",
+      "t'"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "'v.' is clearly in the ink. The third glyph could be x or r. I see no macron over the final o.",
+     "authority": null,
+     "rejected_rivals": [
+      "r",
+      "x"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The final glyph before the point could be n, ū or r. The ink does not settle it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ū",
+      "n"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The stroke after 'at' could be a hook or a dash. I can't confirm the ꝰ shape.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The sign after m could be m, a macron or a separate word. I see no clear macron over the final a.",
+     "authority": null,
+     "rejected_rivals": [
+      "m̄",
+      "iustā"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The first stroke looks like i, but the ink cannot rule out r or c.",
+     "authority": null,
+     "rejected_rivals": [
+      "r",
+      "i",
+      "c"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  13575,
+  7366,
+  26736
+ ],
+ "usd": 0.2939,
+ "protocol": "compact-fresh-adj"
+}

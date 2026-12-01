@@ -1,0 +1,269 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r10",
+ "unit": "g1r10",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r10__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r10 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r10: 1 line(s), 1 item(s).\n  L1: rows 44-84 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 204-211, y 56-62 (66% across, 52% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .defa. p.102;\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I'll check the two abbreviated forms against the inventory, using it only as a filter on what the letters already allow.",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Hya9GBeJuFFBvziD5zVwJ1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"def\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01Age2vywggLrTHFnDtNKGcL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"f'ri\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Hya9GBeJuFFBvziD5zVwJ1",
+   "content": "{\"query\": \"defē\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"def[e]\", \"expansions\": [\"defendere\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Age2vywggLrTHFnDtNKGcL",
+   "content": "{\"query\": \"f'ri\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"fri\", \"expansions\": [\"fieri\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"fri\", \"expansions\": [\"fratri\", \"futuri, frumenti\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [\n  {\"line\": 1, \"word\": 1, \"mark\": \"horizontal bar (macron-type) over the final letter e of 'defe'\", \"position\": \"above letter 4\"},\n  {\"line\": 1, \"word\": 1, \"mark\": \"dots on the line before 'defe' and between 'defe' and 'a'; these are punctuation or a sign of suspension, not letters\", \"position\": \"on the line\"},\n  {\"line\": 1, \"word\": 2, \"mark\": \"small stroke above the second word, between its first tall letter and 'ri' (this is M1, x 204-211); its exact shape is not determined\", \"position\": \"above letters 1-2\"},\n  {\"line\": 1, \"word\": 2, \"mark\": \"final ';' sign (a -us/-et type or closing sign); its value is not determined\", \"position\": \"after the last letter\"}\n],\n\"blind\": [{\"line\": 1, \"text\": \"·defē·a [...1...]'ri;\", \"unresolved_spans\": [\"word 2 letter 1: one tall letter with a descender; the letters allow f, long s or p, and I cannot choose\"]}],\n\"context_named\": \"A short marginal note: a word beginning 'def-' with a suspension, then 'a', then a word ending in '-ri' with a superscript mark. There is no rubric or allegation siglum I can see, so no title lookup was made. 'defē' fits the inventory entry def[e] = defendere as a form. However, the letter after the second dot ('a') shows that the suspension does not simply close the word, so I do not commit to defendere. Word 2's suspension fits the inventory forms fri = fieri and fri = fratri/futuri/frumenti only if the first letter is f, and the ink does not settle that.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"·defē·a [...1...]'ri;\", \"unresolved_spans\": [\"line 1, word 2, letter 1: one glyph (f / ſ / p)\"]}],\n\"expansion\": [\n  {\"line\": 1, \"diplomatic\": \"defē\", \"expanded\": \"def[...]\", \"note\": \"The inventory allows defendere, but the following '·a' makes the span uncertain (it could be defens-a or similar). Not expanded.\"},\n  {\"line\": 1, \"diplomatic\": \"[...1...]'ri\", \"expanded\": \"[...1...]'ri\", \"note\": \"Not expanded because the first letter is undetermined. If it is f, the inventory candidates are fieri or fratri; nothing here decides between them.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The abbreviation bank was used only to filter. 'def[e]' = defendere is attested but not adopted, because the following '·a' is not explained by it.\",\n  \"Word 2: the inventory gives rival expansions fieri and fratri for 'fri'. Neither is chosen, because letter 1 is not determined.\",\n  \"The second seat's '102' (digits) is not supported by what I see: the strokes look like letters with a superscript mark, not Arabic numerals.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n  \"lines\": [{\"line\": 1, \"answer\": \"read in line 1 as '·defē·a [...1...]'ri;'\"}],\n  \"items\": [{\"item\": \"M1\", \"answer\": \"attached to word 2 ('[...1...]'ri') as a superscript abbreviation stroke above letters 1-2; shape and value undetermined\"}]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"defē·a\", \"constrained\": \"defē·a\", \"second_seat\": \".defa.\", \"why_it_differs\": \"The second seat leaves out the e with its suspension bar and moves the dot after the 'a'. I see 'defē', then a dot, then 'a'. Needs a close look at the line: is there an e with a bar, and where does the dot fall?\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...]'ri;\", \"constrained\": \"[...1...]'ri;\", \"second_seat\": \"p.102;\", \"why_it_differs\": \"The second seat reads the first letter as p followed by a dot, and the rest as the digits 102. I read one undetermined tall letter (f/ſ/p), a superscript stroke (M1), and the letters 'ri'. Needs a close look at the line: is the first letter f or p, is M1 a dot or a suspension stroke, and are the following shapes 'ri' or '102'?\"}\n]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r10__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r10 of leaf p_00062 (role recorded: marginal-note).\nINK CHECKLIST for g1r10: 1 line(s), 1 item(s).\n  L1: rows 44-84 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 204-211, y 56-62 (66% across, 52% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"defē·a\", \"constrained\": \"defē·a\", \"second_seat\": \".defa.\", \"why_it_differs\": \"The second seat leaves out the e with its suspension bar and moves the dot after the 'a'. I see 'defē', then a dot, then 'a'. Needs a close look at the line: is there an e with a bar, and where does the dot fall?\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...]'ri;\", \"constrained\": \"[...1...]'ri;\", \"second_seat\": \"p.102;\", \"why_it_differs\": \"The second seat reads the first letter as p followed by a dot, and the rest as the digits 102. I read one undetermined tall letter (f/ſ/p), a superscript stroke (M1), and the letters 'ri'. Needs a close look at the line: is the first letter f or p, is M1 a dot or a suspension stroke, and are the following shapes 'ri' or '102'?\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01YQfg5EuMocTwCLFK9f5BAW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YQfg5EuMocTwCLFK9f5BAW",
+   "content": "line 1: rows 36-92, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r10__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the magnified line for both items. D1 can be decided from the ink. For D2, the first letter can't be read with certainty, so it stays unresolved.\n\n- **D1:** The line reads `defē·a`. There is an e with a bar over it, and the dot comes between that ē and the a, not after the a. The other reader's `.defa.` drops the ē and moves the dot. There is also a dot before the d, but it sits outside this span and doesn't change anything.\n- **D2:** The first letter has a long stroke that drops below the line. That fits f, long s (ſ) or p, and I couldn't tell which from the ink, so I've left it as one unread glyph. The small mark above the line (M1) is a short suspension stroke, not a dot. The letters after it are `ri;`, not the digits `102`. I didn't consult any reference list, because none could choose between letters the ink doesn't separate.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"defē·a\", \"text\": \"defē·a\", \"evidence\": \"G\", \"why\": \"Ink shows e with a bar over it, then a mid-line dot, then a; the dot falls before the a.\", \"authority\": null, \"rejected_rivals\": [\".defa.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...1...]'ri;\", \"text\": \"[...1...]'ri;\", \"evidence\": \"unresolved\", \"why\": \"Long-stroke letter, ink can't separate f/ſ/p; M1 is a superscript stroke; then the letters ri, not digits.\", \"authority\": null, \"rejected_rivals\": [\"p.102;\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "horizontal bar (macron-type) over the final letter e of 'defe'",
+     "position": "above letter 4"
+    },
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "dots on the line before 'defe' and between 'defe' and 'a'; these are punctuation or a sign of suspension, not letters",
+     "position": "on the line"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "small stroke above the second word, between its first tall letter and 'ri' (this is M1, x 204-211); its exact shape is not determined",
+     "position": "above letters 1-2"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "final ';' sign (a -us/-et type or closing sign); its value is not determined",
+     "position": "after the last letter"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "·defē·a [...1...]'ri;",
+     "unresolved_spans": [
+      "word 2 letter 1: one tall letter with a descender; the letters allow f, long s or p, and I cannot choose"
+     ]
+    }
+   ],
+   "context_named": "A short marginal note: a word beginning 'def-' with a suspension, then 'a', then a word ending in '-ri' with a superscript mark. There is no rubric or allegation siglum I can see, so no title lookup was made. 'defē' fits the inventory entry def[e] = defendere as a form. However, the letter after the second dot ('a') shows that the suspension does not simply close the word, so I do not commit to defendere. Word 2's suspension fits the inventory forms fri = fieri and fri = fratri/futuri/frumenti only if the first letter is f, and the ink does not settle that.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "·defē·a [...1...]'ri;",
+     "unresolved_spans": [
+      "line 1, word 2, letter 1: one glyph (f / ſ / p)"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "defē",
+     "expanded": "def[...]",
+     "note": "The inventory allows defendere, but the following '·a' makes the span uncertain (it could be defens-a or similar). Not expanded."
+    },
+    {
+     "line": 1,
+     "diplomatic": "[...1...]'ri",
+     "expanded": "[...1...]'ri",
+     "note": "Not expanded because the first letter is undetermined. If it is f, the inventory candidates are fieri or fratri; nothing here decides between them."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The abbreviation bank was used only to filter. 'def[e]' = defendere is attested but not adopted, because the following '·a' is not explained by it.",
+    "Word 2: the inventory gives rival expansions fieri and fratri for 'fri'. Neither is chosen, because letter 1 is not determined.",
+    "The second seat's '102' (digits) is not supported by what I see: the strokes look like letters with a superscript mark, not Arabic numerals."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as '·defē·a [...1...]'ri;'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "attached to word 2 ('[...1...]'ri') as a superscript abbreviation stroke above letters 1-2; shape and value undetermined"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "defē·a",
+     "constrained": "defē·a",
+     "second_seat": ".defa.",
+     "why_it_differs": "The second seat leaves out the e with its suspension bar and moves the dot after the 'a'. I see 'defē', then a dot, then 'a'. Needs a close look at the line: is there an e with a bar, and where does the dot fall?"
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...1...]'ri;",
+     "constrained": "[...1...]'ri;",
+     "second_seat": "p.102;",
+     "why_it_differs": "The second seat reads the first letter as p followed by a dot, and the rest as the digits 102. I read one undetermined tall letter (f/ſ/p), a superscript stroke (M1), and the letters 'ri'. Needs a close look at the line: is the first letter f or p, is M1 a dot or a suspension stroke, and are the following shapes 'ri' or '102'?"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "defē·a",
+     "text": "defē·a",
+     "evidence": "G",
+     "why": "Ink shows e with a bar over it, then a mid-line dot, then a; the dot falls before the a.",
+     "authority": null,
+     "rejected_rivals": [
+      ".defa."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...1...]'ri;",
+     "text": "[...1...]'ri;",
+     "evidence": "unresolved",
+     "why": "Long-stroke letter, ink can't separate f/ſ/p; M1 is a superscript stroke; then the letters ri, not digits.",
+     "authority": null,
+     "rejected_rivals": [
+      "p.102;"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  2528,
+  3890,
+  7399
+ ],
+ "usd": 0.0909,
+ "protocol": "compact-fresh-adj"
+}

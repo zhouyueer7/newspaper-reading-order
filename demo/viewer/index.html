@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Order Viewer</title>
+<style>
+:root{
+  --bg:#FAF9F6; --panel:#FFFFFF; --ink:#1F2328; --muted:#6B6F76; --rule:#E4E3DD; --gap:#E9E8E2; --hover:#F3F1EC;
+  --accent:#8C1515; --chip:#F1F0EC;
+  --c-human:#1F2328; --c-box:#7D838C; --c-kit:#9AA5B1; --c-codex:#B9853A; --c-solo:#5468A6;
+  --c-hint:#175E54; --c-ours:#8C1515; --c-claude:#44484F;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15171A; --panel:#1C1F23; --ink:#E7E6E1; --muted:#9AA0A8; --rule:#2E3238; --gap:#2A2D33; --hover:#24282D;
+  --accent:#E0605F; --chip:#262A30;
+  --c-human:#E7E6E1; --c-box:#8E949C; --c-kit:#76818D; --c-codex:#D9A452; --c-solo:#8C9DDB;
+  --c-hint:#3FA88F; --c-ours:#E0605F; --c-claude:#B9BDC4; }}
+:root[data-theme="dark"]{
+  --bg:#15171A; --panel:#1C1F23; --ink:#E7E6E1; --muted:#9AA0A8; --rule:#2E3238; --gap:#2A2D33; --hover:#24282D;
+  --accent:#E0605F; --chip:#262A30;
+  --c-human:#E7E6E1; --c-box:#8E949C; --c-kit:#76818D; --c-codex:#D9A452; --c-solo:#8C9DDB;
+  --c-hint:#3FA88F; --c-ours:#E0605F; --c-claude:#B9BDC4; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang TC","Noto Sans CJK TC",sans-serif}
+header{padding:20px 24px 14px;border-bottom:1px solid var(--rule);background:var(--panel)}
+h1{margin:0;font-size:22px;letter-spacing:-.01em} h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin-top:2px}
+.means{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mean{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:12.5px}
+.mean b{font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 120px)}
+aside{border-right:1px solid var(--rule);padding:16px;background:var(--panel);overflow:auto;max-height:calc(100vh - 120px);position:sticky;top:0}
+aside h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 8px}
+.feat{display:grid;gap:6px}
+.feat button,.art{all:unset;cursor:pointer;display:block;padding:7px 10px;border-radius:8px;border:1px solid var(--rule)}
+.feat button:hover,.art:hover{background:var(--hover)} .feat button.on,.art.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.feat small,.art small{display:block;color:var(--muted);font-size:11.5px}
+select{width:100%;padding:7px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit}
+.arts{display:grid;gap:5px;margin-top:8px}
+label.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:8px;cursor:pointer}
+section{padding:20px 24px;min-width:0}
+.ahead h2{margin:0;font-size:20px} .ahead .meta{color:var(--muted)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.tog{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);font-size:12.5px;user-select:none}
+.tog.off{opacity:.42} .tog:focus-visible{outline:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px;margin-top:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.card h4{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600}
+.imgwrap{position:relative}
+.imgwrap svg{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+.zoombar{display:flex;gap:6px;margin-top:8px}
+.btn{all:unset;cursor:pointer;padding:4px 10px;border-radius:7px;border:1px solid var(--rule);font-size:12.5px}
+.btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+table.strips{width:100%;border-collapse:collapse}
+.strips td{padding:6px 4px;vertical-align:middle}
+.strips td.nm{white-space:nowrap;font-weight:600;font-size:13px;width:1%}
+.strips td.pc{white-space:nowrap;color:var(--muted);font-size:12px;text-align:right;width:1%;font-variant-numeric:tabular-nums}
+.strips td.sc{white-space:nowrap;font-size:12.5px;text-align:right;width:1%;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar{display:flex;height:20px;border-radius:4px;overflow:hidden;gap:1px}
+.seg{height:100%;position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff;font-style:italic;overflow:hidden}
+.seg.gap{background:var(--gap);color:var(--muted);font-style:normal}
+.seg:hover{filter:brightness(1.12)} .seg.gap:hover{filter:none;background:var(--hover);outline:1px solid var(--muted)}
+.legend{color:var(--muted);font-size:12px;margin-top:8px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--panel);padding:6px 9px;border-radius:7px;font-size:12px;max-width:300px;z-index:9;display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.reader{font-size:15px;line-height:1.9;letter-spacing:.02em}
+.reader .own{border-radius:3px;padding:0 1px}
+.reader .ins{display:inline-block;margin:0 4px;padding:0 8px;border-radius:999px;background:var(--gap);color:var(--muted);font-size:12px;letter-spacing:0;line-height:1.8}
+.reader .brk{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;margin:0 3px}
+details{margin-top:22px} summary{cursor:pointer;color:var(--muted);font-weight:600}
+table.sc{border-collapse:collapse;margin-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums;width:100%}
+table.sc th,table.sc td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc tr:hover td{background:var(--hover)} table.sc td.best{font-weight:700;color:var(--accent)}
+.note{color:var(--muted);font-size:12px;margin-top:6px}
+.themebtn{float:right}
+@media (max-width:900px){ main{grid-template-columns:1fr} aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)} .grid{grid-template-columns:1fr} section,header{padding-left:16px;padding-right:16px} }
+</style>
+</head>
+<body>
+<header>
+  <button class="btn themebtn" id="theme" title="Switch light / dark">◐</button>
+  <h1>How each system reads a <span>Jingbao</span> page</h1>
+  <div class="sub">Every human-labelled text block of the 23 test spreads, read by eight systems. Test block order:</div>
+  <div class="means" id="means"></div>
+</header>
+<main>
+  <aside>
+    <h3>Featured cases</h3>
+    <div class="feat" id="feat"></div>
+    <h3>Browse a spread</h3>
+    <select id="fold"></select>
+    <label class="chk"><input type="checkbox" id="diff"> only blocks where the systems disagree</label>
+    <div class="arts" id="arts"></div>
+  </aside>
+  <section>
+    <div class="ahead"><h2 id="atitle"></h2><div class="meta" id="ameta"></div></div>
+    <div class="toggles" id="toggles"></div>
+    <div class="grid">
+      <div class="card">
+        <h4>The block on the page</h4>
+        <div class="imgwrap"><svg id="page" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="zoombar"><button class="btn on" id="zArt">Zoom to block</button><button class="btn" id="zPage">Whole spread</button></div>
+        <div class="note">Red frames: the OCR boxes that hold the block, lettered in reading order.</div>
+      </div>
+      <div>
+        <div class="card">
+          <h4>Each bar follows the block from its first to its last line</h4>
+          <table class="strips" id="strips"></table>
+          <div class="legend">Coloured: the block's own lines (lighter in later boxes). Grey: lines of other text read in between, labelled with their number. Hover for details. Right: block order of the whole spread.</div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h4>Read the block as a system reads it</h4>
+          <div class="tabs" id="tabs"></div>
+          <div class="reader" id="reader"></div>
+        </div>
+      </div>
+    </div>
+    <details id="tbl"><summary>Block order of every test spread</summary><div id="table"></div>
+      <div class="note">Kit scorer (block order_in_read). Bold: the best non-teacher system on that spread.</div></details>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script>
+const D = window.VIEWER, $ = id => document.getElementById(id);
+const SYS = D.systems.map(([k, n]) => ({k, n}));
+const color = k => getComputedStyle(document.documentElement).getPropertyValue('--c-' + k).trim();
+let shown = new Set(['human', 'box', 'solo', 'hint', 'ours', 'claude']);
+let cur = null, readSys = 'ours', zoom = true;
+const imgSize = {};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const date = f => f.split('_')[2];
+const pages = f => f.split('_')[3].split('to').map(x => +x).join('-');
+const disagree = a => new Set(SYS.filter(s => s.k !== 'human').map(s => a.reads[s.k].pieces)).size > 1;
+
+function head() {
+  $('means').innerHTML = SYS.filter(s => s.k !== 'human').map(s =>
+    `<span class="mean"><span class="dot" style="background:${color(s.k)}"></span>${s.n} <b>${D.means[s.k].toFixed(3)}</b></span>`).join('');
+  $('feat').innerHTML = D.featured.map(fe => { const a = D.articles[fe.id];
+    return `<button data-id="${a.id}"><b>Case ${fe.case}</b> 「${esc(a.first.slice(0, 9))}…」<small>${date(a.fold)} · ${a.n} lines · box order ${a.reads.box.pieces} pieces, ours ${a.reads.ours.pieces}, Claude ${a.reads.claude.pieces}</small></button>`; }).join('');
+  $('feat').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.id); };
+  $('fold').innerHTML = D.folds.map(f => `<option value="${f}">${date(f)} · issue ${f.split('_')[1]} · pages ${pages(f)}</option>`).join('');
+  $('fold').onchange = () => list(true); $('diff').onchange = () => list(false);
+  $('toggles').innerHTML = SYS.map(s => `<button class="tog" data-k="${s.k}"><span class="dot" style="background:${color(s.k)}"></span>${s.n}</button>`).join('');
+  $('toggles').onclick = e => { const b = e.target.closest('.tog'); if (!b) return;
+    shown.has(b.dataset.k) ? shown.delete(b.dataset.k) : shown.add(b.dataset.k); if (!shown.size) shown.add(b.dataset.k); draw(); };
+  $('zArt').onclick = () => { zoom = true; draw(); }; $('zPage').onclick = () => { zoom = false; draw(); };
+  $('theme').onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; head(); draw(); };
+  table();
+}
+
+function list(selectFirst) {
+  const f = $('fold').value, only = $('diff').checked;
+  const as = D.articles.filter(a => a.fold === f && (!only || disagree(a))).sort((x, y) => y.n - x.n);
+  $('arts').innerHTML = as.map(a => `<button class="art${cur && cur.id === a.id ? ' on' : ''}" data-id="${a.id}">「${esc(a.first.slice(0, 12))}…」<small>page ${a.page} · ${a.n} lines · box ${a.reads.box.pieces} · ours ${a.reads.ours.pieces} · Claude ${a.reads.claude.pieces}</small></button>`).join('') || '<div class="note">No block here.</div>';
+  $('arts').onclick = e => { const b = e.target.closest('.art'); if (b) pick(+b.dataset.id); };
+  if (selectFirst && as.length) pick(as[0].id);
+}
+
+function pick(id) {
+  cur = D.articles[id];
+  if ($('fold').value !== cur.fold) { $('fold').value = cur.fold; }
+  list(false);
+  document.querySelectorAll('.feat button').forEach(b => b.classList.toggle('on', +b.dataset.id === id));
+  draw();
+}
+
+function shade(k, letter) { const i = 'abcdefgh'.indexOf(letter); return {c: color(k), o: [1, .62, .42, .3][Math.min(i, 3)]}; }
+
+function draw() {
+  if (!cur) return; const a = cur;
+  document.querySelectorAll('.tog').forEach(b => b.classList.toggle('off', !shown.has(b.dataset.k)));
+  $('zArt').classList.toggle('on', zoom); $('zPage').classList.toggle('on', !zoom);
+  $('atitle').textContent = `「${a.first}…」`;
+  $('ameta').textContent = `${a.fold} · page ${a.page} of the spread · ${a.n} lines in ${a.boxes.length} OCR box${a.boxes.length > 1 ? 'es' : ''}`;
+  page(a);
+  const rows = SYS.filter(s => shown.has(s.k));
+  const total = Math.max(...rows.map(s => a.reads[s.k].segs.reduce((t, g) => t + (g[0] === 'T' ? g[2].length : g[1]), 0)));
+  $('strips').innerHTML = rows.map(s => { const r = a.reads[s.k];
+    const segs = r.segs.map((g, j) => { const n = g[0] === 'T' ? g[2].length : g[1], w = 100 * n / total;
+      if (g[0] === 'T') { const sh = shade(s.k, g[1]);
+        return `<div class="seg" data-s="${s.k}" data-j="${j}" style="flex:0 0 ${w}%;background:${sh.c};opacity:${sh.o}">${n >= 4 ? g[1] : ''}</div>`; }
+      return `<div class="seg gap" data-s="${s.k}" data-j="${j}" style="flex:0 0 ${w}%">${n >= 3 ? n : ''}</div>`; }).join('');
+    return `<tr><td class="nm" style="color:${color(s.k)}">${s.n}</td><td class="pc">${r.pieces} piece${r.pieces > 1 ? 's' : ''}</td><td><div class="bar">${segs}</div></td><td class="sc">${D.scores[a.fold][s.k].toFixed(3)}</td></tr>`; }).join('');
+  if (!shown.has(readSys)) readSys = rows[0].k;
+  $('tabs').innerHTML = rows.map(s => `<button class="btn${s.k === readSys ? ' on' : ''}" data-k="${s.k}">${s.n}</button>`).join('');
+  $('tabs').onclick = e => { const b = e.target.closest('.btn'); if (b) { readSys = b.dataset.k; draw(); } };
+  const r = a.reads[readSys]; let prev = null;
+  $('reader').innerHTML = r.segs.map(g => {
+    if (g[0] === 'O') { prev = null; return `<span class="ins" title="${esc(g[2])}">${g[1]} line${g[1] > 1 ? 's' : ''} of other text 「${esc(g[2].slice(0, 8))}…」</span>`; }
+    const brk = prev !== null && g[2][0] !== prev + 1 ? '<span class="brk" title="out of order"></span>' : '';
+    prev = g[2][g[2].length - 1]; const sh = shade(readSys, g[1]);
+    return brk + `<span class="own" style="box-shadow:inset 0 -2px 0 ${sh.c}">${esc(g[2].map(i => a.lines[i]).join(''))}</span>`; }).join('');
+}
+
+function page(a) {
+  const f = a.fold, svg = $('page');
+  const go = () => { const [W, H] = imgSize[f];
+    const bx = a.boxes.map(b => [b.box[0] / 1000 * W, b.box[1] / 1000 * H, b.box[2] / 1000 * W, b.box[3] / 1000 * H]);
+    let vb = [0, 0, W, H];
+    if (zoom) { const x0 = Math.min(...bx.map(b => b[0])), y0 = Math.min(...bx.map(b => b[1])), x1 = Math.max(...bx.map(b => b[0] + b[2])), y1 = Math.max(...bx.map(b => b[1] + b[3]));
+      const m = 0.08 * Math.max(x1 - x0, y1 - y0); vb = [Math.max(0, x0 - m), Math.max(0, y0 - m), Math.min(W, x1 + m) - Math.max(0, x0 - m), Math.min(H, y1 + m) - Math.max(0, y0 - m)]; }
+    const sw = Math.max(vb[2], vb[3]) / 260;
+    svg.setAttribute('viewBox', vb.join(' '));
+    svg.innerHTML = `<image href="img/${f}.jpg" x="0" y="0" width="${W}" height="${H}"/>` + bx.map((b, i) =>
+      `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="rgba(140,21,21,.07)" stroke="#C8202A" stroke-width="${sw}"/>` +
+      `<rect x="${b[0] + b[2] - 9 * sw}" y="${b[1]}" width="${9 * sw}" height="${9 * sw}" fill="#C8202A"/>` +
+      `<text x="${b[0] + b[2] - 4.5 * sw}" y="${b[1] + 7 * sw}" font-size="${7.5 * sw}" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">${a.boxes[i].letter}</text>`).join(''); };
+  if (imgSize[f]) return go();
+  const im = new Image(); im.onload = () => { imgSize[f] = [im.naturalWidth, im.naturalHeight]; if (cur && cur.fold === f) go(); }; im.src = `img/${f}.jpg`;
+}
+
+function table() {
+  const ks = SYS.filter(s => s.k !== 'human');
+  const rows = D.folds.map(f => { const best = Math.max(...ks.filter(s => s.k !== 'claude').map(s => D.scores[f][s.k]));
+    return `<tr><td>${date(f)} · issue ${f.split('_')[1]} · pages ${pages(f)}</td>` + ks.map(s => `<td class="${s.k !== 'claude' && D.scores[f][s.k] === best ? 'best' : ''}">${D.scores[f][s.k].toFixed(3)}</td>`).join('') + '</tr>'; }).join('');
+  $('table').innerHTML = `<table class="sc"><tr><th>Spread</th>${ks.map(s => `<th style="color:${color(s.k)}">${s.n}</th>`).join('')}</tr>${rows}` +
+    `<tr><th>Mean</th>${ks.map(s => `<th>${D.means[s.k].toFixed(3)}</th>`).join('')}</tr></table>`;
+}
+
+const tip = $('tip');
+document.addEventListener('mousemove', e => { const s = e.target.closest('.seg');
+  if (!s || !cur) { tip.style.display = 'none'; return; }
+  const g = cur.reads[s.dataset.s].segs[+s.dataset.j];
+  tip.innerHTML = g[0] === 'T' ? `Box ${g[1]}: lines ${g[2][0] + 1} to ${g[2][g[2].length - 1] + 1} of the block<br>「${esc(cur.lines[g[2][0]].slice(0, 14))}…」`
+                               : `${g[1]} line${g[1] > 1 ? 's' : ''} of other text, starting<br>「${esc(g[2])}…」`;
+  tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 320) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+
+head(); pick(D.featured.length ? D.featured[0].id : 0);
+</script>
+</body>
+</html>

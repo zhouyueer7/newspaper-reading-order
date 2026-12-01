@@ -1,0 +1,361 @@
+{
+ "leaf": "p_00059",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00059 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 2 line(s), 0 item(s).\n  L1: rows 60-82 of the image; 1 small stroke(s) just off the line\n  L2: rows 82-106 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  41 . n . 9f 0110.0 . 619\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Passes 1–4 are below. I didn't call any authority bank, so nothing is resolved against an authority. Only the `.ff.` sign is read in context, as a likely Digest siglum, and it is flagged as unconfirmed. Everything else is left as counted gaps. The second seat's `n` in line 1 and its line 2 reading (`9f` / `619`) are the main open differences for pass 5.\n\n```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"point after first glyph\", \"position\": \"between glyph 1 and '1', baseline\"},\n  {\"line\": 1, \"mark\": \"small stroke/point pair ('·' over ':')\", \"position\": \"centre of line, slightly above x-height; the 'small stroke just off the line'\"},\n  {\"line\": 1, \"mark\": \"medial point\", \"position\": \"inside the last group, between 'o11o' and final 'o'\"},\n  {\"line\": 2, \"mark\": \"points framing first group\", \"position\": \"before and after 'ff', mid-height\"},\n  {\"line\": 2, \"mark\": \"horizontal stroke through the ascenders of 'ff'\", \"position\": \"first group, across both shafts (possible Digest sign)\"},\n  {\"line\": 2, \"mark\": \"point before second group\", \"position\": \"before '9f', mid-height\"},\n  {\"line\": 2, \"mark\": \"point before third group\", \"position\": \"before 'c19'/'619', mid-height\"},\n  {\"line\": 2, \"mark\": \"'9'-shaped sign\", \"position\": \"first glyph of second group (possible con-/us mark or numeral)\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[...1...].1 · : o11o.o\", \"unresolved_spans\": [\"glyph 1: 'a', 'd', '4' or 'q', not determined\"]},\n  {\"line\": 2, \"text\": \".ff. .9f .[...1...]19\", \"unresolved_spans\": [\"glyph 1 of the third group: 'c' or '6', not determined\"]}\n],\n\"context_named\": \"A marginal note in two lines. Line 2 opens with '.ff.' and a crossed stroke, the usual sign for the Digest in allegations. The groups after it would then be the opening words of a lex or titulus, or numbers. Line 1 may be a reference mark or a short allegation. None of the groups can be resolved: no group admits a single word, and it is possible the note is a later foliation or pressmark rather than a medieval gloss.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[...1...].1 · : [...6...]\", \"unresolved_spans\": [\"glyph 1 (a/d/4/q)\", \"last group, 6 glyphs 'o11o.o' read by shape only; letters or numerals not determined\"]},\n  {\"line\": 2, \"text\": \".ff. .[...2...] .[...3...]\", \"unresolved_spans\": [\"group 2: '9f', 2 glyphs, the value of the 9-sign not determined\", \"group 3: 'c19'/'619', 3 glyphs\"]}\n],\n\"expansion\": [\n  {\"line\": 2, \"diplomatic\": \".ff.\", \"expanded\": \"ff. (Digesta) - tentative, by shape only; not checked in the bank\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No bank was called, so no reading is confirmed by an authority.\",\n  \"'.ff.' as the Digest sign is read from the letter shapes alone and should be checked with lookup_abbreviation in pass 5.\",\n  \"The note may not be medieval: the numeral-like groups (o11o.o, c19/619) could be a later foliation or pressmark.\"\n],\n\"unclassified_marks\": [\n  \"L1 centre: the '·' over ':' cluster could be a reference sign (signe de renvoi) or punctuation; not classified.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 (rows 60-82): read in line 1 as '[...1...].1 · : [...6...]'\",\n    \"L2 (rows 82-106): read in line 2 as '.ff. .[...2...] .[...3...]'\"\n  ],\n  \"items\": [\n    \"L1 small stroke just off the line: attached to line 1 as the '·/:' point cluster at the centre of the line (function unclassified)\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...].1\", \"constrained\": \"[...1...].1\", \"second_seat\": \"41\", \"why_it_differs\": \"The second seat takes glyph 1 as '4' and drops the point; I see a point and do not settle the first glyph.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"· :\", \"constrained\": \"· :\", \"second_seat\": \". n .\", \"why_it_differs\": \"The second seat reads an 'n' between points; I see only point-strokes, with no letter body.\"},\n  {\"id\": \"D3\", \"line\": 1, \"blind\": \"o11o.o\", \"constrained\": \"[...6...]\", \"second_seat\": \"0110.0\", \"why_it_differs\": \"Same shapes, but the second seat commits to numerals; I keep the group as a gap because letters or numerals are not determined.\"},\n  {\"id\": \"D4\", \"line\": 2, \"blind\": \".ff.\", \"constrained\": \".ff.\", \"second_seat\": \"(absent; its line 2 begins at '9f')\", \"why_it_differs\": \"The second seat leaves out the first group of line 2, or merged its line 1 '. n .' with it.\"},\n  {\"id\": \"D5\", \"line\": 2, \"blind\": \".9f\", \"constrained\": \".[...2...]\", \"second_seat\": \"9f\", \"why_it_differs\": \"The letter shapes agree; I keep a gap because the value of the 9-sign is not determined.\"},\n  {\"id\": \"D6\", \"line\": 2, \"blind\": \".[...1...]19\", \"constrained\": \".[...3...]\", \"second_seat\": \"619\", \"why_it_differs\": \"The second seat reads the first glyph as '6'; I cannot decide between 'c' and '6'.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00059 (role recorded: marginal-note).\nINK CHECKLIST for g1r09: 2 line(s), 0 item(s).\n  L1: rows 60-82 of the image; 1 small stroke(s) just off the line\n  L2: rows 82-106 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...].1\", \"constrained\": \"[...1...].1\", \"second_seat\": \"41\", \"why_it_differs\": \"The second seat takes glyph 1 as '4' and drops the point; I see a point and do not settle the first glyph.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"· :\", \"constrained\": \"· :\", \"second_seat\": \". n .\", \"why_it_differs\": \"The second seat reads an 'n' between points; I see only point-strokes, with no letter body.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"o11o.o\", \"constrained\": \"[...6...]\", \"second_seat\": \"0110.0\", \"why_it_differs\": \"Same shapes, but the second seat commits to numerals; I keep the group as a gap because letters or numerals are not determined.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \".ff.\", \"constrained\": \".ff.\", \"second_seat\": \"(absent; its line 2 begins at '9f')\", \"why_it_differs\": \"The second seat leaves out the first group of line 2, or merged its line 1 '. n .' with it.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \".9f\", \"constrained\": \".[...2...]\", \"second_seat\": \"9f\", \"why_it_differs\": \"The letter shapes agree; I keep a gap because the value of the 9-sign is not determined.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \".[...1...]19\", \"constrained\": \".[...3...]\", \"second_seat\": \"619\", \"why_it_differs\": \"The second seat reads the first glyph as '6'; I cannot decide between 'c' and '6'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01H9FFGEvmQbaMQ2XPvCjmcr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01XoPZ935JyQRkTJ8QmjAM8q",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H9FFGEvmQbaMQ2XPvCjmcr",
+   "content": "line 1: rows 52-90, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XoPZ935JyQRkTJ8QmjAM8q",
+   "content": "line 2: rows 74-114, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r09__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...].1\", \"text\": \"[...1...].1\", \"evidence\": \"unresolved\", \"why\": \"The point is clearly in the ink. The first glyph fits '4' and other letter shapes, and nothing settles it.\", \"authority\": null, \"rejected_rivals\": [\"41\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 1, \"span\": \"· :\", \"text\": \"· :\", \"evidence\": \"G\", \"why\": \"The crop shows only a single point and a two-point colon. There is no letter body, so no 'n'.\", \"authority\": null, \"rejected_rivals\": [\". n .\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 1, \"span\": \"[...6...]\", \"text\": \"[...6...]\", \"evidence\": \"unresolved\", \"why\": \"The shapes are clear, but 'o' or '0' and '1' or 'l' could be letters or numerals. No bank applies.\", \"authority\": null, \"rejected_rivals\": [\"0110.0\", \"o11o.o\"], \"glyph_count\": 6}, {\"id\": \"D4\", \"line\": 2, \"span\": \".ff.\", \"text\": \".[...2...].\", \"evidence\": \"unresolved\", \"why\": \"The group is clearly in the ink, so leaving it out is wrong. The second glyph looks as much like '7' as 'f'.\", \"authority\": null, \"rejected_rivals\": [\".ff.\", \"(omission)\"], \"glyph_count\": 2}, {\"id\": \"D5\", \"line\": 2, \"span\": \".[...2...]\", \"text\": \".[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The shapes '9f' are agreed, but the value of the 9-sign (con-, -us, or numeral) is not settled by the ink.\", \"authority\": null, \"rejected_rivals\": [\"9f\", \".9f\"], \"glyph_count\": 2}, {\"id\": \"D6\", \"line\": 2, \"span\": \".[...3...]\", \"text\": \".[...3...]\", \"evidence\": \"unresolved\", \"why\": \"The first glyph's loop fits 'c', 'e' or '6' equally well. The leading point is in the ink.\", \"authority\": null, \"rejected_rivals\": [\"619\", \"c19\"], \"glyph_count\": 3}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after first glyph",
+     "position": "between glyph 1 and '1', baseline"
+    },
+    {
+     "line": 1,
+     "mark": "small stroke/point pair ('·' over ':')",
+     "position": "centre of line, slightly above x-height; the 'small stroke just off the line'"
+    },
+    {
+     "line": 1,
+     "mark": "medial point",
+     "position": "inside the last group, between 'o11o' and final 'o'"
+    },
+    {
+     "line": 2,
+     "mark": "points framing first group",
+     "position": "before and after 'ff', mid-height"
+    },
+    {
+     "line": 2,
+     "mark": "horizontal stroke through the ascenders of 'ff'",
+     "position": "first group, across both shafts (possible Digest sign)"
+    },
+    {
+     "line": 2,
+     "mark": "point before second group",
+     "position": "before '9f', mid-height"
+    },
+    {
+     "line": 2,
+     "mark": "point before third group",
+     "position": "before 'c19'/'619', mid-height"
+    },
+    {
+     "line": 2,
+     "mark": "'9'-shaped sign",
+     "position": "first glyph of second group (possible con-/us mark or numeral)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...].1 · : o11o.o",
+     "unresolved_spans": [
+      "glyph 1: 'a', 'd', '4' or 'q', not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": ".ff. .9f .[...1...]19",
+     "unresolved_spans": [
+      "glyph 1 of the third group: 'c' or '6', not determined"
+     ]
+    }
+   ],
+   "context_named": "A marginal note in two lines. Line 2 opens with '.ff.' and a crossed stroke, the usual sign for the Digest in allegations. The groups after it would then be the opening words of a lex or titulus, or numbers. Line 1 may be a reference mark or a short allegation. None of the groups can be resolved: no group admits a single word, and it is possible the note is a later foliation or pressmark rather than a medieval gloss.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...].1 · : [...6...]",
+     "unresolved_spans": [
+      "glyph 1 (a/d/4/q)",
+      "last group, 6 glyphs 'o11o.o' read by shape only; letters or numerals not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": ".ff. .[...2...] .[...3...]",
+     "unresolved_spans": [
+      "group 2: '9f', 2 glyphs, the value of the 9-sign not determined",
+      "group 3: 'c19'/'619', 3 glyphs"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "diplomatic": ".ff.",
+     "expanded": "ff. (Digesta) - tentative, by shape only; not checked in the bank"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was called, so no reading is confirmed by an authority.",
+    "'.ff.' as the Digest sign is read from the letter shapes alone and should be checked with lookup_abbreviation in pass 5.",
+    "The note may not be medieval: the numeral-like groups (o11o.o, c19/619) could be a later foliation or pressmark."
+   ],
+   "unclassified_marks": [
+    "L1 centre: the '·' over ':' cluster could be a reference sign (signe de renvoi) or punctuation; not classified."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 60-82): read in line 1 as '[...1...].1 · : [...6...]'",
+     "L2 (rows 82-106): read in line 2 as '.ff. .[...2...] .[...3...]'"
+    ],
+    "items": [
+     "L1 small stroke just off the line: attached to line 1 as the '·/:' point cluster at the centre of the line (function unclassified)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...].1",
+     "constrained": "[...1...].1",
+     "second_seat": "41",
+     "why_it_differs": "The second seat takes glyph 1 as '4' and drops the point; I see a point and do not settle the first glyph."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "· :",
+     "constrained": "· :",
+     "second_seat": ". n .",
+     "why_it_differs": "The second seat reads an 'n' between points; I see only point-strokes, with no letter body."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "o11o.o",
+     "constrained": "[...6...]",
+     "second_seat": "0110.0",
+     "why_it_differs": "Same shapes, but the second seat commits to numerals; I keep the group as a gap because letters or numerals are not determined."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": ".ff.",
+     "constrained": ".ff.",
+     "second_seat": "(absent; its line 2 begins at '9f')",
+     "why_it_differs": "The second seat leaves out the first group of line 2, or merged its line 1 '. n .' with it."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": ".9f",
+     "constrained": ".[...2...]",
+     "second_seat": "9f",
+     "why_it_differs": "The letter shapes agree; I keep a gap because the value of the 9-sign is not determined."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": ".[...1...]19",
+     "constrained": ".[...3...]",
+     "second_seat": "619",
+     "why_it_differs": "The second seat reads the first glyph as '6'; I cannot decide between 'c' and '6'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...].1",
+     "text": "[...1...].1",
+     "evidence": "unresolved",
+     "why": "The point is clearly in the ink. The first glyph fits '4' and other letter shapes, and nothing settles it.",
+     "authority": null,
+     "rejected_rivals": [
+      "41"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "· :",
+     "text": "· :",
+     "evidence": "G",
+     "why": "The crop shows only a single point and a two-point colon. There is no letter body, so no 'n'.",
+     "authority": null,
+     "rejected_rivals": [
+      ". n ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "[...6...]",
+     "text": "[...6...]",
+     "evidence": "unresolved",
+     "why": "The shapes are clear, but 'o' or '0' and '1' or 'l' could be letters or numerals. No bank applies.",
+     "authority": null,
+     "rejected_rivals": [
+      "0110.0",
+      "o11o.o"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": ".ff.",
+     "text": ".[...2...].",
+     "evidence": "unresolved",
+     "why": "The group is clearly in the ink, so leaving it out is wrong. The second glyph looks as much like '7' as 'f'.",
+     "authority": null,
+     "rejected_rivals": [
+      ".ff.",
+      "(omission)"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": ".[...2...]",
+     "text": ".[...2...]",
+     "evidence": "unresolved",
+     "why": "The shapes '9f' are agreed, but the value of the 9-sign (con-, -us, or numeral) is not settled by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "9f",
+      ".9f"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": ".[...3...]",
+     "text": ".[...3...]",
+     "evidence": "unresolved",
+     "why": "The first glyph's loop fits 'c', 'e' or '6' equally well. The leading point is in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "619",
+      "c19"
+     ],
+     "glyph_count": 3
+    }
+   ]
+  }
+ },
+ "usage": [
+  2303,
+  4255,
+  5490
+ ],
+ "usd": 0.0965,
+ "protocol": "compact-fresh-adj"
+}

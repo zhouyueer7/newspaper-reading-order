@@ -1,0 +1,416 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r11",
+ "unit": "g1r11",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r11: 4 line(s), 2 item(s).\n  L1: rows 28-91 of the image\n  L2: rows 91-123 of the image\n  L3: rows 123-156 of the image\n  L4: rows 156-191 of the image\n  M1: isolated, at x 178-189, y 38-43 (63% across, 17% down)\n  M2: large, at x 74-156, y 44-89 (26% across, 20% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  1. Cſciantus\n  qꝫ huc dim̄\n  at conſtruc\n  tio. accuſus\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GhTAo4qchz7Ux5Zxqu8voG",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_01HPFs4ABRjp5Edc9RdTmgXK",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"dim\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01QpxJiyfJqcS8fT5uVhFsG9",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"huc dimittat constructio\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GhTAo4qchz7Ux5Zxqu8voG",
+   "content": "{\"query\": \"qꝫ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"qus\", \"expansions\": [\"quatenus\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HPFs4ABRjp5Edc9RdTmgXK",
+   "content": "{\"query\": \"dim̄\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"dim\", \"expansions\": [\"dimidiam\", \"dimidium\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"di[m]\", \"expansions\": [\"divinum\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"di[m]\", \"expansions\": [\"divinum\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QpxJiyfJqcS8fT5uVhFsG9",
+   "content": "{\"query\": \"huc dimittat constructio\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"manumittatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"Servis exportandis: vel si ita mancipium venierit ut manumittatur vel contra\", \"creditorum manumittatur\"]}, {\"form\": \"permittatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"PERMITTATUR\", \"nulli patriae suae administratio sine speciali permissu principis permittatur\"]}, {\"form\": \"promittatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"vel promittatur\"]}, {\"form\": \"instructo\", \"source\": \"title rubric\", \"in_rubrics\": [\"Instructo vel instrumento legato\"]}, {\"form\": \"mittatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"in posesionem legatorum vel fideicommissorum servandorum causa mittatur et quando satisdari debet (v=debeat)\"]}, {\"form\": \"a t i\", \"source\": \"title rubric\", \"in_rubrics\": [\"Novationibus et de 1 e g a t i o n i b u s\"]}, {\"form\": \"t i o\", \"source\": \"title rubric\", \"in_rubrics\": [\"Novationibus et de 1 e g a t i o n i b u s\", \"o p t i o n e vel e l e c t i o n e legata\"]}, {\"form\": \"i o n\", \"source\": \"title rubric\", \"in_rubrics\": [\"Novationibus et de 1 e g a t i o n i b u s\", \"Solutionibus et 1 i berat i o n i b u s\", \"o p t i o n e vel e l e c t i o n e legata\"]}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ꝺı.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"position\": \"M1, x 178-189, y 38-43, a thin stroke above the right half of the word after the initial\", \"mark\": \"hairline stroke; it may be the end of the flourish from the initial C, or a separate suspension stroke\"}, {\"line\": 2, \"position\": \"after q\", \"mark\": \"ꝫ (a 3-shaped sign written after q)\"}, {\"line\": 2, \"position\": \"over the last letters of the line (dim)\", \"mark\": \"possible stroke above, faint; I cannot confirm it in the ink\"}, {\"line\": 4, \"position\": \"after tio\", \"mark\": \"point (.)\"}, {\"line\": 4, \"position\": \"after the last word\", \"mark\": \"comma-like tail below the line, either the end of the final s or punctuation\"}],\n\"blind\": [{\"line\": 1, \"text\": \"1. C ſciantıuſ\", \"unresolved_spans\": [\"the last 3 letters, ıuſ: I cannot tell whether ı is present ([...2-3...])\"]}, {\"line\": 2, \"text\": \"qꝫ huc dım\", \"unresolved_spans\": [\"dım: the strokes could be dım or dıu ([...3...]); I cannot confirm a stroke above\"]}, {\"line\": 3, \"text\": \"at conſtruc\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"tıo. accurſıuſ\", \"unresolved_spans\": [\"accurſıuſ: the minims after ſ cannot be counted with certainty ([...3-4...])\"]}],\n\"context_named\": \"A gloss, numbered 1, that ends with a siglum. The final word looks like the name 'accursius', which would credit the gloss to Accursius. Lines 2-4 seem to read 'quod huc dim[itt]at constructio': the construction (of the sentence) refers back to here. The opening word after the initial is not resolved by the context.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"1. Cſciantıuſ\", \"unresolved_spans\": [\"ıuſ ([...3...]): I cannot tell ıuſ from uſ\"]}, {\"line\": 2, \"text\": \"qꝫ huc dım̄\", \"unresolved_spans\": [\"the stroke above dım is uncertain\"]}, {\"line\": 3, \"text\": \"at conſtruc\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"tıo. accurſıuſ\", \"unresolved_spans\": [\"ıuſ ([...3...])\"]}],\n\"expansion\": [{\"line\": 1, \"text\": \"1. C sciantius [the first word is unresolved; I do not normalise it]\"}, {\"line\": 2, \"text\": \"q(uod) huc dim(itt)-\"}, {\"line\": 3, \"text\": \"-at construc-\"}, {\"line\": 4, \"text\": \"-tio. accursius\"}],\n\"constrained_by_authority\": [{\"span\": \"qꝫ\", \"reading\": \"q(uod)\", \"authority\": \"none. The abbreviation bank's only entry for qꝫ gives 'quatenus' (its characters field reads 'qus'), which does not fit the ink, where only q followed by ꝫ is written. I rejected 'quatenus'. I take q(uod) from the sense of the passage, not from the bank.\", \"evidence\": \"external\"}, {\"span\": \"dım̄ / at\", \"reading\": \"dim[itt]at\", \"authority\": \"none. The abbreviation bank attests dim̄ only as dimidiam/dimidium, which I rejected because the next line begins 'at'. The term-of-art bank returned only -mittatur/-mittatur rubric forms, not 'dimittat'. The bank does not attest this reading; it comes from context.\", \"evidence\": \"external\"}],\n\"flags\": [\"FLAG: the bank does not attest 'dim̄' expanded as dimittat; this expansion rests on context only.\", \"FLAG: the bank's only expansion of 'qꝫ' is 'quatenus', which the letters do not support; q(uod) is my contextual expansion.\", \"FLAG: the first word after the initial C is unresolved in meaning (ſciantıuſ); I report it as written and do not correct it.\", \"FLAG: whether 'accurſıuſ' (Accursius) contains ı is uncertain.\"],\n\"unclassified_marks\": [\"M1: either part of the flourish from the initial C or a suspension stroke above line 1. I cannot decide which; it is not counted as a letter.\"],\n\"ink_checklist\": {\"lines\": [\"L1: read as '1. Cſciantıuſ'\", \"L2: read as 'qꝫ huc dım̄'\", \"L3: read as 'at conſtruc'\", \"L4: read as 'tıo. accurſıuſ'\"], \"items\": [\"M1: not writing as a letter. It is a hairline, most likely the end of the flourish from the initial C, possibly an abbreviation stroke; reported in unclassified_marks.\", \"M2: read in line 1 as the large initial 'C', the opening letter of the gloss.\"]},\n\"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſciantıuſ\", \"constrained\": \"ſciantıuſ\", \"second_seat\": \"ſciantus\", \"why_it_differs\": \"Whether there is an ı before the final uſ. The minim count is uncertain. To settle on zoom.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"dım (no stroke above confirmed)\", \"constrained\": \"dım̄\", \"second_seat\": \"dim̄\", \"why_it_differs\": \"The blind reading did not confirm a stroke above. The contextual reading and the second seat both assume one. To check the ink above the letters on zoom.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"accurſıuſ\", \"constrained\": \"accurſıuſ\", \"second_seat\": \"accuſus\", \"why_it_differs\": \"The second seat leaves out the r and the ı. I see a descender stroke that I take as r before ſ. To check the letters on zoom.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"comma-like tail after the final word\", \"constrained\": \"not transcribed\", \"second_seat\": \"absent\", \"why_it_differs\": \"It may be the end of the final ſ or a punctuation mark. Not decided.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r11__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r11 of leaf p_00065 (role recorded: gloss-column).\nINK CHECKLIST for g1r11: 4 line(s), 2 item(s).\n  L1: rows 28-91 of the image\n  L2: rows 91-123 of the image\n  L3: rows 123-156 of the image\n  L4: rows 156-191 of the image\n  M1: isolated, at x 178-189, y 38-43 (63% across, 17% down)\n  M2: large, at x 74-156, y 44-89 (26% across, 20% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſciantıuſ\", \"constrained\": \"ſciantıuſ\", \"second_seat\": \"ſciantus\", \"why_it_differs\": \"Whether there is an ı before the final uſ. The minim count is uncertain. To settle on zoom.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"dım (no stroke above confirmed)\", \"constrained\": \"dım̄\", \"second_seat\": \"dim̄\", \"why_it_differs\": \"The blind reading did not confirm a stroke above. The contextual reading and the second seat both assume one. To check the ink above the letters on zoom.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"accurſıuſ\", \"constrained\": \"accurſıuſ\", \"second_seat\": \"accuſus\", \"why_it_differs\": \"The second seat leaves out the r and the ı. I see a descender stroke that I take as r before ſ. To check the letters on zoom.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"comma-like tail after the final word\", \"constrained\": \"not transcribed\", \"second_seat\": \"absent\", \"why_it_differs\": \"It may be the end of the final ſ or a punctuation mark. Not decided.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018eN43EUowxRFt1QZ9a6gAh",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01EUSKx5FLPRSZ7ivkMbzF8k",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01BUTXAyrmRsZJxbDspxkAkg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018eN43EUowxRFt1QZ9a6gAh",
+   "content": "line 1: rows 20-99, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EUSKx5FLPRSZ7ivkMbzF8k",
+   "content": "line 2: rows 83-131, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BUTXAyrmRsZJxbDspxkAkg",
+   "content": "line 4: rows 148-199, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r11__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r11__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r11__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I took no bank lookups, because none of the four items needed one. D2 and D3 are decided from the ink. D1 and D4 stay unresolved.\n\n- **D1 (line 1):** Under magnification I still can't tell whether the strokes before the final ſ are two minims (\"u\") or three (\"ıu\"). I've left them as a gap. The 3 in `[...3...]` is the upper count; it may be 2.\n- **D2 (line 2):** There is no stroke above \"dım\" in the crop, so I read it without one. The contextual reading and the second seat both assumed a stroke, and the ink doesn't show it.\n- **D3 (line 4):** The crop clearly shows a-c-c-u-r-ſ-ı-u-ſ, including the r and the ı, so \"accurſıuſ\" stands. The second seat's \"accuſus\" leaves out letters that are on the page.\n- **D4 (line 4):** The comma-like mark after the last word isn't a letter. I can't tell whether it's the tail of the final ſ or a punctuation mark, so it stays out of the text and is marked unresolved, with 1 as the glyph count.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ıuſ\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom: two or three minims after t; can't tell u from ıu. 3 is the upper count; may be 2.\", \"authority\": null, \"rejected_rivals\": [\"ſciantıuſ\", \"ſciantus\"], \"glyph_count\": 3}, {\"id\": \"D2\", \"line\": 2, \"span\": \"dım\", \"text\": \"dım\", \"evidence\": \"G\", \"why\": \"Zoom shows no stroke above dım; only the letters' own ink is there.\", \"authority\": null, \"rejected_rivals\": [\"dım̄\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 4, \"span\": \"accurſıuſ\", \"text\": \"accurſıuſ\", \"evidence\": \"G\", \"why\": \"Zoom clearly shows a-c-c-u-r-ſ-ı-u-ſ; the r and ı are both there.\", \"authority\": null, \"rejected_rivals\": [\"accuſus\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Comma-like mark below the baseline after the last ſ: tail of ſ or punctuation. Not a letter, left untranscribed.\", \"authority\": null, \"rejected_rivals\": [\"punctuation comma\"], \"glyph_count\": 1}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "M1, x 178-189, y 38-43, a thin stroke above the right half of the word after the initial",
+     "mark": "hairline stroke; it may be the end of the flourish from the initial C, or a separate suspension stroke"
+    },
+    {
+     "line": 2,
+     "position": "after q",
+     "mark": "ꝫ (a 3-shaped sign written after q)"
+    },
+    {
+     "line": 2,
+     "position": "over the last letters of the line (dim)",
+     "mark": "possible stroke above, faint; I cannot confirm it in the ink"
+    },
+    {
+     "line": 4,
+     "position": "after tio",
+     "mark": "point (.)"
+    },
+    {
+     "line": 4,
+     "position": "after the last word",
+     "mark": "comma-like tail below the line, either the end of the final s or punctuation"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "1. C ſciantıuſ",
+     "unresolved_spans": [
+      "the last 3 letters, ıuſ: I cannot tell whether ı is present ([...2-3...])"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "qꝫ huc dım",
+     "unresolved_spans": [
+      "dım: the strokes could be dım or dıu ([...3...]); I cannot confirm a stroke above"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "at conſtruc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tıo. accurſıuſ",
+     "unresolved_spans": [
+      "accurſıuſ: the minims after ſ cannot be counted with certainty ([...3-4...])"
+     ]
+    }
+   ],
+   "context_named": "A gloss, numbered 1, that ends with a siglum. The final word looks like the name 'accursius', which would credit the gloss to Accursius. Lines 2-4 seem to read 'quod huc dim[itt]at constructio': the construction (of the sentence) refers back to here. The opening word after the initial is not resolved by the context.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "1. Cſciantıuſ",
+     "unresolved_spans": [
+      "ıuſ ([...3...]): I cannot tell ıuſ from uſ"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "qꝫ huc dım̄",
+     "unresolved_spans": [
+      "the stroke above dım is uncertain"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "at conſtruc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tıo. accurſıuſ",
+     "unresolved_spans": [
+      "ıuſ ([...3...])"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "1. C sciantius [the first word is unresolved; I do not normalise it]"
+    },
+    {
+     "line": 2,
+     "text": "q(uod) huc dim(itt)-"
+    },
+    {
+     "line": 3,
+     "text": "-at construc-"
+    },
+    {
+     "line": 4,
+     "text": "-tio. accursius"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "qꝫ",
+     "reading": "q(uod)",
+     "authority": "none. The abbreviation bank's only entry for qꝫ gives 'quatenus' (its characters field reads 'qus'), which does not fit the ink, where only q followed by ꝫ is written. I rejected 'quatenus'. I take q(uod) from the sense of the passage, not from the bank.",
+     "evidence": "external"
+    },
+    {
+     "span": "dım̄ / at",
+     "reading": "dim[itt]at",
+     "authority": "none. The abbreviation bank attests dim̄ only as dimidiam/dimidium, which I rejected because the next line begins 'at'. The term-of-art bank returned only -mittatur/-mittatur rubric forms, not 'dimittat'. The bank does not attest this reading; it comes from context.",
+     "evidence": "external"
+    }
+   ],
+   "flags": [
+    "FLAG: the bank does not attest 'dim̄' expanded as dimittat; this expansion rests on context only.",
+    "FLAG: the bank's only expansion of 'qꝫ' is 'quatenus', which the letters do not support; q(uod) is my contextual expansion.",
+    "FLAG: the first word after the initial C is unresolved in meaning (ſciantıuſ); I report it as written and do not correct it.",
+    "FLAG: whether 'accurſıuſ' (Accursius) contains ı is uncertain."
+   ],
+   "unclassified_marks": [
+    "M1: either part of the flourish from the initial C or a suspension stroke above line 1. I cannot decide which; it is not counted as a letter."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as '1. Cſciantıuſ'",
+     "L2: read as 'qꝫ huc dım̄'",
+     "L3: read as 'at conſtruc'",
+     "L4: read as 'tıo. accurſıuſ'"
+    ],
+    "items": [
+     "M1: not writing as a letter. It is a hairline, most likely the end of the flourish from the initial C, possibly an abbreviation stroke; reported in unclassified_marks.",
+     "M2: read in line 1 as the large initial 'C', the opening letter of the gloss."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ſciantıuſ",
+     "constrained": "ſciantıuſ",
+     "second_seat": "ſciantus",
+     "why_it_differs": "Whether there is an ı before the final uſ. The minim count is uncertain. To settle on zoom."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "dım (no stroke above confirmed)",
+     "constrained": "dım̄",
+     "second_seat": "dim̄",
+     "why_it_differs": "The blind reading did not confirm a stroke above. The contextual reading and the second seat both assume one. To check the ink above the letters on zoom."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "accurſıuſ",
+     "constrained": "accurſıuſ",
+     "second_seat": "accuſus",
+     "why_it_differs": "The second seat leaves out the r and the ı. I see a descender stroke that I take as r before ſ. To check the letters on zoom."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "comma-like tail after the final word",
+     "constrained": "not transcribed",
+     "second_seat": "absent",
+     "why_it_differs": "It may be the end of the final ſ or a punctuation mark. Not decided."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ıuſ",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Zoom: two or three minims after t; can't tell u from ıu. 3 is the upper count; may be 2.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſciantıuſ",
+      "ſciantus"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "dım",
+     "text": "dım",
+     "evidence": "G",
+     "why": "Zoom shows no stroke above dım; only the letters' own ink is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "dım̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "accurſıuſ",
+     "text": "accurſıuſ",
+     "evidence": "G",
+     "why": "Zoom clearly shows a-c-c-u-r-ſ-ı-u-ſ; the r and ı are both there.",
+     "authority": null,
+     "rejected_rivals": [
+      "accuſus"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Comma-like mark below the baseline after the last ſ: tail of ſ or punctuation. Not a letter, left untranscribed.",
+     "authority": null,
+     "rejected_rivals": [
+      "punctuation comma"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  7117,
+  7180,
+  18204
+ ],
+ "usd": 0.1793,
+ "protocol": "compact-fresh-adj"
+}

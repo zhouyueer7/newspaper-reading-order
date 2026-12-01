@@ -1,0 +1,545 @@
+{
+ "leaf": "p_00062",
+ "region": "g0r00",
+ "unit": "g0r00_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r00 of leaf p_00062 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b04: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 3 small stroke(s) just off the line\n  L2: rows 54-100 of the image; 1 small stroke(s) just off the line\n  L3: rows 100-141 of the image; 2 small stroke(s) just off the line\n  L4: rows 141-183 of the image; 1 small stroke(s) just off the line\n  L5: rows 183-228 of the image; 2 small stroke(s) just off the line\n  L6: rows 228-272 of the image; 2 small stroke(s) just off the line\n  L7: rows 272-313 of the image\n  L8: rows 313-357 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ip̄ius expommus ac atoli\n  cis occupandam quieum\n  ext̄minatis hͦrticis absq\n  rdictione possideant et in\n  fidei puntate confuēt. Sal\n  uo uire domini principalis\n  dummo super hoc nullum\n  p̄ret obstatum nec aliq\n  impechūtum apponat ea\n  dem .L. tū obseruata melbꝰ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"macron/tilde over the t and the final a of the last word\", \"word\": \"t~r~a\"},\n {\"line\": 2, \"mark\": \"a possible stroke over the p\", \"word\": \"ip(~)ius\"},\n {\"line\": 4, \"mark\": \"a stroke over the t\", \"word\": \"ext~minatis\"},\n {\"line\": 4, \"mark\": \"a stroke over the h\", \"word\": \"h~eticis\"},\n {\"line\": 4, \"mark\": \"q with no visible mark at the line end\", \"word\": \"absq\"},\n {\"line\": 5, \"mark\": \"an initial glyph that looks like a reversed c (con-/contra- sign) with a stroke\", \"word\": \"[ↄ]dictione\"},\n {\"line\": 6, \"mark\": \"a stroke over the e of the last syllable\", \"word\": \"confu~et\"},\n {\"line\": 8, \"mark\": \"a stroke over the final o\", \"word\": \"dummo~\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"monitionis elapsum t~r~a\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ipius exponimus acatoli\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"cis occupandam qui eam\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ext~minatis h~eticis absq\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"[...1...]dictione possideant et in\", \"unresolved_spans\": [\"first glyph: reversed-c-like sign, 1 glyph\"]},\n {\"line\": 6, \"text\": \"fidei puritate confu~et. Sal\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"uo iure domini principalis\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"dummo~ super hoc nullum\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A canonical/decretal passage: after the time set in a warning has run out, the land is offered to Catholics, who are to take it, drive out the heretics and hold it without challenge in purity of faith, saving the right of the principal lord, provided he puts up no obstacle. This is used only to test whether the letters admit each word, never to supply words.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"monitionis elapsum t~r~a\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ip(~)ius exponimus acatoli\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"cis occupandam qui eam\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"ext~minatis h~eticis absq\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"[...1...]dictione possideant et in\", \"unresolved_spans\": [\"initial sign, 1 glyph\"]},\n {\"line\": 6, \"text\": \"fidei puritate confu~et. Sal\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"uo iure domini principalis\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"dummo~ super hoc nullum\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 1, \"from\": \"t~r~a\", \"to\": \"terram\"},\n {\"line\": 2, \"from\": \"ip(~)ius\", \"to\": \"ipsius\"},\n {\"line\": 2, \"from\": \"acatoli|cis\", \"to\": \"catholicis (the leading a is unexplained; it may be a ligature/c form)\"},\n {\"line\": 4, \"from\": \"ext~minatis\", \"to\": \"exterminatis\"},\n {\"line\": 4, \"from\": \"h~eticis\", \"to\": \"hereticis\"},\n {\"line\": 4, \"from\": \"absq\", \"to\": \"absque\"},\n {\"line\": 5, \"from\": \"[...1...]dictione\", \"to\": \"left unexpanded: the sign suggests contra-, but the letters do not settle it\"},\n {\"line\": 6, \"from\": \"confu~et\", \"to\": \"conservent (taking the f as long s and the mark as -r-/-n-)\"},\n {\"line\": 8, \"from\": \"dummo~\", \"to\": \"dummodo\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"L2: what reads as 'acatoli' may be 'ac atoli' or a c-ligature. The expansion 'catholicis' leaves the leading a unexplained.\",\n \"L3: 'eam' against the second seat's 'eum'. The minims are ambiguous, and 'eam' is preferred because it agrees with terram.\",\n \"L5: the initial sign is left as an unresolved gap. 'contradictione' is plausible, but no bank lookup was made and the glyph is not certain.\",\n \"L6: 'confu~et' is read diplomatically (f/long-s ambiguity). 'conservent' is an expansion, not something the letters prove.\",\n \"No authority-bank lookups were made, so no reading is constrained by doctrine.\"\n],\n\"unclassified_marks\": [\n \"A faint large letter-like loop (e/o shape) right of the column at about rows 95-170: show-through or offset, not writing of this region.\",\n \"Ink fragments along the top edge (rows 0-8): descenders of the line above this region, painted-out residue, not read.\"\n],\n\"ink_checklist\": {\"lines\": [\n {\"line\": 1, \"status\": \"read as 'monitionis elapsum t~r~a'; 3 off-line strokes = the marks over t and a, and descender tips from the line above\"},\n {\"line\": 2, \"status\": \"read as 'ip(~)ius exponimus acatoli'; 1 off-line stroke = the mark over the p / descender of p\"},\n {\"line\": 3, \"status\": \"read as 'cis occupandam qui eam'; 2 off-line strokes = descenders of p and q\"},\n {\"line\": 4, \"status\": \"read as 'ext~minatis h~eticis absq'; 1 off-line stroke = the mark over t / the h ascender\"},\n {\"line\": 5, \"status\": \"read as '[...1...]dictione possideant et in'; 2 off-line strokes = the initial sign's flourish and long-s ascenders\"},\n {\"line\": 6, \"status\": \"read as 'fidei puritate confu~et. Sal'; 2 off-line strokes = the mark over e and descender of p\"},\n {\"line\": 7, \"status\": \"read as 'uo iure domini principalis'\"},\n {\"line\": 8, \"status\": \"read as 'dummo~ super hoc nullum'; 2 off-line strokes = the mark over o and descender of p\"}\n], \"items\": []},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"monitionis elapsum t~r~a\", \"constrained\": \"monitionis elapsum t~r~a\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat starts one line later, so this line is missing from its reading. Its lines are offset by -1 throughout.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"ipius\", \"constrained\": \"ip(~)ius\", \"second_seat\": \"ip̄ius\", \"why_it_differs\": \"Whether there is a mark over the p.\"},\n {\"id\": \"D3\", \"line\": 2, \"blind\": \"acatoli\", \"constrained\": \"acatoli\", \"second_seat\": \"ac atoli\", \"why_it_differs\": \"Word division: whether there is a space after the c.\"},\n {\"id\": \"D4\", \"line\": 3, \"blind\": \"qui eam\", \"constrained\": \"qui eam\", \"second_seat\": \"quieum\", \"why_it_differs\": \"Whether the vowel is a or u, and word division.\"},\n {\"id\": \"D5\", \"line\": 4, \"blind\": \"h~eticis\", \"constrained\": \"h~eticis\", \"second_seat\": \"hͦrticis\", \"why_it_differs\": \"What the mark over the h is and whether the next letter is e or r.\"},\n {\"id\": \"D6\", \"line\": 5, \"blind\": \"[...1...]dictione\", \"constrained\": \"[...1...]dictione\", \"second_seat\": \"rdictione\", \"why_it_differs\": \"The second seat reads the initial sign as an r; here it is left as an unresolved gap.\"},\n {\"id\": \"D7\", \"line\": 6, \"blind\": \"puritate\", \"constrained\": \"puritate\", \"second_seat\": \"puntate\", \"why_it_differs\": \"Whether the minims read ri or n.\"},\n {\"id\": \"D8\", \"line\": 6, \"blind\": \"confu~et\", \"constrained\": \"confu~et\", \"second_seat\": \"confuēt\", \"why_it_differs\": \"Whether the mark sits over the u or the e.\"},\n {\"id\": \"D9\", \"line\": 7, \"blind\": \"iure\", \"constrained\": \"iure\", \"second_seat\": \"uire\", \"why_it_differs\": \"Whether the minims read iu or ui.\"},\n {\"id\": \"D10\", \"line\": 8, \"blind\": \"dummo~\", \"constrained\": \"dummo~\", \"second_seat\": \"dummo\", \"why_it_differs\": \"Whether there is a mark over the final o.\"},\n {\"id\": \"D11\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"p̄ret obstatum nec aliq / impechūtum apponat ea / dem .L. tū obseruata melbꝰ\", \"why_it_differs\": \"The second seat gives three lines that are not in this region's ink. They probably belong to the next block and should be rejected for g0r00_b04.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r00 of leaf p_00062 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b04: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 3 small stroke(s) just off the line\n  L2: rows 54-100 of the image; 1 small stroke(s) just off the line\n  L3: rows 100-141 of the image; 2 small stroke(s) just off the line\n  L4: rows 141-183 of the image; 1 small stroke(s) just off the line\n  L5: rows 183-228 of the image; 2 small stroke(s) just off the line\n  L6: rows 228-272 of the image; 2 small stroke(s) just off the line\n  L7: rows 272-313 of the image\n  L8: rows 313-357 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"monitionis elapsum t~r~a\", \"constrained\": \"monitionis elapsum t~r~a\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat starts one line later, so this line is missing from its reading. Its lines are offset by -1 throughout.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ipius\", \"constrained\": \"ip(~)ius\", \"second_seat\": \"ip̄ius\", \"why_it_differs\": \"Whether there is a mark over the p.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"acatoli\", \"constrained\": \"acatoli\", \"second_seat\": \"ac atoli\", \"why_it_differs\": \"Word division: whether there is a space after the c.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"qui eam\", \"constrained\": \"qui eam\", \"second_seat\": \"quieum\", \"why_it_differs\": \"Whether the vowel is a or u, and word division.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"h~eticis\", \"constrained\": \"h~eticis\", \"second_seat\": \"hͦrticis\", \"why_it_differs\": \"What the mark over the h is and whether the next letter is e or r.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"[...1...]dictione\", \"constrained\": \"[...1...]dictione\", \"second_seat\": \"rdictione\", \"why_it_differs\": \"The second seat reads the initial sign as an r; here it is left as an unresolved gap.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"puritate\", \"constrained\": \"puritate\", \"second_seat\": \"puntate\", \"why_it_differs\": \"Whether the minims read ri or n.\"}, {\"id\": \"D8\", \"line\": 6, \"blind\": \"confu~et\", \"constrained\": \"confu~et\", \"second_seat\": \"confuēt\", \"why_it_differs\": \"Whether the mark sits over the u or the e.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"iure\", \"constrained\": \"iure\", \"second_seat\": \"uire\", \"why_it_differs\": \"Whether the minims read iu or ui.\"}, {\"id\": \"D10\", \"line\": 8, \"blind\": \"dummo~\", \"constrained\": \"dummo~\", \"second_seat\": \"dummo\", \"why_it_differs\": \"Whether there is a mark over the final o.\"}, {\"id\": \"D11\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"p̄ret obstatum nec aliq / impechūtum apponat ea / dem .L. tū obseruata melbꝰ\", \"why_it_differs\": \"The second seat gives three lines that are not in this region's ink. They probably belong to the next block and should be rejected for g0r00_b04.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HZr9RffUdvzAgz3wfWGwpa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01RQHVk6eiq5LPZeVXXyPyDR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Srko7AxXpHo9uq1ec4axxb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_0132hFLbwgETkXEzKccPoTQA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01HRa15MyBGdZt3964fxi5zM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MqteHQN8ouhJqxsz6MAiKv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_013mgvqdnRHPJGfinfmtwdbd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01F2GabV3dvb8mZmCmU2HJcL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HZr9RffUdvzAgz3wfWGwpa",
+   "content": "line 1: rows 0-62, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RQHVk6eiq5LPZeVXXyPyDR",
+   "content": "line 2: rows 46-108, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Srko7AxXpHo9uq1ec4axxb",
+   "content": "line 3: rows 92-149, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0132hFLbwgETkXEzKccPoTQA",
+   "content": "line 4: rows 133-191, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HRa15MyBGdZt3964fxi5zM",
+   "content": "line 5: rows 175-236, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MqteHQN8ouhJqxsz6MAiKv",
+   "content": "line 6: rows 220-280, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013mgvqdnRHPJGfinfmtwdbd",
+   "content": "line 7: rows 264-321, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01F2GabV3dvb8mZmCmU2HJcL",
+   "content": "line 8: rows 305-365, magnified x1.97; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g0r00_b04__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "macron/tilde over the t and the final a of the last word",
+     "word": "t~r~a"
+    },
+    {
+     "line": 2,
+     "mark": "a possible stroke over the p",
+     "word": "ip(~)ius"
+    },
+    {
+     "line": 4,
+     "mark": "a stroke over the t",
+     "word": "ext~minatis"
+    },
+    {
+     "line": 4,
+     "mark": "a stroke over the h",
+     "word": "h~eticis"
+    },
+    {
+     "line": 4,
+     "mark": "q with no visible mark at the line end",
+     "word": "absq"
+    },
+    {
+     "line": 5,
+     "mark": "an initial glyph that looks like a reversed c (con-/contra- sign) with a stroke",
+     "word": "[ↄ]dictione"
+    },
+    {
+     "line": 6,
+     "mark": "a stroke over the e of the last syllable",
+     "word": "confu~et"
+    },
+    {
+     "line": 8,
+     "mark": "a stroke over the final o",
+     "word": "dummo~"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "monitionis elapsum t~r~a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ipius exponimus acatoli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cis occupandam qui eam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ext~minatis h~eticis absq",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...1...]dictione possideant et in",
+     "unresolved_spans": [
+      "first glyph: reversed-c-like sign, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "fidei puritate confu~et. Sal",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "uo iure domini principalis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "dummo~ super hoc nullum",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A canonical/decretal passage: after the time set in a warning has run out, the land is offered to Catholics, who are to take it, drive out the heretics and hold it without challenge in purity of faith, saving the right of the principal lord, provided he puts up no obstacle. This is used only to test whether the letters admit each word, never to supply words.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "monitionis elapsum t~r~a",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ip(~)ius exponimus acatoli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cis occupandam qui eam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ext~minatis h~eticis absq",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "[...1...]dictione possideant et in",
+     "unresolved_spans": [
+      "initial sign, 1 glyph"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "fidei puritate confu~et. Sal",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "uo iure domini principalis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "dummo~ super hoc nullum",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "from": "t~r~a",
+     "to": "terram"
+    },
+    {
+     "line": 2,
+     "from": "ip(~)ius",
+     "to": "ipsius"
+    },
+    {
+     "line": 2,
+     "from": "acatoli|cis",
+     "to": "catholicis (the leading a is unexplained; it may be a ligature/c form)"
+    },
+    {
+     "line": 4,
+     "from": "ext~minatis",
+     "to": "exterminatis"
+    },
+    {
+     "line": 4,
+     "from": "h~eticis",
+     "to": "hereticis"
+    },
+    {
+     "line": 4,
+     "from": "absq",
+     "to": "absque"
+    },
+    {
+     "line": 5,
+     "from": "[...1...]dictione",
+     "to": "left unexpanded: the sign suggests contra-, but the letters do not settle it"
+    },
+    {
+     "line": 6,
+     "from": "confu~et",
+     "to": "conservent (taking the f as long s and the mark as -r-/-n-)"
+    },
+    {
+     "line": 8,
+     "from": "dummo~",
+     "to": "dummodo"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2: what reads as 'acatoli' may be 'ac atoli' or a c-ligature. The expansion 'catholicis' leaves the leading a unexplained.",
+    "L3: 'eam' against the second seat's 'eum'. The minims are ambiguous, and 'eam' is preferred because it agrees with terram.",
+    "L5: the initial sign is left as an unresolved gap. 'contradictione' is plausible, but no bank lookup was made and the glyph is not certain.",
+    "L6: 'confu~et' is read diplomatically (f/long-s ambiguity). 'conservent' is an expansion, not something the letters prove.",
+    "No authority-bank lookups were made, so no reading is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    "A faint large letter-like loop (e/o shape) right of the column at about rows 95-170: show-through or offset, not writing of this region.",
+    "Ink fragments along the top edge (rows 0-8): descenders of the line above this region, painted-out residue, not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "status": "read as 'monitionis elapsum t~r~a'; 3 off-line strokes = the marks over t and a, and descender tips from the line above"
+     },
+     {
+      "line": 2,
+      "status": "read as 'ip(~)ius exponimus acatoli'; 1 off-line stroke = the mark over the p / descender of p"
+     },
+     {
+      "line": 3,
+      "status": "read as 'cis occupandam qui eam'; 2 off-line strokes = descenders of p and q"
+     },
+     {
+      "line": 4,
+      "status": "read as 'ext~minatis h~eticis absq'; 1 off-line stroke = the mark over t / the h ascender"
+     },
+     {
+      "line": 5,
+      "status": "read as '[...1...]dictione possideant et in'; 2 off-line strokes = the initial sign's flourish and long-s ascenders"
+     },
+     {
+      "line": 6,
+      "status": "read as 'fidei puritate confu~et. Sal'; 2 off-line strokes = the mark over e and descender of p"
+     },
+     {
+      "line": 7,
+      "status": "read as 'uo iure domini principalis'"
+     },
+     {
+      "line": 8,
+      "status": "read as 'dummo~ super hoc nullum'; 2 off-line strokes = the mark over o and descender of p"
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "monitionis elapsum t~r~a",
+     "constrained": "monitionis elapsum t~r~a",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat starts one line later, so this line is missing from its reading. Its lines are offset by -1 throughout."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ipius",
+     "constrained": "ip(~)ius",
+     "second_seat": "ip̄ius",
+     "why_it_differs": "Whether there is a mark over the p."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "acatoli",
+     "constrained": "acatoli",
+     "second_seat": "ac atoli",
+     "why_it_differs": "Word division: whether there is a space after the c."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "qui eam",
+     "constrained": "qui eam",
+     "second_seat": "quieum",
+     "why_it_differs": "Whether the vowel is a or u, and word division."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "h~eticis",
+     "constrained": "h~eticis",
+     "second_seat": "hͦrticis",
+     "why_it_differs": "What the mark over the h is and whether the next letter is e or r."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "[...1...]dictione",
+     "constrained": "[...1...]dictione",
+     "second_seat": "rdictione",
+     "why_it_differs": "The second seat reads the initial sign as an r; here it is left as an unresolved gap."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "puritate",
+     "constrained": "puritate",
+     "second_seat": "puntate",
+     "why_it_differs": "Whether the minims read ri or n."
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "blind": "confu~et",
+     "constrained": "confu~et",
+     "second_seat": "confuēt",
+     "why_it_differs": "Whether the mark sits over the u or the e."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "iure",
+     "constrained": "iure",
+     "second_seat": "uire",
+     "why_it_differs": "Whether the minims read iu or ui."
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "blind": "dummo~",
+     "constrained": "dummo~",
+     "second_seat": "dummo",
+     "why_it_differs": "Whether there is a mark over the final o."
+    },
+    {
+     "id": "D11",
+     "line": 9,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "p̄ret obstatum nec aliq / impechūtum apponat ea / dem .L. tū obseruata melbꝰ",
+     "why_it_differs": "The second seat gives three lines that are not in this region's ink. They probably belong to the next block and should be rejected for g0r00_b04."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  31739,
+  12249,
+  39019
+ ],
+ "usd": 0.6247,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,511 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r06",
+ "unit": "g1r06_b05",
+ "first_line": 33,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b05: 8 line(s), 1 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-108 of the image; 2 small stroke(s) just off the line\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-180 of the image\n  L6: rows 180-213 of the image\n  L7: rows 213-246 of the image\n  L8: rows 246-280 of the image\n  M6: large, at x 81-207, y 147-216 (30% across, 51% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  miraclo\n  ſe hreſis\n  -c\n  Txim.\n  noīs. ia\n  nom̄. ac\n  -D\n  Iamatiꝰ\n  i. ſponat.\n  -c\n  Greali\n  bꝰ. aneſto\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"punctus after the numeral 'xiiii'\", \"position\": \"end of line, on the baseline\"},\n  {\"line\": 2, \"mark\": \"possible suspension stroke over 'nois'\", \"position\": \"above the 'oi'; faint, not certain\"},\n  {\"line\": 2, \"mark\": \"punctus on each side of the first 'i'\", \"position\": \"middle of the line\"},\n  {\"line\": 3, \"mark\": \"possible suspension stroke over 'nomi'\", \"position\": \"above the 'mi'; faint, not certain\"},\n  {\"line\": 3, \"mark\": \"punctus after 'nomi' and after 'ac'\", \"position\": \"middle and end of the line\"},\n  {\"line\": 4, \"mark\": \"colon or 9-shaped sign after 'ti'\", \"position\": \"end of the line, near the top; it is not clear whether this is punctuation or the -us sign (ꝰ)\"},\n  {\"line\": 5, \"mark\": \"punctus after 'i' and after 'sponat'\", \"position\": \"start and end of the line\"},\n  {\"line\": 7, \"mark\": \"letter after 'b' shaped like 'y'; possibly the ꝫ sign\", \"position\": \"second glyph, dropping below the line, followed by a punctus\"},\n  {\"line\": 7, \"mark\": \"punctus on each side of 'i'\", \"position\": \"middle of the line\"},\n  {\"line\": 8, \"mark\": \"sign shaped like '7' (tironian et ⁊)\", \"position\": \"between 'no' and 'hys'\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"Cxiiii.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"nois.i.i\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"nomi.ac.\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"Iamati:\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"i.sponat.\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"C[...1...]ncali\", \"unresolved_spans\": [\"glyph 2: 'o' or a broken 'r'\"]},\n  {\"line\": 7, \"text\": \"by.i.nesto\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"no7hys\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Short interlinear-style glosses in a gloss column. Each one starts with a decorated initial (C, I, C), and the left margin has guide letters (-c, -D, -c) telling the decorator which initial to paint. The content looks like word-for-word glosses using 'i.' (id est = 'that is'): 'nois' probably stands for nominis, 'nomi' for nomine, and 'i. sponat' for something like 'that is, ...'. I did not use the reference banks, so no expansion has been checked against the abbreviation inventory. Where the letters allow more than one reading, I have left it open.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"Cxiiii.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"nois. i. i\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"nomi. ac.\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"Iamati:\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"i. sponat.\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"C[...1...]ncali\", \"unresolved_spans\": [\"glyph 2\"]},\n  {\"line\": 7, \"text\": \"by. i. nesto\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"no⁊hys\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 2, \"diplomatic\": \"nois\", \"expanded\": \"no(min)is\", \"status\": \"tentative; the suspension stroke is not certain and the bank was not checked\"},\n  {\"line\": 3, \"diplomatic\": \"nomi\", \"expanded\": \"nomi(ne)?\", \"status\": \"tentative\"},\n  {\"line\": 2, \"diplomatic\": \"i.\", \"expanded\": \"i(d est)\", \"status\": \"standard gloss sign; not checked against the bank\"},\n  {\"line\": 5, \"diplomatic\": \"i.\", \"expanded\": \"i(d est)\", \"status\": \"same as line 2\"},\n  {\"line\": 7, \"diplomatic\": \"i.\", \"expanded\": \"i(d est)\", \"status\": \"same as line 2\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No bank lookups were made, so every expansion is unverified.\",\n  \"L4: the sign after 'Iamati' could be a colon or the -us sign (ꝰ). The second seat reads ꝰ; the ink does not decide it.\",\n  \"L6: the second glyph is uncertain (o or r). The second seat reads 'Greali' and I read 'C?ncali'.\",\n  \"L7: the second glyph could be the letter 'y' or the ꝫ sign. The second seat reads 'bꝰ'.\",\n  \"L8 ('no⁊hys') is missing from the second seat.\",\n  \"The second seat's lines 'miraclo' and 'ſe hreſis' come from ink outside this region, which is painted out in this image.\"\n],\n\"unclassified_marks\": [\n  {\"where\": \"left margin at L1, L4, L6\", \"what\": \"not writing of the text: guide letters '-c', '-D', '-c' telling the decorator which initial to paint\"},\n  {\"where\": \"top edge, rows 0-8\", \"what\": \"cut-off traces belonging to the region above; not read\"}\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": 1, \"answer\": \"read in line 1 as 'Cxiiii.'; the stroke just off the line is the marginal guide letter '-c'\"},\n    {\"line\": 2, \"answer\": \"read in line 2 as 'nois. i. i'; the stroke just off the line is probably attached to 'nois' as a suspension stroke\"},\n    {\"line\": 3, \"answer\": \"read in line 3 as 'nomi. ac.'; the 2 strokes just off the line are attached to 'nomi' as a suspension stroke and to 'ac' as a punctus\"},\n    {\"line\": 4, \"answer\": \"read in line 4 as 'Iamati:'; the stroke just off the line is the marginal guide letter '-D'\"},\n    {\"line\": 5, \"answer\": \"read in line 5 as 'i. sponat.'\"},\n    {\"line\": 6, \"answer\": \"read in line 6 as 'C[...1...]ncali'; the marginal guide '-c' is also present\"},\n    {\"line\": 7, \"answer\": \"read in line 7 as 'by. i. nesto'\"},\n    {\"line\": 8, \"answer\": \"read in line 8 as 'no⁊hys'\"}\n  ],\n  \"items\": [\n    {\"item\": \"M6\", \"answer\": \"not writing: the decorated initial C of line 6 together with the long pen-flourish tail running to the right from the end of line 5 ('sponat')\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"miraclo / ſe hreſis\", \"why_it_differs\": \"These lines lie outside this region's ink, which is painted out here.\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"Cxiiii.\", \"constrained\": \"Cxiiii.\", \"second_seat\": \"-c Txim.\", \"why_it_differs\": \"Initial C or T; four minims 'iiii' versus 'im'; the second seat put the marginal guide letter inline.\"},\n  {\"id\": \"D3\", \"line\": 2, \"blind\": \"nois.i.i\", \"constrained\": \"nois. i. i\", \"second_seat\": \"noīs. ia\", \"why_it_differs\": \"Whether there is a suspension stroke over 'nois'; final 'i' versus 'a'.\"},\n  {\"id\": \"D4\", \"line\": 3, \"blind\": \"nomi.ac.\", \"constrained\": \"nomi. ac.\", \"second_seat\": \"nom̄. ac\", \"why_it_differs\": \"'mi' versus 'm' with a macron.\"},\n  {\"id\": \"D5\", \"line\": 4, \"blind\": \"Iamati:\", \"constrained\": \"Iamati:\", \"second_seat\": \"Iamatiꝰ\", \"why_it_differs\": \"Final sign: colon or the -us sign (ꝰ).\"},\n  {\"id\": \"D6\", \"line\": 6, \"blind\": \"C[...1...]ncali\", \"constrained\": \"C[...1...]ncali\", \"second_seat\": \"Greali\", \"why_it_differs\": \"Initial C or G; letters 2-3 read 'on' versus 're'.\"},\n  {\"id\": \"D7\", \"line\": 7, \"blind\": \"by.i.nesto\", \"constrained\": \"by. i. nesto\", \"second_seat\": \"bꝰ. aneſto\", \"why_it_differs\": \"The 'y' versus the -us sign (ꝰ); 'i. n' versus 'an'.\"},\n  {\"id\": \"D8\", \"line\": 8, \"blind\": \"no7hys\", \"constrained\": \"no⁊hys\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out line 8.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b05: 8 line(s), 1 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-108 of the image; 2 small stroke(s) just off the line\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-180 of the image\n  L6: rows 180-213 of the image\n  L7: rows 213-246 of the image\n  L8: rows 246-280 of the image\n  M6: large, at x 81-207, y 147-216 (30% across, 51% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"miraclo / ſe hreſis\", \"why_it_differs\": \"These lines lie outside this region's ink, which is painted out here.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"Cxiiii.\", \"constrained\": \"Cxiiii.\", \"second_seat\": \"-c Txim.\", \"why_it_differs\": \"Initial C or T; four minims 'iiii' versus 'im'; the second seat put the marginal guide letter inline.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"nois.i.i\", \"constrained\": \"nois. i. i\", \"second_seat\": \"noīs. ia\", \"why_it_differs\": \"Whether there is a suspension stroke over 'nois'; final 'i' versus 'a'.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"nomi.ac.\", \"constrained\": \"nomi. ac.\", \"second_seat\": \"nom̄. ac\", \"why_it_differs\": \"'mi' versus 'm' with a macron.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"Iamati:\", \"constrained\": \"Iamati:\", \"second_seat\": \"Iamatiꝰ\", \"why_it_differs\": \"Final sign: colon or the -us sign (ꝰ).\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"C[...1...]ncali\", \"constrained\": \"C[...1...]ncali\", \"second_seat\": \"Greali\", \"why_it_differs\": \"Initial C or G; letters 2-3 read 'on' versus 're'.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"by.i.nesto\", \"constrained\": \"by. i. nesto\", \"second_seat\": \"bꝰ. aneſto\", \"why_it_differs\": \"The 'y' versus the -us sign (ꝰ); 'i. n' versus 'an'.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"no7hys\", \"constrained\": \"no⁊hys\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out line 8.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016yTXHvcTW13cUr2P9rq9rG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01FBHanuEwcFdgfCB7pMfLcd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01WiihHG38B3c4CLtC4VRPme",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01RhXKuXPHu5119WMgiTbW5j",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_013Zm7iCny2odvdeAGsfd6gn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_017vADSDb6idg5HZauA4AmZr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0185cUXpBxNwP5BXQKZKrBV1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016yTXHvcTW13cUr2P9rq9rG",
+   "content": "line 1: rows 0-54, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FBHanuEwcFdgfCB7pMfLcd",
+   "content": "line 2: rows 38-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WiihHG38B3c4CLtC4VRPme",
+   "content": "line 3: rows 68-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RhXKuXPHu5119WMgiTbW5j",
+   "content": "line 4: rows 100-150, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013Zm7iCny2odvdeAGsfd6gn",
+   "content": "line 6: rows 172-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017vADSDb6idg5HZauA4AmZr",
+   "content": "line 7: rows 205-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0185cUXpBxNwP5BXQKZKrBV1",
+   "content": "line 8: rows 238-288, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b05__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus after the numeral 'xiiii'",
+     "position": "end of line, on the baseline"
+    },
+    {
+     "line": 2,
+     "mark": "possible suspension stroke over 'nois'",
+     "position": "above the 'oi'; faint, not certain"
+    },
+    {
+     "line": 2,
+     "mark": "punctus on each side of the first 'i'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 3,
+     "mark": "possible suspension stroke over 'nomi'",
+     "position": "above the 'mi'; faint, not certain"
+    },
+    {
+     "line": 3,
+     "mark": "punctus after 'nomi' and after 'ac'",
+     "position": "middle and end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "colon or 9-shaped sign after 'ti'",
+     "position": "end of the line, near the top; it is not clear whether this is punctuation or the -us sign (ꝰ)"
+    },
+    {
+     "line": 5,
+     "mark": "punctus after 'i' and after 'sponat'",
+     "position": "start and end of the line"
+    },
+    {
+     "line": 7,
+     "mark": "letter after 'b' shaped like 'y'; possibly the ꝫ sign",
+     "position": "second glyph, dropping below the line, followed by a punctus"
+    },
+    {
+     "line": 7,
+     "mark": "punctus on each side of 'i'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 8,
+     "mark": "sign shaped like '7' (tironian et ⁊)",
+     "position": "between 'no' and 'hys'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "Cxiiii.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nois.i.i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nomi.ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Iamati:",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "i.sponat.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "C[...1...]ncali",
+     "unresolved_spans": [
+      "glyph 2: 'o' or a broken 'r'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "by.i.nesto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "no7hys",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Short interlinear-style glosses in a gloss column. Each one starts with a decorated initial (C, I, C), and the left margin has guide letters (-c, -D, -c) telling the decorator which initial to paint. The content looks like word-for-word glosses using 'i.' (id est = 'that is'): 'nois' probably stands for nominis, 'nomi' for nomine, and 'i. sponat' for something like 'that is, ...'. I did not use the reference banks, so no expansion has been checked against the abbreviation inventory. Where the letters allow more than one reading, I have left it open.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Cxiiii.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nois. i. i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nomi. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "Iamati:",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "i. sponat.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "C[...1...]ncali",
+     "unresolved_spans": [
+      "glyph 2"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "by. i. nesto",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "no⁊hys",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "diplomatic": "nois",
+     "expanded": "no(min)is",
+     "status": "tentative; the suspension stroke is not certain and the bank was not checked"
+    },
+    {
+     "line": 3,
+     "diplomatic": "nomi",
+     "expanded": "nomi(ne)?",
+     "status": "tentative"
+    },
+    {
+     "line": 2,
+     "diplomatic": "i.",
+     "expanded": "i(d est)",
+     "status": "standard gloss sign; not checked against the bank"
+    },
+    {
+     "line": 5,
+     "diplomatic": "i.",
+     "expanded": "i(d est)",
+     "status": "same as line 2"
+    },
+    {
+     "line": 7,
+     "diplomatic": "i.",
+     "expanded": "i(d est)",
+     "status": "same as line 2"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank lookups were made, so every expansion is unverified.",
+    "L4: the sign after 'Iamati' could be a colon or the -us sign (ꝰ). The second seat reads ꝰ; the ink does not decide it.",
+    "L6: the second glyph is uncertain (o or r). The second seat reads 'Greali' and I read 'C?ncali'.",
+    "L7: the second glyph could be the letter 'y' or the ꝫ sign. The second seat reads 'bꝰ'.",
+    "L8 ('no⁊hys') is missing from the second seat.",
+    "The second seat's lines 'miraclo' and 'ſe hreſis' come from ink outside this region, which is painted out in this image."
+   ],
+   "unclassified_marks": [
+    {
+     "where": "left margin at L1, L4, L6",
+     "what": "not writing of the text: guide letters '-c', '-D', '-c' telling the decorator which initial to paint"
+    },
+    {
+     "where": "top edge, rows 0-8",
+     "what": "cut-off traces belonging to the region above; not read"
+    }
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'Cxiiii.'; the stroke just off the line is the marginal guide letter '-c'"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2 as 'nois. i. i'; the stroke just off the line is probably attached to 'nois' as a suspension stroke"
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3 as 'nomi. ac.'; the 2 strokes just off the line are attached to 'nomi' as a suspension stroke and to 'ac' as a punctus"
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4 as 'Iamati:'; the stroke just off the line is the marginal guide letter '-D'"
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5 as 'i. sponat.'"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6 as 'C[...1...]ncali'; the marginal guide '-c' is also present"
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7 as 'by. i. nesto'"
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8 as 'no⁊hys'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M6",
+      "answer": "not writing: the decorated initial C of line 6 together with the long pen-flourish tail running to the right from the end of line 5 ('sponat')"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "miraclo / ſe hreſis",
+     "why_it_differs": "These lines lie outside this region's ink, which is painted out here."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "Cxiiii.",
+     "constrained": "Cxiiii.",
+     "second_seat": "-c Txim.",
+     "why_it_differs": "Initial C or T; four minims 'iiii' versus 'im'; the second seat put the marginal guide letter inline."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "nois.i.i",
+     "constrained": "nois. i. i",
+     "second_seat": "noīs. ia",
+     "why_it_differs": "Whether there is a suspension stroke over 'nois'; final 'i' versus 'a'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "nomi.ac.",
+     "constrained": "nomi. ac.",
+     "second_seat": "nom̄. ac",
+     "why_it_differs": "'mi' versus 'm' with a macron."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "Iamati:",
+     "constrained": "Iamati:",
+     "second_seat": "Iamatiꝰ",
+     "why_it_differs": "Final sign: colon or the -us sign (ꝰ)."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "C[...1...]ncali",
+     "constrained": "C[...1...]ncali",
+     "second_seat": "Greali",
+     "why_it_differs": "Initial C or G; letters 2-3 read 'on' versus 're'."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "by.i.nesto",
+     "constrained": "by. i. nesto",
+     "second_seat": "bꝰ. aneſto",
+     "why_it_differs": "The 'y' versus the -us sign (ꝰ); 'i. n' versus 'an'."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "no7hys",
+     "constrained": "no⁊hys",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat leaves out line 8."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  16364,
+  9208,
+  24221
+ ],
+ "usd": 0.4209,
+ "protocol": "compact-fresh-adj"
+}

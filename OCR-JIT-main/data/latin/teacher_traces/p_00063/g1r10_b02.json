@@ -1,0 +1,764 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r10",
+ "unit": "g1r10_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b02: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image; 2 small stroke(s) just off the line\n  L2: rows 41-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-109 of the image; 1 small stroke(s) just off the line\n  L4: rows 109-142 of the image\n  L5: rows 142-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-251 of the image; 1 small stroke(s) just off the line\n  L8: rows 251-281 of the image\n  M1: large, at x 155-209, y 15-217 (40% across, 5% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cũqđ ipri.\n  qđ aut\n  cum teip\n  s. gn̄a lice\n  ⁊ alijs mi\n  tismꝰ tẽs\n  pot̃ dici hr\n  ticus nti\n  no. exͣ. de\n  hrtic. ealt\n  h\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GrVMMbv9FfLzLFd3VqDp7z",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hrticus\"}"
+     }
+    },
+    {
+     "id": "toolu_017ZUVKsL35vBTLxnNihgLkw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"gn\\u0304alr\"}"
+     }
+    },
+    {
+     "id": "toolu_01E7cPcjNjYct8z1XjckAwqy",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"aliq3\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GrVMMbv9FfLzLFd3VqDp7z",
+   "content": "{\"query\": \"hrticus\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017ZUVKsL35vBTLxnNihgLkw",
+   "content": "{\"query\": \"gn̄alr\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"gnalr\", \"expansions\": [\"generaliter\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"gnalr\", \"expansions\": [\"generaliter\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01E7cPcjNjYct8z1XjckAwqy",
+   "content": "{\"query\": \"aliq3\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"3-shaped sign after 'aliq'\", \"position\": \"end of word 1, on the line\"},\n {\"line\": 1, \"mark\": \"possible stroke over 'pri' / small stroke just off the line\", \"position\": \"above word 2\"},\n {\"line\": 1, \"mark\": \"punctus\", \"position\": \"end of line\"},\n {\"line\": 2, \"mark\": \"small stroke over the first glyph, or a stroke through it\", \"position\": \"word 1\"},\n {\"line\": 2, \"mark\": \"punctus\", \"position\": \"before 'aut'\"},\n {\"line\": 2, \"mark\": \"possible macron over 'u' of 'aut'\", \"position\": \"above word 2\"},\n {\"line\": 3, \"mark\": \"punctus\", \"position\": \"end of line\"},\n {\"line\": 4, \"mark\": \"punctus after 's'\", \"position\": \"word 1\"},\n {\"line\": 4, \"mark\": \"macron over 'gn'\", \"position\": \"above word 2, glyphs 2-3\"},\n {\"line\": 4, \"mark\": \"stroke on the final 'r'\", \"position\": \"end of word 2\"},\n {\"line\": 5, \"mark\": \"tironian et '⁊'\", \"position\": \"start of line\"},\n {\"line\": 6, \"mark\": \"superscript hook after 'm' (-us sign?)\", \"position\": \"middle of line\"},\n {\"line\": 6, \"mark\": \"tilde over 'e'\", \"position\": \"last word\"},\n {\"line\": 7, \"mark\": \"stroke on 't' of 'pot'\", \"position\": \"word 1\"},\n {\"line\": 7, \"mark\": \"stroke across the ascender of 'h' in 'hr'\", \"position\": \"last word\"},\n {\"line\": 8, \"mark\": \"punctus or stroke between words\", \"position\": \"middle and end of line\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"aliq3 ipri.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"[...1...] .aut ut\", \"unresolved_spans\": [\"glyph 1: q with a stroke, or q followed by j/1\"]},\n {\"line\": 3, \"text\": \"cum teip.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"s. gnalr\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"⁊ alijs mi\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"tis m[...2...]s\", \"unresolved_spans\": [\"after m: a hooked sign and a tall letter (s/t/l?) with a mark, 2 glyphs\"]},\n {\"line\": 7, \"text\": \"pot dici hr\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"ticus nt[...1...]\", \"unresolved_spans\": [\"final glyph: a, ⁊ or a punctus\"]}\n],\n\"context_named\": \"A gloss on the canon-law topic of heresy (pot. dici hr|ticus, 'can be called a heretic'). In line 4, 'gn̄alr̄' fits the attested inventory form for generaliter. Line 1's 'aliqꝫ' and the 'hr|ticus' form are not in the inventory.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"aliqꝫ ipri.\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"[...1...] .aut ut\", \"unresolved_spans\": [\"glyph 1\"]},\n {\"line\": 3, \"text\": \"cum teip.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"s. gn̄alr̄\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"⁊ alijs mi\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"tis m[...2...]s\", \"unresolved_spans\": [\"2 glyphs\"]},\n {\"line\": 7, \"text\": \"pot̃ dici hr\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"ticus nt[...1...]\", \"unresolved_spans\": [\"final glyph\"]}\n],\n\"expansion\": [\n {\"line\": 1, \"text\": \"[...5...] ipri.\"},\n {\"line\": 2, \"text\": \"[...1...] aut ut\"},\n {\"line\": 3, \"text\": \"cum teip.\"},\n {\"line\": 4, \"text\": \"s. generaliter\"},\n {\"line\": 5, \"text\": \"et aliis mi\"},\n {\"line\": 6, \"text\": \"tis m[...2...]s\"},\n {\"line\": 7, \"text\": \"potest dici [...2...]\"},\n {\"line\": 8, \"text\": \"ticus nt[...1...]\"}\n],\n\"constrained_by_authority\": [\n {\"line\": 4, \"span\": \"gn̄alr̄\", \"authority\": \"lookup_abbreviation: gnalr = generaliter (mark above:2,3)\", \"rejected_rival\": \"none returned; the letters already admit this reading\"}\n],\n\"flags\": [\n \"L1 'aliqꝫ': not in the inventory; left unexpanded.\",\n \"L7-8 'hr|ticus': not in the inventory, so I have not expanded the 'hr' to here-, even though the context suggests it.\",\n \"L7 'pot̃' expanded as potest from the letters only, without an inventory check.\",\n \"The second seat gives 3 more lines ('no. exͣ. de', 'hrtic. ealt', 'h') that are not in this image of 8 lines. They are outside this region.\"\n],\n\"unclassified_marks\": [\n \"M1 (x 155-209, y 15-217): sits on the right-hand line endings of lines 1-6. I take it to be that ink, not a separate mark, but this is uncertain.\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'aliqꝫ ipri.'; the 2 strokes off the line belong to 'ipri' as a mark and to the line above, which is cut off and not read\",\n  \"L2: read; the stroke off the line is attached to glyph 1 as a mark\",\n  \"L3: read; the stroke off the line is attached to 'teip' (the p's descender)\",\n  \"L4: read as 's. gn̄alr̄'\",\n  \"L5: read; the stroke off the line is attached to '⁊' and the j-descender\",\n  \"L6: read; the stroke off the line is attached to 'm' as the superscript hook\",\n  \"L7: read; the stroke off the line is attached to 'hr' as the h's ascender stroke\",\n  \"L8: read as 'ticus nt[...1...]'\"\n ],\n \"items\": [\"M1: read in lines 1-6 as their line-final letters (uncertain)\"]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"aliq3 ipri.\", \"constrained\": \"aliqꝫ ipri.\", \"second_seat\": \"cũqđ ipri.\", \"why_it_differs\": \"First word: I see 'aliqꝫ' with an l ascender; the second seat sees 'cũqđ'.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] .aut ut\", \"constrained\": \"[...1...] .aut ut\", \"second_seat\": \"qđ aut\", \"why_it_differs\": \"The second seat reads glyph 1 as 'qđ' and leaves out the final 'ut'.\"},\n {\"id\": \"D3\", \"line\": 3, \"blind\": \"cum teip.\", \"constrained\": \"cum teip.\", \"second_seat\": \"cum teip\", \"why_it_differs\": \"Only the final punctus differs.\"},\n {\"id\": \"D4\", \"line\": 4, \"blind\": \"s. gnalr\", \"constrained\": \"s. gn̄alr̄\", \"second_seat\": \"s. gn̄a lice\", \"why_it_differs\": \"The ending: I read 'lr̄' (generaliter, which the inventory attests); the second seat reads 'lice'.\"},\n {\"id\": \"D5\", \"line\": 6, \"blind\": \"tis m[...2...]s\", \"constrained\": \"tis m[...2...]s\", \"second_seat\": \"tismꝰ tẽs\", \"why_it_differs\": \"The second seat settles the 2 glyphs I left unresolved as 'ꝰ tẽ'.\"},\n {\"id\": \"D6\", \"line\": 7, \"blind\": \"pot dici hr\", \"constrained\": \"pot̃ dici hr\", \"second_seat\": \"pot̃ dici hr\", \"why_it_differs\": \"In the blind pass I did not record the mark on 'pot'.\"},\n {\"id\": \"D7\", \"line\": 8, \"blind\": \"ticus nt[...1...]\", \"constrained\": \"ticus nt[...1...]\", \"second_seat\": \"ticus nti\", \"why_it_differs\": \"The final glyph: 'i' in the second seat; a, ⁊ or a punctus are possible to me.\"},\n {\"id\": \"D8\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"no. exͣ. de / hrtic. ealt / h\", \"why_it_differs\": \"The second seat has lines that are not in this region's image.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r10 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r10_b02: 8 line(s), 1 item(s).\n  L1: rows 8-41 of the image; 2 small stroke(s) just off the line\n  L2: rows 41-76 of the image; 1 small stroke(s) just off the line\n  L3: rows 76-109 of the image; 1 small stroke(s) just off the line\n  L4: rows 109-142 of the image\n  L5: rows 142-180 of the image; 1 small stroke(s) just off the line\n  L6: rows 180-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-251 of the image; 1 small stroke(s) just off the line\n  L8: rows 251-281 of the image\n  M1: large, at x 155-209, y 15-217 (40% across, 5% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"aliq3 ipri.\", \"constrained\": \"aliqꝫ ipri.\", \"second_seat\": \"cũqđ ipri.\", \"why_it_differs\": \"First word: I see 'aliqꝫ' with an l ascender; the second seat sees 'cũqđ'.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] .aut ut\", \"constrained\": \"[...1...] .aut ut\", \"second_seat\": \"qđ aut\", \"why_it_differs\": \"The second seat reads glyph 1 as 'qđ' and leaves out the final 'ut'.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"cum teip.\", \"constrained\": \"cum teip.\", \"second_seat\": \"cum teip\", \"why_it_differs\": \"Only the final punctus differs.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"s. gnalr\", \"constrained\": \"s. gn̄alr̄\", \"second_seat\": \"s. gn̄a lice\", \"why_it_differs\": \"The ending: I read 'lr̄' (generaliter, which the inventory attests); the second seat reads 'lice'.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"tis m[...2...]s\", \"constrained\": \"tis m[...2...]s\", \"second_seat\": \"tismꝰ tẽs\", \"why_it_differs\": \"The second seat settles the 2 glyphs I left unresolved as 'ꝰ tẽ'.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"pot dici hr\", \"constrained\": \"pot̃ dici hr\", \"second_seat\": \"pot̃ dici hr\", \"why_it_differs\": \"In the blind pass I did not record the mark on 'pot'.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"ticus nt[...1...]\", \"constrained\": \"ticus nt[...1...]\", \"second_seat\": \"ticus nti\", \"why_it_differs\": \"The final glyph: 'i' in the second seat; a, ⁊ or a punctus are possible to me.\"}, {\"id\": \"D8\", \"line\": 9, \"blind\": \"\", \"constrained\": \"\", \"second_seat\": \"no. exͣ. de / hrtic. ealt / h\", \"why_it_differs\": \"The second seat has lines that are not in this region's image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SrTgXisJDYerEAPzpWtvZ2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019DbiMsFmwL7TBftLWBa2td",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01S8zHwoRdVhhoRfBTt5vqXm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01UZhoKrwzEcFGDN6TZTPixa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_011xVtXhn7drc2qVhdN8E1yG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01LpJS4tXWq6mhoYFV1QWkMB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_017chUTFTthJ4q1dQ5fyPKVu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SrTgXisJDYerEAPzpWtvZ2",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019DbiMsFmwL7TBftLWBa2td",
+   "content": "line 2: rows 33-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S8zHwoRdVhhoRfBTt5vqXm",
+   "content": "line 3: rows 68-117, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UZhoKrwzEcFGDN6TZTPixa",
+   "content": "line 4: rows 101-150, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011xVtXhn7drc2qVhdN8E1yG",
+   "content": "line 6: rows 172-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LpJS4tXWq6mhoYFV1QWkMB",
+   "content": "line 7: rows 207-259, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017chUTFTthJ4q1dQ5fyPKVu",
+   "content": "line 8: rows 243-289, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r10_b02__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 6,
+   "tool_calls": [
+    {
+     "id": "toolu_01TxpWenrrXr4Xa9RvToiKH7",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"gn\\u0304alr\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_0112x5aR1CNcWL13kJYDrutx",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"gn\\u0304alit\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01VxsVfeTDZ8saBXiHsB6s4J",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"aliq\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_01Vdxqe5L7Jeu6pTVKjqumu9",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pot\\u0303\"}"
+     }
+    },
+    {
+     "id": "toolu_01SgsEindC63kJ9tGSQahi3Z",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hr\"}"
+     }
+    },
+    {
+     "id": "toolu_019cnEyR4NfuwVq7pzas2Ldf",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"m\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TxpWenrrXr4Xa9RvToiKH7",
+   "content": "{\"query\": \"gn̄alr̄\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"gnalr\", \"expansions\": [\"generaliter\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"gnalr\", \"expansions\": [\"generaliter\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0112x5aR1CNcWL13kJYDrutx",
+   "content": "{\"query\": \"gn̄alit̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VxsVfeTDZ8saBXiHsB6s4J",
+   "content": "{\"query\": \"aliqꝫ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Vdxqe5L7Jeu6pTVKjqumu9",
+   "content": "{\"query\": \"pot̃\", \"n_hits\": 6, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"pot\", \"expansions\": [\"pontificatus\"], \"mark_layer\": \"above:1,3|groundline:6|below:9\"}, {\"characters\": \"pot\", \"expansions\": [\"potest\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}, {\"characters\": \"pot\", \"expansions\": [\"potest\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"pot\", \"expansions\": [\"potestas\", \"potuit\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"po[t]\", \"expansions\": [\"positis, -potentis\"], \"mark_layer\": \"above:2,3|groundline:6\"}, {\"characters\": \"po[t]\", \"expansions\": [\"ponit\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SgsEindC63kJ9tGSQahi3Z",
+   "content": "{\"query\": \"hr\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"HR\", \"expansions\": [\"haeres\"], \"mark_layer\": \"above:2|groundline:6\"}, {\"characters\": \"HR\", \"expansions\": [\"Henricus Rex\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"hr\", \"expansions\": [\"haeredes\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"hr\", \"expansions\": [\"habere, -haeres, -heremitarum fratrum\"], \"mark_layer\": \"above:2|groundline:6\"}, {\"characters\": \"Hr\", \"expansions\": [\"Henricus de Baila\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"hr\", \"expansions\": [\"haberet\"], \"mark_layer\": \"above:1,2|groundline:6|below:9\"}, {\"characters\": \"hr\", \"expansions\": [\"habetur\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"hr\", \"expansions\": [\"habetur\"], \"mark_layer\": \"above:2|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019cnEyR4NfuwVq7pzas2Ldf",
+   "content": "{\"query\": \"mꝰ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻm\", \"expansions\": [\"commentator\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"M\", \"expansions\": [\"Martinus Gosia\"], \"mark_layer\": \"above:2|groundline:5\"}, {\"characters\": \"M\", \"expansions\": [\"Mulier\"], \"mark_layer\": null}, {\"characters\": \"M\", \"expansions\": [\"mihi\"], \"mark_layer\": \"above:1|groundline:5\"}, {\"characters\": \"m\", \"expansions\": [\"monetae\"], \"mark_layer\": \"above:1,2|groundline:4|below:7\"}, {\"characters\": \"M\", \"expansions\": [\"Manerium\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"M\", \"expansions\": [\"Magnifico\"], \"mark_layer\": null}, {\"characters\": \"M\", \"expansions\": [\"Magister\"], \"mark_layer\": \"groundline:4,5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"aliqꝫ\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"I see four glyphs, a·i·q·ꝫ, with no clear l ascender. The inventory lacks aliqꝫ and the ink does not admit cũqđ.\", \"authority\": null, \"rejected_rivals\": [\"aliqꝫ\", \"cũqđ\"], \"glyph_count\": 4},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"[...1...] .aut ut\", \"text\": \"[...2...] .aut ut\", \"evidence\": \"unresolved\", \"why\": \"The final 'ut' is clearly inked. The opening is q plus a descending stroke, and qđ is not legible.\", \"authority\": null, \"rejected_rivals\": [\"qđ aut\"], \"glyph_count\": 2},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"teip.\", \"text\": \"teip.\", \"evidence\": \"G\", \"why\": \"There is a clear point-like stroke after p at the baseline.\", \"authority\": null, \"rejected_rivals\": [\"teip\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"gn̄alr̄\", \"text\": \"gn̄al[...2...]\", \"evidence\": \"unresolved\", \"why\": \"After l the ink shows two glyphs, i plus c or t. That does not fit lr̄, and lice is not determined.\", \"authority\": null, \"rejected_rivals\": [\"gn̄alr̄\", \"gn̄a lice\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"m[...2...]s\", \"text\": \"m[...2...]s\", \"evidence\": \"unresolved\", \"why\": \"The first glyph is a tall ascender with a mark, not a superscript ꝰ. Nothing settles the two glyphs.\", \"authority\": null, \"rejected_rivals\": [\"mꝰ tẽs\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"pot\", \"text\": \"pot̃\", \"evidence\": \"G\", \"why\": \"A clear abbreviation stroke sits above pot in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"pot\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 8, \"span\": \"nt[...1...]\", \"text\": \"nt[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The final glyph descends below the baseline. That fits ⁊ or z-like shapes, not i, and none is certain.\", \"authority\": null, \"rejected_rivals\": [\"nti\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"This region has only eight lines. The image has no line 9 ink, so the second seat's lines belong elsewhere.\", \"authority\": null, \"rejected_rivals\": [\"no. exͣ. de / hrtic. ealt / h\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "3-shaped sign after 'aliq'",
+     "position": "end of word 1, on the line"
+    },
+    {
+     "line": 1,
+     "mark": "possible stroke over 'pri' / small stroke just off the line",
+     "position": "above word 2"
+    },
+    {
+     "line": 1,
+     "mark": "punctus",
+     "position": "end of line"
+    },
+    {
+     "line": 2,
+     "mark": "small stroke over the first glyph, or a stroke through it",
+     "position": "word 1"
+    },
+    {
+     "line": 2,
+     "mark": "punctus",
+     "position": "before 'aut'"
+    },
+    {
+     "line": 2,
+     "mark": "possible macron over 'u' of 'aut'",
+     "position": "above word 2"
+    },
+    {
+     "line": 3,
+     "mark": "punctus",
+     "position": "end of line"
+    },
+    {
+     "line": 4,
+     "mark": "punctus after 's'",
+     "position": "word 1"
+    },
+    {
+     "line": 4,
+     "mark": "macron over 'gn'",
+     "position": "above word 2, glyphs 2-3"
+    },
+    {
+     "line": 4,
+     "mark": "stroke on the final 'r'",
+     "position": "end of word 2"
+    },
+    {
+     "line": 5,
+     "mark": "tironian et '⁊'",
+     "position": "start of line"
+    },
+    {
+     "line": 6,
+     "mark": "superscript hook after 'm' (-us sign?)",
+     "position": "middle of line"
+    },
+    {
+     "line": 6,
+     "mark": "tilde over 'e'",
+     "position": "last word"
+    },
+    {
+     "line": 7,
+     "mark": "stroke on 't' of 'pot'",
+     "position": "word 1"
+    },
+    {
+     "line": 7,
+     "mark": "stroke across the ascender of 'h' in 'hr'",
+     "position": "last word"
+    },
+    {
+     "line": 8,
+     "mark": "punctus or stroke between words",
+     "position": "middle and end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "aliq3 ipri.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...1...] .aut ut",
+     "unresolved_spans": [
+      "glyph 1: q with a stroke, or q followed by j/1"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "cum teip.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "s. gnalr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "⁊ alijs mi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tis m[...2...]s",
+     "unresolved_spans": [
+      "after m: a hooked sign and a tall letter (s/t/l?) with a mark, 2 glyphs"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "pot dici hr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ticus nt[...1...]",
+     "unresolved_spans": [
+      "final glyph: a, ⁊ or a punctus"
+     ]
+    }
+   ],
+   "context_named": "A gloss on the canon-law topic of heresy (pot. dici hr|ticus, 'can be called a heretic'). In line 4, 'gn̄alr̄' fits the attested inventory form for generaliter. Line 1's 'aliqꝫ' and the 'hr|ticus' form are not in the inventory.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "aliqꝫ ipri.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...1...] .aut ut",
+     "unresolved_spans": [
+      "glyph 1"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "cum teip.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "s. gn̄alr̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "⁊ alijs mi",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tis m[...2...]s",
+     "unresolved_spans": [
+      "2 glyphs"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "pot̃ dici hr",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ticus nt[...1...]",
+     "unresolved_spans": [
+      "final glyph"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...5...] ipri."
+    },
+    {
+     "line": 2,
+     "text": "[...1...] aut ut"
+    },
+    {
+     "line": 3,
+     "text": "cum teip."
+    },
+    {
+     "line": 4,
+     "text": "s. generaliter"
+    },
+    {
+     "line": 5,
+     "text": "et aliis mi"
+    },
+    {
+     "line": 6,
+     "text": "tis m[...2...]s"
+    },
+    {
+     "line": 7,
+     "text": "potest dici [...2...]"
+    },
+    {
+     "line": 8,
+     "text": "ticus nt[...1...]"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 4,
+     "span": "gn̄alr̄",
+     "authority": "lookup_abbreviation: gnalr = generaliter (mark above:2,3)",
+     "rejected_rival": "none returned; the letters already admit this reading"
+    }
+   ],
+   "flags": [
+    "L1 'aliqꝫ': not in the inventory; left unexpanded.",
+    "L7-8 'hr|ticus': not in the inventory, so I have not expanded the 'hr' to here-, even though the context suggests it.",
+    "L7 'pot̃' expanded as potest from the letters only, without an inventory check.",
+    "The second seat gives 3 more lines ('no. exͣ. de', 'hrtic. ealt', 'h') that are not in this image of 8 lines. They are outside this region."
+   ],
+   "unclassified_marks": [
+    "M1 (x 155-209, y 15-217): sits on the right-hand line endings of lines 1-6. I take it to be that ink, not a separate mark, but this is uncertain."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'aliqꝫ ipri.'; the 2 strokes off the line belong to 'ipri' as a mark and to the line above, which is cut off and not read",
+     "L2: read; the stroke off the line is attached to glyph 1 as a mark",
+     "L3: read; the stroke off the line is attached to 'teip' (the p's descender)",
+     "L4: read as 's. gn̄alr̄'",
+     "L5: read; the stroke off the line is attached to '⁊' and the j-descender",
+     "L6: read; the stroke off the line is attached to 'm' as the superscript hook",
+     "L7: read; the stroke off the line is attached to 'hr' as the h's ascender stroke",
+     "L8: read as 'ticus nt[...1...]'"
+    ],
+    "items": [
+     "M1: read in lines 1-6 as their line-final letters (uncertain)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "aliq3 ipri.",
+     "constrained": "aliqꝫ ipri.",
+     "second_seat": "cũqđ ipri.",
+     "why_it_differs": "First word: I see 'aliqꝫ' with an l ascender; the second seat sees 'cũqđ'."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "[...1...] .aut ut",
+     "constrained": "[...1...] .aut ut",
+     "second_seat": "qđ aut",
+     "why_it_differs": "The second seat reads glyph 1 as 'qđ' and leaves out the final 'ut'."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "cum teip.",
+     "constrained": "cum teip.",
+     "second_seat": "cum teip",
+     "why_it_differs": "Only the final punctus differs."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "s. gnalr",
+     "constrained": "s. gn̄alr̄",
+     "second_seat": "s. gn̄a lice",
+     "why_it_differs": "The ending: I read 'lr̄' (generaliter, which the inventory attests); the second seat reads 'lice'."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "tis m[...2...]s",
+     "constrained": "tis m[...2...]s",
+     "second_seat": "tismꝰ tẽs",
+     "why_it_differs": "The second seat settles the 2 glyphs I left unresolved as 'ꝰ tẽ'."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "pot dici hr",
+     "constrained": "pot̃ dici hr",
+     "second_seat": "pot̃ dici hr",
+     "why_it_differs": "In the blind pass I did not record the mark on 'pot'."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "ticus nt[...1...]",
+     "constrained": "ticus nt[...1...]",
+     "second_seat": "ticus nti",
+     "why_it_differs": "The final glyph: 'i' in the second seat; a, ⁊ or a punctus are possible to me."
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "blind": "",
+     "constrained": "",
+     "second_seat": "no. exͣ. de / hrtic. ealt / h",
+     "why_it_differs": "The second seat has lines that are not in this region's image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "aliqꝫ",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "I see four glyphs, a·i·q·ꝫ, with no clear l ascender. The inventory lacks aliqꝫ and the ink does not admit cũqđ.",
+     "authority": null,
+     "rejected_rivals": [
+      "aliqꝫ",
+      "cũqđ"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...1...] .aut ut",
+     "text": "[...2...] .aut ut",
+     "evidence": "unresolved",
+     "why": "The final 'ut' is clearly inked. The opening is q plus a descending stroke, and qđ is not legible.",
+     "authority": null,
+     "rejected_rivals": [
+      "qđ aut"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "teip.",
+     "text": "teip.",
+     "evidence": "G",
+     "why": "There is a clear point-like stroke after p at the baseline.",
+     "authority": null,
+     "rejected_rivals": [
+      "teip"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "gn̄alr̄",
+     "text": "gn̄al[...2...]",
+     "evidence": "unresolved",
+     "why": "After l the ink shows two glyphs, i plus c or t. That does not fit lr̄, and lice is not determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "gn̄alr̄",
+      "gn̄a lice"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "m[...2...]s",
+     "text": "m[...2...]s",
+     "evidence": "unresolved",
+     "why": "The first glyph is a tall ascender with a mark, not a superscript ꝰ. Nothing settles the two glyphs.",
+     "authority": null,
+     "rejected_rivals": [
+      "mꝰ tẽs"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "pot",
+     "text": "pot̃",
+     "evidence": "G",
+     "why": "A clear abbreviation stroke sits above pot in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "pot"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "nt[...1...]",
+     "text": "nt[...1...]",
+     "evidence": "unresolved",
+     "why": "The final glyph descends below the baseline. That fits ⁊ or z-like shapes, not i, and none is certain.",
+     "authority": null,
+     "rejected_rivals": [
+      "nti"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "This region has only eight lines. The image has no line 9 ink, so the second seat's lines belong elsewhere.",
+     "authority": null,
+     "rejected_rivals": [
+      "no. exͣ. de / hrtic. ealt / h"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  17961,
+  10994,
+  29146
+ ],
+ "usd": 0.7473,
+ "protocol": "compact-fresh-adj"
+}

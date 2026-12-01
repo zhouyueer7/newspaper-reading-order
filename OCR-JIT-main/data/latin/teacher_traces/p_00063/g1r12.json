@@ -1,0 +1,317 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r12",
+ "unit": "g1r12",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r12__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r12 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r12: 3 line(s), 3 item(s).\n  L1: rows 73-106 of the image; 1 small stroke(s) just off the line\n  L2: rows 106-123 of the image\n  L3: rows 123-141 of the image\n  M1: isolated, at x 75-86, y 31-60 (31% across, 12% down)\n  M2: interlinear, at x 90-105, y 80-88 (37% across, 32% down)\n  M3: interlinear, at x 138-147, y 82-85 (57% across, 33% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Sicut in\n  libris\n  adiget\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"id\": \"M2\", \"line\": 1, \"position\": \"interlinear, above letters 2-4 of the first word (x 90-105, y 80-88)\", \"form\": \"short horizontal or slightly wavy stroke; this is a general abbreviation stroke. I have not expanded it.\"}, {\"id\": \"M3\", \"line\": 1, \"position\": \"interlinear, above the end of line 1 (x 138-147, y 82-85)\", \"form\": \"small horizontal stroke; possibly a suspension mark over the last letters. I have not expanded it.\"}, {\"id\": \"L2-a\", \"line\": 2, \"position\": \"the tall letter after the first glyph(s) of line 2\", \"form\": \"a tall ascender, possibly crossed, that may be l with a stroke through it (the legal sign for lex). I cannot confirm the cross at this resolution.\"}],\n \"blind\": [{\"line\": 1, \"text\": \"D[...6...]\", \"unresolved_spans\": [\"[...6...] after the initial D: about 6 minims or letters under the strokes M2 and M3. The shapes do not settle them.\"]},\n           {\"line\": 2, \"text\": \"[...1...] l [...2...]\", \"unresolved_spans\": [\"[...1...] at the start of the line: one letter, u or n or v\", \"[...2...] after the l: a capital P- or R-like letter, then one letter\"]},\n           {\"line\": 3, \"text\": \"adi[...2...]\", \"unresolved_spans\": [\"[...2...] at the end of the line: c/t plus one more letter, or a final -t with an abbreviation\"]}],\n \"context_named\": \"This is a short marginal cross-reference note in three lines. It looks like the usual pattern of an opening word, then a reference introduced by 'in l.' or 'vel', then a verb such as 'adicit' or 'adiecit'. I did not call the reference banks. No rubric or term of art can be read off the ink well enough to look up, and the banks only filter readings the letters already allow.\",\n \"diplomatic\": [{\"line\": 1, \"text\": \"D[...6...]\", \"unresolved_spans\": [\"[...6...]\"]},\n                {\"line\": 2, \"text\": \"[...1...] l [...2...]\", \"unresolved_spans\": [\"[...1...]\", \"[...2...]\"]},\n                {\"line\": 3, \"text\": \"adi[...2...]\", \"unresolved_spans\": [\"[...2...]\"]}],\n \"expansion\": [{\"line\": 1, \"text\": \"D[...6...]\", \"note\": \"Not expanded. The letters under M2 and M3 are not determined.\"}, {\"line\": 2, \"text\": \"[...1...] l(ege)? [...2...]\", \"note\": \"Expanding l to l(ege) is offered only as a possibility. It depends on the crossed stroke being confirmed.\"}, {\"line\": 3, \"text\": \"adi[...2...]\", \"note\": \"Possibly adic(it) or adiec(it). Not committed.\"}],\n \"constrained_by_authority\": [],\n \"flags\": [\"Line 1: the first letter looks like D, but the second seat reads S ('Sicut'). The letter shape has to be decided at zoom.\", \"Line 2: the 'l' may be the crossed-l sign for lex. The cross is unconfirmed.\", \"Line 3: the ending is undetermined. Rivals are -cit, -ct and -get.\"],\n \"unclassified_marks\": [\"M1: an isolated oblique or vertical stroke at x 75-86, y 31-60, well above the note. It is not writing: a stray pen stroke, or possibly a reference or attention sign, which I cannot classify.\"],\n \"ink_checklist\": {\"lines\": [\"L1: read as 'D[...6...]'. The small stroke just off the line is M2 and/or M3, attached to the first word as an abbreviation stroke.\", \"L2: read as '[...1...] l [...2...]'\", \"L3: read as 'adi[...2...]'\"],\n                   \"items\": [\"M1: not writing: an isolated stroke above the note, possibly a sign (see unclassified_marks)\", \"M2: attached to the line 1 word as an abbreviation stroke over letters 2-4\", \"M3: attached to the end of line 1 as a suspension or abbreviation stroke\"]},\n \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"D[...6...]\", \"constrained\": \"D[...6...]\", \"second_seat\": \"Sicut in\", \"why_it_differs\": \"Whether the first letter is D or S. The second seat fills the gap with 'Sicut' and divides off a second word 'in'. My reading sees no clear word break and leaves 6 glyphs unresolved under the abbreviation strokes.\"},\n                   {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] l [...2...]\", \"constrained\": \"[...1...] l [...2...]\", \"second_seat\": \"libris\", \"why_it_differs\": \"The second seat reads one continuous word, 'libris'. My reading sees a separate first letter, a tall l, then a capital-like P/R and one more letter, with no clear -is ending. The questions are the word division and whether the l is crossed.\"},\n                   {\"id\": \"D3\", \"line\": 3, \"blind\": \"adi[...2...]\", \"constrained\": \"adi[...2...]\", \"second_seat\": \"adiget\", \"why_it_differs\": \"We agree on 'adi'. The second seat ends the word in -get. My reading leaves the last 2 glyphs unresolved, with possible readings -cit, -ct or -get. The question is whether the letter after 'adi' is g or c.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r12__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r12 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r12: 3 line(s), 3 item(s).\n  L1: rows 73-106 of the image; 1 small stroke(s) just off the line\n  L2: rows 106-123 of the image\n  L3: rows 123-141 of the image\n  M1: isolated, at x 75-86, y 31-60 (31% across, 12% down)\n  M2: interlinear, at x 90-105, y 80-88 (37% across, 32% down)\n  M3: interlinear, at x 138-147, y 82-85 (57% across, 33% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"D[...6...]\", \"constrained\": \"D[...6...]\", \"second_seat\": \"Sicut in\", \"why_it_differs\": \"Whether the first letter is D or S. The second seat fills the gap with 'Sicut' and divides off a second word 'in'. My reading sees no clear word break and leaves 6 glyphs unresolved under the abbreviation strokes.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"[...1...] l [...2...]\", \"constrained\": \"[...1...] l [...2...]\", \"second_seat\": \"libris\", \"why_it_differs\": \"The second seat reads one continuous word, 'libris'. My reading sees a separate first letter, a tall l, then a capital-like P/R and one more letter, with no clear -is ending. The questions are the word division and whether the l is crossed.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"adi[...2...]\", \"constrained\": \"adi[...2...]\", \"second_seat\": \"adiget\", \"why_it_differs\": \"We agree on 'adi'. The second seat ends the word in -get. My reading leaves the last 2 glyphs unresolved, with possible readings -cit, -ct or -get. The question is whether the letter after 'adi' is g or c.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Wpq6fdUToc6jtAwPe9GR9b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01GoBygGW6TRottn9A44LdDu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_015qH4WX3UpaTSTL5ryMheMz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wpq6fdUToc6jtAwPe9GR9b",
+   "content": "line 1: rows 65-114, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GoBygGW6TRottn9A44LdDu",
+   "content": "line 2: rows 98-131, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015qH4WX3UpaTSTL5ryMheMz",
+   "content": "line 3: rows 115-149, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r12__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r12__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r12__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"D[...6...]\", \"text\": \"D[...6...]\", \"evidence\": \"unresolved\", \"why\": \"First letter is a looped D, not S. The minims under the strokes have no clear word break and stay undetermined.\", \"authority\": null, \"rejected_rivals\": [\"Sicut in\"], \"glyph_count\": 6}, {\"id\": \"D2\", \"line\": 2, \"span\": \"[...1...] l [...2...]\", \"text\": \"[...1...] l [...2...]\", \"evidence\": \"unresolved\", \"why\": \"A separate first glyph, tall l, then a capital-like R/P. No -is ending is visible, so 'libris' is not supported.\", \"authority\": null, \"rejected_rivals\": [\"libris\"], \"glyph_count\": 3}, {\"id\": \"D3\", \"line\": 3, \"span\": \"adi[...2...]\", \"text\": \"adi[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The letter after 'adi' could be c or g under a flourish. The ink does not settle it and no bank can choose.\", \"authority\": null, \"rejected_rivals\": [\"adiget\", \"adicit\"], \"glyph_count\": 2}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "M2",
+     "line": 1,
+     "position": "interlinear, above letters 2-4 of the first word (x 90-105, y 80-88)",
+     "form": "short horizontal or slightly wavy stroke; this is a general abbreviation stroke. I have not expanded it."
+    },
+    {
+     "id": "M3",
+     "line": 1,
+     "position": "interlinear, above the end of line 1 (x 138-147, y 82-85)",
+     "form": "small horizontal stroke; possibly a suspension mark over the last letters. I have not expanded it."
+    },
+    {
+     "id": "L2-a",
+     "line": 2,
+     "position": "the tall letter after the first glyph(s) of line 2",
+     "form": "a tall ascender, possibly crossed, that may be l with a stroke through it (the legal sign for lex). I cannot confirm the cross at this resolution."
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "D[...6...]",
+     "unresolved_spans": [
+      "[...6...] after the initial D: about 6 minims or letters under the strokes M2 and M3. The shapes do not settle them."
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] l [...2...]",
+     "unresolved_spans": [
+      "[...1...] at the start of the line: one letter, u or n or v",
+      "[...2...] after the l: a capital P- or R-like letter, then one letter"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "adi[...2...]",
+     "unresolved_spans": [
+      "[...2...] at the end of the line: c/t plus one more letter, or a final -t with an abbreviation"
+     ]
+    }
+   ],
+   "context_named": "This is a short marginal cross-reference note in three lines. It looks like the usual pattern of an opening word, then a reference introduced by 'in l.' or 'vel', then a verb such as 'adicit' or 'adiecit'. I did not call the reference banks. No rubric or term of art can be read off the ink well enough to look up, and the banks only filter readings the letters already allow.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "D[...6...]",
+     "unresolved_spans": [
+      "[...6...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...] l [...2...]",
+     "unresolved_spans": [
+      "[...1...]",
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "adi[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "D[...6...]",
+     "note": "Not expanded. The letters under M2 and M3 are not determined."
+    },
+    {
+     "line": 2,
+     "text": "[...1...] l(ege)? [...2...]",
+     "note": "Expanding l to l(ege) is offered only as a possibility. It depends on the crossed stroke being confirmed."
+    },
+    {
+     "line": 3,
+     "text": "adi[...2...]",
+     "note": "Possibly adic(it) or adiec(it). Not committed."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 1: the first letter looks like D, but the second seat reads S ('Sicut'). The letter shape has to be decided at zoom.",
+    "Line 2: the 'l' may be the crossed-l sign for lex. The cross is unconfirmed.",
+    "Line 3: the ending is undetermined. Rivals are -cit, -ct and -get."
+   ],
+   "unclassified_marks": [
+    "M1: an isolated oblique or vertical stroke at x 75-86, y 31-60, well above the note. It is not writing: a stray pen stroke, or possibly a reference or attention sign, which I cannot classify."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'D[...6...]'. The small stroke just off the line is M2 and/or M3, attached to the first word as an abbreviation stroke.",
+     "L2: read as '[...1...] l [...2...]'",
+     "L3: read as 'adi[...2...]'"
+    ],
+    "items": [
+     "M1: not writing: an isolated stroke above the note, possibly a sign (see unclassified_marks)",
+     "M2: attached to the line 1 word as an abbreviation stroke over letters 2-4",
+     "M3: attached to the end of line 1 as a suspension or abbreviation stroke"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "D[...6...]",
+     "constrained": "D[...6...]",
+     "second_seat": "Sicut in",
+     "why_it_differs": "Whether the first letter is D or S. The second seat fills the gap with 'Sicut' and divides off a second word 'in'. My reading sees no clear word break and leaves 6 glyphs unresolved under the abbreviation strokes."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "[...1...] l [...2...]",
+     "constrained": "[...1...] l [...2...]",
+     "second_seat": "libris",
+     "why_it_differs": "The second seat reads one continuous word, 'libris'. My reading sees a separate first letter, a tall l, then a capital-like P/R and one more letter, with no clear -is ending. The questions are the word division and whether the l is crossed."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "adi[...2...]",
+     "constrained": "adi[...2...]",
+     "second_seat": "adiget",
+     "why_it_differs": "We agree on 'adi'. The second seat ends the word in -get. My reading leaves the last 2 glyphs unresolved, with possible readings -cit, -ct or -get. The question is whether the letter after 'adi' is g or c."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "D[...6...]",
+     "text": "D[...6...]",
+     "evidence": "unresolved",
+     "why": "First letter is a looped D, not S. The minims under the strokes have no clear word break and stay undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "Sicut in"
+     ],
+     "glyph_count": 6
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...1...] l [...2...]",
+     "text": "[...1...] l [...2...]",
+     "evidence": "unresolved",
+     "why": "A separate first glyph, tall l, then a capital-like R/P. No -is ending is visible, so 'libris' is not supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "libris"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "adi[...2...]",
+     "text": "adi[...2...]",
+     "evidence": "unresolved",
+     "why": "The letter after 'adi' could be c or g under a flourish. The ink does not settle it and no bank can choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "adiget",
+      "adicit"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  2619,
+  3247,
+  5502
+ ],
+ "usd": 0.0776,
+ "protocol": "compact-fresh-adj"
+}

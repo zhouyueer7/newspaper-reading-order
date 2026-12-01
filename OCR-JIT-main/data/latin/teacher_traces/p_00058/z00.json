@@ -1,0 +1,531 @@
+{
+ "leaf": "p_00058",
+ "region": "z00",
+ "unit": "z00",
+ "first_line": 1,
+ "role": "residual-zone",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/z00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z00 of leaf p_00058 (role recorded: residual-zone).\nINK CHECKLIST for z00: 5 line(s), 19 item(s).\n  L1: rows 220-349 of the image\n  L2: rows 657-714 of the image; 1 small stroke(s) just off the line\n  L3: rows 953-1057 of the image\n  L4: rows 1094-1162 of the image; 2 small stroke(s) just off the line\n  L5: rows 1162-1229 of the image\n  M1: isolated, at x 86-88, y 209-240 (4% across, 17% down)\n  M2: large, at x 84-88, y 297-402 (4% across, 25% down)\n  M3: isolated, at x 84-88, y 319-402 (4% across, 27% down)\n  M4: isolated, at x 86-90, y 409-429 (4% across, 34% down)\n  M5: isolated, at x 87-90, y 431-443 (5% across, 36% down)\n  M6: isolated, at x 87-89, y 449-457 (5% across, 37% down)\n  M7: isolated, at x 87-90, y 458-485 (5% across, 38% down)\n  M8: isolated, at x 125-129, y 481-485 (7% across, 40% down)\n  M9: isolated, at x 87-90, y 486-518 (5% across, 41% down)\n  M10: large, at x 13-94, y 519-1097 (1% across, 43% down)\n  M11: interlinear, at x 119-135, y 640-644 (6% across, 53% down)\n  M12: isolated, at x 260-274, y 698-721 (14% across, 58% down)\n  M13: isolated, at x 243-254, y 710-716 (13% across, 59% down)\n  M14: isolated, at x 106-110, y 763-767 (6% across, 64% down)\n  M15: isolated, at x 652-656, y 1076-1079 (34% across, 90% down)\n  M16: interlinear, at x 120-130, y 1110-1126 (6% across, 93% down)\n  M17: interlinear, at x 142-148, y 1117-1129 (7% across, 93% down)\n  M18: interlinear, at x 1831-1846, y 1155-1158 (96% across, 96% down)\n  M19: interlinear, at x 1787-1799, y 1160-1163 (93% across, 97% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  inco citore ac\n  anno tībio morati nō\n  ni finūt de portabūt\n  10. f. 16. E. 3.\n  -f\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01CFp3x3mrxR8TWHtjMvt5gH",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"fu\\u016bt\"}"
+     }
+    },
+    {
+     "id": "toolu_01JkkbWki8HQjTq2VjLKAZpw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"deportab\\u016b\"}"
+     }
+    },
+    {
+     "id": "toolu_01Bft6T4hEVPsct5vaCqXFbe",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u00e3no\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CFp3x3mrxR8TWHtjMvt5gH",
+   "content": "{\"query\": \"fuūt\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JkkbWki8HQjTq2VjLKAZpw",
+   "content": "{\"query\": \"deportabū\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Bft6T4hEVPsct5vaCqXFbe",
+   "content": "{\"query\": \"ãno\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ano\", \"expansions\": [\"ante omnia\"], \"mark_layer\": \"groundline:5,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"subline\":\"1a\",\"mark\":\"a stroke or dot above the first letters of 'iiio'; this could be minims rather than a mark\",\"position\":\"the start of sub-line 1a, about x 1325\"},{\"line\":1,\"subline\":\"1b\",\"mark\":\"a superscript stroke above 'a' of 'ano'\",\"position\":\"the first word of sub-line 1b, about x 1310\"},{\"line\":1,\"subline\":\"1b\",\"mark\":\"a superscript stroke or small letter above 'p' after 'i' ('ip̄io')\",\"position\":\"the second word of sub-line 1b, about x 1360\"},{\"line\":1,\"subline\":\"1b\",\"mark\":\"a macron above 'no'\",\"position\":\"the last word of sub-line 1b, about x 1515\"},{\"line\":1,\"subline\":\"1c\",\"mark\":\"a macron above the minims of 'fuint'\",\"position\":\"the second word of sub-line 1c, about x 1270\"},{\"line\":1,\"subline\":\"1c\",\"mark\":\"a macron above the final minims of 'portabu'\",\"position\":\"the last word of sub-line 1c, about x 1440\"},{\"line\":1,\"subline\":\"1c\",\"mark\":\"a z-shaped mark followed by a colon, after 'portabu'\",\"position\":\"the end of sub-line 1c, about x 1460-1475\"},{\"line\":2,\"mark\":\"a bar with two dots above the first letter\",\"position\":\"above the start of line 2, x 105-135 (the item listed as M11)\"},{\"line\":2,\"mark\":\"a punctus between each pair of groups\",\"position\":\"line 2, throughout\"},{\"line\":2,\"mark\":\"a crossed or barred capital in the fourth group\",\"position\":\"line 2, about x 175\"}],\n\"blind\":[{\"line\":1,\"text\":\"[...4...] errore ac / ano ip̄io morati nō / n fuīt de portabū z:\",\"unresolved_spans\":[\"sub-line 1a, first group: about 4 minim-like glyphs with a mark above, not determined\"]},{\"line\":2,\"text\":\"[...1...].f. ut [...2...]. [...1...]. [...1...].\",\"unresolved_spans\":[\"first glyph (D or O shape)\",\"a 2-glyph group after 'ut' (no/ns/16?)\",\"a barred capital (E/B/ff?)\",\"the last glyph (D/S/2?)\"]},{\"line\":3,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"\",\"unresolved_spans\":[]}],\n\"context_named\":\"Line 1 is a three-line marginal or interlinear gloss in the upper right, between the two text columns. Its vocabulary (deport-, errore, morati) suggests a gloss on deportation or exile, but I could not confirm a specific word sequence from the letters. Line 2 is a short allegation in the left margin, probably a legal reference such as 'ff. ut ...', but no rubric can be read with confidence, so lookup_titulus was not used. The item '-f' at x 243-274 is a separate mark (M12+M13). The listed rows for lines 3-5 contain only the thumb, the page edge and show-through, with no writing.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"[...4...] errore ac / ãno ip̄io morati nō / n fuīt de portabū z:\",\"unresolved_spans\":[\"sub-line 1a, first group: 4 glyphs\"]},{\"line\":2,\"text\":\"[...1...].f. ut [...2...]. [...1...]. [...1...].\",\"unresolved_spans\":[\"four spans as in blind\"]},{\"line\":3,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"span\":\"ãno\",\"expansion\":\"unexpanded\",\"note\":\"The abbreviation bank attests 'ãno' only as 'ante omnia'. That does not fit the letters in context, where 'anno' or a form of 'annus' is more likely, so neither is adopted.\"},{\"line\":1,\"span\":\"fuīt\",\"expansion\":\"unexpanded\",\"note\":\"Not in the abbreviation bank.\"},{\"line\":1,\"span\":\"portabū\",\"expansion\":\"unexpanded\",\"note\":\"'deportabū' is not in the abbreviation bank. 'deportabuntur' is possible but I am not asserting it.\"},{\"line\":1,\"span\":\"nō\",\"expansion\":\"non (the usual reading of this sign; not looked up in the bank)\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"'fuīt' is absent from the abbreviation inventory.\",\"'deportabū' is absent from the abbreviation inventory.\",\"The bank gives 'ãno' only as 'ante omnia', which does not fit the context here, so the form is left unexpanded.\",\"The 'de' and 'portabū' in sub-line 1c may be one word ('deportabū'); the word boundary is undetermined.\"],\n\"unclassified_marks\":[\"Lines 3-5 (rows 953-1229): no medieval writing; this is the thumb, the page edge and show-through.\",\"M1-M7 and M9: vertical stroke segments along the ruled left margin or gutter edge at x 84-90; not writing.\",\"M10: the long gutter edge or shadow at x 13-94; not writing.\",\"M8, M14, M15: isolated specks; not writing.\",\"M16-M19: specks or shadow near the bottom edge and the thumb; not writing.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as a three-line gloss (sub-lines 1a-1c) at x 1225-1540, y 285-350.\",\"L2: read as an allegation, x 105-245, y 655-675; the stroke just off the line is the '-f' (M12/M13).\",\"L3: not writing: show-through and the page edge.\",\"L4: not writing: the thumb and the page edge; the two small off-line strokes are specks.\",\"L5: not writing: the thumb and the scan background.\"],\"items\":[\"M1: not writing: a ruling or edge stroke.\",\"M2: not writing: the edge.\",\"M3: not writing: the edge.\",\"M4: not writing: the edge.\",\"M5: not writing: the edge.\",\"M6: not writing: the edge.\",\"M7: not writing: the edge.\",\"M8: not writing: a speck.\",\"M9: not writing: the edge.\",\"M10: not writing: the gutter edge.\",\"M11: attached to the first group of line 2 as the bar with two dots.\",\"M12: read as 'f' in the '-f' mark at x 243-274.\",\"M13: read as the dash before 'f' in the '-f' mark.\",\"M14: not writing: a speck.\",\"M15: not writing: a speck.\",\"M16: not writing: a shadow near the thumb.\",\"M17: not writing: a shadow near the thumb.\",\"M18: not writing: a speck at the bottom edge.\",\"M19: not writing: a speck at the bottom edge.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"[...4...] errore ac\",\"constrained\":\"[...4...] errore ac\",\"second_seat\":\"inco citore ac\",\"why_it_differs\":\"The second reader reads the first group as 'inco' and the second word as 'citore'. I see the second word as 'errore': two r-shapes, not c-i-t.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ano ip̄io\",\"constrained\":\"ãno ip̄io\",\"second_seat\":\"anno tībio\",\"why_it_differs\":\"Two questions: whether the stroke over 'ano' is a separate mark or a second n, and whether the second word begins with i-p or t-b.\"},{\"id\":\"D3\",\"line\":1,\"blind\":\"n fuīt de portabū z:\",\"constrained\":\"n fuīt de portabū z:\",\"second_seat\":\"ni finūt de portabūt\",\"why_it_differs\":\"The readings differ on the minim grouping (fuīt vs finūt), on the first letter ('n' vs 'ni'), and on the ending: I see a z-shaped mark and a colon where the second reader has a final 't'.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"[...1...].f. ut [...2...]. [...1...]. [...1...].\",\"constrained\":\"same\",\"second_seat\":\"10. f. 16. E. 3.\",\"why_it_differs\":\"The second reader reads the first glyph as '10', the group after 'ut' as '16', and the last glyph as '3'. They also omit 'ut'. I leave these spans unresolved.\"},{\"id\":\"D5\",\"line\":\"M12/M13\",\"blind\":\"-f (marks)\",\"constrained\":\"-f\",\"second_seat\":\"-f (as line 5)\",\"why_it_differs\":\"We agree on the letters. The second reader places '-f' as its own text line; the checklist lists it as items M12/M13 (off line 2), and lines 3-5 contain no ink.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/z00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z00 of leaf p_00058 (role recorded: residual-zone).\nINK CHECKLIST for z00: 5 line(s), 19 item(s).\n  L1: rows 220-349 of the image\n  L2: rows 657-714 of the image; 1 small stroke(s) just off the line\n  L3: rows 953-1057 of the image\n  L4: rows 1094-1162 of the image; 2 small stroke(s) just off the line\n  L5: rows 1162-1229 of the image\n  M1: isolated, at x 86-88, y 209-240 (4% across, 17% down)\n  M2: large, at x 84-88, y 297-402 (4% across, 25% down)\n  M3: isolated, at x 84-88, y 319-402 (4% across, 27% down)\n  M4: isolated, at x 86-90, y 409-429 (4% across, 34% down)\n  M5: isolated, at x 87-90, y 431-443 (5% across, 36% down)\n  M6: isolated, at x 87-89, y 449-457 (5% across, 37% down)\n  M7: isolated, at x 87-90, y 458-485 (5% across, 38% down)\n  M8: isolated, at x 125-129, y 481-485 (7% across, 40% down)\n  M9: isolated, at x 87-90, y 486-518 (5% across, 41% down)\n  M10: large, at x 13-94, y 519-1097 (1% across, 43% down)\n  M11: interlinear, at x 119-135, y 640-644 (6% across, 53% down)\n  M12: isolated, at x 260-274, y 698-721 (14% across, 58% down)\n  M13: isolated, at x 243-254, y 710-716 (13% across, 59% down)\n  M14: isolated, at x 106-110, y 763-767 (6% across, 64% down)\n  M15: isolated, at x 652-656, y 1076-1079 (34% across, 90% down)\n  M16: interlinear, at x 120-130, y 1110-1126 (6% across, 93% down)\n  M17: interlinear, at x 142-148, y 1117-1129 (7% across, 93% down)\n  M18: interlinear, at x 1831-1846, y 1155-1158 (96% across, 96% down)\n  M19: interlinear, at x 1787-1799, y 1160-1163 (93% across, 97% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...4...] errore ac\", \"constrained\": \"[...4...] errore ac\", \"second_seat\": \"inco citore ac\", \"why_it_differs\": \"The second reader reads the first group as 'inco' and the second word as 'citore'. I see the second word as 'errore': two r-shapes, not c-i-t.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ano ip̄io\", \"constrained\": \"ãno ip̄io\", \"second_seat\": \"anno tībio\", \"why_it_differs\": \"Two questions: whether the stroke over 'ano' is a separate mark or a second n, and whether the second word begins with i-p or t-b.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"n fuīt de portabū z:\", \"constrained\": \"n fuīt de portabū z:\", \"second_seat\": \"ni finūt de portabūt\", \"why_it_differs\": \"The readings differ on the minim grouping (fuīt vs finūt), on the first letter ('n' vs 'ni'), and on the ending: I see a z-shaped mark and a colon where the second reader has a final 't'.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"[...1...].f. ut [...2...]. [...1...]. [...1...].\", \"constrained\": \"same\", \"second_seat\": \"10. f. 16. E. 3.\", \"why_it_differs\": \"The second reader reads the first glyph as '10', the group after 'ut' as '16', and the last glyph as '3'. They also omit 'ut'. I leave these spans unresolved.\"}, {\"id\": \"D5\", \"line\": \"M12/M13\", \"blind\": \"-f (marks)\", \"constrained\": \"-f\", \"second_seat\": \"-f (as line 5)\", \"why_it_differs\": \"We agree on the letters. The second reader places '-f' as its own text line; the checklist lists it as items M12/M13 (off line 2), and lines 3-5 contain no ink.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NbryHGmTzh27kBuXZgQdST",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01HMZey9UoHno538ftWJbnmS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NbryHGmTzh27kBuXZgQdST",
+   "content": "line 1: rows 212-357, magnified x0.83; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HMZey9UoHno538ftWJbnmS",
+   "content": "line 2: rows 649-722, magnified x0.83; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/z00__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/z00__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled one work item, part of D1 and part of D3 from the ink. D2, D4 and the other parts of D1 and D3 stay unresolved. The zoomed crops of lines 1 and 2 came back at x0.83, which is smaller than the original image. So these decisions come from the crops plus the full-size region image. I did not check any span against the reference banks.\n\n- **D1:** The second word is \"errore\". The ink shows two r-shapes, not c-i-t, so I rejected \"citore\". I can't read the first group's letters, so it stays a 4-glyph gap.\n- **D2:** The ink doesn't settle either question. I can't tell a separate mark over \"ano\" from a second n, or i-p from t-b. Both words stay unresolved.\n- **D3:** The ending is a z-shaped mark and a colon, not a final t. I can't count the strokes in \"fuīt\"/\"finūt\" reliably, so that word is left as a 4-glyph gap. I can't see an i after the first \"n\", so it stays \"n\".\n- **D4:** \"ut\" is clearly in the ink, so it stays; the second seat left it out. The other glyphs are still unreadable.\n- **D5:** \"-f\" belongs with checklist items M12/M13, not on a line of its own.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"errore\", \"text\": \"errore\", \"evidence\": \"G\", \"why\": \"Second word shows round e then two r-shapes, o, r, e; no c-i-t sequence visible.\", \"authority\": null, \"rejected_rivals\": [\"citore\"], \"glyph_count\": null},\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...4...]\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"First group's strokes don't settle the letters; 'inco' isn't backed by the ink.\", \"authority\": null, \"rejected_rivals\": [\"inco\"], \"glyph_count\": 4},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"ãno\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Crop can't separate a mark over the word from a second n.\", \"authority\": null, \"rejected_rivals\": [\"anno\", \"ãno\"], \"glyph_count\": 3},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"ip̄io\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"First two letters could be i-p or t-b; nothing chooses between them.\", \"authority\": null, \"rejected_rivals\": [\"tībio\", \"ip̄io\"], \"glyph_count\": 4},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"fuīt\", \"text\": \"[...4...]\", \"evidence\": \"unresolved\", \"why\": \"Run of short strokes under the bar can't be split reliably; fuīt and finūt both fit.\", \"authority\": null, \"rejected_rivals\": [\"finūt\", \"fuīt\"], \"glyph_count\": 4},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"portabū z:\", \"text\": \"portabū z:\", \"evidence\": \"G\", \"why\": \"After the bar is a z-shaped mark with colon dots below the line, not a final t.\", \"authority\": null, \"rejected_rivals\": [\"portabūt\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"n\", \"text\": \"n\", \"evidence\": \"G\", \"why\": \"Single n at start; no separate i stroke visible.\", \"authority\": null, \"rejected_rivals\": [\"ni\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"[...1...].f. ut [...2...]. [...1...]. [...1...].\", \"text\": \"[...1...].f. ut [...2...]. [...1...]. [...1...].\", \"evidence\": \"unresolved\", \"why\": \"'ut' is clearly in the ink; the other glyphs remain unreadable.\", \"authority\": null, \"rejected_rivals\": [\"10. f. 16. E. 3.\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"-f\", \"text\": \"-f\", \"evidence\": \"G\", \"why\": \"Ink sits at M12/M13 just below line 2; lines 3-5 hold no writing.\", \"authority\": null, \"rejected_rivals\": [\"-f as separate line 5\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "subline": "1a",
+     "mark": "a stroke or dot above the first letters of 'iiio'; this could be minims rather than a mark",
+     "position": "the start of sub-line 1a, about x 1325"
+    },
+    {
+     "line": 1,
+     "subline": "1b",
+     "mark": "a superscript stroke above 'a' of 'ano'",
+     "position": "the first word of sub-line 1b, about x 1310"
+    },
+    {
+     "line": 1,
+     "subline": "1b",
+     "mark": "a superscript stroke or small letter above 'p' after 'i' ('ip̄io')",
+     "position": "the second word of sub-line 1b, about x 1360"
+    },
+    {
+     "line": 1,
+     "subline": "1b",
+     "mark": "a macron above 'no'",
+     "position": "the last word of sub-line 1b, about x 1515"
+    },
+    {
+     "line": 1,
+     "subline": "1c",
+     "mark": "a macron above the minims of 'fuint'",
+     "position": "the second word of sub-line 1c, about x 1270"
+    },
+    {
+     "line": 1,
+     "subline": "1c",
+     "mark": "a macron above the final minims of 'portabu'",
+     "position": "the last word of sub-line 1c, about x 1440"
+    },
+    {
+     "line": 1,
+     "subline": "1c",
+     "mark": "a z-shaped mark followed by a colon, after 'portabu'",
+     "position": "the end of sub-line 1c, about x 1460-1475"
+    },
+    {
+     "line": 2,
+     "mark": "a bar with two dots above the first letter",
+     "position": "above the start of line 2, x 105-135 (the item listed as M11)"
+    },
+    {
+     "line": 2,
+     "mark": "a punctus between each pair of groups",
+     "position": "line 2, throughout"
+    },
+    {
+     "line": 2,
+     "mark": "a crossed or barred capital in the fourth group",
+     "position": "line 2, about x 175"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...4...] errore ac / ano ip̄io morati nō / n fuīt de portabū z:",
+     "unresolved_spans": [
+      "sub-line 1a, first group: about 4 minim-like glyphs with a mark above, not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...].f. ut [...2...]. [...1...]. [...1...].",
+     "unresolved_spans": [
+      "first glyph (D or O shape)",
+      "a 2-glyph group after 'ut' (no/ns/16?)",
+      "a barred capital (E/B/ff?)",
+      "the last glyph (D/S/2?)"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Line 1 is a three-line marginal or interlinear gloss in the upper right, between the two text columns. Its vocabulary (deport-, errore, morati) suggests a gloss on deportation or exile, but I could not confirm a specific word sequence from the letters. Line 2 is a short allegation in the left margin, probably a legal reference such as 'ff. ut ...', but no rubric can be read with confidence, so lookup_titulus was not used. The item '-f' at x 243-274 is a separate mark (M12+M13). The listed rows for lines 3-5 contain only the thumb, the page edge and show-through, with no writing.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...4...] errore ac / ãno ip̄io morati nō / n fuīt de portabū z:",
+     "unresolved_spans": [
+      "sub-line 1a, first group: 4 glyphs"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...].f. ut [...2...]. [...1...]. [...1...].",
+     "unresolved_spans": [
+      "four spans as in blind"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "span": "ãno",
+     "expansion": "unexpanded",
+     "note": "The abbreviation bank attests 'ãno' only as 'ante omnia'. That does not fit the letters in context, where 'anno' or a form of 'annus' is more likely, so neither is adopted."
+    },
+    {
+     "line": 1,
+     "span": "fuīt",
+     "expansion": "unexpanded",
+     "note": "Not in the abbreviation bank."
+    },
+    {
+     "line": 1,
+     "span": "portabū",
+     "expansion": "unexpanded",
+     "note": "'deportabū' is not in the abbreviation bank. 'deportabuntur' is possible but I am not asserting it."
+    },
+    {
+     "line": 1,
+     "span": "nō",
+     "expansion": "non (the usual reading of this sign; not looked up in the bank)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "'fuīt' is absent from the abbreviation inventory.",
+    "'deportabū' is absent from the abbreviation inventory.",
+    "The bank gives 'ãno' only as 'ante omnia', which does not fit the context here, so the form is left unexpanded.",
+    "The 'de' and 'portabū' in sub-line 1c may be one word ('deportabū'); the word boundary is undetermined."
+   ],
+   "unclassified_marks": [
+    "Lines 3-5 (rows 953-1229): no medieval writing; this is the thumb, the page edge and show-through.",
+    "M1-M7 and M9: vertical stroke segments along the ruled left margin or gutter edge at x 84-90; not writing.",
+    "M10: the long gutter edge or shadow at x 13-94; not writing.",
+    "M8, M14, M15: isolated specks; not writing.",
+    "M16-M19: specks or shadow near the bottom edge and the thumb; not writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as a three-line gloss (sub-lines 1a-1c) at x 1225-1540, y 285-350.",
+     "L2: read as an allegation, x 105-245, y 655-675; the stroke just off the line is the '-f' (M12/M13).",
+     "L3: not writing: show-through and the page edge.",
+     "L4: not writing: the thumb and the page edge; the two small off-line strokes are specks.",
+     "L5: not writing: the thumb and the scan background."
+    ],
+    "items": [
+     "M1: not writing: a ruling or edge stroke.",
+     "M2: not writing: the edge.",
+     "M3: not writing: the edge.",
+     "M4: not writing: the edge.",
+     "M5: not writing: the edge.",
+     "M6: not writing: the edge.",
+     "M7: not writing: the edge.",
+     "M8: not writing: a speck.",
+     "M9: not writing: the edge.",
+     "M10: not writing: the gutter edge.",
+     "M11: attached to the first group of line 2 as the bar with two dots.",
+     "M12: read as 'f' in the '-f' mark at x 243-274.",
+     "M13: read as the dash before 'f' in the '-f' mark.",
+     "M14: not writing: a speck.",
+     "M15: not writing: a speck.",
+     "M16: not writing: a shadow near the thumb.",
+     "M17: not writing: a shadow near the thumb.",
+     "M18: not writing: a speck at the bottom edge.",
+     "M19: not writing: a speck at the bottom edge."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...4...] errore ac",
+     "constrained": "[...4...] errore ac",
+     "second_seat": "inco citore ac",
+     "why_it_differs": "The second reader reads the first group as 'inco' and the second word as 'citore'. I see the second word as 'errore': two r-shapes, not c-i-t."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ano ip̄io",
+     "constrained": "ãno ip̄io",
+     "second_seat": "anno tībio",
+     "why_it_differs": "Two questions: whether the stroke over 'ano' is a separate mark or a second n, and whether the second word begins with i-p or t-b."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "n fuīt de portabū z:",
+     "constrained": "n fuīt de portabū z:",
+     "second_seat": "ni finūt de portabūt",
+     "why_it_differs": "The readings differ on the minim grouping (fuīt vs finūt), on the first letter ('n' vs 'ni'), and on the ending: I see a z-shaped mark and a colon where the second reader has a final 't'."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "[...1...].f. ut [...2...]. [...1...]. [...1...].",
+     "constrained": "same",
+     "second_seat": "10. f. 16. E. 3.",
+     "why_it_differs": "The second reader reads the first glyph as '10', the group after 'ut' as '16', and the last glyph as '3'. They also omit 'ut'. I leave these spans unresolved."
+    },
+    {
+     "id": "D5",
+     "line": "M12/M13",
+     "blind": "-f (marks)",
+     "constrained": "-f",
+     "second_seat": "-f (as line 5)",
+     "why_it_differs": "We agree on the letters. The second reader places '-f' as its own text line; the checklist lists it as items M12/M13 (off line 2), and lines 3-5 contain no ink."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "errore",
+     "text": "errore",
+     "evidence": "G",
+     "why": "Second word shows round e then two r-shapes, o, r, e; no c-i-t sequence visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "citore"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "First group's strokes don't settle the letters; 'inco' isn't backed by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "inco"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ãno",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Crop can't separate a mark over the word from a second n.",
+     "authority": null,
+     "rejected_rivals": [
+      "anno",
+      "ãno"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ip̄io",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "First two letters could be i-p or t-b; nothing chooses between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "tībio",
+      "ip̄io"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "fuīt",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Run of short strokes under the bar can't be split reliably; fuīt and finūt both fit.",
+     "authority": null,
+     "rejected_rivals": [
+      "finūt",
+      "fuīt"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "portabū z:",
+     "text": "portabū z:",
+     "evidence": "G",
+     "why": "After the bar is a z-shaped mark with colon dots below the line, not a final t.",
+     "authority": null,
+     "rejected_rivals": [
+      "portabūt"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "n",
+     "text": "n",
+     "evidence": "G",
+     "why": "Single n at start; no separate i stroke visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "ni"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "[...1...].f. ut [...2...]. [...1...]. [...1...].",
+     "text": "[...1...].f. ut [...2...]. [...1...]. [...1...].",
+     "evidence": "unresolved",
+     "why": "'ut' is clearly in the ink; the other glyphs remain unreadable.",
+     "authority": null,
+     "rejected_rivals": [
+      "10. f. 16. E. 3."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "-f",
+     "text": "-f",
+     "evidence": "G",
+     "why": "Ink sits at M12/M13 just below line 2; lines 3-5 hold no writing.",
+     "authority": null,
+     "rejected_rivals": [
+      "-f as separate line 5"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  11761,
+  8063,
+  32220
+ ],
+ "usd": 0.2212,
+ "protocol": "compact-fresh-adj"
+}

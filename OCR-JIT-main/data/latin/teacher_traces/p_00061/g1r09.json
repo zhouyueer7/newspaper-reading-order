@@ -1,0 +1,508 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 1 item(s).\n  L1: rows 36-76 of the image; 2 small stroke(s) just off the line\n  L2: rows 76-109 of the image\n  L3: rows 109-145 of the image\n  L4: rows 145-176 of the image\n  L5: rows 176-200 of the image\n  L6: rows 200-233 of the image\n  M1: large, at x 114-215, y 81-173 (39% across, 30% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ppt̃ in\n  nui. pec\n  t. ꝑfectu\n  et. accu\n  licto hic est\n  ad apoin cil\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Dr2oR1ifZjMG4wtR2pZrf3",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ppt\\u0303\"}"
+     }
+    },
+    {
+     "id": "toolu_01GkFAsCrCXHGeFFHpa2VW74",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751fectu\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Dr2oR1ifZjMG4wtR2pZrf3",
+   "content": "{\"query\": \"ppt̃\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ppt\", \"expansions\": [\"propter\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"ppt\", \"expansions\": [\"propter\"], \"mark_layer\": \"above:3|below:7,8\"}, {\"characters\": \"ppt\", \"expansions\": [\"promptus\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GkFAsCrCXHGeFFHpa2VW74",
+   "content": "{\"query\": \"ꝑfectu\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"ppt̃\",\"mark\":\"a stroke over the t\",\"position\":\"above the t\"},{\"line\":1,\"word\":\"in\",\"mark\":\"a small stroke above and to the right of the n. It is one of the 2 small strokes just off the line and may be an apostrophe-like stroke\",\"position\":\"above the line, right\"},{\"line\":2,\"word\":\"nui.\",\"mark\":\"a point after the word\",\"position\":\"groundline\"},{\"line\":3,\"word\":\"t.\",\"mark\":\"a point after the word\",\"position\":\"groundline\"},{\"line\":3,\"word\":\"ꝑfectu\",\"mark\":\"a bar through the descender of p (ꝑ)\",\"position\":\"through the descender of the first letter\"},{\"line\":4,\"word\":\"et.\",\"mark\":\"a point after the word\",\"position\":\"groundline\"},{\"line\":5,\"word\":\"[word 1]\",\"mark\":\"possibly a stroke above the 3rd and 4th letters\",\"position\":\"above\"},{\"line\":5,\"word\":\"[word 3]\",\"mark\":\"possibly a stroke above the word\",\"position\":\"above\"}],\n\"blind\":[{\"line\":1,\"text\":\"ppt̃ in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nui. pec\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"t. ꝑfectu\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"et. accu\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"lic[...2...] hic [...2...]\",\"unresolved_spans\":[\"word 1, letters 4-5: 2 glyphs\",\"word 3: 2 glyphs, possibly e + t with a mark\"]},{\"line\":6,\"text\":\"[...2...] [...5...] [...3...]\",\"unresolved_spans\":[\"word 1: 2 glyphs\",\"word 2: about 5 glyphs\",\"word 3: 3 glyphs\"]}],\n\"context_named\":\"Lines 1-4 are a large, formal text-script block of broken word-fragments (ppt̃ = propter; ꝑfectu = perfectu-). They are continuous text cut off at the column edge, not a self-contained gloss. Lines 5-6 are small, cursive later notes. No rubric can be read, so no titulus lookup was made.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ppt̃ in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nui. pec\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"t. ꝑfectu\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"et. accu\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"lic[...2...] hic [...2...]\",\"unresolved_spans\":[\"2 glyphs\",\"2 glyphs\"]},{\"line\":6,\"text\":\"[...2...] [...5...] [...3...]\",\"unresolved_spans\":[\"2\",\"5\",\"3\"]}],\n\"expansion\":[{\"line\":1,\"diplomatic\":\"ppt̃\",\"expanded\":\"propter\",\"basis\":\"the abbreviation bank attests ppt with a mark above as propter. The letter shapes allow this reading.\"},{\"line\":3,\"diplomatic\":\"ꝑfectu\",\"expanded\":\"perfectu[...]\",\"basis\":\"ꝑ = per is the standard reading of the letter shape. The full form is absent from the inventory, so it is flagged below. No expansion is given beyond the visible letters.\"}],\n\"constrained_by_authority\":[{\"line\":1,\"span\":\"ppt̃\",\"authority\":\"lookup_abbreviation: ppt = propter\",\"rejected_rival\":\"promptus. The inventory places its mark above letters 2-3, but here the only mark is over the t.\"}],\n\"flags\":[\"L3 'ꝑfectu' is ABSENT from the abbreviation inventory. ꝑ is read as per from the letter shape alone, and the ending stays as written.\",\"L1 'ppt̃' was chosen over 'promptus' because of where the mark sits.\",\"Lines 1-4 are a fragmentary text block in a region recorded as gloss-column. The role may be wrong, or the lines may be text spilling in from the next column.\"],\n\"unclassified_marks\":[\"L1: of the 2 small strokes just off the line, one is the stroke over the t of ppt̃ and the other is a stroke above and right of 'in'. It is not clear whether the second is an abbreviation mark (in̄ → -inem?) or a stray mark.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'ppt̃ in'. Both small strokes are accounted for: one is the mark over t, the other is listed in unclassified_marks.\",\"L2: read as 'nui. pec'.\",\"L3: read as 't. ꝑfectu'.\",\"L4: read as 'et. accu'.\",\"L5: read as 'lic[...2...] hic [...2...]'.\",\"L6: read as '[...2...] [...5...] [...3...]'.\"],\"items\":[\"M1 (x 114-215, y 81-173): not a separate mark. It is the large text-script block itself (L2 'pec', L3 'ꝑfectu', L4 'accu') and is read in lines 2-4.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":5,\"blind\":\"lic[...2...]\",\"constrained\":\"lic[...2...]\",\"second_seat\":\"licto\",\"why_it_differs\":\"The second seat gives 'to' for letters 4-5. In the cursive these could be t+o, or c+o with a mark above, so I left them unresolved.\"},{\"id\":\"D2\",\"line\":5,\"blind\":\"[...2...]\",\"constrained\":\"[...2...]\",\"second_seat\":\"est\",\"why_it_differs\":\"The second seat expands the last word to 'est'. Only 2 glyphs and a possible mark are visible ('ẽt'?), so I made no expansion.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\"[...2...] [...5...] [...3...]\",\"constrained\":\"[...2...] [...5...] [...3...]\",\"second_seat\":\"ad apoin cil\",\"why_it_differs\":\"The second seat reads all of line 6. The small, faint cursive does not settle the letters for me. The second word looks like 'a' + long-s/p + 'ig'-like shapes, which does not support 'apoin'.\"},{\"id\":\"D4\",\"line\":1,\"blind\":\"in\",\"constrained\":\"in\",\"second_seat\":\"in\",\"why_it_differs\":\"We agree on the letters, but neither reading accounts for the stroke above and right of 'in'. It needs a closer look at the line.\"},{\"id\":\"D5\",\"line\":3,\"blind\":\"ꝑfectu\",\"constrained\":\"ꝑfectu (flagged as absent from the inventory)\",\"second_seat\":\"ꝑfectu\",\"why_it_differs\":\"We agree on the letters. The only difference is that I flag the form because the inventory does not attest it.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00061 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 1 item(s).\n  L1: rows 36-76 of the image; 2 small stroke(s) just off the line\n  L2: rows 76-109 of the image\n  L3: rows 109-145 of the image\n  L4: rows 145-176 of the image\n  L5: rows 176-200 of the image\n  L6: rows 200-233 of the image\n  M1: large, at x 114-215, y 81-173 (39% across, 30% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 5, \"blind\": \"lic[...2...]\", \"constrained\": \"lic[...2...]\", \"second_seat\": \"licto\", \"why_it_differs\": \"The second seat gives 'to' for letters 4-5. In the cursive these could be t+o, or c+o with a mark above, so I left them unresolved.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"est\", \"why_it_differs\": \"The second seat expands the last word to 'est'. Only 2 glyphs and a possible mark are visible ('ẽt'?), so I made no expansion.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"[...2...] [...5...] [...3...]\", \"constrained\": \"[...2...] [...5...] [...3...]\", \"second_seat\": \"ad apoin cil\", \"why_it_differs\": \"The second seat reads all of line 6. The small, faint cursive does not settle the letters for me. The second word looks like 'a' + long-s/p + 'ig'-like shapes, which does not support 'apoin'.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"in\", \"constrained\": \"in\", \"second_seat\": \"in\", \"why_it_differs\": \"We agree on the letters, but neither reading accounts for the stroke above and right of 'in'. It needs a closer look at the line.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"ꝑfectu\", \"constrained\": \"ꝑfectu (flagged as absent from the inventory)\", \"second_seat\": \"ꝑfectu\", \"why_it_differs\": \"We agree on the letters. The only difference is that I flag the form because the inventory does not attest it.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HVUpV35v1EK85bfv5ZrmU7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Y8PwwVDXVfzuk2MfzpHs2E",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01MezBNLYt29MKqhQLiStYpk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01HN1eW422ATq3NyRAh4mRrT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HVUpV35v1EK85bfv5ZrmU7",
+   "content": "line 5: rows 168-208, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Y8PwwVDXVfzuk2MfzpHs2E",
+   "content": "line 6: rows 192-241, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MezBNLYt29MKqhQLiStYpk",
+   "content": "line 1: rows 28-84, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HN1eW422ATq3NyRAh4mRrT",
+   "content": "line 3: rows 101-153, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r09__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NYZvDvHmg5KYrAkJkHgWBh",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u1ebdt\"}"
+     }
+    },
+    {
+     "id": "toolu_013XR4fGA7oZksgeqGqnqfUe",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751fectu\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NYZvDvHmg5KYrAkJkHgWBh",
+   "content": "{\"query\": \"ẽt\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"e[t]\", \"expansions\": [\"erit\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"e[t]\", \"expansions\": [\"est\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ET\", \"expansions\": [\"etiam\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"et\", \"expansions\": [\"etiam\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"et\", \"expansions\": [\"etiam\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}, {\"characters\": \"et\", \"expansions\": [\"et\"], \"mark_layer\": null}, {\"characters\": \"et\", \"expansions\": [\"et\"], \"mark_layer\": null}, {\"characters\": \"et\", \"expansions\": [\"et\"], \"mark_layer\": null}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013XR4fGA7oZksgeqGqnqfUe",
+   "content": "{\"query\": \"ꝑfectu\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I settled one of the five work items from the ink (D5). The other four stay unresolved, and the letters \"in\" in D4 are certain but the stroke beside them is not explained.\n\n- **D1 and D2 (line 5):** At 2× zoom, letters 4–5 of the first word could be t+o or c+o, so I can't confirm the second seat's \"licto\". The last word looks like \"ẽt\", but the abbreviation inventory gives it as *est*, *erit* or *etiam*. Nothing chooses between them, so I didn't expand it.\n- **D3 (line 6):** The writing is too small and cursive to read reliably, and the second word doesn't support the second seat's \"apoin\".\n- **D4 (line 1):** \"in\" is clear. The small stroke above and to the right is too far right to be the dot of the i. It may be an abbreviation mark or may not be writing at all, so it should be listed as an unexplained mark.\n- **D5 (line 3):** The ink clearly shows ꝑfectu. The inventory doesn't list this form, and its note says to declare such spans unresolved. I kept the letters anyway because they aren't in doubt and I'm not expanding them, but the flag stays on.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 5, \"span\": \"lic[...2...]\", \"text\": \"lic[...2...]\", \"evidence\": \"unresolved\", \"why\": \"On zoom, letters 4-5 could be t+o or c+o with a mark above; the ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"licto\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 5, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Looks like ẽt; the inventory allows est, erit or etiam and nothing chooses between them.\", \"authority\": null, \"rejected_rivals\": [\"est\", \"erit\", \"etiam\"], \"glyph_count\": 2},\n{\"id\": \"D3\", \"line\": 6, \"span\": \"[...2...] [...5...] [...3...]\", \"text\": \"[...2...] [...5...] [...3...]\", \"evidence\": \"unresolved\", \"why\": \"Small faint cursive; the second word shows a+long-s/p+ig-like shapes, not apoin.\", \"authority\": null, \"rejected_rivals\": [\"ad apoin cil\"], \"glyph_count\": 10},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"in\", \"text\": \"in\", \"evidence\": \"G\", \"why\": \"The letters in are clear; the detached stroke is too far right to be an i-dot. Unexplained mark.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 3, \"span\": \"ꝑfectu\", \"text\": \"ꝑfectu\", \"evidence\": \"G\", \"why\": \"Ink clearly shows p with crossed descender plus fectu; letters kept unexpanded; inventory flag stays.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "ppt̃",
+     "mark": "a stroke over the t",
+     "position": "above the t"
+    },
+    {
+     "line": 1,
+     "word": "in",
+     "mark": "a small stroke above and to the right of the n. It is one of the 2 small strokes just off the line and may be an apostrophe-like stroke",
+     "position": "above the line, right"
+    },
+    {
+     "line": 2,
+     "word": "nui.",
+     "mark": "a point after the word",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "word": "t.",
+     "mark": "a point after the word",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "word": "ꝑfectu",
+     "mark": "a bar through the descender of p (ꝑ)",
+     "position": "through the descender of the first letter"
+    },
+    {
+     "line": 4,
+     "word": "et.",
+     "mark": "a point after the word",
+     "position": "groundline"
+    },
+    {
+     "line": 5,
+     "word": "[word 1]",
+     "mark": "possibly a stroke above the 3rd and 4th letters",
+     "position": "above"
+    },
+    {
+     "line": 5,
+     "word": "[word 3]",
+     "mark": "possibly a stroke above the word",
+     "position": "above"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ppt̃ in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nui. pec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "t. ꝑfectu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "et. accu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "lic[...2...] hic [...2...]",
+     "unresolved_spans": [
+      "word 1, letters 4-5: 2 glyphs",
+      "word 3: 2 glyphs, possibly e + t with a mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...2...] [...5...] [...3...]",
+     "unresolved_spans": [
+      "word 1: 2 glyphs",
+      "word 2: about 5 glyphs",
+      "word 3: 3 glyphs"
+     ]
+    }
+   ],
+   "context_named": "Lines 1-4 are a large, formal text-script block of broken word-fragments (ppt̃ = propter; ꝑfectu = perfectu-). They are continuous text cut off at the column edge, not a self-contained gloss. Lines 5-6 are small, cursive later notes. No rubric can be read, so no titulus lookup was made.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ppt̃ in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nui. pec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "t. ꝑfectu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "et. accu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "lic[...2...] hic [...2...]",
+     "unresolved_spans": [
+      "2 glyphs",
+      "2 glyphs"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...2...] [...5...] [...3...]",
+     "unresolved_spans": [
+      "2",
+      "5",
+      "3"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "ppt̃",
+     "expanded": "propter",
+     "basis": "the abbreviation bank attests ppt with a mark above as propter. The letter shapes allow this reading."
+    },
+    {
+     "line": 3,
+     "diplomatic": "ꝑfectu",
+     "expanded": "perfectu[...]",
+     "basis": "ꝑ = per is the standard reading of the letter shape. The full form is absent from the inventory, so it is flagged below. No expansion is given beyond the visible letters."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 1,
+     "span": "ppt̃",
+     "authority": "lookup_abbreviation: ppt = propter",
+     "rejected_rival": "promptus. The inventory places its mark above letters 2-3, but here the only mark is over the t."
+    }
+   ],
+   "flags": [
+    "L3 'ꝑfectu' is ABSENT from the abbreviation inventory. ꝑ is read as per from the letter shape alone, and the ending stays as written.",
+    "L1 'ppt̃' was chosen over 'promptus' because of where the mark sits.",
+    "Lines 1-4 are a fragmentary text block in a region recorded as gloss-column. The role may be wrong, or the lines may be text spilling in from the next column."
+   ],
+   "unclassified_marks": [
+    "L1: of the 2 small strokes just off the line, one is the stroke over the t of ppt̃ and the other is a stroke above and right of 'in'. It is not clear whether the second is an abbreviation mark (in̄ → -inem?) or a stray mark."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'ppt̃ in'. Both small strokes are accounted for: one is the mark over t, the other is listed in unclassified_marks.",
+     "L2: read as 'nui. pec'.",
+     "L3: read as 't. ꝑfectu'.",
+     "L4: read as 'et. accu'.",
+     "L5: read as 'lic[...2...] hic [...2...]'.",
+     "L6: read as '[...2...] [...5...] [...3...]'."
+    ],
+    "items": [
+     "M1 (x 114-215, y 81-173): not a separate mark. It is the large text-script block itself (L2 'pec', L3 'ꝑfectu', L4 'accu') and is read in lines 2-4."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 5,
+     "blind": "lic[...2...]",
+     "constrained": "lic[...2...]",
+     "second_seat": "licto",
+     "why_it_differs": "The second seat gives 'to' for letters 4-5. In the cursive these could be t+o, or c+o with a mark above, so I left them unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "[...2...]",
+     "constrained": "[...2...]",
+     "second_seat": "est",
+     "why_it_differs": "The second seat expands the last word to 'est'. Only 2 glyphs and a possible mark are visible ('ẽt'?), so I made no expansion."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "[...2...] [...5...] [...3...]",
+     "constrained": "[...2...] [...5...] [...3...]",
+     "second_seat": "ad apoin cil",
+     "why_it_differs": "The second seat reads all of line 6. The small, faint cursive does not settle the letters for me. The second word looks like 'a' + long-s/p + 'ig'-like shapes, which does not support 'apoin'."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "in",
+     "constrained": "in",
+     "second_seat": "in",
+     "why_it_differs": "We agree on the letters, but neither reading accounts for the stroke above and right of 'in'. It needs a closer look at the line."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "ꝑfectu",
+     "constrained": "ꝑfectu (flagged as absent from the inventory)",
+     "second_seat": "ꝑfectu",
+     "why_it_differs": "We agree on the letters. The only difference is that I flag the form because the inventory does not attest it."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 5,
+     "span": "lic[...2...]",
+     "text": "lic[...2...]",
+     "evidence": "unresolved",
+     "why": "On zoom, letters 4-5 could be t+o or c+o with a mark above; the ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "licto"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Looks like ẽt; the inventory allows est, erit or etiam and nothing chooses between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "est",
+      "erit",
+      "etiam"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "[...2...] [...5...] [...3...]",
+     "text": "[...2...] [...5...] [...3...]",
+     "evidence": "unresolved",
+     "why": "Small faint cursive; the second word shows a+long-s/p+ig-like shapes, not apoin.",
+     "authority": null,
+     "rejected_rivals": [
+      "ad apoin cil"
+     ],
+     "glyph_count": 10
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "in",
+     "text": "in",
+     "evidence": "G",
+     "why": "The letters in are clear; the detached stroke is too far right to be an i-dot. Unexplained mark.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "ꝑfectu",
+     "text": "ꝑfectu",
+     "evidence": "G",
+     "why": "Ink clearly shows p with crossed descender plus fectu; letters kept unexpanded; inventory flag stays.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5335,
+  5883,
+  10761
+ ],
+ "usd": 0.1433,
+ "protocol": "compact-fresh-adj"
+}

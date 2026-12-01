@@ -1,0 +1,586 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r06",
+ "unit": "g1r06_b04",
+ "first_line": 25,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b04: 8 line(s), 1 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-79 of the image\n  L3: rows 79-114 of the image; 2 small stroke(s) just off the line\n  L4: rows 114-142 of the image\n  L5: rows 142-182 of the image; 2 small stroke(s) just off the line\n  L6: rows 182-213 of the image\n  L7: rows 213-248 of the image\n  L8: rows 248-281 of the image\n  M6: large, at x 219-272, y 219-274 (64% across, 76% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  b\n  Eſmeſtiſſe.\n  ſubconuen\n  entia. accuꝛ\n  c\n  Conſtititꝑ\n  dicta homin̄\n  d\n  Monasten\n  um. qd̄ hrci\n  ci fecerant.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01GdbjtQBgtTe57MaL1En3nu",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hr\\u0304ci\"}"
+     }
+    },
+    {
+     "id": "toolu_0191jP4sZVM8FFBhhXrZ3AYd",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0111\"}"
+     }
+    },
+    {
+     "id": "toolu_01WfVky8gbyMrSaUUfY22T7y",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"homin\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GdbjtQBgtTe57MaL1En3nu",
+   "content": "{\"query\": \"hr̄ci\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0191jP4sZVM8FFBhhXrZ3AYd",
+   "content": "{\"query\": \"qđ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Q\", \"expansions\": [\"Quintus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": null}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"above:1|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WfVky8gbyMrSaUUfY22T7y",
+   "content": "{\"query\": \"homin̄\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\":[{\"line\":1,\"marks\":[\"no abbreviation mark seen in 'ſubconuen'. The word is broken at the line end.\"]},{\"line\":2,\"marks\":[\"full stop after 'entia'\",\"a stroke above the final r of 'accur' that may be an abbreviation mark (its value is uncertain)\"]},{\"line\":3,\"marks\":[\"marginal letter 'c' with a point, to the left\",\"paragraph mark in front of the capital C\",\"p with a stroke through the descender at the line end (ꝑ type)\"]},{\"line\":4,\"marks\":[\"a mark over the final letters of 'homin' that might be a stroke or a hook. Its shape is not clear.\"]},{\"line\":5,\"marks\":[\"marginal letter 'd' with a point, to the left\",\"paragraph mark in front of the capital M\"]},{\"line\":6,\"marks\":[\"full stop after 'um'\",\"bar through the ascender of d in 'qd' (qđ)\",\"stroke on h/r in the next word\"]},{\"line\":7,\"marks\":[\"full stop after 'fecerant'\",\"a small upright stroke after the full stop (ı)\"]},{\"line\":8,\"marks\":[\"marginal letter 'c' with a point, to the left\",\"paragraph mark in front of the capital Q\",\"possible mark over 'fc' at the line end\"]}],\"blind\":[{\"line\":1,\"text\":\"ſubconuen\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"entia. accur\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"c. ¶ Conſtititꝑ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"dicta homin[...1...]\",\"unresolved_spans\":[\"final mark/letter after 'homin', 1 glyph\"]},{\"line\":5,\"text\":\"d. ¶ Monaſteri\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"um. qđ h[...3...]i\",\"unresolved_spans\":[\"3 glyphs after h: r/ꝛ, e/c, t/c not separable\"]},{\"line\":7,\"text\":\"ci fecerant. ı\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"c. ¶ Quodſi fc\",\"unresolved_spans\":[]}],\"context_named\":\"A marginal gloss that runs across line ends, set out in paragraphs marked with letters (c, d, c). It probably refers to monasteries, to heretics, and to something heretics had done ('fecerant'). This reading is only suggested by the sense and is not confirmed in the ink.\",\"diplomatic\":[{\"line\":1,\"text\":\"ſubconuen\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"entia. accur\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"c. Conſtititꝑ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"dicta homin[...1...]\",\"unresolved_spans\":[\"1 glyph\"]},{\"line\":5,\"text\":\"d. Monaſteri\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"um. qđ h[...3...]i\",\"unresolved_spans\":[\"3 glyphs\"]},{\"line\":7,\"text\":\"ci fecerant. ı\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"c. Quodſi fc\",\"unresolved_spans\":[]}],\"expansion\":[\"L1-2 sub conuen|entia (the word is split across the line end)\",\"L5-6 Monaster|ium\",\"L6 qđ = quod. This is the usual value; the bank returned only bare-q entries.\",\"L4 homin[...1...]: not expanded, because the bank does not attest 'homin̄'\",\"L6 h[...3...]i: not expanded. 'hereti|ci' fits the sense, but the bank does not attest 'hr̄ci' and the letters do not settle it.\",\"L3 'Conſtititꝑ': ꝑ is left unexpanded\"],\"constrained_by_authority\":[],\"flags\":[\"L4 'homin̄' is not in the abbreviation inventory, so it is left unresolved\",\"L6 'hr̄ci' is not in the abbreviation inventory. The heretic reading comes from the sense only and has not been adopted.\",\"L6 qđ: the bank gave no direct entry for qđ\"],\"unclassified_marks\":[\"Above L1 (rows 0-8): ink from a line that is cut off, outside the numbered lines. It was not read.\"],\"ink_checklist\":{\"lines\":[\"L1 read as 'ſubconuen'\",\"L2 read as 'entia. accur'\",\"L3 read as 'c. Conſtititꝑ'. The 2 small strokes off the line are the marginal letter 'c' with its point and the paragraph mark.\",\"L4 read as 'dicta homin[...1...]'\",\"L5 read as 'd. Monaſteri'. The 2 small strokes off the line are the marginal letter 'd' with its point and the paragraph mark.\",\"L6 read as 'um. qđ h[...3...]i'\",\"L7 read as 'ci fecerant. ı'\",\"L8 read as 'c. Quodſi fc'\"],\"items\":[\"M6 (x 219-272, y 219-274): writing. This is the end of L7 ('fecerant.' and the small stroke ı) and the end of L8 ('fc'), which were read inside those lines.\"]},\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(not read: line above L1)\",\"constrained\":\"(not read)\",\"second_seat\":\"b / Eſmeſtiſſe.\",\"why_it_differs\":\"The second seat read the cut-off line above L1 and a 'b'. That ink is outside this region's 8 lines.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"accur\",\"constrained\":\"accur\",\"second_seat\":\"accuꝛ\",\"why_it_differs\":\"Whether the final letter is a plain r or the round r (ꝛ) form, and whether the stroke above it counts as a mark.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"c. ¶ Conſtititꝑ\",\"constrained\":\"c. Conſtititꝑ\",\"second_seat\":\"c / Conſtititꝑ\",\"why_it_differs\":\"The second seat sets the marginal 'c' on its own line. I read it as part of L3. The letters agree.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"homin[...1...]\",\"constrained\":\"homin[...1...]\",\"second_seat\":\"homin̄\",\"why_it_differs\":\"The second seat reads a mark (n̄) at the end of 'homin'. I could not determine the shape, and the inventory does not attest the form.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"Monaſteri\",\"constrained\":\"Monaſteri\",\"second_seat\":\"Monasten\",\"why_it_differs\":\"The second seat reads n and a plain s. I read r, i and a long ſ.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"h[...3...]i\",\"constrained\":\"h[...3...]i\",\"second_seat\":\"hrci\",\"why_it_differs\":\"The second seat gives four letters plainly. I see 3 glyphs I cannot tell apart, plus a mark.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ci fecerant. ı\",\"constrained\":\"ci fecerant. ı\",\"second_seat\":\"ci fecerant.\",\"why_it_differs\":\"The second seat leaves out the small stroke after the full stop.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"c. ¶ Quodſi fc\",\"constrained\":\"c. Quodſi fc\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat did not read L8.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GUxZ42BP43PbrUdL3q27DW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01DA46DbDBbrY9umThoDjaWf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01REJWEWqjdvak7CSUBBifta",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_016AM8vxuMpyR4CAxDiCg4iY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01QAWEKrMLEoyWwMneautf7b",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01A3y74TsUUfbruiWudJ343P",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GUxZ42BP43PbrUdL3q27DW",
+   "content": "line 2: rows 34-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DA46DbDBbrY9umThoDjaWf",
+   "content": "line 4: rows 106-150, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01REJWEWqjdvak7CSUBBifta",
+   "content": "line 5: rows 134-190, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016AM8vxuMpyR4CAxDiCg4iY",
+   "content": "line 6: rows 174-221, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QAWEKrMLEoyWwMneautf7b",
+   "content": "line 7: rows 205-256, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01A3y74TsUUfbruiWudJ343P",
+   "content": "line 8: rows 240-289, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b04__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\":[{\"id\":\"D1\",\"line\":1,\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"'b' and 'Eſmeſtiſſe' come from the cut-off line above L1, outside this region's rows. Nothing is inserted.\",\"authority\":null,\"rejected_rivals\":[\"b / Eſmeſtiſſe.\"],\"glyph_count\":null},{\"id\":\"D2\",\"line\":2,\"span\":\"accur\",\"text\":\"accur\",\"evidence\":\"G\",\"why\":\"In the zoom the final letter is a plain r ending in a flourish, not the round r form ꝛ.\",\"authority\":null,\"rejected_rivals\":[\"accuꝛ\"],\"glyph_count\":null},{\"id\":\"D3\",\"line\":3,\"span\":\"c. Conſtititꝑ\",\"text\":\"c. Conſtititꝑ\",\"evidence\":\"G\",\"why\":\"The marginal 'c' is on the same baseline as L3. Only the layout differs; the letters agree.\",\"authority\":null,\"rejected_rivals\":[\"c / Conſtititꝑ\"],\"glyph_count\":null},{\"id\":\"D4\",\"line\":4,\"span\":\"homin[...1...]\",\"text\":\"homin[...1...]\",\"evidence\":\"unresolved\",\"why\":\"The last glyph has a mark above it whose shape is unclear, and the bank does not attest 'homin̄'.\",\"authority\":null,\"rejected_rivals\":[\"homin̄\"],\"glyph_count\":1},{\"id\":\"D5\",\"line\":5,\"span\":\"Monaſteri\",\"text\":\"Monaſte[...2...]\",\"evidence\":\"unresolved\",\"why\":\"The last two glyphs fit both 'ri' and 'n'. No bank chooses between them.\",\"authority\":null,\"rejected_rivals\":[\"Monasten\",\"Monaſteri\"],\"glyph_count\":2},{\"id\":\"D6\",\"line\":6,\"span\":\"h[...3...]i\",\"text\":\"h[...3...]i\",\"evidence\":\"unresolved\",\"why\":\"The zoom shows h, then r/ꝛ, c, then a/i, which is still ambiguous. 'hrci' is not in the inventory.\",\"authority\":null,\"rejected_rivals\":[\"hrci\"],\"glyph_count\":3},{\"id\":\"D7\",\"line\":7,\"span\":\"ci fecerant. ı\",\"text\":\"ci fecerant. ı\",\"evidence\":\"G\",\"why\":\"The zoom clearly shows a short upright stroke after the full stop.\",\"authority\":null,\"rejected_rivals\":[\"ci fecerant.\"],\"glyph_count\":null},{\"id\":\"D8\",\"line\":8,\"span\":\"c. Quodſi fc\",\"text\":\"c. Quodſi fc\",\"evidence\":\"G\",\"why\":\"The zoom shows the marginal c, the paragraph mark and 'quodſi' plainly. The second seat did not read this line.\",\"authority\":null,\"rejected_rivals\":[],\"glyph_count\":null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": [
+      "no abbreviation mark seen in 'ſubconuen'. The word is broken at the line end."
+     ]
+    },
+    {
+     "line": 2,
+     "marks": [
+      "full stop after 'entia'",
+      "a stroke above the final r of 'accur' that may be an abbreviation mark (its value is uncertain)"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "marginal letter 'c' with a point, to the left",
+      "paragraph mark in front of the capital C",
+      "p with a stroke through the descender at the line end (ꝑ type)"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": [
+      "a mark over the final letters of 'homin' that might be a stroke or a hook. Its shape is not clear."
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "marginal letter 'd' with a point, to the left",
+      "paragraph mark in front of the capital M"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "full stop after 'um'",
+      "bar through the ascender of d in 'qd' (qđ)",
+      "stroke on h/r in the next word"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "full stop after 'fecerant'",
+      "a small upright stroke after the full stop (ı)"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "marginal letter 'c' with a point, to the left",
+      "paragraph mark in front of the capital Q",
+      "possible mark over 'fc' at the line end"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſubconuen",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "entia. accur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "c. ¶ Conſtititꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "dicta homin[...1...]",
+     "unresolved_spans": [
+      "final mark/letter after 'homin', 1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "d. ¶ Monaſteri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "um. qđ h[...3...]i",
+     "unresolved_spans": [
+      "3 glyphs after h: r/ꝛ, e/c, t/c not separable"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ci fecerant. ı",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "c. ¶ Quodſi fc",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal gloss that runs across line ends, set out in paragraphs marked with letters (c, d, c). It probably refers to monasteries, to heretics, and to something heretics had done ('fecerant'). This reading is only suggested by the sense and is not confirmed in the ink.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſubconuen",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "entia. accur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "c. Conſtititꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "dicta homin[...1...]",
+     "unresolved_spans": [
+      "1 glyph"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "d. Monaſteri",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "um. qđ h[...3...]i",
+     "unresolved_spans": [
+      "3 glyphs"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ci fecerant. ı",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "c. Quodſi fc",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    "L1-2 sub conuen|entia (the word is split across the line end)",
+    "L5-6 Monaster|ium",
+    "L6 qđ = quod. This is the usual value; the bank returned only bare-q entries.",
+    "L4 homin[...1...]: not expanded, because the bank does not attest 'homin̄'",
+    "L6 h[...3...]i: not expanded. 'hereti|ci' fits the sense, but the bank does not attest 'hr̄ci' and the letters do not settle it.",
+    "L3 'Conſtititꝑ': ꝑ is left unexpanded"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L4 'homin̄' is not in the abbreviation inventory, so it is left unresolved",
+    "L6 'hr̄ci' is not in the abbreviation inventory. The heretic reading comes from the sense only and has not been adopted.",
+    "L6 qđ: the bank gave no direct entry for qđ"
+   ],
+   "unclassified_marks": [
+    "Above L1 (rows 0-8): ink from a line that is cut off, outside the numbered lines. It was not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ſubconuen'",
+     "L2 read as 'entia. accur'",
+     "L3 read as 'c. Conſtititꝑ'. The 2 small strokes off the line are the marginal letter 'c' with its point and the paragraph mark.",
+     "L4 read as 'dicta homin[...1...]'",
+     "L5 read as 'd. Monaſteri'. The 2 small strokes off the line are the marginal letter 'd' with its point and the paragraph mark.",
+     "L6 read as 'um. qđ h[...3...]i'",
+     "L7 read as 'ci fecerant. ı'",
+     "L8 read as 'c. Quodſi fc'"
+    ],
+    "items": [
+     "M6 (x 219-272, y 219-274): writing. This is the end of L7 ('fecerant.' and the small stroke ı) and the end of L8 ('fc'), which were read inside those lines."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(not read: line above L1)",
+     "constrained": "(not read)",
+     "second_seat": "b / Eſmeſtiſſe.",
+     "why_it_differs": "The second seat read the cut-off line above L1 and a 'b'. That ink is outside this region's 8 lines."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "accur",
+     "constrained": "accur",
+     "second_seat": "accuꝛ",
+     "why_it_differs": "Whether the final letter is a plain r or the round r (ꝛ) form, and whether the stroke above it counts as a mark."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "c. ¶ Conſtititꝑ",
+     "constrained": "c. Conſtititꝑ",
+     "second_seat": "c / Conſtititꝑ",
+     "why_it_differs": "The second seat sets the marginal 'c' on its own line. I read it as part of L3. The letters agree."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "homin[...1...]",
+     "constrained": "homin[...1...]",
+     "second_seat": "homin̄",
+     "why_it_differs": "The second seat reads a mark (n̄) at the end of 'homin'. I could not determine the shape, and the inventory does not attest the form."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "Monaſteri",
+     "constrained": "Monaſteri",
+     "second_seat": "Monasten",
+     "why_it_differs": "The second seat reads n and a plain s. I read r, i and a long ſ."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "h[...3...]i",
+     "constrained": "h[...3...]i",
+     "second_seat": "hrci",
+     "why_it_differs": "The second seat gives four letters plainly. I see 3 glyphs I cannot tell apart, plus a mark."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ci fecerant. ı",
+     "constrained": "ci fecerant. ı",
+     "second_seat": "ci fecerant.",
+     "why_it_differs": "The second seat leaves out the small stroke after the full stop."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "c. ¶ Quodſi fc",
+     "constrained": "c. Quodſi fc",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat did not read L8."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "'b' and 'Eſmeſtiſſe' come from the cut-off line above L1, outside this region's rows. Nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "b / Eſmeſtiſſe."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "accur",
+     "text": "accur",
+     "evidence": "G",
+     "why": "In the zoom the final letter is a plain r ending in a flourish, not the round r form ꝛ.",
+     "authority": null,
+     "rejected_rivals": [
+      "accuꝛ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "c. Conſtititꝑ",
+     "text": "c. Conſtititꝑ",
+     "evidence": "G",
+     "why": "The marginal 'c' is on the same baseline as L3. Only the layout differs; the letters agree.",
+     "authority": null,
+     "rejected_rivals": [
+      "c / Conſtititꝑ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "homin[...1...]",
+     "text": "homin[...1...]",
+     "evidence": "unresolved",
+     "why": "The last glyph has a mark above it whose shape is unclear, and the bank does not attest 'homin̄'.",
+     "authority": null,
+     "rejected_rivals": [
+      "homin̄"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "Monaſteri",
+     "text": "Monaſte[...2...]",
+     "evidence": "unresolved",
+     "why": "The last two glyphs fit both 'ri' and 'n'. No bank chooses between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "Monasten",
+      "Monaſteri"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "h[...3...]i",
+     "text": "h[...3...]i",
+     "evidence": "unresolved",
+     "why": "The zoom shows h, then r/ꝛ, c, then a/i, which is still ambiguous. 'hrci' is not in the inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "hrci"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "ci fecerant. ı",
+     "text": "ci fecerant. ı",
+     "evidence": "G",
+     "why": "The zoom clearly shows a short upright stroke after the full stop.",
+     "authority": null,
+     "rejected_rivals": [
+      "ci fecerant."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "c. Quodſi fc",
+     "text": "c. Quodſi fc",
+     "evidence": "G",
+     "why": "The zoom shows the marginal c, the paragraph mark and 'quodſi' plainly. The second seat did not read this line.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  38976,
+  9606,
+  27964
+ ],
+ "usd": 0.3592,
+ "protocol": "compact"
+}

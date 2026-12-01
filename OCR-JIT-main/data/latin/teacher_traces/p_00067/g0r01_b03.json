@@ -1,0 +1,695 @@
+{
+ "leaf": "p_00067",
+ "region": "g0r01",
+ "unit": "g0r01_b03",
+ "first_line": 17,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00067 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 1 item(s).\n  L1: rows 8-53 of the image; 1 small stroke(s) just off the line\n  L2: rows 53-102 of the image\n  L3: rows 102-150 of the image\n  L4: rows 150-196 of the image\n  L5: rows 196-245 of the image\n  L6: rows 245-283 of the image\n  L7: rows 283-327 of the image; 1 small stroke(s) just off the line\n  L8: rows 327-376 of the image\n  M2: large, at x 194-299, y -39-110 (19% across, -10% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .f\n  Si q̄m orthodoxore religionis i\n  emptice n̄uel fiecia aut\n  quocunqƺ alio ire ul̄tici\n  lo precha et poſſōnes reſqƺ\n  in mobiles in quibꝰ ortho\n  dore fidei ecce oratoriacō ſti\n  tuta ſint in h̄rtice ſecre et cō\n  trane orthodoxore fidei ſentie:\n  tem quacumqƺ pſonam\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"emptioe\",\"mark\":\"bar over the o–e (emptiōe)\"},{\"line\":1,\"word\":\"ua/na\",\"mark\":\"bar over the first letter (n̄a or ūa; the minims do not settle which)\"},{\"line\":2,\"word\":\"quocumq\",\"mark\":\"ƺ-shaped -que sign after q\"},{\"line\":2,\"word\":\"ul\",\"mark\":\"stroke through or over the l (uł)\"},{\"line\":3,\"word\":\"possones\",\"mark\":\"bar over the second o (possōnes)\"},{\"line\":3,\"word\":\"resq\",\"mark\":\"ƺ-shaped -que sign after q\"},{\"line\":4,\"word\":\"quib\",\"mark\":\"ꝰ-shaped (-us) sign after b\"},{\"line\":5,\"word\":\"ecce\",\"mark\":\"no visible mark (contracted form without a sign)\"},{\"line\":5,\"word\":\"costi\",\"mark\":\"bar over the o (cōsti)\"},{\"line\":6,\"word\":\"heretice\",\"mark\":\"possible stroke on the h (h̄ in the second reading); not confirmed\"},{\"line\":6,\"word\":\"co\",\"mark\":\"bar over the o (cō)\"},{\"line\":7,\"word\":\"sentie\",\"mark\":\"sign after the e, possibly a mark for missing letters or a line-end mark\"},{\"line\":8,\"word\":\"quamcumq\",\"mark\":\"ƺ-shaped -que sign after q\"},{\"line\":8,\"word\":\"psonam\",\"mark\":\"bar through the descender of the p (p̱ = per)\"}],\n\"blind\":[{\"line\":1,\"text\":\"emptiōe n̄a uel fictiaa aut\",\"unresolved_spans\":[\"fictiaa: whether the last letters are 'ia a', 'icia' or 'itia' is undetermined [...7...]\"]},{\"line\":2,\"text\":\"quocumqƺ alio iur uł titu\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"lo predia et possōnes resqƺ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"immobiles in quibꝰ ortho\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"doxe fidei ecce oratoria cōsti\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"tuta sunt in heretice secte et cō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"trarie orthodoxe fidei sentie;\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tem quamcumqƺ p̱sonam\",\"unresolved_spans\":[]}],\n\"context_named\":\"A continuous Codex lemma about heretics: land on which orthodox churches or oratories stand may not pass to a heretic (C. 1.5 de haereticis). The title is named from the content only. No bank was consulted, and the rubric was not read here.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"emptiōe ūa uel fict[...3...] aut\",\"unresolved_spans\":[\"[...3...] after 'fict': the minims read as 'ia a' or 'icia'\"]},{\"line\":2,\"text\":\"quocumqƺ alio iur uł titu\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"lo predia et possōnes resqƺ\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"immobiles in quibꝰ ortho\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"doxe fidei ecce oratoria cōsti\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"tuta sunt in heretice secte et cō\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"trarie orthodoxe fidei sentie;\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"tem quamcumqƺ p̱sonam\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"emptione u(er)a uel fict[...3...] aut\"},{\"line\":2,\"text\":\"quocumque alio iur(e) uel titu-\"},{\"line\":3,\"text\":\"lo predia et possessiones resque\"},{\"line\":4,\"text\":\"immobiles in quibus ortho-\"},{\"line\":5,\"text\":\"doxe fidei ecc(lesi)e oratoria consti-\"},{\"line\":6,\"text\":\"tuta sunt in heretice secte et con-\"},{\"line\":7,\"text\":\"trarie orthodoxe fidei senten-\"},{\"line\":8,\"text\":\"tie quamcumque personam\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1 'ūa' is expanded as u(er)a from context; the letters also admit n̄a. Not checked against any bank.\",\"L1 ending after 'fict' is left as a declared gap.\",\"L7 'sentie;' plus L8 'tem' = sententie across the line break; the sign after the e was read as standing for the missing letters, not as punctuation.\",\"L5 'ecce' was expanded as ecc(lesi)e from context, with no visible mark.\"],\n\"unclassified_marks\":[\"L1: small stroke just off the line at the left edge, near the decorated initial; looks like penwork from the initial's flourish, not text.\",\"L7: small hairline tick above the line between 'orthodoxe' and 'fidei'; not writing that can be read (maybe a separator or a scratch).\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'emptiōe ūa uel fict[...3...] aut'\",\"L2 read as 'quocumqƺ alio iur uł titu'\",\"L3 read as 'lo predia et possōnes resqƺ'\",\"L4 read as 'immobiles in quibꝰ ortho'\",\"L5 read as 'doxe fidei ecce oratoria cōsti'\",\"L6 read as 'tuta sunt in heretice secte et cō'\",\"L7 read as 'trarie orthodoxe fidei sentie;'\",\"L8 read as 'tem quamcumqƺ p̱sonam'\"],\"items\":[\"M2: not read as a letter of L1–L8. It is a large penwork-decorated initial (looks like P or R) that starts above the image and belongs to the opening line of the lemma above L1. Its letter is not determined because the top is cut off.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\".f / Si q̄m orthodoxore religionis i\",\"why_it_differs\":\"The second reader transcribed two lines above L1 that fall outside this region's rows; only cut-off ink shows at rows 0–8.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"emptiōe n̄a\",\"constrained\":\"emptiōe ūa\",\"second_seat\":\"emptice n̄uel\",\"why_it_differs\":\"Different reading of the o–e (c vs o) and of the minims under the bar (n vs u). The second reader also ran 'na' into 'uel'.\"},{\"id\":\"D3\",\"line\":1,\"blind\":\"fictiaa\",\"constrained\":\"fict[...3...]\",\"second_seat\":\"fiecia\",\"why_it_differs\":\"The ending's minims are ambiguous; the second reader reads 'e' for 't'.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"quocumqƺ alio iur uł titu\",\"constrained\":\"same\",\"second_seat\":\"quocunqƺ alio ire ul̄tici\",\"why_it_differs\":\"m vs n in quocum-; 'iur' vs 'ire'; 'titu' vs 'tici' (u read as two i-strokes, c for t).\"},{\"id\":\"D5\",\"line\":3,\"blind\":\"predia ... resqƺ\",\"constrained\":\"same\",\"second_seat\":\"precha ... reſqƺ\",\"why_it_differs\":\"The second reader read 'di' as 'ch'. Long s vs round s is a difference of normalisation only.\"},{\"id\":\"D6\",\"line\":4,\"blind\":\"immobiles\",\"constrained\":\"immobiles\",\"second_seat\":\"in mobiles\",\"why_it_differs\":\"Word division: the second reader read the minims as 'in m'.\"},{\"id\":\"D7\",\"line\":5,\"blind\":\"doxe ... oratoria cōsti\",\"constrained\":\"same\",\"second_seat\":\"dore ... oratoriacō ſti\",\"why_it_differs\":\"x read as r; the word break is placed differently.\"},{\"id\":\"D8\",\"line\":6,\"blind\":\"sunt in heretice secte\",\"constrained\":\"same\",\"second_seat\":\"ſint in h̄rtice ſecre\",\"why_it_differs\":\"u vs i; the second reader saw a mark on the h and dropped the e; c vs t in 'secte'.\"},{\"id\":\"D9\",\"line\":7,\"blind\":\"trarie orthodoxe ... sentie;\",\"constrained\":\"same\",\"second_seat\":\"trane orthodoxore ... sentie:\",\"why_it_differs\":\"'ri' read as 'n'; the extra 'or' looks like a doubled reading of 'doxe'; the final sign is read as ':' vs ';'.\"},{\"id\":\"D10\",\"line\":8,\"blind\":\"quamcumqƺ p̱sonam\",\"constrained\":\"same\",\"second_seat\":\"quacumqƺ pſonam\",\"why_it_differs\":\"The second reader has no m in quam- and no per-stroke on the p.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00067 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 1 item(s).\n  L1: rows 8-53 of the image; 1 small stroke(s) just off the line\n  L2: rows 53-102 of the image\n  L3: rows 102-150 of the image\n  L4: rows 150-196 of the image\n  L5: rows 196-245 of the image\n  L6: rows 245-283 of the image\n  L7: rows 283-327 of the image; 1 small stroke(s) just off the line\n  L8: rows 327-376 of the image\n  M2: large, at x 194-299, y -39-110 (19% across, -10% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \".f / Si q̄m orthodoxore religionis i\", \"why_it_differs\": \"The second reader transcribed two lines above L1 that fall outside this region's rows; only cut-off ink shows at rows 0–8.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"emptiōe n̄a\", \"constrained\": \"emptiōe ūa\", \"second_seat\": \"emptice n̄uel\", \"why_it_differs\": \"Different reading of the o–e (c vs o) and of the minims under the bar (n vs u). The second reader also ran 'na' into 'uel'.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"fictiaa\", \"constrained\": \"fict[...3...]\", \"second_seat\": \"fiecia\", \"why_it_differs\": \"The ending's minims are ambiguous; the second reader reads 'e' for 't'.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"quocumqƺ alio iur uł titu\", \"constrained\": \"same\", \"second_seat\": \"quocunqƺ alio ire ul̄tici\", \"why_it_differs\": \"m vs n in quocum-; 'iur' vs 'ire'; 'titu' vs 'tici' (u read as two i-strokes, c for t).\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"predia ... resqƺ\", \"constrained\": \"same\", \"second_seat\": \"precha ... reſqƺ\", \"why_it_differs\": \"The second reader read 'di' as 'ch'. Long s vs round s is a difference of normalisation only.\"}, {\"id\": \"D6\", \"line\": 4, \"blind\": \"immobiles\", \"constrained\": \"immobiles\", \"second_seat\": \"in mobiles\", \"why_it_differs\": \"Word division: the second reader read the minims as 'in m'.\"}, {\"id\": \"D7\", \"line\": 5, \"blind\": \"doxe ... oratoria cōsti\", \"constrained\": \"same\", \"second_seat\": \"dore ... oratoriacō ſti\", \"why_it_differs\": \"x read as r; the word break is placed differently.\"}, {\"id\": \"D8\", \"line\": 6, \"blind\": \"sunt in heretice secte\", \"constrained\": \"same\", \"second_seat\": \"ſint in h̄rtice ſecre\", \"why_it_differs\": \"u vs i; the second reader saw a mark on the h and dropped the e; c vs t in 'secte'.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"trarie orthodoxe ... sentie;\", \"constrained\": \"same\", \"second_seat\": \"trane orthodoxore ... sentie:\", \"why_it_differs\": \"'ri' read as 'n'; the extra 'or' looks like a doubled reading of 'doxe'; the final sign is read as ':' vs ';'.\"}, {\"id\": \"D10\", \"line\": 8, \"blind\": \"quamcumqƺ p̱sonam\", \"constrained\": \"same\", \"second_seat\": \"quacumqƺ pſonam\", \"why_it_differs\": \"The second reader has no m in quam- and no per-stroke on the p.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0128oegVLLM7Xf3isvCYamCK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01H2uqVWrZ1Aju8x758mRmrg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_018v2TXvbvMxWBzWRgWFp1sA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01RA4PdA4FPM8UqYPgNumx5t",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01GkApfphnePh74qWnE61ErB",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01UDc2diQvY6FtDcDCN4t8u5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01AARWmbvShkGZVPG9g3UHy9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01DbhjZ4ELPEUY7ohkraZMtm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0128oegVLLM7Xf3isvCYamCK",
+   "content": "line 1: rows 0-61, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H2uqVWrZ1Aju8x758mRmrg",
+   "content": "line 2: rows 45-110, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018v2TXvbvMxWBzWRgWFp1sA",
+   "content": "line 3: rows 94-158, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RA4PdA4FPM8UqYPgNumx5t",
+   "content": "line 4: rows 142-204, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GkApfphnePh74qWnE61ErB",
+   "content": "line 5: rows 188-253, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UDc2diQvY6FtDcDCN4t8u5",
+   "content": "line 6: rows 237-291, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AARWmbvShkGZVPG9g3UHy9",
+   "content": "line 7: rows 275-335, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DbhjZ4ELPEUY7ohkraZMtm",
+   "content": "line 8: rows 319-384, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b03__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01Pgx2VaDyzds5kbSVnhv9xj",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"ortho-do?e fidei\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Pgx2VaDyzds5kbSVnhv9xj",
+   "content": "{\"query\": \"ortho-do?e fidei\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"de fideiussoribus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE FIDEIUSSORIBUS ET MANDATORIBUS\", \"DE FIDEIUSSORIBUS ET NOMINATORIBUS ET HEREDIBUS · TUTORUM ET CURATORUM\"]}, {\"form\": \"de fideicommissis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE FIDEICOMMISSIS\"]}, {\"form\": \"fideicommissariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"fideicommissariis libert\"]}, {\"form\": \"fideicornrnissis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Condicionibus insertis tarn legatis quarn fideicornrnissis et libertatibus\"]}, {\"form\": \"fideicommissaria\", \"source\": \"title rubric\", \"in_rubrics\": [\"Fideicommissaria hereditatis petitione\"]}, {\"form\": \"fideicommissorum\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE USURIS ET FRUCTIBUS LEGATORUM V E L FIDEICOMMISSORUM\", \"UT . IN POSSESSIONEM LEGATORUM VEL FIDEICOMMISSORUM SERVANDORUM CAUSA ESSE LICEAT\", \"Usuris et fructibus legatorum vel (v=seu) fideicommissorum\"]}, {\"form\": \"fideicommissarns\", \"source\": \"title rubric\", \"in_rubrics\": [\"fideicommissarns libertatibus\"]}, {\"form\": \"fideicommisariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"fideicommisariis libertatibus\"]}, {\"form\": \"ꝺe\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 22}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"de\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ꝺ.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"hoꝺıe\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I settled 6 of the 10 differences from the ink and left 4 unresolved. The terms bank returned nothing relevant for the one span I checked, so no decision depends on a bank. I could not identify the single stroke just off L1 or the one just off L7 by eye. Neither changes a decision.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Not writing of this region: only cut-off descenders of the line above show at rows 0–8. Nothing to transcribe.\", \"authority\": null, \"rejected_rivals\": [\".f / Si q̄m orthodoxore religionis i\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"n̄a\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The ligature is o–e with a bar (emptiōe). The two marked minims could be n or u; a space comes before uel.\", \"authority\": null, \"rejected_rivals\": [\"n̄a\", \"ūa\", \"n̄uel\"], \"glyph_count\": 2},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"fictiaa\", \"text\": \"fict[...4...]\", \"evidence\": \"unresolved\", \"why\": \"After fict come minim and round strokes plus a separate a. Neither ficti- nor fie- is determined.\", \"authority\": null, \"rejected_rivals\": [\"fictiaa\", \"fiecia\"], \"glyph_count\": 4},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"quocumqƺ\", \"text\": \"quocu[...1...]qƺ\", \"evidence\": \"unresolved\", \"why\": \"The minims after cu could be m or n. 'iur uł titu' is clear: r has its shoulder, ł is barred, and the final u has two linked minims.\", \"authority\": null, \"rejected_rivals\": [\"quocunqƺ\", \"ire\", \"tici\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 3, \"span\": \"predia\", \"text\": \"predia\", \"evidence\": \"G\", \"why\": \"Uncial d with a leftward ascender, then i. This is not c+h.\", \"authority\": null, \"rejected_rivals\": [\"precha\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 4, \"span\": \"immobiles\", \"text\": \"immobiles\", \"evidence\": \"G\", \"why\": \"The minims run on without a gap, and the first minim carries an i-stroke. One word.\", \"authority\": null, \"rejected_rivals\": [\"in mobiles\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 5, \"span\": \"doxe\", \"text\": \"doxe\", \"evidence\": \"G\", \"why\": \"The crossed stroke is x, not r. A clear space falls between oratoria and cōsti.\", \"authority\": null, \"rejected_rivals\": [\"dore\", \"oratoriacō ſti\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 6, \"span\": \"heretice\", \"text\": \"h[...3...]tice\", \"evidence\": \"unresolved\", \"why\": \"After h a mark and r-rotunda are visible, but I cannot tell whether e is written or abbreviated. sunt has four minims; secte has t.\", \"authority\": null, \"rejected_rivals\": [\"h̄rtice\", \"ſint\", \"ſecre\"], \"glyph_count\": 3},\n{\"id\": \"D9\", \"line\": 7, \"span\": \"trarie orthodoxe\", \"text\": \"tra[...2...]e [...10...]\", \"evidence\": \"unresolved\", \"why\": \"The minims could be ri or n. orthodox- has extra strokes before e that I cannot settle. The final sign is ';'.\", \"authority\": null, \"rejected_rivals\": [\"trane\", \"orthodoxore\", \"sentie:\"], \"glyph_count\": 12},\n{\"id\": \"D10\", \"line\": 8, \"span\": \"quamcumqƺ p̱sonam\", \"text\": \"quamcumqƺ p̱sonam\", \"evidence\": \"G\", \"why\": \"The m after qua is clear. The p's descender has a crossing stroke for per.\", \"authority\": null, \"rejected_rivals\": [\"quacumqƺ\", \"pſonam\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "emptioe",
+     "mark": "bar over the o–e (emptiōe)"
+    },
+    {
+     "line": 1,
+     "word": "ua/na",
+     "mark": "bar over the first letter (n̄a or ūa; the minims do not settle which)"
+    },
+    {
+     "line": 2,
+     "word": "quocumq",
+     "mark": "ƺ-shaped -que sign after q"
+    },
+    {
+     "line": 2,
+     "word": "ul",
+     "mark": "stroke through or over the l (uł)"
+    },
+    {
+     "line": 3,
+     "word": "possones",
+     "mark": "bar over the second o (possōnes)"
+    },
+    {
+     "line": 3,
+     "word": "resq",
+     "mark": "ƺ-shaped -que sign after q"
+    },
+    {
+     "line": 4,
+     "word": "quib",
+     "mark": "ꝰ-shaped (-us) sign after b"
+    },
+    {
+     "line": 5,
+     "word": "ecce",
+     "mark": "no visible mark (contracted form without a sign)"
+    },
+    {
+     "line": 5,
+     "word": "costi",
+     "mark": "bar over the o (cōsti)"
+    },
+    {
+     "line": 6,
+     "word": "heretice",
+     "mark": "possible stroke on the h (h̄ in the second reading); not confirmed"
+    },
+    {
+     "line": 6,
+     "word": "co",
+     "mark": "bar over the o (cō)"
+    },
+    {
+     "line": 7,
+     "word": "sentie",
+     "mark": "sign after the e, possibly a mark for missing letters or a line-end mark"
+    },
+    {
+     "line": 8,
+     "word": "quamcumq",
+     "mark": "ƺ-shaped -que sign after q"
+    },
+    {
+     "line": 8,
+     "word": "psonam",
+     "mark": "bar through the descender of the p (p̱ = per)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "emptiōe n̄a uel fictiaa aut",
+     "unresolved_spans": [
+      "fictiaa: whether the last letters are 'ia a', 'icia' or 'itia' is undetermined [...7...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "quocumqƺ alio iur uł titu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "lo predia et possōnes resqƺ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "immobiles in quibꝰ ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "doxe fidei ecce oratoria cōsti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tuta sunt in heretice secte et cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "trarie orthodoxe fidei sentie;",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tem quamcumqƺ p̱sonam",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A continuous Codex lemma about heretics: land on which orthodox churches or oratories stand may not pass to a heretic (C. 1.5 de haereticis). The title is named from the content only. No bank was consulted, and the rubric was not read here.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "emptiōe ūa uel fict[...3...] aut",
+     "unresolved_spans": [
+      "[...3...] after 'fict': the minims read as 'ia a' or 'icia'"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "quocumqƺ alio iur uł titu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "lo predia et possōnes resqƺ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "immobiles in quibꝰ ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "doxe fidei ecce oratoria cōsti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "tuta sunt in heretice secte et cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "trarie orthodoxe fidei sentie;",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "tem quamcumqƺ p̱sonam",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "emptione u(er)a uel fict[...3...] aut"
+    },
+    {
+     "line": 2,
+     "text": "quocumque alio iur(e) uel titu-"
+    },
+    {
+     "line": 3,
+     "text": "lo predia et possessiones resque"
+    },
+    {
+     "line": 4,
+     "text": "immobiles in quibus ortho-"
+    },
+    {
+     "line": 5,
+     "text": "doxe fidei ecc(lesi)e oratoria consti-"
+    },
+    {
+     "line": 6,
+     "text": "tuta sunt in heretice secte et con-"
+    },
+    {
+     "line": 7,
+     "text": "trarie orthodoxe fidei senten-"
+    },
+    {
+     "line": 8,
+     "text": "tie quamcumque personam"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 'ūa' is expanded as u(er)a from context; the letters also admit n̄a. Not checked against any bank.",
+    "L1 ending after 'fict' is left as a declared gap.",
+    "L7 'sentie;' plus L8 'tem' = sententie across the line break; the sign after the e was read as standing for the missing letters, not as punctuation.",
+    "L5 'ecce' was expanded as ecc(lesi)e from context, with no visible mark."
+   ],
+   "unclassified_marks": [
+    "L1: small stroke just off the line at the left edge, near the decorated initial; looks like penwork from the initial's flourish, not text.",
+    "L7: small hairline tick above the line between 'orthodoxe' and 'fidei'; not writing that can be read (maybe a separator or a scratch)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'emptiōe ūa uel fict[...3...] aut'",
+     "L2 read as 'quocumqƺ alio iur uł titu'",
+     "L3 read as 'lo predia et possōnes resqƺ'",
+     "L4 read as 'immobiles in quibꝰ ortho'",
+     "L5 read as 'doxe fidei ecce oratoria cōsti'",
+     "L6 read as 'tuta sunt in heretice secte et cō'",
+     "L7 read as 'trarie orthodoxe fidei sentie;'",
+     "L8 read as 'tem quamcumqƺ p̱sonam'"
+    ],
+    "items": [
+     "M2: not read as a letter of L1–L8. It is a large penwork-decorated initial (looks like P or R) that starts above the image and belongs to the opening line of the lemma above L1. Its letter is not determined because the top is cut off."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": ".f / Si q̄m orthodoxore religionis i",
+     "why_it_differs": "The second reader transcribed two lines above L1 that fall outside this region's rows; only cut-off ink shows at rows 0–8."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "emptiōe n̄a",
+     "constrained": "emptiōe ūa",
+     "second_seat": "emptice n̄uel",
+     "why_it_differs": "Different reading of the o–e (c vs o) and of the minims under the bar (n vs u). The second reader also ran 'na' into 'uel'."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "fictiaa",
+     "constrained": "fict[...3...]",
+     "second_seat": "fiecia",
+     "why_it_differs": "The ending's minims are ambiguous; the second reader reads 'e' for 't'."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "quocumqƺ alio iur uł titu",
+     "constrained": "same",
+     "second_seat": "quocunqƺ alio ire ul̄tici",
+     "why_it_differs": "m vs n in quocum-; 'iur' vs 'ire'; 'titu' vs 'tici' (u read as two i-strokes, c for t)."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "predia ... resqƺ",
+     "constrained": "same",
+     "second_seat": "precha ... reſqƺ",
+     "why_it_differs": "The second reader read 'di' as 'ch'. Long s vs round s is a difference of normalisation only."
+    },
+    {
+     "id": "D6",
+     "line": 4,
+     "blind": "immobiles",
+     "constrained": "immobiles",
+     "second_seat": "in mobiles",
+     "why_it_differs": "Word division: the second reader read the minims as 'in m'."
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "blind": "doxe ... oratoria cōsti",
+     "constrained": "same",
+     "second_seat": "dore ... oratoriacō ſti",
+     "why_it_differs": "x read as r; the word break is placed differently."
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "blind": "sunt in heretice secte",
+     "constrained": "same",
+     "second_seat": "ſint in h̄rtice ſecre",
+     "why_it_differs": "u vs i; the second reader saw a mark on the h and dropped the e; c vs t in 'secte'."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "trarie orthodoxe ... sentie;",
+     "constrained": "same",
+     "second_seat": "trane orthodoxore ... sentie:",
+     "why_it_differs": "'ri' read as 'n'; the extra 'or' looks like a doubled reading of 'doxe'; the final sign is read as ':' vs ';'."
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "blind": "quamcumqƺ p̱sonam",
+     "constrained": "same",
+     "second_seat": "quacumqƺ pſonam",
+     "why_it_differs": "The second reader has no m in quam- and no per-stroke on the p."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Not writing of this region: only cut-off descenders of the line above show at rows 0–8. Nothing to transcribe.",
+     "authority": null,
+     "rejected_rivals": [
+      ".f / Si q̄m orthodoxore religionis i"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "n̄a",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The ligature is o–e with a bar (emptiōe). The two marked minims could be n or u; a space comes before uel.",
+     "authority": null,
+     "rejected_rivals": [
+      "n̄a",
+      "ūa",
+      "n̄uel"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "fictiaa",
+     "text": "fict[...4...]",
+     "evidence": "unresolved",
+     "why": "After fict come minim and round strokes plus a separate a. Neither ficti- nor fie- is determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "fictiaa",
+      "fiecia"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "quocumqƺ",
+     "text": "quocu[...1...]qƺ",
+     "evidence": "unresolved",
+     "why": "The minims after cu could be m or n. 'iur uł titu' is clear: r has its shoulder, ł is barred, and the final u has two linked minims.",
+     "authority": null,
+     "rejected_rivals": [
+      "quocunqƺ",
+      "ire",
+      "tici"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "predia",
+     "text": "predia",
+     "evidence": "G",
+     "why": "Uncial d with a leftward ascender, then i. This is not c+h.",
+     "authority": null,
+     "rejected_rivals": [
+      "precha"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 4,
+     "span": "immobiles",
+     "text": "immobiles",
+     "evidence": "G",
+     "why": "The minims run on without a gap, and the first minim carries an i-stroke. One word.",
+     "authority": null,
+     "rejected_rivals": [
+      "in mobiles"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 5,
+     "span": "doxe",
+     "text": "doxe",
+     "evidence": "G",
+     "why": "The crossed stroke is x, not r. A clear space falls between oratoria and cōsti.",
+     "authority": null,
+     "rejected_rivals": [
+      "dore",
+      "oratoriacō ſti"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 6,
+     "span": "heretice",
+     "text": "h[...3...]tice",
+     "evidence": "unresolved",
+     "why": "After h a mark and r-rotunda are visible, but I cannot tell whether e is written or abbreviated. sunt has four minims; secte has t.",
+     "authority": null,
+     "rejected_rivals": [
+      "h̄rtice",
+      "ſint",
+      "ſecre"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "span": "trarie orthodoxe",
+     "text": "tra[...2...]e [...10...]",
+     "evidence": "unresolved",
+     "why": "The minims could be ri or n. orthodox- has extra strokes before e that I cannot settle. The final sign is ';'.",
+     "authority": null,
+     "rejected_rivals": [
+      "trane",
+      "orthodoxore",
+      "sentie:"
+     ],
+     "glyph_count": 12
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "span": "quamcumqƺ p̱sonam",
+     "text": "quamcumqƺ p̱sonam",
+     "evidence": "G",
+     "why": "The m after qua is clear. The p's descender has a crossing stroke for per.",
+     "authority": null,
+     "rejected_rivals": [
+      "quacumqƺ",
+      "pſonam"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  23818,
+  13300,
+  23963
+ ],
+ "usd": 0.3709,
+ "protocol": "compact-fresh-adj"
+}

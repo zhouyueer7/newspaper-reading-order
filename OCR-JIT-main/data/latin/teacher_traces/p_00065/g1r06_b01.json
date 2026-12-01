@@ -1,0 +1,512 @@
+{
+ "leaf": "p_00065",
+ "region": "g1r06",
+ "unit": "g1r06_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-7 of the 20-line region g1r06 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 7 line(s), 1 item(s).\n  L1: rows 8-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-89 of the image; 1 small stroke(s) just off the line\n  L3: rows 89-121 of the image\n  L4: rows 121-153 of the image; 1 small stroke(s) just off the line\n  L5: rows 153-190 of the image; 2 small stroke(s) just off the line\n  L6: rows 190-228 of the image; 1 small stroke(s) just off the line\n  L7: rows 228-257 of the image\n  M1: large, at x 52-191, y 18-228 (23% across, 7% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Faculta\n  tū. ſb̄noē.\n  c.\n  Ppſoali\n  um. ut.\n  qƺ debent\n  inprīori\n  ui pſona\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QEATtYD5gp2jYC28sXkS1L",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"no\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_016v24MhkxwDBnWKwgccbjKC",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u017foali\"}"
+     }
+    },
+    {
+     "id": "toolu_01RY94RwFwHcFquWMcd9ywpg",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fb\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QEATtYD5gp2jYC28sXkS1L",
+   "content": "{\"query\": \"noē\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"no[e]\", \"expansions\": [\"nomine\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"noe\", \"expansions\": [\"nomine\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016v24MhkxwDBnWKwgccbjKC",
+   "content": "{\"query\": \"pſoali\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RY94RwFwHcFquWMcd9ywpg",
+   "content": "{\"query\": \"ſb\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"sb\", \"expansions\": [\"subest\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"sb\", \"expansions\": [\"subest\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"sb\", \"expansions\": [\"subiectum\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"SB\", \"expansions\": [\"Sua Beatitudine\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SB\", \"expansions\": [\"Sanctus Benedictus\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SB\", \"expansions\": [\"Sit benedictus\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"sb\", \"expansions\": [\"sub\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"sb\", \"expansions\": [\"sub\"], \"mark_layer\": \"groundline:4|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"a stroke over the minim group after the initial O (it could be a macron or the top of a y)\", \"sits_on\": \"the letters after O\"},\n {\"line\": 2, \"mark\": \"a possible superscript stroke near the final r\", \"sits_on\": \"cest[..]r\"},\n {\"line\": 3, \"mark\": \"a punctus after 'ticos' and another after 'ac'\", \"sits_on\": \"the end of the word and the end of the line\"},\n {\"line\": 4, \"mark\": \"a possible stroke over the final a\", \"sits_on\": \"Faculta\"},\n {\"line\": 5, \"mark\": \"a bar through or over the ascender of b\", \"sits_on\": \"ſb\"},\n {\"line\": 5, \"mark\": \"a macron over the final e\", \"sits_on\": \"noe\"},\n {\"line\": 6, \"mark\": \"a long ſ inside the first word, with no other visible mark\", \"sits_on\": \"pſoali\"},\n {\"line\": 7, \"mark\": \"a punctus after 'um' and another after 'ut'\", \"sits_on\": \"the ends of the words\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"O[...3...]\", \"unresolved_spans\": [\"[...3...] after the initial O: the letter shapes look like 'yna' or 'ı̄na', and I cannot settle the first glyph\"]},\n {\"line\": 2, \"text\": \"a cest[...2...]r\", \"unresolved_spans\": [\"[...2...] before the final r\"]},\n {\"line\": 3, \"text\": \"ticos.ac.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"c. Faculta\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"ti.ſb̄noē.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"d. [.1.]pſoali\", \"unresolved_spans\": [\"[.1.] the initial: its shape fits both C and P\"]},\n {\"line\": 7, \"text\": \"um.ut.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a gloss column. It contains a paragraph that opens with a decorated O, then two short items marked c. and d. in the left margin, each with a coloured initial. I have not identified the rubric, so I made no titulus lookup.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"O[...3...]\", \"unresolved_spans\": [\"[...3...]\"]},\n {\"line\": 2, \"text\": \"a cest[...2...]r\", \"unresolved_spans\": [\"[...2...]\"]},\n {\"line\": 3, \"text\": \"ticos.ac.\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"c. Faculta\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"ti.ſb̄noē.\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"d. [.1.]pſoali\", \"unresolved_spans\": [\"[.1.]\"]},\n {\"line\": 7, \"text\": \"um.ut.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n {\"line\": 5, \"form\": \"ſb̄\", \"expanded\": \"sub\", \"basis\": \"The inventory gives sb with a mark above as 'sub'. It also lists 'subest' and 'subiectum', but those entries need marks at the groundline or below, which I do not see.\"},\n {\"line\": 5, \"form\": \"noē\", \"expanded\": \"nomine\", \"basis\": \"The inventory gives noe with a mark above as 'nomine'.\"},\n {\"line\": 6, \"form\": \"pſoali\", \"expanded\": \"[...6...]\", \"basis\": \"This form is not in the inventory, so I have not expanded it.\"}\n],\n\"constrained_by_authority\": [\n {\"line\": 5, \"span\": \"ſb̄\", \"authority\": \"lookup_abbreviation\", \"chosen\": \"sub\", \"rejected_rival\": \"subest / subiectum (these entries need marks at the groundline or below, which I do not see)\"}\n],\n\"flags\": [\n \"Line 6: 'pſoali' is not in the abbreviation inventory. The expansion is left unresolved and no form is invented.\",\n \"Line 1: I cannot read the letters after the decorated O, so the span stays unresolved.\",\n \"Line 6: the coloured initial could be C or P.\"\n],\n\"unclassified_marks\": [],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'O[...3...]'. The small stroke just off the line is attached to the initial O as part of its penwork flourish.\",\n  \"L2: read as 'a cest[...2...]r'. The small stroke just off the line is attached to the final r as a possible abbreviation stroke.\",\n  \"L3: read as 'ticos.ac.'.\",\n  \"L4: read as 'c. Faculta'. The small stroke just off the line is the marginal paragraph letter 'c.'.\",\n  \"L5: read as 'ti.ſb̄noē.'. The two small strokes just off the line are the bar on ſb and the macron on noe.\",\n  \"L6: read as 'd. [.1.]pſoali'. The small stroke just off the line is the marginal paragraph letter 'd.'.\",\n  \"L7: read as 'um.ut.'.\"\n ],\n \"items\": [\"M1: not writing. It is the decorated initial O and its penwork tail, running down the left side from line 1 to line 6, and it takes in the coloured initials at lines 4 and 6. The O itself is read as the first letter of line 1.\"]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"O[...3...] / a cest[...2...]r / ticos.ac.\", \"constrained\": \"same\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out lines 1-3 and starts at 'Faculta', so its line numbers are shifted and its last three lines probably come from beyond line 7.\"},\n {\"id\": \"D2\", \"line\": 4, \"blind\": \"c. Faculta\", \"constrained\": \"c. Faculta\", \"second_seat\": \"Faculta (with 'c.' placed as a separate line later)\", \"why_it_differs\": \"The two readings disagree on where the marginal 'c.' sits: I read it beside line 4, while the second seat moves it below.\"},\n {\"id\": \"D3\", \"line\": 5, \"blind\": \"ti.ſb̄noē.\", \"constrained\": \"ti.ſb̄noē.\", \"second_seat\": \"tū. ſb̄noē.\", \"why_it_differs\": \"I read the first word as 'ti' and the second seat reads 'tū'. A closer look is needed to see whether there is a mark over it and whether the last stroke is one minim or two.\"},\n {\"id\": \"D4\", \"line\": 6, \"blind\": \"d. [.1.]pſoali\", \"constrained\": \"d. [.1.]pſoali\", \"second_seat\": \"Ppſoali\", \"why_it_differs\": \"I left the initial undecided between C and P, and I see a marginal 'd.' that the second seat leaves out.\"},\n {\"id\": \"D5\", \"line\": 7, \"blind\": \"um.ut.\", \"constrained\": \"um.ut.\", \"second_seat\": \"um. ut. / qƺ debent / inprīori / ui pſona\", \"why_it_differs\": \"The second seat's extra lines are not in lines 1-7 of this image.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-7 of the 20-line region g1r06 of leaf p_00065 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b01: 7 line(s), 1 item(s).\n  L1: rows 8-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-89 of the image; 1 small stroke(s) just off the line\n  L3: rows 89-121 of the image\n  L4: rows 121-153 of the image; 1 small stroke(s) just off the line\n  L5: rows 153-190 of the image; 2 small stroke(s) just off the line\n  L6: rows 190-228 of the image; 1 small stroke(s) just off the line\n  L7: rows 228-257 of the image\n  M1: large, at x 52-191, y 18-228 (23% across, 7% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"O[...3...] / a cest[...2...]r / ticos.ac.\", \"constrained\": \"same\", \"second_seat\": \"(missing)\", \"why_it_differs\": \"The second seat leaves out lines 1-3 and starts at 'Faculta', so its line numbers are shifted and its last three lines probably come from beyond line 7.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"c. Faculta\", \"constrained\": \"c. Faculta\", \"second_seat\": \"Faculta (with 'c.' placed as a separate line later)\", \"why_it_differs\": \"The two readings disagree on where the marginal 'c.' sits: I read it beside line 4, while the second seat moves it below.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"ti.ſb̄noē.\", \"constrained\": \"ti.ſb̄noē.\", \"second_seat\": \"tū. ſb̄noē.\", \"why_it_differs\": \"I read the first word as 'ti' and the second seat reads 'tū'. A closer look is needed to see whether there is a mark over it and whether the last stroke is one minim or two.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"d. [.1.]pſoali\", \"constrained\": \"d. [.1.]pſoali\", \"second_seat\": \"Ppſoali\", \"why_it_differs\": \"I left the initial undecided between C and P, and I see a marginal 'd.' that the second seat leaves out.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"um.ut.\", \"constrained\": \"um.ut.\", \"second_seat\": \"um. ut. / qƺ debent / inprīori / ui pſona\", \"why_it_differs\": \"The second seat's extra lines are not in lines 1-7 of this image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019otfnzi5GMZBFbFLBPxcPW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_0126Ff4Meu5g3ZNe35WXiuCL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01V4Z1GXZQjmwKZmFFifozWn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_011fnWTZCCCqAXyJzu1HdVPz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01GzEhsz4yokqfcM1yNKuPrf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019otfnzi5GMZBFbFLBPxcPW",
+   "content": "line 1: rows 0-56, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0126Ff4Meu5g3ZNe35WXiuCL",
+   "content": "line 4: rows 113-161, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01V4Z1GXZQjmwKZmFFifozWn",
+   "content": "line 5: rows 145-198, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011fnWTZCCCqAXyJzu1HdVPz",
+   "content": "line 6: rows 182-236, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GzEhsz4yokqfcM1yNKuPrf",
+   "content": "line 7: rows 220-265, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g1r06_b01__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made no changes to the earlier reading: all five disagreements keep the first reading. I zoomed into lines 1, 4, 5, 6 and 7 to decide them; three spans remain undeclared gaps.\n\n- **D1 (line 1):** The second seat skipped lines 1–3, but there is ink on all three, so they stay. In the zoom, the three letters after the opening O look like \"vna\" with a stroke above them. I still can't tell whether the first two of those strokes are \"vn\", \"un\" or \"m\", so the gap stays: `O[...3...]`. The two-letter gap in \"a cest[...2...]r\" is also unchanged.\n- **D2 (line 4):** The marginal \"c.\" sits on the same line as \"Faculta\", so it belongs to line 4, not a later line.\n- **D3 (line 5):** The first letter is a clear t with a crossbar, followed by a single short stroke. That reads \"ti\", not \"tū\". I took this from the ink alone, not from the fact that \"Faculta-ti\" makes sense.\n- **D4 (line 6):** The marginal \"d.\" is clearly there. The large first letter looks like a C with an upright stroke inside it, and P is still possible, so I left it unresolved.\n- **D5 (line 7):** The line is \"um.ut.\" and nothing more. The second seat's extra lines aren't in this part of the image.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"O[...3...]\", \"text\": \"O[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Lines 1-3 are present in the ink. Three letters follow O, but the first two strokes could be vn, un or m.\", \"authority\": null, \"rejected_rivals\": [\"(lines omitted)\"], \"glyph_count\": 3},\n{\"id\": \"D2\", \"line\": 4, \"span\": \"c.\", \"text\": \"c.\", \"evidence\": \"G\", \"why\": \"The marginal c. sits on the same line as Faculta in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"c. on a later line\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"ti.\", \"text\": \"ti.\", \"evidence\": \"G\", \"why\": \"A t with a crossbar, then one short stroke; no second stroke and no mark above for ū.\", \"authority\": null, \"rejected_rivals\": [\"tū.\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"d. [.1.]\", \"text\": \"d. [.1.]\", \"evidence\": \"unresolved\", \"why\": \"The marginal d. is clear. The first letter looks like C with an upright stroke inside; P is still possible.\", \"authority\": null, \"rejected_rivals\": [\"P\", \"C\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"um.ut.\", \"text\": \"um.ut.\", \"evidence\": \"G\", \"why\": \"Line 7 holds only um.ut.; the later lines are outside this part of the image.\", \"authority\": null, \"rejected_rivals\": [\"um. ut. qƺ debent inprīori ui pſona\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "a stroke over the minim group after the initial O (it could be a macron or the top of a y)",
+     "sits_on": "the letters after O"
+    },
+    {
+     "line": 2,
+     "mark": "a possible superscript stroke near the final r",
+     "sits_on": "cest[..]r"
+    },
+    {
+     "line": 3,
+     "mark": "a punctus after 'ticos' and another after 'ac'",
+     "sits_on": "the end of the word and the end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "a possible stroke over the final a",
+     "sits_on": "Faculta"
+    },
+    {
+     "line": 5,
+     "mark": "a bar through or over the ascender of b",
+     "sits_on": "ſb"
+    },
+    {
+     "line": 5,
+     "mark": "a macron over the final e",
+     "sits_on": "noe"
+    },
+    {
+     "line": 6,
+     "mark": "a long ſ inside the first word, with no other visible mark",
+     "sits_on": "pſoali"
+    },
+    {
+     "line": 7,
+     "mark": "a punctus after 'um' and another after 'ut'",
+     "sits_on": "the ends of the words"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "O[...3...]",
+     "unresolved_spans": [
+      "[...3...] after the initial O: the letter shapes look like 'yna' or 'ı̄na', and I cannot settle the first glyph"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "a cest[...2...]r",
+     "unresolved_spans": [
+      "[...2...] before the final r"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ticos.ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c. Faculta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ti.ſb̄noē.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d. [.1.]pſoali",
+     "unresolved_spans": [
+      "[.1.] the initial: its shape fits both C and P"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "um.ut.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a gloss column. It contains a paragraph that opens with a decorated O, then two short items marked c. and d. in the left margin, each with a coloured initial. I have not identified the rubric, so I made no titulus lookup.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "O[...3...]",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "a cest[...2...]r",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ticos.ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "c. Faculta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ti.ſb̄noē.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d. [.1.]pſoali",
+     "unresolved_spans": [
+      "[.1.]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "um.ut.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 5,
+     "form": "ſb̄",
+     "expanded": "sub",
+     "basis": "The inventory gives sb with a mark above as 'sub'. It also lists 'subest' and 'subiectum', but those entries need marks at the groundline or below, which I do not see."
+    },
+    {
+     "line": 5,
+     "form": "noē",
+     "expanded": "nomine",
+     "basis": "The inventory gives noe with a mark above as 'nomine'."
+    },
+    {
+     "line": 6,
+     "form": "pſoali",
+     "expanded": "[...6...]",
+     "basis": "This form is not in the inventory, so I have not expanded it."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 5,
+     "span": "ſb̄",
+     "authority": "lookup_abbreviation",
+     "chosen": "sub",
+     "rejected_rival": "subest / subiectum (these entries need marks at the groundline or below, which I do not see)"
+    }
+   ],
+   "flags": [
+    "Line 6: 'pſoali' is not in the abbreviation inventory. The expansion is left unresolved and no form is invented.",
+    "Line 1: I cannot read the letters after the decorated O, so the span stays unresolved.",
+    "Line 6: the coloured initial could be C or P."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'O[...3...]'. The small stroke just off the line is attached to the initial O as part of its penwork flourish.",
+     "L2: read as 'a cest[...2...]r'. The small stroke just off the line is attached to the final r as a possible abbreviation stroke.",
+     "L3: read as 'ticos.ac.'.",
+     "L4: read as 'c. Faculta'. The small stroke just off the line is the marginal paragraph letter 'c.'.",
+     "L5: read as 'ti.ſb̄noē.'. The two small strokes just off the line are the bar on ſb and the macron on noe.",
+     "L6: read as 'd. [.1.]pſoali'. The small stroke just off the line is the marginal paragraph letter 'd.'.",
+     "L7: read as 'um.ut.'."
+    ],
+    "items": [
+     "M1: not writing. It is the decorated initial O and its penwork tail, running down the left side from line 1 to line 6, and it takes in the coloured initials at lines 4 and 6. The O itself is read as the first letter of line 1."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "O[...3...] / a cest[...2...]r / ticos.ac.",
+     "constrained": "same",
+     "second_seat": "(missing)",
+     "why_it_differs": "The second seat leaves out lines 1-3 and starts at 'Faculta', so its line numbers are shifted and its last three lines probably come from beyond line 7."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "c. Faculta",
+     "constrained": "c. Faculta",
+     "second_seat": "Faculta (with 'c.' placed as a separate line later)",
+     "why_it_differs": "The two readings disagree on where the marginal 'c.' sits: I read it beside line 4, while the second seat moves it below."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "ti.ſb̄noē.",
+     "constrained": "ti.ſb̄noē.",
+     "second_seat": "tū. ſb̄noē.",
+     "why_it_differs": "I read the first word as 'ti' and the second seat reads 'tū'. A closer look is needed to see whether there is a mark over it and whether the last stroke is one minim or two."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "d. [.1.]pſoali",
+     "constrained": "d. [.1.]pſoali",
+     "second_seat": "Ppſoali",
+     "why_it_differs": "I left the initial undecided between C and P, and I see a marginal 'd.' that the second seat leaves out."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "um.ut.",
+     "constrained": "um.ut.",
+     "second_seat": "um. ut. / qƺ debent / inprīori / ui pſona",
+     "why_it_differs": "The second seat's extra lines are not in lines 1-7 of this image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "O[...3...]",
+     "text": "O[...3...]",
+     "evidence": "unresolved",
+     "why": "Lines 1-3 are present in the ink. Three letters follow O, but the first two strokes could be vn, un or m.",
+     "authority": null,
+     "rejected_rivals": [
+      "(lines omitted)"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "c.",
+     "text": "c.",
+     "evidence": "G",
+     "why": "The marginal c. sits on the same line as Faculta in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "c. on a later line"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "ti.",
+     "text": "ti.",
+     "evidence": "G",
+     "why": "A t with a crossbar, then one short stroke; no second stroke and no mark above for ū.",
+     "authority": null,
+     "rejected_rivals": [
+      "tū."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "d. [.1.]",
+     "text": "d. [.1.]",
+     "evidence": "unresolved",
+     "why": "The marginal d. is clear. The first letter looks like C with an upright stroke inside; P is still possible.",
+     "authority": null,
+     "rejected_rivals": [
+      "P",
+      "C"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "um.ut.",
+     "text": "um.ut.",
+     "evidence": "G",
+     "why": "Line 7 holds only um.ut.; the later lines are outside this part of the image.",
+     "authority": null,
+     "rejected_rivals": [
+      "um. ut. qƺ debent inprīori ui pſona"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4545,
+  6392,
+  8150
+ ],
+ "usd": 0.1493,
+ "protocol": "compact-fresh-adj"
+}

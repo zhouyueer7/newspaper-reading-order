@@ -1,0 +1,444 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r09",
+ "unit": "g1r09",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 1 item(s).\n  L1: rows 19-80 of the image\n  L2: rows 80-114 of the image\n  L3: rows 114-147 of the image\n  L4: rows 147-181 of the image; 1 small stroke(s) just off the line\n  L5: rows 181-216 of the image\n  L6: rows 216-261 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 239-242, y 33-37 (62% across, 11% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  pfilio.ut.ff.de\n  natione non\n  l'cu.s.i.9ff deci\n  tilitatē G.\n  ad ciūtā ep̄i mosc̄ū ꝑ\n  catibꝰ kaptꝰ icł cū.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_012Ez7F6GbhKhKy9CjaCHN3h",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"l'cu\"}"
+     }
+    },
+    {
+     "id": "toolu_015j3MPTmPxExXUZhBnRtiFk",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ci\\u016bt\\u0101\"}"
+     }
+    },
+    {
+     "id": "toolu_012gzjq3h8vwgr3F2TZxyW2Q",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de natione\"}"
+     }
+    },
+    {
+     "id": "toolu_01UM7rYbECFCygkbj6oAQcwi",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"kapt\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012Ez7F6GbhKhKy9CjaCHN3h",
+   "content": "{\"query\": \"l'cu\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015j3MPTmPxExXUZhBnRtiFk",
+   "content": "{\"query\": \"ciūtā\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012gzjq3h8vwgr3F2TZxyW2Q",
+   "content": "{\"query\": \"de natione\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"latione\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 8.37\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UM7rYbECFCygkbj6oAQcwi",
+   "content": "{\"query\": \"kaptꝰ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"mark\": \"dots used as punctuation after 'pfilio', 'ut' and 'ff'\", \"where\": \"on the baseline\"}, {\"line\": 1, \"mark\": \"doubled ff (the sign for the Digest)\", \"where\": \"middle of the line, after 'ut.'\"}, {\"line\": 3, \"mark\": \"superscript apostrophe-like stroke after the first letter 'l'\", \"where\": \"start of the line\"}, {\"line\": 3, \"mark\": \"9-shaped sign (con/com)\", \"where\": \"before 'ff'\"}, {\"line\": 3, \"mark\": \"points around 's' and 'i'\", \"where\": \"on the baseline\"}, {\"line\": 4, \"mark\": \"horizontal stroke over the final 'e' of 'tilitate'\", \"where\": \"this is the small stroke just off the line\"}, {\"line\": 4, \"mark\": \"point after 'G'\", \"where\": \"on the baseline\"}, {\"line\": 5, \"mark\": \"stroke over a letter group in the second word\", \"where\": \"middle of the word\"}, {\"line\": 5, \"mark\": \"stroke over 'epi'\", \"where\": \"over the p\"}, {\"line\": 5, \"mark\": \"p with a stroke through the descender (ꝑ)\", \"where\": \"end of the line, set apart\"}, {\"line\": 6, \"mark\": \"ꝰ (-us) after 'tib' and 'kapt'\", \"where\": \"superscript\"}, {\"line\": 6, \"mark\": \"stroke through the ascender of the final l of 'icl'\", \"where\": \"third word\"}, {\"line\": 6, \"mark\": \"stroke over 'cu'\", \"where\": \"final word; this is the small stroke just off the line\"}], \"blind\": [{\"line\": 1, \"text\": \"pfilio.ut.ff.de\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"natione non\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"l'cu.s.i.9ff deci\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"tilitatē G.\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"ad c[...3...]ā ep̄i mo[...3...] ꝑ\", \"unresolved_spans\": [\"c[...3...]ā: the minims between c and the final ā cannot be counted reliably\", \"mo[...3...]: the letters after 'mo' are cursive and unclear\"]}, {\"line\": 6, \"text\": \"[...2...]tibꝰ kaptꝰ icł cū.\", \"unresolved_spans\": [\"first 2 glyphs: c/m/ca cannot be decided\"]}], \"context_named\": \"This is a gloss in the gloss column. Lines 1-4 are a large, formal hand giving a cross-reference: 'pro filio, ut ff. de natione non ... ff. de ... G.' The word 'ff.' is the sign for the Digest, and 'G.' is probably a siglum. Lines 5-6 are a smaller, later cursive addition. I could not resolve the rubric 'de natione' because the titulus lookup refused it (margin 0.000). Of the inventory checks, three found nothing: 'l'cu' (looked up as written), 'ciūtā' (the second seat's reading of the second word in line 5) and 'kaptꝰ'. A fourth form, 'icł', was never looked up, so I have not expanded it.\", \"diplomatic\": [{\"line\": 1, \"text\": \"pfilio.ut.ff.de\", \"unresolved_spans\": []}, {\"line\": 2, \"text\": \"natione non\", \"unresolved_spans\": []}, {\"line\": 3, \"text\": \"l'cu.s.i.9ff deci\", \"unresolved_spans\": []}, {\"line\": 4, \"text\": \"tilitatē G.\", \"unresolved_spans\": []}, {\"line\": 5, \"text\": \"ad c[...3...]ā ep̄i mo[...3...] ꝑ\", \"unresolved_spans\": [\"c[...3...]ā\", \"mo[...3...]\"]}, {\"line\": 6, \"text\": \"[...2...]tibꝰ kaptꝰ icł cū.\", \"unresolved_spans\": [\"[...2...]\"]}], \"expansion\": [{\"line\": 1, \"text\": \"p(ro?) filio, ut ff. de natione non\"}, {\"line\": 3, \"text\": \"l'cu (not expanded; the inventory has no entry) s. i. con- ff. de ci-\"}, {\"line\": 4, \"text\": \"-tilitatem (?) G.\"}, {\"line\": 5, \"text\": \"ad c[...3...]a ep(iscop)i mo[...3...] per\"}, {\"line\": 6, \"text\": \"[...2...]tibus kaptus icł (not expanded; never looked up) cum.\"}], \"constrained_by_authority\": [], \"flags\": [\"L1: the citation 'ff. de natione' was not resolved because the titulus lookup refused it (margin 0.000, best match 'latione').\", \"L3: the inventory has no entry for 'l'cu', so I have not expanded it.\", \"L5: the inventory has no entry for 'ciūtā' (the second seat's reading), so I declared that span a gap.\", \"L6: the inventory has no entry for 'kaptꝰ'. I transcribe it as written and do not expand it.\", \"L6: I never looked up 'icł', so I transcribe it as written and do not expand it.\", \"Lines 5-6 are in a different, smaller cursive hand from lines 1-4, so they are probably a later addition.\", \"L4: 'deci|tilitatē' runs across the line break. I did not try to expand it.\"], \"unclassified_marks\": [\"M1 (x 239-242, y 33-37): a small dot or tick above the upper edge of line 1, near 'ut./ff.'. It may be a stray mark or a suspension sign; I cannot classify it at this resolution.\"], \"ink_checklist\": {\"lines\": [\"L1 read as 'pfilio.ut.ff.de'\", \"L2 read as 'natione non'\", \"L3 read as 'l'cu.s.i.9ff deci'\", \"L4 read as 'tilitatē G.'; the small stroke off the line is attached to the final e of 'tilitate' as an abbreviation stroke\", \"L5 read as 'ad c[...3...]ā ep̄i mo[...3...] ꝑ'\", \"L6 read as '[...2...]tibꝰ kaptꝰ icł cū.'; the small stroke off the line is attached to 'cu' as an abbreviation stroke\"], \"items\": [\"M1: not classified. A small dot or tick above line 1 near 'ut'/'ff'; its function cannot be decided.\"]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 5, \"blind\": \"c[...3...]ā\", \"constrained\": \"c[...3...]ā\", \"second_seat\": \"ciūtā\", \"why_it_differs\": \"The second seat reads 'ciūtā'. I cannot count the minims, and the inventory has no entry for that form.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"mo[...3...]\", \"constrained\": \"mo[...3...]\", \"second_seat\": \"mosc̄ū\", \"why_it_differs\": \"The second seat reads letters plus abbreviation strokes where I see unclear cursive. This needs a zoom.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"[...2...]tibꝰ\", \"constrained\": \"[...2...]tibꝰ\", \"second_seat\": \"catibꝰ\", \"why_it_differs\": \"The first letters could be 'ca' or 'm'; the ink does not decide which.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r09 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r09: 6 line(s), 1 item(s).\n  L1: rows 19-80 of the image\n  L2: rows 80-114 of the image\n  L3: rows 114-147 of the image\n  L4: rows 147-181 of the image; 1 small stroke(s) just off the line\n  L5: rows 181-216 of the image\n  L6: rows 216-261 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 239-242, y 33-37 (62% across, 11% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 5, \"blind\": \"c[...3...]ā\", \"constrained\": \"c[...3...]ā\", \"second_seat\": \"ciūtā\", \"why_it_differs\": \"The second seat reads 'ciūtā'. I cannot count the minims, and the inventory has no entry for that form.\"}, {\"id\": \"D2\", \"line\": 5, \"blind\": \"mo[...3...]\", \"constrained\": \"mo[...3...]\", \"second_seat\": \"mosc̄ū\", \"why_it_differs\": \"The second seat reads letters plus abbreviation strokes where I see unclear cursive. This needs a zoom.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"[...2...]tibꝰ\", \"constrained\": \"[...2...]tibꝰ\", \"second_seat\": \"catibꝰ\", \"why_it_differs\": \"The first letters could be 'ca' or 'm'; the ink does not decide which.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015vCUzzk4uqk4fbNAz855ng",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MxY6AuuP5KjgaZTyxJ84rR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015vCUzzk4uqk4fbNAz855ng",
+   "content": "line 5: rows 173-224, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MxY6AuuP5KjgaZTyxJ84rR",
+   "content": "line 6: rows 208-269, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r09__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at lines 5 and 6 under magnification, and none of the three disagreements can be settled from the ink. All three stay as gaps with their glyph counts.\n\n- **D1 (line 5):** The word starts with c and ends with a barred ā, but I can't count the minims in between, so \"ciūtā\" can't be confirmed. No bank lookup was run, because only one candidate was ever proposed and there was nothing to choose between.\n- **D2 (line 5):** After \"mo\" I can see a long s, then a c or t, then a stroke with a bar over it. The letters don't settle on \"mosc̄ū\" or any other single reading.\n- **D3 (line 6):** The opening strokes could be \"ca\" or \"m\", and the ink doesn't decide. I didn't check the terms-of-art bank: \"catibꝰ\" isn't an obvious term of art, and using a bank just to make up a reading isn't allowed.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 5, \"span\": \"c[...3...]ā\", \"text\": \"c[...3...]ā\", \"evidence\": \"unresolved\", \"why\": \"Minims between c and ā cannot be counted; 'ciūtā' not confirmed by the letters.\", \"authority\": null, \"rejected_rivals\": [\"ciūtā\"], \"glyph_count\": 3},\n{\"id\": \"D2\", \"line\": 5, \"span\": \"mo[...3...]\", \"text\": \"mo[...3...]\", \"evidence\": \"unresolved\", \"why\": \"After 'mo': long s, a c or t, barred stroke; letters do not determine 'mosc̄ū'.\", \"authority\": null, \"rejected_rivals\": [\"mosc̄ū\"], \"glyph_count\": 3},\n{\"id\": \"D3\", \"line\": 6, \"span\": \"[...2...]tibꝰ\", \"text\": \"[...2...]tibꝰ\", \"evidence\": \"unresolved\", \"why\": \"Opening strokes read as 'ca' or 'm'; ink does not decide, no bank selects.\", \"authority\": null, \"rejected_rivals\": [\"catibꝰ\", \"mtibꝰ\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "dots used as punctuation after 'pfilio', 'ut' and 'ff'",
+     "where": "on the baseline"
+    },
+    {
+     "line": 1,
+     "mark": "doubled ff (the sign for the Digest)",
+     "where": "middle of the line, after 'ut.'"
+    },
+    {
+     "line": 3,
+     "mark": "superscript apostrophe-like stroke after the first letter 'l'",
+     "where": "start of the line"
+    },
+    {
+     "line": 3,
+     "mark": "9-shaped sign (con/com)",
+     "where": "before 'ff'"
+    },
+    {
+     "line": 3,
+     "mark": "points around 's' and 'i'",
+     "where": "on the baseline"
+    },
+    {
+     "line": 4,
+     "mark": "horizontal stroke over the final 'e' of 'tilitate'",
+     "where": "this is the small stroke just off the line"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'G'",
+     "where": "on the baseline"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over a letter group in the second word",
+     "where": "middle of the word"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over 'epi'",
+     "where": "over the p"
+    },
+    {
+     "line": 5,
+     "mark": "p with a stroke through the descender (ꝑ)",
+     "where": "end of the line, set apart"
+    },
+    {
+     "line": 6,
+     "mark": "ꝰ (-us) after 'tib' and 'kapt'",
+     "where": "superscript"
+    },
+    {
+     "line": 6,
+     "mark": "stroke through the ascender of the final l of 'icl'",
+     "where": "third word"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over 'cu'",
+     "where": "final word; this is the small stroke just off the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "pfilio.ut.ff.de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "natione non",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "l'cu.s.i.9ff deci",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tilitatē G.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ad c[...3...]ā ep̄i mo[...3...] ꝑ",
+     "unresolved_spans": [
+      "c[...3...]ā: the minims between c and the final ā cannot be counted reliably",
+      "mo[...3...]: the letters after 'mo' are cursive and unclear"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...2...]tibꝰ kaptꝰ icł cū.",
+     "unresolved_spans": [
+      "first 2 glyphs: c/m/ca cannot be decided"
+     ]
+    }
+   ],
+   "context_named": "This is a gloss in the gloss column. Lines 1-4 are a large, formal hand giving a cross-reference: 'pro filio, ut ff. de natione non ... ff. de ... G.' The word 'ff.' is the sign for the Digest, and 'G.' is probably a siglum. Lines 5-6 are a smaller, later cursive addition. I could not resolve the rubric 'de natione' because the titulus lookup refused it (margin 0.000). Of the inventory checks, three found nothing: 'l'cu' (looked up as written), 'ciūtā' (the second seat's reading of the second word in line 5) and 'kaptꝰ'. A fourth form, 'icł', was never looked up, so I have not expanded it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "pfilio.ut.ff.de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "natione non",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "l'cu.s.i.9ff deci",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tilitatē G.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ad c[...3...]ā ep̄i mo[...3...] ꝑ",
+     "unresolved_spans": [
+      "c[...3...]ā",
+      "mo[...3...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "[...2...]tibꝰ kaptꝰ icł cū.",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "p(ro?) filio, ut ff. de natione non"
+    },
+    {
+     "line": 3,
+     "text": "l'cu (not expanded; the inventory has no entry) s. i. con- ff. de ci-"
+    },
+    {
+     "line": 4,
+     "text": "-tilitatem (?) G."
+    },
+    {
+     "line": 5,
+     "text": "ad c[...3...]a ep(iscop)i mo[...3...] per"
+    },
+    {
+     "line": 6,
+     "text": "[...2...]tibus kaptus icł (not expanded; never looked up) cum."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the citation 'ff. de natione' was not resolved because the titulus lookup refused it (margin 0.000, best match 'latione').",
+    "L3: the inventory has no entry for 'l'cu', so I have not expanded it.",
+    "L5: the inventory has no entry for 'ciūtā' (the second seat's reading), so I declared that span a gap.",
+    "L6: the inventory has no entry for 'kaptꝰ'. I transcribe it as written and do not expand it.",
+    "L6: I never looked up 'icł', so I transcribe it as written and do not expand it.",
+    "Lines 5-6 are in a different, smaller cursive hand from lines 1-4, so they are probably a later addition.",
+    "L4: 'deci|tilitatē' runs across the line break. I did not try to expand it."
+   ],
+   "unclassified_marks": [
+    "M1 (x 239-242, y 33-37): a small dot or tick above the upper edge of line 1, near 'ut./ff.'. It may be a stray mark or a suspension sign; I cannot classify it at this resolution."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'pfilio.ut.ff.de'",
+     "L2 read as 'natione non'",
+     "L3 read as 'l'cu.s.i.9ff deci'",
+     "L4 read as 'tilitatē G.'; the small stroke off the line is attached to the final e of 'tilitate' as an abbreviation stroke",
+     "L5 read as 'ad c[...3...]ā ep̄i mo[...3...] ꝑ'",
+     "L6 read as '[...2...]tibꝰ kaptꝰ icł cū.'; the small stroke off the line is attached to 'cu' as an abbreviation stroke"
+    ],
+    "items": [
+     "M1: not classified. A small dot or tick above line 1 near 'ut'/'ff'; its function cannot be decided."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 5,
+     "blind": "c[...3...]ā",
+     "constrained": "c[...3...]ā",
+     "second_seat": "ciūtā",
+     "why_it_differs": "The second seat reads 'ciūtā'. I cannot count the minims, and the inventory has no entry for that form."
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "blind": "mo[...3...]",
+     "constrained": "mo[...3...]",
+     "second_seat": "mosc̄ū",
+     "why_it_differs": "The second seat reads letters plus abbreviation strokes where I see unclear cursive. This needs a zoom."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "[...2...]tibꝰ",
+     "constrained": "[...2...]tibꝰ",
+     "second_seat": "catibꝰ",
+     "why_it_differs": "The first letters could be 'ca' or 'm'; the ink does not decide which."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 5,
+     "span": "c[...3...]ā",
+     "text": "c[...3...]ā",
+     "evidence": "unresolved",
+     "why": "Minims between c and ā cannot be counted; 'ciūtā' not confirmed by the letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "ciūtā"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 5,
+     "span": "mo[...3...]",
+     "text": "mo[...3...]",
+     "evidence": "unresolved",
+     "why": "After 'mo': long s, a c or t, barred stroke; letters do not determine 'mosc̄ū'.",
+     "authority": null,
+     "rejected_rivals": [
+      "mosc̄ū"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "[...2...]tibꝰ",
+     "text": "[...2...]tibꝰ",
+     "evidence": "unresolved",
+     "why": "Opening strokes read as 'ca' or 'm'; ink does not decide, no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "catibꝰ",
+      "mtibꝰ"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  4177,
+  5515,
+  10268
+ ],
+ "usd": 0.1311,
+ "protocol": "compact-fresh-adj"
+}

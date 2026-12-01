@@ -1,0 +1,420 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r06",
+ "unit": "g1r06_b07",
+ "first_line": 49,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 2 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-85 of the image; 1 small stroke(s) just off the line\n  L3: rows 85-117 of the image\n  L4: rows 117-147 of the image\n  L5: rows 147-179 of the image\n  L6: rows 179-213 of the image\n  L7: rows 213-247 of the image\n  L8: rows 247-284 of the image\n  M9: large, at x 89-200, y 49-118 (33% across, 17% down)\n  M10: large, at x 105-170, y 184-240 (39% across, 63% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Fortiti.\n  ſic. s. dec\n  pis. ⁊ cō\n  cinnus\n  A.\n  Eſtatuiꝰ\n  ut. s. c. u.\n  cuncti. ⁊.\n  s. decipis\n  ⁊c. ⁊ hūm\n  ticulas.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"⁊ (tironian et)\", \"position\": \"after 'pis.', before 'c'\"},\n  {\"line\": 1, \"mark\": \"macron\", \"position\": \"over the final 'o' of 'co'\"},\n  {\"line\": 1, \"mark\": \"punctus\", \"position\": \"after 'pis'\"},\n  {\"line\": 3, \"mark\": \"superscript hook, either ꝰ or a tilde/macron (I can't tell which)\", \"position\": \"after the final 'i' of '..tatui'\"},\n  {\"line\": 4, \"mark\": \"punctus ×4\", \"position\": \"after 'ut', 's', 'c' and 'u' (each letter is a sigle)\"},\n  {\"line\": 5, \"mark\": \"⁊ followed by a punctus\", \"position\": \"after 'cuncti.'\"},\n  {\"line\": 6, \"mark\": \"punctus\", \"position\": \"after 's'\"},\n  {\"line\": 7, \"mark\": \"⁊ ×2\", \"position\": \"at the start of the line ('⁊c') and after 'c.'\"},\n  {\"line\": 7, \"mark\": \"macron\", \"position\": \"over 'u' of 'hu..'\"},\n  {\"line\": 8, \"mark\": \"punctus\", \"position\": \"after 'ticulas'\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"pis.⁊cō\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cinnus\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"A. [...1...]tatui(ꝰ/~)\", \"unresolved_spans\": [\"the large decorated initial: its shape could be C, E or S, [...1...]\"]},\n  {\"line\": 4, \"text\": \"ut.s.c.u.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"cuncti.⁊.\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"s.decipis\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"⁊c.⁊.hū[...2...]\", \"unresolved_spans\": [\"the last minims after 'hū': either 'in' or 'm', [...2...]\"]},\n  {\"line\": 8, \"text\": \"ticulas.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a short gloss in a gloss column. It ends a sentence ('...pis ⁊ co(n)cinnus'), then starts a new gloss marked 'A.' with a decorated initial ('[.]tatui..'). The new gloss gives an allegation in sigles ('ut s. c. u.'), continues with 'cuncti', and repeats 's. decipis'. Line 7 runs on into line 8 ('hū..ticulas'). I could not identify a rubric with confidence, so I did not resolve any citation and I made no bank call I could rely on.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"pis. ⁊ cō\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cinnus\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"A. [...1...]tatui[...1...]\", \"unresolved_spans\": [\"initial letter\", \"the final mark: ꝰ or a nasal tilde\"]},\n  {\"line\": 4, \"text\": \"ut. s. c. u.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"cuncti. ⁊.\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"s. decipis\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"⁊c. ⁊. hū[...2...]\", \"unresolved_spans\": [\"in/m minims\"]},\n  {\"line\": 8, \"text\": \"ticulas.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"pis et con-\"},\n  {\"line\": 2, \"text\": \"cinnus\"},\n  {\"line\": 3, \"text\": \"A. [...1...]tatui[...1...]\"},\n  {\"line\": 4, \"text\": \"ut s. c. u. (sigles not expanded)\"},\n  {\"line\": 5, \"text\": \"cuncti. et\"},\n  {\"line\": 6, \"text\": \"s. decipis\"},\n  {\"line\": 7, \"text\": \"etc. et hu[...2...]\"},\n  {\"line\": 8, \"text\": \"ticulas.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"Line 3: I could not determine the decorated initial. The second seat reads 'E'; the ink also allows C or S. Left unresolved.\",\n  \"Line 3: the final mark could be ꝰ ('-us') or a nasal tilde ('-m'). Left unresolved.\",\n  \"Line 4: I did not expand the sigles 'ut s. c. u.' and did not resolve the allegation.\",\n  \"Lines 7-8: the word that continues from 'hū..' into 'ticulas' is unresolved.\"\n],\n\"unclassified_marks\": [\n  \"L1, the small stroke just off the line: the cut-off foot of letters from the line above, which belongs to another region. Not writing of this region.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'pis. ⁊ cō'. The stroke above it is a cut-off fragment from the previous line, not this region.\",\n    \"L2: read as 'cinnus'. The small stroke beside it is the top of the flourish of the line-3 initial (part of M9).\",\n    \"L3: read as 'A. [.]tatui[.]'.\",\n    \"L4: read as 'ut. s. c. u.'.\",\n    \"L5: read as 'cuncti. ⁊.'.\",\n    \"L6: read as 's. decipis'.\",\n    \"L7: read as '⁊c. ⁊. hū[..]'.\",\n    \"L8: read as 'ticulas.'.\"\n  ],\n  \"items\": [\n    \"M9: attached to line 3 as the large decorated initial and its flourish, which reaches up into line 2. The letter is unresolved.\",\n    \"M10: read in lines 6-7 as the ordinary letter strokes of 'decipis' and '⁊c. ⁊. hū'. These are text, not a separate mark.\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"Fortiti. / ſic. s. dec\", \"why_it_differs\": \"The second seat reads two lines above line 1. Their ink is painted out of this region; only cut-off fragments remain at the top edge. I treat those lines as outside this region.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"[...1...]tatui(ꝰ/~)\", \"constrained\": \"[...1...]tatui[...1...]\", \"second_seat\": \"Eſtatuiꝰ\", \"why_it_differs\": \"The second seat reads the initial as 'E' plus a separate 'ſ'. I see one decorated initial followed by 'tatui', with no separate ſ. It also reads the final mark firmly as ꝰ; I left it open between ꝰ and a tilde.\"},\n  {\"id\": \"D3\", \"line\": 7, \"blind\": \"hū[...2...]\", \"constrained\": \"hū[...2...]\", \"second_seat\": \"hūm\", \"why_it_differs\": \"The final minims could be 'in' or 'm'. The second seat chose 'm'.\"},\n  {\"id\": \"D4\", \"line\": 7, \"blind\": \"⁊c.⁊.\", \"constrained\": \"⁊c. ⁊.\", \"second_seat\": \"⁊c. ⁊\", \"why_it_differs\": \"Whether there is a punctus after the second ⁊. I see one; the second seat does not record it.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 2 item(s).\n  L1: rows 8-46 of the image; 1 small stroke(s) just off the line\n  L2: rows 46-85 of the image; 1 small stroke(s) just off the line\n  L3: rows 85-117 of the image\n  L4: rows 117-147 of the image\n  L5: rows 147-179 of the image\n  L6: rows 179-213 of the image\n  L7: rows 213-247 of the image\n  L8: rows 247-284 of the image\n  M9: large, at x 89-200, y 49-118 (33% across, 17% down)\n  M10: large, at x 105-170, y 184-240 (39% across, 63% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"Fortiti. / ſic. s. dec\", \"why_it_differs\": \"The second seat reads two lines above line 1. Their ink is painted out of this region; only cut-off fragments remain at the top edge. I treat those lines as outside this region.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"[...1...]tatui(ꝰ/~)\", \"constrained\": \"[...1...]tatui[...1...]\", \"second_seat\": \"Eſtatuiꝰ\", \"why_it_differs\": \"The second seat reads the initial as 'E' plus a separate 'ſ'. I see one decorated initial followed by 'tatui', with no separate ſ. It also reads the final mark firmly as ꝰ; I left it open between ꝰ and a tilde.\"}, {\"id\": \"D3\", \"line\": 7, \"blind\": \"hū[...2...]\", \"constrained\": \"hū[...2...]\", \"second_seat\": \"hūm\", \"why_it_differs\": \"The final minims could be 'in' or 'm'. The second seat chose 'm'.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"⁊c.⁊.\", \"constrained\": \"⁊c. ⁊.\", \"second_seat\": \"⁊c. ⁊\", \"why_it_differs\": \"Whether there is a punctus after the second ⁊. I see one; the second seat does not record it.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01L9evhTT3Yt1cvpdvF7LW2L",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01PS1xFV1qtz1UHUXhLCVk9s",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L9evhTT3Yt1cvpdvF7LW2L",
+   "content": "line 3: rows 77-125, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PS1xFV1qtz1UHUXhLCVk9s",
+   "content": "line 7: rows 205-255, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b07__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b07__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "The zoomed crops settled one of the four items. Two are still unresolved, and one falls outside this region.\n\n- **D1 (two lines above line 1):** Not part of this region. That ink is painted out, and only cut-off fragments remain at the top edge. The second seat's \"Fortiti. / ſic. s. dec\" is not used.\n- **D2 (line 3):** Still unresolved. At 2× the initial is a single filled-in decorated letter. I can't see a separate ſ, but I also can't confirm or rule out an E with ſ inside it. The mark after \"tatui\" could be ꝰ or \"j\" with a tail, so it stays open too.\n- **D3 (line 7):** Still unresolved. After \"hū\" the ink doesn't let me tell \"in\" from \"m\". I didn't use a bank, because the context gives no term of art to choose with. The second seat's \"m\" was a choice, not a reading.\n- **D4 (line 7):** Settled from the ink. There is a point between the second ⁊ and \"hū\", so the line reads \"⁊c. ⁊.\".\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Lines above line 1 are painted out; edge fragments belong to another region. Nothing to insert.\", \"authority\": null, \"rejected_rivals\": [\"Fortiti. / ſic. s. dec\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]tatui[...1...]\", \"text\": \"[...1...]tatui[...1...]\", \"evidence\": \"unresolved\", \"why\": \"One filled-in decorated initial; E-plus-ſ not visible. Final mark could be ꝰ or j-like tail.\", \"authority\": null, \"rejected_rivals\": [\"Eſtatuiꝰ\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 7, \"span\": \"hū[...2...]\", \"text\": \"hū[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Final minims could be 'in' or 'm'; ink cannot decide and no bank applies.\", \"authority\": null, \"rejected_rivals\": [\"hūm\", \"hūin\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"⁊c. ⁊.\", \"text\": \"⁊c. ⁊.\", \"evidence\": \"G\", \"why\": \"Zoom shows a punctus between the second ⁊ and hū.\", \"authority\": null, \"rejected_rivals\": [\"⁊c. ⁊\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "⁊ (tironian et)",
+     "position": "after 'pis.', before 'c'"
+    },
+    {
+     "line": 1,
+     "mark": "macron",
+     "position": "over the final 'o' of 'co'"
+    },
+    {
+     "line": 1,
+     "mark": "punctus",
+     "position": "after 'pis'"
+    },
+    {
+     "line": 3,
+     "mark": "superscript hook, either ꝰ or a tilde/macron (I can't tell which)",
+     "position": "after the final 'i' of '..tatui'"
+    },
+    {
+     "line": 4,
+     "mark": "punctus ×4",
+     "position": "after 'ut', 's', 'c' and 'u' (each letter is a sigle)"
+    },
+    {
+     "line": 5,
+     "mark": "⁊ followed by a punctus",
+     "position": "after 'cuncti.'"
+    },
+    {
+     "line": 6,
+     "mark": "punctus",
+     "position": "after 's'"
+    },
+    {
+     "line": 7,
+     "mark": "⁊ ×2",
+     "position": "at the start of the line ('⁊c') and after 'c.'"
+    },
+    {
+     "line": 7,
+     "mark": "macron",
+     "position": "over 'u' of 'hu..'"
+    },
+    {
+     "line": 8,
+     "mark": "punctus",
+     "position": "after 'ticulas'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "pis.⁊cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cinnus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "A. [...1...]tatui(ꝰ/~)",
+     "unresolved_spans": [
+      "the large decorated initial: its shape could be C, E or S, [...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ut.s.c.u.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cuncti.⁊.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "s.decipis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊c.⁊.hū[...2...]",
+     "unresolved_spans": [
+      "the last minims after 'hū': either 'in' or 'm', [...2...]"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ticulas.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a short gloss in a gloss column. It ends a sentence ('...pis ⁊ co(n)cinnus'), then starts a new gloss marked 'A.' with a decorated initial ('[.]tatui..'). The new gloss gives an allegation in sigles ('ut s. c. u.'), continues with 'cuncti', and repeats 's. decipis'. Line 7 runs on into line 8 ('hū..ticulas'). I could not identify a rubric with confidence, so I did not resolve any citation and I made no bank call I could rely on.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "pis. ⁊ cō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cinnus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "A. [...1...]tatui[...1...]",
+     "unresolved_spans": [
+      "initial letter",
+      "the final mark: ꝰ or a nasal tilde"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "ut. s. c. u.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cuncti. ⁊.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "s. decipis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "⁊c. ⁊. hū[...2...]",
+     "unresolved_spans": [
+      "in/m minims"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ticulas.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "pis et con-"
+    },
+    {
+     "line": 2,
+     "text": "cinnus"
+    },
+    {
+     "line": 3,
+     "text": "A. [...1...]tatui[...1...]"
+    },
+    {
+     "line": 4,
+     "text": "ut s. c. u. (sigles not expanded)"
+    },
+    {
+     "line": 5,
+     "text": "cuncti. et"
+    },
+    {
+     "line": 6,
+     "text": "s. decipis"
+    },
+    {
+     "line": 7,
+     "text": "etc. et hu[...2...]"
+    },
+    {
+     "line": 8,
+     "text": "ticulas."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 3: I could not determine the decorated initial. The second seat reads 'E'; the ink also allows C or S. Left unresolved.",
+    "Line 3: the final mark could be ꝰ ('-us') or a nasal tilde ('-m'). Left unresolved.",
+    "Line 4: I did not expand the sigles 'ut s. c. u.' and did not resolve the allegation.",
+    "Lines 7-8: the word that continues from 'hū..' into 'ticulas' is unresolved."
+   ],
+   "unclassified_marks": [
+    "L1, the small stroke just off the line: the cut-off foot of letters from the line above, which belongs to another region. Not writing of this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'pis. ⁊ cō'. The stroke above it is a cut-off fragment from the previous line, not this region.",
+     "L2: read as 'cinnus'. The small stroke beside it is the top of the flourish of the line-3 initial (part of M9).",
+     "L3: read as 'A. [.]tatui[.]'.",
+     "L4: read as 'ut. s. c. u.'.",
+     "L5: read as 'cuncti. ⁊.'.",
+     "L6: read as 's. decipis'.",
+     "L7: read as '⁊c. ⁊. hū[..]'.",
+     "L8: read as 'ticulas.'."
+    ],
+    "items": [
+     "M9: attached to line 3 as the large decorated initial and its flourish, which reaches up into line 2. The letter is unresolved.",
+     "M10: read in lines 6-7 as the ordinary letter strokes of 'decipis' and '⁊c. ⁊. hū'. These are text, not a separate mark."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "Fortiti. / ſic. s. dec",
+     "why_it_differs": "The second seat reads two lines above line 1. Their ink is painted out of this region; only cut-off fragments remain at the top edge. I treat those lines as outside this region."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "[...1...]tatui(ꝰ/~)",
+     "constrained": "[...1...]tatui[...1...]",
+     "second_seat": "Eſtatuiꝰ",
+     "why_it_differs": "The second seat reads the initial as 'E' plus a separate 'ſ'. I see one decorated initial followed by 'tatui', with no separate ſ. It also reads the final mark firmly as ꝰ; I left it open between ꝰ and a tilde."
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "blind": "hū[...2...]",
+     "constrained": "hū[...2...]",
+     "second_seat": "hūm",
+     "why_it_differs": "The final minims could be 'in' or 'm'. The second seat chose 'm'."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "⁊c.⁊.",
+     "constrained": "⁊c. ⁊.",
+     "second_seat": "⁊c. ⁊",
+     "why_it_differs": "Whether there is a punctus after the second ⁊. I see one; the second seat does not record it."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Lines above line 1 are painted out; edge fragments belong to another region. Nothing to insert.",
+     "authority": null,
+     "rejected_rivals": [
+      "Fortiti. / ſic. s. dec"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]tatui[...1...]",
+     "text": "[...1...]tatui[...1...]",
+     "evidence": "unresolved",
+     "why": "One filled-in decorated initial; E-plus-ſ not visible. Final mark could be ꝰ or j-like tail.",
+     "authority": null,
+     "rejected_rivals": [
+      "Eſtatuiꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "span": "hū[...2...]",
+     "text": "hū[...2...]",
+     "evidence": "unresolved",
+     "why": "Final minims could be 'in' or 'm'; ink cannot decide and no bank applies.",
+     "authority": null,
+     "rejected_rivals": [
+      "hūm",
+      "hūin"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "⁊c. ⁊.",
+     "text": "⁊c. ⁊.",
+     "evidence": "G",
+     "why": "Zoom shows a punctus between the second ⁊ and hū.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊c. ⁊"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2859,
+  5288,
+  5670
+ ],
+ "usd": 0.1195,
+ "protocol": "compact-fresh-adj"
+}

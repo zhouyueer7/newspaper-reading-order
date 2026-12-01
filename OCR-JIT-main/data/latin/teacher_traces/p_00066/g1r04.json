@@ -1,0 +1,533 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r04",
+ "unit": "g1r04",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00066 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 3 line(s), 10 item(s).\n  L1: rows 68-106 of the image; 4 small stroke(s) just off the line\n  L2: rows 106-129 of the image; 1 small stroke(s) just off the line\n  L3: rows 129-166 of the image; 3 small stroke(s) just off the line\n  M1: isolated, at x 374-432, y 21-24 (67% across, 10% down)\n  M2: isolated, at x 433-538, y 21-25 (77% across, 10% down)\n  M3: isolated, at x 233-237, y 37-40 (42% across, 18% down)\n  M4: interlinear, at x 365-378, y 79-82 (65% across, 39% down)\n  M5: interlinear, at x 246-252, y 81-85 (44% across, 40% down)\n  M6: interlinear, at x 390-406, y 83-87 (70% across, 41% down)\n  M7: interlinear, at x 356-370, y 104-108 (64% across, 51% down)\n  M8: interlinear, at x 175-195, y 109-114 (31% across, 54% down)\n  M9: interlinear, at x 114-127, y 112-116 (20% across, 55% down)\n  M10: interlinear, at x 423-431, y 125-129 (76% across, 62% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  maniste &amp; Siles phient hei eccad nostra\n  locati .i.b) conueniat &amp; vbicant humer publici\n  cãter hoc domini usque ad .s. millesimam .i.c.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"punctus / paragraph point before the first word\",\"position\":\"x≈95, start of L1\"},{\"line\":1,\"mark\":\"stroke above 'tiles' (M5)\",\"position\":\"x 246-252, over the end of the word\"},{\"line\":1,\"mark\":\"horizontal stroke (macron) over the start of 'eccad' (M4)\",\"position\":\"x 365-378\"},{\"line\":1,\"mark\":\"horizontal stroke over the end of 'eccad' (M6)\",\"position\":\"x 390-406\"},{\"line\":1,\"mark\":\"apostrophe-shaped suspension after final 'n'\",\"position\":\"end of L1\"},{\"line\":1,\"mark\":\"sign shaped like '&'\",\"position\":\"after 'maniste'\"},{\"line\":1,\"mark\":\"point after 'tiles'\",\"position\":\"x≈255\"},{\"line\":2,\"mark\":\"stroke over 'loca-' (M9)\",\"position\":\"x 114-127\"},{\"line\":2,\"mark\":\"points around 'i' and a bracket-shaped sign after 'b' (M8 above)\",\"position\":\"x 145-195\"},{\"line\":2,\"mark\":\"stroke over 'hume' (M7)\",\"position\":\"x 356-370\"},{\"line\":2,\"mark\":\"sign shaped like '&'\",\"position\":\"after 'conuenia'\"},{\"line\":2,\"mark\":\"apostrophe-shaped suspension after 'publ'\",\"position\":\"end of L2\"},{\"line\":3,\"mark\":\"apostrophe-shaped suspension after 'cat'\",\"position\":\"start of L3\"},{\"line\":3,\"mark\":\"suspension after 'd'\",\"position\":\"x≈200\"},{\"line\":3,\"mark\":\"points around 's'\",\"position\":\"x≈330\"},{\"line\":3,\"mark\":\"stroke at x 423-431, y 125-129 (M10), over 'mill-'\",\"position\":\"top of L3\"}],\n\"blind\":[{\"line\":1,\"text\":\"· maniste & tiles . phient here eccad n'\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"loca[...2...] .i.b) conuenia[...1...] & vbica[...2...] hume[...1...] publ'\",\"unresolved_spans\":[\"after 'loca' 2 glyphs\",\"after 'conuenia' 1 glyph\",\"after 'vbica' 2 glyphs\",\"after 'hume' 1 glyph\"]},{\"line\":3,\"text\":\"cat' hec d' usq ad .s. mill[...2...] .i.c.\",\"unresolved_spans\":[\"after 'mill' 2 glyphs\"]}],\n\"context_named\":\"A marginal gloss about a public place and agreeing or meeting there ('conueniat', 'ubicumque', 'publice'). It seems to end with a cross-reference ('usque ad', a siglum, a paragraph point). I made no bank lookups. Nothing below has been confirmed by any authority. Every word that context suggests but the letters do not settle stays a declared gap.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"· maniste & tiles . phient here eccad n'\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"loca[...2...] .i.b) conuenia[...1...] & vbica[...2...] hume[...1...] publ'\",\"unresolved_spans\":[\"loca+2\",\"conuenia+1\",\"vbica+2\",\"hume+1\"]},{\"line\":3,\"text\":\"cat' hec d' usq ad .s. mill[...2...] .i.c.\",\"unresolved_spans\":[\"mill+2\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"manifeste et [...5...] [...6...] [...4...] [...5...] n[...]\",\"note\":\"'manifeste' is admitted (missing e, then i, f, s, t, e). The other words do not expand with certainty: tiles, phient (perhaps p(ro)h(ib)ent), here and eccad stay unexpanded.\"},{\"line\":2,\"text\":\"loca[...2...] id est b[...] conuenia[...1...] et ubic[...] hume[...] publ(ice/ici)\",\"note\":\"'conueniat' and 'ubicumque' are possible but not fixed by the ink.\"},{\"line\":3,\"text\":\"cat[...] hec d[...] usque ad .s. mill[...] .i.c.\",\"note\":\"\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No authority bank was consulted. No reading is constrained by doctrine.\",\"L1: 'tiles', 'phient', 'here' and 'eccad' are blind letter readings. They may be misread abbreviations.\",\"L2: 'hume' has a macron (M7). I cannot tell 'humer' from 'hume(n)'.\",\"L3: '.s.' and '.i.c.' look like sigla or a citation. Not resolved.\"],\n\"unclassified_marks\":[\"M1/M2: horizontal grey band at y 21-25, the page edge or a shadow, not writing\",\"M3: isolated dot at y 37-40, a speck or stain, not writing\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as given in blind; of the 4 small strokes off the line, M4, M5 and M6 are attached marks and the 4th is the punctus\",\"L2: read; its 1 small stroke off the line is M8\",\"L3: read; of its 3 small strokes off the line, M10 is one and the other 2 are the points around 's'\"],\"items\":[\"M1: not writing: page-edge or shadow band\",\"M2: not writing: same band\",\"M3: not writing: speck\",\"M4: attached to L1 'eccad' as a macron over its start\",\"M5: attached to L1 'tiles' as a stroke above its end\",\"M6: attached to L1 'eccad' as a macron over its end\",\"M7: attached to L2 'hume' as a macron\",\"M8: attached to L2 '.i.b)' / start of 'conuenia' as a mark above\",\"M9: attached to L2 'loca-' as a macron\",\"M10: attached to L3 'mill-' as a superscript stroke (it could also be a descender from L2 'publ'; undetermined)\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"maniste\",\"constrained\":\"maniste\",\"second_seat\":\"maniste\",\"why_it_differs\":\"No difference. Recorded because the missing 'fe' in 'manifeste' needs a check on zoom.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"tiles\",\"constrained\":\"tiles\",\"second_seat\":\"Siles\",\"why_it_differs\":\"The first letter could be t or a long s.\"},{\"id\":\"D3\",\"line\":1,\"blind\":\"here\",\"constrained\":\"here\",\"second_seat\":\"hei\",\"why_it_differs\":\"The second seat reads 'hei'. I see 4 glyphs.\"},{\"id\":\"D4\",\"line\":1,\"blind\":\"n'\",\"constrained\":\"n'\",\"second_seat\":\"nostra\",\"why_it_differs\":\"The second seat expanded the suspension. I left it unexpanded.\"},{\"id\":\"D5\",\"line\":2,\"blind\":\"loca[...2...]\",\"constrained\":\"loca[...2...]\",\"second_seat\":\"locati\",\"why_it_differs\":\"The second seat committed to 'ti' under the macron M9.\"},{\"id\":\"D6\",\"line\":2,\"blind\":\"conuenia[...1...]\",\"constrained\":\"conuenia[...1...]\",\"second_seat\":\"conueniat\",\"why_it_differs\":\"The second seat committed to the final 't'.\"},{\"id\":\"D7\",\"line\":2,\"blind\":\"vbica[...2...]\",\"constrained\":\"vbica[...2...]\",\"second_seat\":\"vbicant\",\"why_it_differs\":\"The second seat committed to 'nt'.\"},{\"id\":\"D8\",\"line\":2,\"blind\":\"hume[...1...] publ'\",\"constrained\":\"hume[...1...] publ'\",\"second_seat\":\"humer publici\",\"why_it_differs\":\"The second seat committed to the letter after 'hume' and expanded 'publ''.\"},{\"id\":\"D9\",\"line\":3,\"blind\":\"cat' hec d'\",\"constrained\":\"cat' hec d'\",\"second_seat\":\"cãter hoc domini\",\"why_it_differs\":\"We read the first word differently ('cat'' vs 'cãter') and the vowel in 'hec'/'hoc'. The second seat also expanded d' as 'domini'.\"},{\"id\":\"D10\",\"line\":3,\"blind\":\"mill[...2...]\",\"constrained\":\"mill[...2...]\",\"second_seat\":\"millesimam\",\"why_it_differs\":\"The second seat expanded the word ending under M10.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus / paragraph point before the first word",
+     "position": "x≈95, start of L1"
+    },
+    {
+     "line": 1,
+     "mark": "stroke above 'tiles' (M5)",
+     "position": "x 246-252, over the end of the word"
+    },
+    {
+     "line": 1,
+     "mark": "horizontal stroke (macron) over the start of 'eccad' (M4)",
+     "position": "x 365-378"
+    },
+    {
+     "line": 1,
+     "mark": "horizontal stroke over the end of 'eccad' (M6)",
+     "position": "x 390-406"
+    },
+    {
+     "line": 1,
+     "mark": "apostrophe-shaped suspension after final 'n'",
+     "position": "end of L1"
+    },
+    {
+     "line": 1,
+     "mark": "sign shaped like '&'",
+     "position": "after 'maniste'"
+    },
+    {
+     "line": 1,
+     "mark": "point after 'tiles'",
+     "position": "x≈255"
+    },
+    {
+     "line": 2,
+     "mark": "stroke over 'loca-' (M9)",
+     "position": "x 114-127"
+    },
+    {
+     "line": 2,
+     "mark": "points around 'i' and a bracket-shaped sign after 'b' (M8 above)",
+     "position": "x 145-195"
+    },
+    {
+     "line": 2,
+     "mark": "stroke over 'hume' (M7)",
+     "position": "x 356-370"
+    },
+    {
+     "line": 2,
+     "mark": "sign shaped like '&'",
+     "position": "after 'conuenia'"
+    },
+    {
+     "line": 2,
+     "mark": "apostrophe-shaped suspension after 'publ'",
+     "position": "end of L2"
+    },
+    {
+     "line": 3,
+     "mark": "apostrophe-shaped suspension after 'cat'",
+     "position": "start of L3"
+    },
+    {
+     "line": 3,
+     "mark": "suspension after 'd'",
+     "position": "x≈200"
+    },
+    {
+     "line": 3,
+     "mark": "points around 's'",
+     "position": "x≈330"
+    },
+    {
+     "line": 3,
+     "mark": "stroke at x 423-431, y 125-129 (M10), over 'mill-'",
+     "position": "top of L3"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "· maniste & tiles . phient here eccad n'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "loca[...2...] .i.b) conuenia[...1...] & vbica[...2...] hume[...1...] publ'",
+     "unresolved_spans": [
+      "after 'loca' 2 glyphs",
+      "after 'conuenia' 1 glyph",
+      "after 'vbica' 2 glyphs",
+      "after 'hume' 1 glyph"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "cat' hec d' usq ad .s. mill[...2...] .i.c.",
+     "unresolved_spans": [
+      "after 'mill' 2 glyphs"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss about a public place and agreeing or meeting there ('conueniat', 'ubicumque', 'publice'). It seems to end with a cross-reference ('usque ad', a siglum, a paragraph point). I made no bank lookups. Nothing below has been confirmed by any authority. Every word that context suggests but the letters do not settle stays a declared gap.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "· maniste & tiles . phient here eccad n'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "loca[...2...] .i.b) conuenia[...1...] & vbica[...2...] hume[...1...] publ'",
+     "unresolved_spans": [
+      "loca+2",
+      "conuenia+1",
+      "vbica+2",
+      "hume+1"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "cat' hec d' usq ad .s. mill[...2...] .i.c.",
+     "unresolved_spans": [
+      "mill+2"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "manifeste et [...5...] [...6...] [...4...] [...5...] n[...]",
+     "note": "'manifeste' is admitted (missing e, then i, f, s, t, e). The other words do not expand with certainty: tiles, phient (perhaps p(ro)h(ib)ent), here and eccad stay unexpanded."
+    },
+    {
+     "line": 2,
+     "text": "loca[...2...] id est b[...] conuenia[...1...] et ubic[...] hume[...] publ(ice/ici)",
+     "note": "'conueniat' and 'ubicumque' are possible but not fixed by the ink."
+    },
+    {
+     "line": 3,
+     "text": "cat[...] hec d[...] usque ad .s. mill[...] .i.c.",
+     "note": ""
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No authority bank was consulted. No reading is constrained by doctrine.",
+    "L1: 'tiles', 'phient', 'here' and 'eccad' are blind letter readings. They may be misread abbreviations.",
+    "L2: 'hume' has a macron (M7). I cannot tell 'humer' from 'hume(n)'.",
+    "L3: '.s.' and '.i.c.' look like sigla or a citation. Not resolved."
+   ],
+   "unclassified_marks": [
+    "M1/M2: horizontal grey band at y 21-25, the page edge or a shadow, not writing",
+    "M3: isolated dot at y 37-40, a speck or stain, not writing"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as given in blind; of the 4 small strokes off the line, M4, M5 and M6 are attached marks and the 4th is the punctus",
+     "L2: read; its 1 small stroke off the line is M8",
+     "L3: read; of its 3 small strokes off the line, M10 is one and the other 2 are the points around 's'"
+    ],
+    "items": [
+     "M1: not writing: page-edge or shadow band",
+     "M2: not writing: same band",
+     "M3: not writing: speck",
+     "M4: attached to L1 'eccad' as a macron over its start",
+     "M5: attached to L1 'tiles' as a stroke above its end",
+     "M6: attached to L1 'eccad' as a macron over its end",
+     "M7: attached to L2 'hume' as a macron",
+     "M8: attached to L2 '.i.b)' / start of 'conuenia' as a mark above",
+     "M9: attached to L2 'loca-' as a macron",
+     "M10: attached to L3 'mill-' as a superscript stroke (it could also be a descender from L2 'publ'; undetermined)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "maniste",
+     "constrained": "maniste",
+     "second_seat": "maniste",
+     "why_it_differs": "No difference. Recorded because the missing 'fe' in 'manifeste' needs a check on zoom."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "tiles",
+     "constrained": "tiles",
+     "second_seat": "Siles",
+     "why_it_differs": "The first letter could be t or a long s."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "here",
+     "constrained": "here",
+     "second_seat": "hei",
+     "why_it_differs": "The second seat reads 'hei'. I see 4 glyphs."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "n'",
+     "constrained": "n'",
+     "second_seat": "nostra",
+     "why_it_differs": "The second seat expanded the suspension. I left it unexpanded."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "loca[...2...]",
+     "constrained": "loca[...2...]",
+     "second_seat": "locati",
+     "why_it_differs": "The second seat committed to 'ti' under the macron M9."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "conuenia[...1...]",
+     "constrained": "conuenia[...1...]",
+     "second_seat": "conueniat",
+     "why_it_differs": "The second seat committed to the final 't'."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "vbica[...2...]",
+     "constrained": "vbica[...2...]",
+     "second_seat": "vbicant",
+     "why_it_differs": "The second seat committed to 'nt'."
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "blind": "hume[...1...] publ'",
+     "constrained": "hume[...1...] publ'",
+     "second_seat": "humer publici",
+     "why_it_differs": "The second seat committed to the letter after 'hume' and expanded 'publ''."
+    },
+    {
+     "id": "D9",
+     "line": 3,
+     "blind": "cat' hec d'",
+     "constrained": "cat' hec d'",
+     "second_seat": "cãter hoc domini",
+     "why_it_differs": "We read the first word differently ('cat'' vs 'cãter') and the vowel in 'hec'/'hoc'. The second seat also expanded d' as 'domini'."
+    },
+    {
+     "id": "D10",
+     "line": 3,
+     "blind": "mill[...2...]",
+     "constrained": "mill[...2...]",
+     "second_seat": "millesimam",
+     "why_it_differs": "The second seat expanded the word ending under M10."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "maniste",
+     "text": "maniste",
+     "evidence": "G",
+     "why": "Zoom: tall stroke after 'mani' is long s before 'te'; no separate f or e.",
+     "authority": null,
+     "rejected_rivals": [
+      "manifeste"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "tiles",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "First letter is looped and tall: admits t, long s or b; no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "tiles",
+      "Siles"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "here",
+     "text": "here",
+     "evidence": "G",
+     "why": "Zoom shows four distinct glyphs h-e-r-e before 'eccad'; 'hei' has too few.",
+     "authority": null,
+     "rejected_rivals": [
+      "hei"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "n'",
+     "text": "n'",
+     "evidence": "G",
+     "why": "Ink shows n plus suspension only; the expansion isn't fixed by letters, so left unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "nostra"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "loca[...2...]",
+     "text": "loca[...2...]",
+     "evidence": "unresolved",
+     "why": "Two short strokes under macron M9 aren't legible as 'ti' with certainty.",
+     "authority": null,
+     "rejected_rivals": [
+      "locati"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "conuenia[...1...]",
+     "text": "conueniat",
+     "evidence": "G",
+     "why": "Zoom shows a clear final t with crossbar after 'conuenia'.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "span": "vbica[...2...]",
+     "text": "vbica[...2...]",
+     "evidence": "unresolved",
+     "why": "Final z-shaped sign may be an abbreviation; 'nt' isn't legible.",
+     "authority": null,
+     "rejected_rivals": [
+      "vbicant"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D8",
+     "line": 2,
+     "span": "hume[...1...] publ'",
+     "text": "hume[...1...] publ'",
+     "evidence": "unresolved",
+     "why": "Letter after 'hume' is ambiguous (r or t); the suspension in publ' is not expanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "humer publici"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D9",
+     "line": 3,
+     "span": "cat' hec d'",
+     "text": "cat' hec d'",
+     "evidence": "G",
+     "why": "Zoom: c-a-t plus suspension, no tilde; vowel is a closed e; d' left unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "cãter hoc domini"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D10",
+     "line": 3,
+     "span": "mill[...2...]",
+     "text": "mill[...2...]",
+     "evidence": "unresolved",
+     "why": "Two minim-type glyphs under mark M10; the ending can't be read from the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "millesimam"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  38286,
+  6585,
+  23696
+ ],
+ "usd": 0.3533,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00066 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 3 line(s), 10 item(s).\n  L1: rows 68-106 of the image; 4 small stroke(s) just off the line\n  L2: rows 106-129 of the image; 1 small stroke(s) just off the line\n  L3: rows 129-166 of the image; 3 small stroke(s) just off the line\n  M1: isolated, at x 374-432, y 21-24 (67% across, 10% down)\n  M2: isolated, at x 433-538, y 21-25 (77% across, 10% down)\n  M3: isolated, at x 233-237, y 37-40 (42% across, 18% down)\n  M4: interlinear, at x 365-378, y 79-82 (65% across, 39% down)\n  M5: interlinear, at x 246-252, y 81-85 (44% across, 40% down)\n  M6: interlinear, at x 390-406, y 83-87 (70% across, 41% down)\n  M7: interlinear, at x 356-370, y 104-108 (64% across, 51% down)\n  M8: interlinear, at x 175-195, y 109-114 (31% across, 54% down)\n  M9: interlinear, at x 114-127, y 112-116 (20% across, 55% down)\n  M10: interlinear, at x 423-431, y 125-129 (76% across, 62% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"maniste\", \"constrained\": \"maniste\", \"second_seat\": \"maniste\", \"why_it_differs\": \"No difference. Recorded because the missing 'fe' in 'manifeste' needs a check on zoom.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"tiles\", \"constrained\": \"tiles\", \"second_seat\": \"Siles\", \"why_it_differs\": \"The first letter could be t or a long s.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"here\", \"constrained\": \"here\", \"second_seat\": \"hei\", \"why_it_differs\": \"The second seat reads 'hei'. I see 4 glyphs.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"n'\", \"constrained\": \"n'\", \"second_seat\": \"nostra\", \"why_it_differs\": \"The second seat expanded the suspension. I left it unexpanded.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"loca[...2...]\", \"constrained\": \"loca[...2...]\", \"second_seat\": \"locati\", \"why_it_differs\": \"The second seat committed to 'ti' under the macron M9.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"conuenia[...1...]\", \"constrained\": \"conuenia[...1...]\", \"second_seat\": \"conueniat\", \"why_it_differs\": \"The second seat committed to the final 't'.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"vbica[...2...]\", \"constrained\": \"vbica[...2...]\", \"second_seat\": \"vbicant\", \"why_it_differs\": \"The second seat committed to 'nt'.\"}, {\"id\": \"D8\", \"line\": 2, \"blind\": \"hume[...1...] publ'\", \"constrained\": \"hume[...1...] publ'\", \"second_seat\": \"humer publici\", \"why_it_differs\": \"The second seat committed to the letter after 'hume' and expanded 'publ''.\"}, {\"id\": \"D9\", \"line\": 3, \"blind\": \"cat' hec d'\", \"constrained\": \"cat' hec d'\", \"second_seat\": \"cãter hoc domini\", \"why_it_differs\": \"We read the first word differently ('cat'' vs 'cãter') and the vowel in 'hec'/'hoc'. The second seat also expanded d' as 'domini'.\"}, {\"id\": \"D10\", \"line\": 3, \"blind\": \"mill[...2...]\", \"constrained\": \"mill[...2...]\", \"second_seat\": \"millesimam\", \"why_it_differs\": \"The second seat expanded the word ending under M10.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01VtMyQ3audwaNCoprs1JEfr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01PHHsCqsDN65d3GCJbJVnLx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01Dq2NXwrafuoEHkV4Yk7cfT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VtMyQ3audwaNCoprs1JEfr",
+   "content": "line 1: rows 60-114, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PHHsCqsDN65d3GCJbJVnLx",
+   "content": "line 2: rows 98-137, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Dq2NXwrafuoEHkV4Yk7cfT",
+   "content": "line 3: rows 121-174, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r04__adj__zoom103.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I resolved 4 of the 10 work items from the ink and left 6 unresolved; no authority bank decided any of them. I did not expand any suspension, because the letters on the line don't fix which expansion is meant.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"maniste\", \"text\": \"maniste\", \"evidence\": \"G\", \"why\": \"Zoom: tall stroke after 'mani' is long s before 'te'; no separate f or e.\", \"authority\": null, \"rejected_rivals\": [\"manifeste\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"tiles\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"First letter is looped and tall: admits t, long s or b; no bank selects.\", \"authority\": null, \"rejected_rivals\": [\"tiles\", \"Siles\"], \"glyph_count\": 5},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"here\", \"text\": \"here\", \"evidence\": \"G\", \"why\": \"Zoom shows four distinct glyphs h-e-r-e before 'eccad'; 'hei' has too few.\", \"authority\": null, \"rejected_rivals\": [\"hei\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"n'\", \"text\": \"n'\", \"evidence\": \"G\", \"why\": \"Ink shows n plus suspension only; the expansion isn't fixed by letters, so left unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"nostra\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"loca[...2...]\", \"text\": \"loca[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two short strokes under macron M9 aren't legible as 'ti' with certainty.\", \"authority\": null, \"rejected_rivals\": [\"locati\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 2, \"span\": \"conuenia[...1...]\", \"text\": \"conueniat\", \"evidence\": \"G\", \"why\": \"Zoom shows a clear final t with crossbar after 'conuenia'.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 2, \"span\": \"vbica[...2...]\", \"text\": \"vbica[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Final z-shaped sign may be an abbreviation; 'nt' isn't legible.\", \"authority\": null, \"rejected_rivals\": [\"vbicant\"], \"glyph_count\": 2},\n{\"id\": \"D8\", \"line\": 2, \"span\": \"hume[...1...] publ'\", \"text\": \"hume[...1...] publ'\", \"evidence\": \"unresolved\", \"why\": \"Letter after 'hume' is ambiguous (r or t); the suspension in publ' is not expanded.\", \"authority\": null, \"rejected_rivals\": [\"humer publici\"], \"glyph_count\": 1},\n{\"id\": \"D9\", \"line\": 3, \"span\": \"cat' hec d'\", \"text\": \"cat' hec d'\", \"evidence\": \"G\", \"why\": \"Zoom: c-a-t plus suspension, no tilde; vowel is a closed e; d' left unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"cãter hoc domini\"], \"glyph_count\": null},\n{\"id\": \"D10\", \"line\": 3, \"span\": \"mill[...2...]\", \"text\": \"mill[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two minim-type glyphs under mark M10; the ending can't be read from the ink.\", \"authority\": null, \"rejected_rivals\": [\"millesimam\"], \"glyph_count\": 2}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ]
+}

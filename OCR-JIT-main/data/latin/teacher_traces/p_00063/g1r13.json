@@ -1,0 +1,360 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r13",
+ "unit": "g1r13",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 3 line(s), 1 item(s).\n  L1: rows 22-54 of the image\n  L2: rows 54-73 of the image; 3 small stroke(s) just off the line\n  L3: rows 73-105 of the image\n  M1: interlinear, at x 115-122, y 74-79 (40% across, 56% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .Nogenbus. ex\n  .con.non.pro.\n  .xus. pro.est. aliter\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01NMfF1tn65wNxT52FPbB3Dv",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"g\\u0303enb\"}"
+     }
+    },
+    {
+     "id": "toolu_01UkrSD3Ld1fMKLoNzbL97E5",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ali\\u0165\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NMfF1tn65wNxT52FPbB3Dv",
+   "content": "{\"query\": \"g̃enb\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UkrSD3Ld1fMKLoNzbL97E5",
+   "content": "{\"query\": \"aliť\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ali[t]\", \"expansions\": [\"alimentum\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"alit\", \"expansions\": [\"aliter\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"word 1, final glyph\", \"mark\": \"a 9-shaped or 'us'-shaped stroke after b (-us type). It is not expanded here.\"},\n  {\"line\": 1, \"position\": \"between the words, before 'ex'\", \"mark\": \"a point (punctus)\"},\n  {\"line\": 1, \"position\": \"start of the line\", \"mark\": \"a point (punctus) before word 1\"},\n  {\"line\": 2, \"position\": \"between every letter group\", \"mark\": \"points (puncti) dividing short groups of one or two letters, which suggests sigla\"},\n  {\"line\": 2, \"position\": \"above the third group\", \"mark\": \"a possible suspension stroke. It is faint and its form is uncertain.\"},\n  {\"line\": 3, \"position\": \"between the groups\", \"mark\": \"points (puncti) dividing the groups x / p / e\"},\n  {\"line\": 3, \"position\": \"above the final word 'alit'\", \"mark\": \"a general abbreviation stroke or hook over the t (the 'above:3' type)\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \".[...1...]ogenb9. ex\", \"unresolved_spans\": [\"[...1...] first letter: N or R. The capital form does not decide between them.\"]},\n  {\"line\": 2, \"text\": \".c.n.[...2...].[...1...].\", \"unresolved_spans\": [\"[...2...] third group: p plus one more glyph, uncertain\", \"[...1...] fourth group: a or similar, uncertain\"]},\n  {\"line\": 3, \"text\": \".x.p.e.alit\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a short marginal note made of sigla: groups of one or two letters set off by points. These are probably allegations or brief cross-references. Line 1 does not form a recognisable Latin word ('-ogenbus'). The note gives nothing that would fix a titulus or a term of art. The only form the abbreviation bank attests is 'alit' with a stroke above, which it lists as either 'aliter' or 'alimentum'. 'Aliter' is the usual closing word in glosses, but nothing in the ink chooses between the two.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \".[...1...]ogenb9. ex\", \"unresolved_spans\": [\"[...1...]\"]},\n  {\"line\": 2, \"text\": \".c.n.[...2...].[...1...].\", \"unresolved_spans\": [\"[...2...]\", \"[...1...]\"]},\n  {\"line\": 3, \"text\": \".x.p.e.aliť\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"[...1...]ogenb(us) ex\", \"note\": \"'-b9' is expanded to -bus only as a mark value. The word itself is not identified.\"},\n  {\"line\": 2, \"text\": \"c. n. [...2...] [...1...]\", \"note\": \"Single-letter sigla are left unexpanded. The letters alone do not determine con/non/pro.\"},\n  {\"line\": 3, \"text\": \"x. p. e. ali[...]\", \"note\": \"The bank admits ali(ter) or ali(mentum). Left open.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L1 word 1 ('genb' with a mark) is ABSENT from the abbreviation inventory. It is declared unresolved and not invented.\",\n  \"L3 'aliť': the inventory attests two expansions, aliter and alimentum. Neither was chosen on doctrine.\",\n  \"L2 and L3 sigla: the expansions con/non/pro/est are not supported by the ink at this resolution.\"\n],\n\"unclassified_marks\": [\n  \"The 3 small strokes just off L2 are taken as points (puncti) and suspension strokes belonging to the L2 sigla. They are not separate letters.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 (rows 22-54): read in line 1 as '.[...1...]ogenb9. ex'\",\n    \"L2 (rows 54-73): read in line 2 as '.c.n.[...2...].[...1...].'. The 3 off-line strokes are attached to the L2 sigla as points or suspension marks.\",\n    \"L3 (rows 73-105): read in line 3 as '.x.p.e.aliť'\"\n  ],\n  \"items\": [\n    \"M1 (interlinear, x 115-122, y 74-79): attached to the L3 'p' group as a suspension stroke above it, or else the point after it. Its exact function is undetermined.\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]ogenb9\", \"constrained\": \"[...1...]ogenb(us)\", \"second_seat\": \"Nogenbus\", \"why_it_differs\": \"The second reader commits to N for the first letter, but R is also possible. Neither form is attested in the bank.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \".c.n.[...2...].[...1...].\", \"constrained\": \"c. n. [...2...] [...1...]\", \"second_seat\": \".con.non.pro.\", \"why_it_differs\": \"The second reader expands the sigla to con/non/pro and reads only three groups. I see four groups and cannot confirm the marks that those expansions would need.\"},\n  {\"id\": \"D3\", \"line\": 3, \"blind\": \".x.p.e.alit\", \"constrained\": \"x. p. e. ali[...]\", \"second_seat\": \".xus. pro.est. aliter\", \"why_it_differs\": \"The second reader expands x to xus, p to pro, e to est, and alit to aliter. My reading keeps the sigla unexpanded, and the bank does not decide between aliter and alimentum.\"}\n]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r13__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r13 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r13: 3 line(s), 1 item(s).\n  L1: rows 22-54 of the image\n  L2: rows 54-73 of the image; 3 small stroke(s) just off the line\n  L3: rows 73-105 of the image\n  M1: interlinear, at x 115-122, y 74-79 (40% across, 56% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]ogenb9\", \"constrained\": \"[...1...]ogenb(us)\", \"second_seat\": \"Nogenbus\", \"why_it_differs\": \"The second reader commits to N for the first letter, but R is also possible. Neither form is attested in the bank.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \".c.n.[...2...].[...1...].\", \"constrained\": \"c. n. [...2...] [...1...]\", \"second_seat\": \".con.non.pro.\", \"why_it_differs\": \"The second reader expands the sigla to con/non/pro and reads only three groups. I see four groups and cannot confirm the marks that those expansions would need.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \".x.p.e.alit\", \"constrained\": \"x. p. e. ali[...]\", \"second_seat\": \".xus. pro.est. aliter\", \"why_it_differs\": \"The second reader expands x to xus, p to pro, e to est, and alit to aliter. My reading keeps the sigla unexpanded, and the bank does not decide between aliter and alimentum.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01PUtEAdECGmifAevDM4u6h5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01MhZAxJXBGJ5ibpQCAUPj5n",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01KF742Pp9TYsBF7zEJRYkvq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PUtEAdECGmifAevDM4u6h5",
+   "content": "line 1: rows 14-62, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MhZAxJXBGJ5ibpQCAUPj5n",
+   "content": "line 2: rows 46-81, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KF742Pp9TYsBF7zEJRYkvq",
+   "content": "line 3: rows 65-113, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r13__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r13__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r13__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked closely at all three lines, and all three disputes stay unresolved. In each one the ink allows more than one reading, and no reference list can choose between them. That is a finished answer, not a guess. I didn't check the reference lists in this pass, because the earlier pass had already found the first-line word missing from them.\n\n- **Line 1 (D1):** The first letter has a long downstroke that could be R or N. It looks a little more like R, but not enough to decide. Since this looks like a name, a reference list can't settle it. The mark after the b is the usual 9-shaped ending for \"-us\", so the rest reads \"ogenb(us)\".\n- **Line 2 (D2):** I can see four groups of letters separated by points. The second reader's \"con.non.pro\" has only three groups, so it doesn't match the ink. It also needs abbreviation marks I can't see. The third group looks like a q with a stroke over it, but I can't tell which word it stands for.\n- **Line 3 (D3):** The ink shows \"x.p.e.ali\" and then one letter that could be t or e. I can't see the marks needed to expand x, p and e into longer words, so I've left them as they are. \"Alimentum\" would need an m that isn't there, so I've ruled it out. That leaves \"aliter\" or a reading ending in e.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]ogenb(us)\", \"text\": \"[...1...]ogenb(us)\", \"evidence\": \"unresolved\", \"why\": \"Long-descender first letter could be R or N; looks proper name, so no list decides. 9-shaped mark after b = -us.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"c. n. [...2...] [...1...]\", \"text\": \"c. n. [...2...] [...1...]\", \"evidence\": \"unresolved\", \"why\": \"Four point-separated groups; three-group con/non/pro reading doesn't fit ink, and its marks aren't visible.\", \"authority\": null, \"rejected_rivals\": [\"con. non. pro.\"], \"glyph_count\": 3},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"x. p. e. ali[...]\", \"text\": \"x. p. e. ali[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Last letter could be t or e; no m, so not alimentum; no visible marks to expand sigla.\", \"authority\": null, \"rejected_rivals\": [\"alimentum\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "word 1, final glyph",
+     "mark": "a 9-shaped or 'us'-shaped stroke after b (-us type). It is not expanded here."
+    },
+    {
+     "line": 1,
+     "position": "between the words, before 'ex'",
+     "mark": "a point (punctus)"
+    },
+    {
+     "line": 1,
+     "position": "start of the line",
+     "mark": "a point (punctus) before word 1"
+    },
+    {
+     "line": 2,
+     "position": "between every letter group",
+     "mark": "points (puncti) dividing short groups of one or two letters, which suggests sigla"
+    },
+    {
+     "line": 2,
+     "position": "above the third group",
+     "mark": "a possible suspension stroke. It is faint and its form is uncertain."
+    },
+    {
+     "line": 3,
+     "position": "between the groups",
+     "mark": "points (puncti) dividing the groups x / p / e"
+    },
+    {
+     "line": 3,
+     "position": "above the final word 'alit'",
+     "mark": "a general abbreviation stroke or hook over the t (the 'above:3' type)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".[...1...]ogenb9. ex",
+     "unresolved_spans": [
+      "[...1...] first letter: N or R. The capital form does not decide between them."
+     ]
+    },
+    {
+     "line": 2,
+     "text": ".c.n.[...2...].[...1...].",
+     "unresolved_spans": [
+      "[...2...] third group: p plus one more glyph, uncertain",
+      "[...1...] fourth group: a or similar, uncertain"
+     ]
+    },
+    {
+     "line": 3,
+     "text": ".x.p.e.alit",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a short marginal note made of sigla: groups of one or two letters set off by points. These are probably allegations or brief cross-references. Line 1 does not form a recognisable Latin word ('-ogenbus'). The note gives nothing that would fix a titulus or a term of art. The only form the abbreviation bank attests is 'alit' with a stroke above, which it lists as either 'aliter' or 'alimentum'. 'Aliter' is the usual closing word in glosses, but nothing in the ink chooses between the two.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".[...1...]ogenb9. ex",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": ".c.n.[...2...].[...1...].",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": ".x.p.e.aliť",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...1...]ogenb(us) ex",
+     "note": "'-b9' is expanded to -bus only as a mark value. The word itself is not identified."
+    },
+    {
+     "line": 2,
+     "text": "c. n. [...2...] [...1...]",
+     "note": "Single-letter sigla are left unexpanded. The letters alone do not determine con/non/pro."
+    },
+    {
+     "line": 3,
+     "text": "x. p. e. ali[...]",
+     "note": "The bank admits ali(ter) or ali(mentum). Left open."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 word 1 ('genb' with a mark) is ABSENT from the abbreviation inventory. It is declared unresolved and not invented.",
+    "L3 'aliť': the inventory attests two expansions, aliter and alimentum. Neither was chosen on doctrine.",
+    "L2 and L3 sigla: the expansions con/non/pro/est are not supported by the ink at this resolution."
+   ],
+   "unclassified_marks": [
+    "The 3 small strokes just off L2 are taken as points (puncti) and suspension strokes belonging to the L2 sigla. They are not separate letters."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 22-54): read in line 1 as '.[...1...]ogenb9. ex'",
+     "L2 (rows 54-73): read in line 2 as '.c.n.[...2...].[...1...].'. The 3 off-line strokes are attached to the L2 sigla as points or suspension marks.",
+     "L3 (rows 73-105): read in line 3 as '.x.p.e.aliť'"
+    ],
+    "items": [
+     "M1 (interlinear, x 115-122, y 74-79): attached to the L3 'p' group as a suspension stroke above it, or else the point after it. Its exact function is undetermined."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]ogenb9",
+     "constrained": "[...1...]ogenb(us)",
+     "second_seat": "Nogenbus",
+     "why_it_differs": "The second reader commits to N for the first letter, but R is also possible. Neither form is attested in the bank."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": ".c.n.[...2...].[...1...].",
+     "constrained": "c. n. [...2...] [...1...]",
+     "second_seat": ".con.non.pro.",
+     "why_it_differs": "The second reader expands the sigla to con/non/pro and reads only three groups. I see four groups and cannot confirm the marks that those expansions would need."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": ".x.p.e.alit",
+     "constrained": "x. p. e. ali[...]",
+     "second_seat": ".xus. pro.est. aliter",
+     "why_it_differs": "The second reader expands x to xus, p to pro, e to est, and alit to aliter. My reading keeps the sigla unexpanded, and the bank does not decide between aliter and alimentum."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]ogenb(us)",
+     "text": "[...1...]ogenb(us)",
+     "evidence": "unresolved",
+     "why": "Long-descender first letter could be R or N; looks proper name, so no list decides. 9-shaped mark after b = -us.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "c. n. [...2...] [...1...]",
+     "text": "c. n. [...2...] [...1...]",
+     "evidence": "unresolved",
+     "why": "Four point-separated groups; three-group con/non/pro reading doesn't fit ink, and its marks aren't visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "con. non. pro."
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "x. p. e. ali[...]",
+     "text": "x. p. e. ali[...1...]",
+     "evidence": "unresolved",
+     "why": "Last letter could be t or e; no m, so not alimentum; no visible marks to expand sigla.",
+     "authority": null,
+     "rejected_rivals": [
+      "alimentum"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  3720,
+  6839,
+  11954
+ ],
+ "usd": 0.1564,
+ "protocol": "compact-fresh-adj"
+}

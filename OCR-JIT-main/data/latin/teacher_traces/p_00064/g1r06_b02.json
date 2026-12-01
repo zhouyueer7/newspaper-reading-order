@@ -1,0 +1,484 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r06",
+ "unit": "g1r06_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-75 of the image\n  L3: rows 75-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-178 of the image\n  L6: rows 178-214 of the image\n  L7: rows 214-247 of the image; 1 small stroke(s) just off the line\n  L8: rows 247-279 of the image\n  M3: large, at x 89-146, y -29-33 (33% across, -10% down)\n  M4: large, at x 81-195, y 183-273 (30% across, 64% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  C\n  Mūqꝛi\n  illud ro\n  manuꝫ\n  nō utur\n  auit. deñ.\n  tꝑs. ſina\n  ut ortho\n  F.\n  Quina.\n  ſic eſt. ut.\n  s. decemꝑ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"none seen\", \"position\": \"-\"},\n  {\"line\": 2, \"mark\": \"final 3-shaped stroke (ꝫ) after 'manu'\", \"position\": \"end of word, on the line\"},\n  {\"line\": 3, \"mark\": \"horizontal bar over 'n'\", \"position\": \"above the first word, 'n'\"},\n  {\"line\": 3, \"mark\": \"stroke over or after the final 'r'\", \"position\": \"end of the line, slightly above it\"},\n  {\"line\": 4, \"mark\": \"tilde over 'n' of the second word\", \"position\": \"above, before the final point\"},\n  {\"line\": 5, \"mark\": \"uncertain mark on the second glyph after 't' (could be the p-with-stroke 'ꝑ' sign or a punctus)\", \"position\": \"inside the first word\"},\n  {\"line\": 8, \"mark\": \"bar over the middle word (e with a bar over it)\", \"position\": \"above the second word\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"illud ro\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"manuꝫ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"nō.ut[...1...]r\", \"unresolved_spans\": [\"after 'ut': one glyph, either a point or a 'u'\"]},\n  {\"line\": 4, \"text\": \"auit. deñ.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"t[...2...]. ſina\", \"unresolved_spans\": [\"after 't': 2 glyphs, minim + ſ/s with a mark\"]},\n  {\"line\": 6, \"text\": \"ut ortho\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"f. C[...4...]na.\", \"unresolved_spans\": [\"after the initial: 4 glyphs, minims + ſ/t shapes\"]},\n  {\"line\": 8, \"text\": \"ſic eē. ut.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss column with a running comment. Line 1 'illud ro' runs into line 2 'manuꝫ' (illud romanum). The new gloss in line 7 starts with a large initial 'C', and 'f.' in the margin is a sigil or marginal letter. The letters in line 7 do not allow 'Quina': the initial is clearly C-shaped. I made no bank calls. The open spans can't be settled by an abbreviation or title lookup without guessing, so they stay open.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"illud ro\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"manuꝫ\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"nō.ut[...1...]r\", \"unresolved_spans\": [\"1 glyph between 'ut' and 'r'\"]},\n  {\"line\": 4, \"text\": \"auit. deñ.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"t[...2...]. ſina\", \"unresolved_spans\": [\"2 glyphs after 't'\"]},\n  {\"line\": 6, \"text\": \"ut ortho\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"f. C[...4...]na.\", \"unresolved_spans\": [\"4 glyphs after the initial C\"]},\n  {\"line\": 8, \"text\": \"ſic eē. ut.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"illud ro-\"},\n  {\"line\": 2, \"text\": \"manum\"},\n  {\"line\": 3, \"text\": \"non ut[...1...]r\"},\n  {\"line\": 4, \"text\": \"auit. den[...].\"},\n  {\"line\": 5, \"text\": \"t[...2...]. sina\"},\n  {\"line\": 6, \"text\": \"ut ortho\"},\n  {\"line\": 7, \"text\": \"f. C[...4...]na.\"},\n  {\"line\": 8, \"text\": \"sic esse. ut.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L2: I take 'ꝫ' after 'manu' as -m (romanum) because 'ro' ends line 1. This is not checked against a bank.\",\n  \"L4: the expansion of 'deñ.' is left open; it is not expanded.\",\n  \"L5: the second seat reads 'tꝑs'. The ink shows a minim and an s-shape after 't', and I could not confirm a ꝑ, so the span stays open.\",\n  \"L7: the second seat reads 'Quina'. The initial is C-shaped and the following letters are not settled, so 'Quina' is rejected.\",\n  \"L8: 'eē' is expanded as 'esse'. The second seat reads 'eſt', and the ink does not settle it.\"\n],\n\"unclassified_marks\": [\n  \"M3: cut-off strokes at the very top edge (y -29 to 33). This is the lower part of a large letter from the line above line 1. It is not writing within lines 1-8 and is not read here.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1 read as 'illud ro'\",\n    \"L2 read as 'manuꝫ'\",\n    \"L3 read as 'nō.ut[...1...]r'. The small stroke off the line is the abbreviation bar over n and the stroke at the final r\",\n    \"L4 read as 'auit. deñ.'. The small stroke off the line is the tilde over n\",\n    \"L5 read as 't[...2...]. ſina'\",\n    \"L6 read as 'ut ortho'\",\n    \"L7 read as 'f. C[...4...]na.'. The small stroke off the line is the marginal 'f.' at the left\",\n    \"L8 read as 'ſic eē. ut.'\"\n  ],\n  \"items\": [\n    \"M3: not writing in this region's lines. It is the cut-off lower part of a large letter from the line above line 1\",\n    \"M4: read in line 7 as the large initial 'C' that opens a new gloss, running down into line 8\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"C / Mūqꝛi\", \"why_it_differs\": \"The second seat transcribed lines above this chunk, the strokes cut off at the top (M3). They are outside lines 1-8.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"nō.ut[...1...]r\", \"constrained\": \"nō.ut[...1...]r\", \"second_seat\": \"nō utur\", \"why_it_differs\": \"The glyph between 'ut' and 'r' could be a point or a 'u'.\"},\n  {\"id\": \"D3\", \"line\": 5, \"blind\": \"t[...2...]. ſina\", \"constrained\": \"t[...2...]. ſina\", \"second_seat\": \"tꝑs. ſina\", \"why_it_differs\": \"The second seat reads ꝑ plus s, and I could not confirm the ꝑ mark.\"},\n  {\"id\": \"D4\", \"line\": 7, \"blind\": \"f. C[...4...]na.\", \"constrained\": \"f. C[...4...]na.\", \"second_seat\": \"F. / Quina.\", \"why_it_differs\": \"The initial's shape is C, not Q. The second seat splits the marginal F onto its own line and reads the word as 'Quina'.\"},\n  {\"id\": \"D5\", \"line\": 8, \"blind\": \"ſic eē. ut.\", \"constrained\": \"ſic eē. ut.\", \"second_seat\": \"ſic eſt. ut.\", \"why_it_differs\": \"The second word could be e with a bar over it or 'eſt'.\"},\n  {\"id\": \"D6\", \"line\": 9, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"s. decemꝑ\", \"why_it_differs\": \"The second seat read a line below line 8 that is outside this chunk's checklist.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 56-line region g1r06 of leaf p_00064 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b02: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-75 of the image\n  L3: rows 75-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-142 of the image; 1 small stroke(s) just off the line\n  L5: rows 142-178 of the image\n  L6: rows 178-214 of the image\n  L7: rows 214-247 of the image; 1 small stroke(s) just off the line\n  L8: rows 247-279 of the image\n  M3: large, at x 89-146, y -29-33 (33% across, -10% down)\n  M4: large, at x 81-195, y 183-273 (30% across, 64% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"C / Mūqꝛi\", \"why_it_differs\": \"The second seat transcribed lines above this chunk, the strokes cut off at the top (M3). They are outside lines 1-8.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"nō.ut[...1...]r\", \"constrained\": \"nō.ut[...1...]r\", \"second_seat\": \"nō utur\", \"why_it_differs\": \"The glyph between 'ut' and 'r' could be a point or a 'u'.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"t[...2...]. ſina\", \"constrained\": \"t[...2...]. ſina\", \"second_seat\": \"tꝑs. ſina\", \"why_it_differs\": \"The second seat reads ꝑ plus s, and I could not confirm the ꝑ mark.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"f. C[...4...]na.\", \"constrained\": \"f. C[...4...]na.\", \"second_seat\": \"F. / Quina.\", \"why_it_differs\": \"The initial's shape is C, not Q. The second seat splits the marginal F onto its own line and reads the word as 'Quina'.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"ſic eē. ut.\", \"constrained\": \"ſic eē. ut.\", \"second_seat\": \"ſic eſt. ut.\", \"why_it_differs\": \"The second word could be e with a bar over it or 'eſt'.\"}, {\"id\": \"D6\", \"line\": 9, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"s. decemꝑ\", \"why_it_differs\": \"The second seat read a line below line 8 that is outside this chunk's checklist.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Hz1U2KrPMd654Ct9uMSTUq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_015fHB4Wo13mZK5mDu2Zek21",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01MnjDjjcUiBA8F1umW6xxCe",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01EPwVePVCLPWXVdr9ZkhU32",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Hz1U2KrPMd654Ct9uMSTUq",
+   "content": "line 3: rows 67-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015fHB4Wo13mZK5mDu2Zek21",
+   "content": "line 5: rows 134-186, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MnjDjjcUiBA8F1umW6xxCe",
+   "content": "line 7: rows 206-255, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EPwVePVCLPWXVdr9ZkhU32",
+   "content": "line 8: rows 239-287, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r06_b02__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Ink decided two of the six items (D1 and D5). D6 has nothing to decide, and three (D2, D3, D4) stay unresolved with their glyph counts. I left M4 and the small off-line strokes alone because no work item covers them. I didn't use any authority bank, so none of the decisions depends on one.\n\n- **D1:** The second seat's \"C / Mūqꝛi\" belongs to lines above this chunk, where the M3 strokes are cut off at the top. Nothing goes into lines 1–8.\n- **D2 (line 3):** The disputed glyph between \"ut\" and \"r\" has a letter's body, so it isn't just a point. It could be \"a\" or \"u\", so it stays a one-glyph gap.\n- **D3 (line 5):** I couldn't confirm the ꝑ mark after \"t\". The span stays a two-glyph gap.\n- **D4 (line 7):** The capital looks like C but could still be Q, and the four minims after it don't settle which word it is. The marginal \"f.\" stays on line 7 as the checklist places it. \"Quina\" is not accepted.\n- **D5 (line 8):** The ink shows \"e\" with a bar over it. There is no tall s, so \"eſt\" doesn't fit.\n- **D6:** The reading \"s. decemꝑ\" belongs to a line below line 8, outside this chunk. Nothing is added.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's text belongs to lines above this chunk; M3 strokes are cut off. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"C / Mūqꝛi\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Glyph between t and r has a letter body, not a point, but a/u is undecidable.\", \"authority\": null, \"rejected_rivals\": [\"utur\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 5, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"ꝑ mark not confirmable in the zoom; two glyphs remain ambiguous.\", \"authority\": null, \"rejected_rivals\": [\"ꝑs\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 7, \"span\": \"C[...4...]na.\", \"text\": \"C[...4...]na.\", \"evidence\": \"unresolved\", \"why\": \"Capital looks like C, but Q isn't excluded; the four minims are indeterminate. Marginal f stays on line 7.\", \"authority\": null, \"rejected_rivals\": [\"Quina.\"], \"glyph_count\": 4},\n{\"id\": \"D5\", \"line\": 8, \"span\": \"eē.\", \"text\": \"eē.\", \"evidence\": \"G\", \"why\": \"Zoom shows e with a bar over it; no tall s, so eſt is excluded.\", \"authority\": null, \"rejected_rivals\": [\"eſt.\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's line is below line 8, outside the checklist. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"s. decemꝑ\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "none seen",
+     "position": "-"
+    },
+    {
+     "line": 2,
+     "mark": "final 3-shaped stroke (ꝫ) after 'manu'",
+     "position": "end of word, on the line"
+    },
+    {
+     "line": 3,
+     "mark": "horizontal bar over 'n'",
+     "position": "above the first word, 'n'"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over or after the final 'r'",
+     "position": "end of the line, slightly above it"
+    },
+    {
+     "line": 4,
+     "mark": "tilde over 'n' of the second word",
+     "position": "above, before the final point"
+    },
+    {
+     "line": 5,
+     "mark": "uncertain mark on the second glyph after 't' (could be the p-with-stroke 'ꝑ' sign or a punctus)",
+     "position": "inside the first word"
+    },
+    {
+     "line": 8,
+     "mark": "bar over the middle word (e with a bar over it)",
+     "position": "above the second word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "illud ro",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "manuꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nō.ut[...1...]r",
+     "unresolved_spans": [
+      "after 'ut': one glyph, either a point or a 'u'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "auit. deñ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "t[...2...]. ſina",
+     "unresolved_spans": [
+      "after 't': 2 glyphs, minim + ſ/s with a mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ut ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "f. C[...4...]na.",
+     "unresolved_spans": [
+      "after the initial: 4 glyphs, minims + ſ/t shapes"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ſic eē. ut.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss column with a running comment. Line 1 'illud ro' runs into line 2 'manuꝫ' (illud romanum). The new gloss in line 7 starts with a large initial 'C', and 'f.' in the margin is a sigil or marginal letter. The letters in line 7 do not allow 'Quina': the initial is clearly C-shaped. I made no bank calls. The open spans can't be settled by an abbreviation or title lookup without guessing, so they stay open.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "illud ro",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "manuꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nō.ut[...1...]r",
+     "unresolved_spans": [
+      "1 glyph between 'ut' and 'r'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "auit. deñ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "t[...2...]. ſina",
+     "unresolved_spans": [
+      "2 glyphs after 't'"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "ut ortho",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "f. C[...4...]na.",
+     "unresolved_spans": [
+      "4 glyphs after the initial C"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ſic eē. ut.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "illud ro-"
+    },
+    {
+     "line": 2,
+     "text": "manum"
+    },
+    {
+     "line": 3,
+     "text": "non ut[...1...]r"
+    },
+    {
+     "line": 4,
+     "text": "auit. den[...]."
+    },
+    {
+     "line": 5,
+     "text": "t[...2...]. sina"
+    },
+    {
+     "line": 6,
+     "text": "ut ortho"
+    },
+    {
+     "line": 7,
+     "text": "f. C[...4...]na."
+    },
+    {
+     "line": 8,
+     "text": "sic esse. ut."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2: I take 'ꝫ' after 'manu' as -m (romanum) because 'ro' ends line 1. This is not checked against a bank.",
+    "L4: the expansion of 'deñ.' is left open; it is not expanded.",
+    "L5: the second seat reads 'tꝑs'. The ink shows a minim and an s-shape after 't', and I could not confirm a ꝑ, so the span stays open.",
+    "L7: the second seat reads 'Quina'. The initial is C-shaped and the following letters are not settled, so 'Quina' is rejected.",
+    "L8: 'eē' is expanded as 'esse'. The second seat reads 'eſt', and the ink does not settle it."
+   ],
+   "unclassified_marks": [
+    "M3: cut-off strokes at the very top edge (y -29 to 33). This is the lower part of a large letter from the line above line 1. It is not writing within lines 1-8 and is not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'illud ro'",
+     "L2 read as 'manuꝫ'",
+     "L3 read as 'nō.ut[...1...]r'. The small stroke off the line is the abbreviation bar over n and the stroke at the final r",
+     "L4 read as 'auit. deñ.'. The small stroke off the line is the tilde over n",
+     "L5 read as 't[...2...]. ſina'",
+     "L6 read as 'ut ortho'",
+     "L7 read as 'f. C[...4...]na.'. The small stroke off the line is the marginal 'f.' at the left",
+     "L8 read as 'ſic eē. ut.'"
+    ],
+    "items": [
+     "M3: not writing in this region's lines. It is the cut-off lower part of a large letter from the line above line 1",
+     "M4: read in line 7 as the large initial 'C' that opens a new gloss, running down into line 8"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "C / Mūqꝛi",
+     "why_it_differs": "The second seat transcribed lines above this chunk, the strokes cut off at the top (M3). They are outside lines 1-8."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "nō.ut[...1...]r",
+     "constrained": "nō.ut[...1...]r",
+     "second_seat": "nō utur",
+     "why_it_differs": "The glyph between 'ut' and 'r' could be a point or a 'u'."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "t[...2...]. ſina",
+     "constrained": "t[...2...]. ſina",
+     "second_seat": "tꝑs. ſina",
+     "why_it_differs": "The second seat reads ꝑ plus s, and I could not confirm the ꝑ mark."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "f. C[...4...]na.",
+     "constrained": "f. C[...4...]na.",
+     "second_seat": "F. / Quina.",
+     "why_it_differs": "The initial's shape is C, not Q. The second seat splits the marginal F onto its own line and reads the word as 'Quina'."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "ſic eē. ut.",
+     "constrained": "ſic eē. ut.",
+     "second_seat": "ſic eſt. ut.",
+     "why_it_differs": "The second word could be e with a bar over it or 'eſt'."
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "s. decemꝑ",
+     "why_it_differs": "The second seat read a line below line 8 that is outside this chunk's checklist."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's text belongs to lines above this chunk; M3 strokes are cut off. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "C / Mūqꝛi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Glyph between t and r has a letter body, not a point, but a/u is undecidable.",
+     "authority": null,
+     "rejected_rivals": [
+      "utur"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "ꝑ mark not confirmable in the zoom; two glyphs remain ambiguous.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑs"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "C[...4...]na.",
+     "text": "C[...4...]na.",
+     "evidence": "unresolved",
+     "why": "Capital looks like C, but Q isn't excluded; the four minims are indeterminate. Marginal f stays on line 7.",
+     "authority": null,
+     "rejected_rivals": [
+      "Quina."
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "eē.",
+     "text": "eē.",
+     "evidence": "G",
+     "why": "Zoom shows e with a bar over it; no tall s, so eſt is excluded.",
+     "authority": null,
+     "rejected_rivals": [
+      "eſt."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's line is below line 8, outside the checklist. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "s. decemꝑ"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4738,
+  5848,
+  6896
+ ],
+ "usd": 0.1387,
+ "protocol": "compact-fresh-adj"
+}

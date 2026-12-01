@@ -1,0 +1,508 @@
+{
+ "leaf": "p_00059",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00059 (role recorded: marginal-note).\nINK CHECKLIST for g1r08: 5 line(s), 5 item(s).\n  L1: rows 34-64 of the image\n  L2: rows 64-102 of the image\n  L3: rows 102-139 of the image\n  L4: rows 139-174 of the image; 2 small stroke(s) just off the line\n  L5: rows 208-239 of the image\n  M1: isolated, at x 79-92, y 44-48 (28% across, 13% down)\n  M2: interlinear, at x 79-89, y 158-164 (28% across, 47% down)\n  M3: isolated, at x 189-198, y 237-262 (68% across, 70% down)\n  M4: isolated, at x 160-176, y 240-263 (58% across, 71% down)\n  M5: isolated, at x 179-184, y 250-254 (64% across, 74% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ἐν τοῖς οὐραν.\n  βριντε καὶ τ\n  ρι· εν ἐκ τῶ\n  βολαστερ\n  τι δὲ τὸ βριν\n  τι αλλ· ἱς\n  ✠ 116.\n  φ. ς\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"id\":\"m1\",\"where\":\"L1 (first visual row), over the opening letters 'Enb'\",\"form\":\"short horizontal stroke above the letters (= checklist M1, x 79-92, y 44-48)\",\"status\":\"looks like a general abbreviation stroke; not expanded\"},{\"id\":\"m2\",\"where\":\"first visual row, after 'ofin'\",\"form\":\"the last letter is finished with a curl that may be a suspension\",\"status\":\"uncertain; not expanded\"},{\"id\":\"m3\",\"where\":\"second visual row, after 'urget'\",\"form\":\"point\",\"status\":\"punctuation or a suspension point\"},{\"id\":\"m4\",\"where\":\"third visual row, 'j. e. l. ti .'\",\"form\":\"points after single letters\",\"status\":\"suspension points marking single-letter abbreviations\"},{\"id\":\"m5\",\"where\":\"fifth visual row, 'ij. d.'\",\"form\":\"points after 'ij' and 'd'\",\"status\":\"suspension points\"},{\"id\":\"m6\",\"where\":\"sixth visual row, 'iall. li.'\",\"form\":\"points after 'iall' and 'li'\",\"status\":\"suspension points\"},{\"id\":\"m7\",\"where\":\"below the sixth visual row (= checklist M2, x 79-89, y 158-164)\",\"form\":\"two small dots\",\"status\":\"probably a reference or pointing sign; not a letter\"},{\"id\":\"m8\",\"where\":\"checklist L5, '+ to 115_'\",\"form\":\"cross before the line and a point after it\",\"status\":\"the cross may be a signe de renvoi (a cross-reference sign)\"},{\"id\":\"m9\",\"where\":\"bottom group, between M4 and M3 (= checklist M5, x 179-184, y 250-254)\",\"form\":\"point\",\"status\":\"suspension point\"}],\n\"blind\":[{\"line\":1,\"text\":\"Enb[...1...] ofin\",\"unresolved_spans\":[\"[...1...] after 'Enb', under the stroke m1\"]},{\"line\":2,\"text\":\"[...1...]urget . | j . e . l . ti .\",\"unresolved_spans\":[\"[...1...] first letter: tall stroke, possibly 'i' + ligature or 'W'\",\"The two visual rows (y~70 and y~93) fall inside the checklist L2 band\"]},{\"line\":3,\"text\":\"bo arep | ij . d . enbu\",\"unresolved_spans\":[\"The two visual rows (y~110 and y~128) fall inside the checklist L3 band\"]},{\"line\":4,\"text\":\"iall . li .\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"+ to 115[...1...] .\",\"unresolved_spans\":[\"[...1...] last glyph of the numeral: '0' or 'S'-like shape with a tittle\"]}],\n\"context_named\":\"This is a short note in the margin of a glossed legal manuscript, written in Latin Gothic minuscule. It looks like a string of abbreviated allegations, with single letters followed by points. I cannot identify a rubric, a lex or a term of art from the letters. Because no reading in context is better supported than the blind reading, I did not consult the banks. Calling them would have meant creating candidates the ink does not support.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"Enb[...1...] ofin\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":2,\"text\":\"[...1...]urget . j . e . l . ti .\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":3,\"text\":\"bo arep ij . d . enbu\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"iall . li .\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"+ to 115[...1...] .\",\"unresolved_spans\":[\"[...1...]\"]}],\n\"expansion\":[],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line segmentation does not match. The ink shows six rows of writing between y≈40 and y≈170, but the checklist gives four bands (L1-L4). I assigned two visual rows each to L2 and L3. This needs checking with zoom_line.\",\"No expansion was attempted. The marks are reported, but the abbreviated words cannot be identified from the letters alone.\",\"L5 ('+ to 115_') and the bottom group (M3/M4/M5) are in a different ductus from the main note. They may be a later reference or foliation note rather than part of the note itself.\",\"The bottom group, M4 '.' M3, reads either 'q . 8' or 'ff . 8'. The letter shapes do not decide between them.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[{\"id\":\"L1\",\"answer\":\"read in line 1 as 'Enb[...1...] ofin'\"},{\"id\":\"L2\",\"answer\":\"read in line 2 as '[...1...]urget . j . e . l . ti .' (two visual rows)\"},{\"id\":\"L3\",\"answer\":\"read in line 3 as 'bo arep ij . d . enbu' (two visual rows)\"},{\"id\":\"L4\",\"answer\":\"read in line 4 as 'iall . li .'; the 2 small strokes just off the line are the two dots M2\"},{\"id\":\"L5\",\"answer\":\"read in line 5 as '+ to 115[...1...] .'\"}],\"items\":[{\"id\":\"M1\",\"answer\":\"attached to 'Enb' (L1) as an abbreviation stroke above the letters\"},{\"id\":\"M2\",\"answer\":\"attached to L4 'iall' as two dots below it, probably a pointing or reference sign\"},{\"id\":\"M3\",\"answer\":\"read in the bottom group as the second glyph, '8'-like, unresolved [...1...]\"},{\"id\":\"M4\",\"answer\":\"read in the bottom group as the first glyph, 'q' or 'ff', unresolved [...1...]\"},{\"id\":\"M5\",\"answer\":\"attached between M4 and M3 as a suspension point\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":\"all\",\"blind\":\"Latin Gothic minuscule letters\",\"constrained\":\"Latin Gothic minuscule letters\",\"second_seat\":\"Greek text ('ἐν τοῖς οὐραν.' ...)\",\"why_it_differs\":\"The second seat reads the note as Greek script. The ink shows Latin letterforms (E, b, g, t with Gothic ductus) and Latin-style suspension points, so the second seat's reading is wrong at the level of script and cannot be matched letter by letter.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"Enb[...1...] ofin\",\"constrained\":\"Enb[...1...] ofin\",\"second_seat\":\"ἐν τοῖς οὐραν.\",\"why_it_differs\":\"Different script. The 'ofin' group matches 'οὐραν' only loosely in outline. The first-glyph count is unresolved.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"[...1...]urget . j . e . l . ti .\",\"constrained\":\"[...1...]urget . j . e . l . ti .\",\"second_seat\":\"βριντε καὶ τ / ρι· εν ἐκ τῶ\",\"why_it_differs\":\"The second seat splits the rows differently and reads Greek. '-urget' versus 'βριντε' is a letter-shape disagreement.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"bo arep ij . d . enbu\",\"constrained\":\"bo arep ij . d . enbu\",\"second_seat\":\"βολαστερ / τι δὲ τὸ βριν\",\"why_it_differs\":\"'bo arep' compared with 'βολαστερ' is the same ink outline read in two different scripts. The second seat also misses the suspension points after 'ij' and 'd'.\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"iall . li .\",\"constrained\":\"iall . li .\",\"second_seat\":\"τι αλλ· ἱς\",\"why_it_differs\":\"Both have 'all' plus a point, but the second seat adds a 'τι' prefix and reads 'li.' as 'ἱς'.\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"+ to 115[...1...] .\",\"constrained\":\"+ to 115[...1...] .\",\"second_seat\":\"✠ 116.\",\"why_it_differs\":\"The second seat leaves out 'to' and reads the numeral as 116. Here the third digit looks like 5 and the last glyph is undetermined.\"},{\"id\":\"D7\",\"line\":\"M4/M5/M3\",\"blind\":\"[...1...] . [...1...]\",\"constrained\":\"[...1...] . [...1...]\",\"second_seat\":\"φ. ς\",\"why_it_differs\":\"The second seat gives Greek letters. I read the glyphs as possibly 'q'/'ff' and '8' but left them unresolved.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00059 (role recorded: marginal-note).\nINK CHECKLIST for g1r08: 5 line(s), 5 item(s).\n  L1: rows 34-64 of the image\n  L2: rows 64-102 of the image\n  L3: rows 102-139 of the image\n  L4: rows 139-174 of the image; 2 small stroke(s) just off the line\n  L5: rows 208-239 of the image\n  M1: isolated, at x 79-92, y 44-48 (28% across, 13% down)\n  M2: interlinear, at x 79-89, y 158-164 (28% across, 47% down)\n  M3: isolated, at x 189-198, y 237-262 (68% across, 70% down)\n  M4: isolated, at x 160-176, y 240-263 (58% across, 71% down)\n  M5: isolated, at x 179-184, y 250-254 (64% across, 74% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": \"all\", \"blind\": \"Latin Gothic minuscule letters\", \"constrained\": \"Latin Gothic minuscule letters\", \"second_seat\": \"Greek text ('ἐν τοῖς οὐραν.' ...)\", \"why_it_differs\": \"The second seat reads the note as Greek script. The ink shows Latin letterforms (E, b, g, t with Gothic ductus) and Latin-style suspension points, so the second seat's reading is wrong at the level of script and cannot be matched letter by letter.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"Enb[...1...] ofin\", \"constrained\": \"Enb[...1...] ofin\", \"second_seat\": \"ἐν τοῖς οὐραν.\", \"why_it_differs\": \"Different script. The 'ofin' group matches 'οὐραν' only loosely in outline. The first-glyph count is unresolved.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"[...1...]urget . j . e . l . ti .\", \"constrained\": \"[...1...]urget . j . e . l . ti .\", \"second_seat\": \"βριντε καὶ τ / ρι· εν ἐκ τῶ\", \"why_it_differs\": \"The second seat splits the rows differently and reads Greek. '-urget' versus 'βριντε' is a letter-shape disagreement.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"bo arep ij . d . enbu\", \"constrained\": \"bo arep ij . d . enbu\", \"second_seat\": \"βολαστερ / τι δὲ τὸ βριν\", \"why_it_differs\": \"'bo arep' compared with 'βολαστερ' is the same ink outline read in two different scripts. The second seat also misses the suspension points after 'ij' and 'd'.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"iall . li .\", \"constrained\": \"iall . li .\", \"second_seat\": \"τι αλλ· ἱς\", \"why_it_differs\": \"Both have 'all' plus a point, but the second seat adds a 'τι' prefix and reads 'li.' as 'ἱς'.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"+ to 115[...1...] .\", \"constrained\": \"+ to 115[...1...] .\", \"second_seat\": \"✠ 116.\", \"why_it_differs\": \"The second seat leaves out 'to' and reads the numeral as 116. Here the third digit looks like 5 and the last glyph is undetermined.\"}, {\"id\": \"D7\", \"line\": \"M4/M5/M3\", \"blind\": \"[...1...] . [...1...]\", \"constrained\": \"[...1...] . [...1...]\", \"second_seat\": \"φ. ς\", \"why_it_differs\": \"The second seat gives Greek letters. I read the glyphs as possibly 'q'/'ff' and '8' but left them unresolved.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01SynbRFB5KjxhEHyfXpzMLp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_018zGLGUhaJqYXUrBqZQKvfN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01WHcrsuqhz3RwAZ5wS6YfqJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01FZro2BuAKj1s5JEEinqYBg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01YagU3QjBV1HMKLy4X3fd1W",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SynbRFB5KjxhEHyfXpzMLp",
+   "content": "line 1: rows 26-72, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018zGLGUhaJqYXUrBqZQKvfN",
+   "content": "line 2: rows 56-110, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WHcrsuqhz3RwAZ5wS6YfqJ",
+   "content": "line 3: rows 94-147, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FZro2BuAKj1s5JEEinqYBg",
+   "content": "line 4: rows 131-182, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YagU3QjBV1HMKLy4X3fd1W",
+   "content": "line 5: rows 200-247, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g1r08__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": \"all\", \"span\": \"\", \"text\": \"Latin Gothic minuscule letters\", \"evidence\": \"G\", \"why\": \"Zoomed lines show Latin letterforms (E, b, g, t) and Latin suspension points. No Greek letterforms are present.\", \"authority\": null, \"rejected_rivals\": [\"Greek script (second seat)\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"Enb[...1...] ofin\", \"text\": \"Enb[...1...] ofin\", \"evidence\": \"unresolved\", \"why\": \"Fourth glyph is a looped stroke the crop does not determine. 'ofin' is clear in Latin minuscule.\", \"authority\": null, \"rejected_rivals\": [\"ἐν τοῖς οὐραν.\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 2, \"span\": \"[...1...]urget . j . e . l . ti .\", \"text\": \"[...1...]urget . j . e . l . ti .\", \"evidence\": \"unresolved\", \"why\": \"Initial capital-like glyph is not determined. 'urget' and the pointed sigla are legible Latin.\", \"authority\": null, \"rejected_rivals\": [\"βριντε καὶ τ / ρι· εν ἐκ τῶ\"], \"glyph_count\": 1}, {\"id\": \"D4\", \"line\": 3, \"span\": \"bo arep ij . d . enbu\", \"text\": \"bo arep ij . d . enbu\", \"evidence\": \"G\", \"why\": \"Crop shows 'bo arep', then 'ij' and 'd' each followed by a clear point, then 'enbu'.\", \"authority\": null, \"rejected_rivals\": [\"βολαστερ / τι δὲ τὸ βριν\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 4, \"span\": \"iall . li .\", \"text\": \"iall . li .\", \"evidence\": \"G\", \"why\": \"Crop shows 'ial[l]' with a point, then 'li' with a point. There is no prefix before 'i'.\", \"authority\": null, \"rejected_rivals\": [\"τι αλλ· ἱς\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 5, \"span\": \"+ to 115[...1...] .\", \"text\": \"+ to 115[...1...] .\", \"evidence\": \"unresolved\", \"why\": \"Cross and 'to' are visible. The third digit reads 5, not 6. The last glyph is not determined.\", \"authority\": null, \"rejected_rivals\": [\"✠ 116.\"], \"glyph_count\": 1}, {\"id\": \"D7\", \"line\": \"M4/M5/M3\", \"span\": \"[...1...] . [...1...]\", \"text\": \"[...1...] . [...1...]\", \"evidence\": \"unresolved\", \"why\": \"Glyphs are too small and ambiguous (q/ff, 8). None of the Greek letterforms the second seat proposed are visible.\", \"authority\": null, \"rejected_rivals\": [\"φ. ς\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "m1",
+     "where": "L1 (first visual row), over the opening letters 'Enb'",
+     "form": "short horizontal stroke above the letters (= checklist M1, x 79-92, y 44-48)",
+     "status": "looks like a general abbreviation stroke; not expanded"
+    },
+    {
+     "id": "m2",
+     "where": "first visual row, after 'ofin'",
+     "form": "the last letter is finished with a curl that may be a suspension",
+     "status": "uncertain; not expanded"
+    },
+    {
+     "id": "m3",
+     "where": "second visual row, after 'urget'",
+     "form": "point",
+     "status": "punctuation or a suspension point"
+    },
+    {
+     "id": "m4",
+     "where": "third visual row, 'j. e. l. ti .'",
+     "form": "points after single letters",
+     "status": "suspension points marking single-letter abbreviations"
+    },
+    {
+     "id": "m5",
+     "where": "fifth visual row, 'ij. d.'",
+     "form": "points after 'ij' and 'd'",
+     "status": "suspension points"
+    },
+    {
+     "id": "m6",
+     "where": "sixth visual row, 'iall. li.'",
+     "form": "points after 'iall' and 'li'",
+     "status": "suspension points"
+    },
+    {
+     "id": "m7",
+     "where": "below the sixth visual row (= checklist M2, x 79-89, y 158-164)",
+     "form": "two small dots",
+     "status": "probably a reference or pointing sign; not a letter"
+    },
+    {
+     "id": "m8",
+     "where": "checklist L5, '+ to 115_'",
+     "form": "cross before the line and a point after it",
+     "status": "the cross may be a signe de renvoi (a cross-reference sign)"
+    },
+    {
+     "id": "m9",
+     "where": "bottom group, between M4 and M3 (= checklist M5, x 179-184, y 250-254)",
+     "form": "point",
+     "status": "suspension point"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "Enb[...1...] ofin",
+     "unresolved_spans": [
+      "[...1...] after 'Enb', under the stroke m1"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...]urget . | j . e . l . ti .",
+     "unresolved_spans": [
+      "[...1...] first letter: tall stroke, possibly 'i' + ligature or 'W'",
+      "The two visual rows (y~70 and y~93) fall inside the checklist L2 band"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "bo arep | ij . d . enbu",
+     "unresolved_spans": [
+      "The two visual rows (y~110 and y~128) fall inside the checklist L3 band"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "iall . li .",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "+ to 115[...1...] .",
+     "unresolved_spans": [
+      "[...1...] last glyph of the numeral: '0' or 'S'-like shape with a tittle"
+     ]
+    }
+   ],
+   "context_named": "This is a short note in the margin of a glossed legal manuscript, written in Latin Gothic minuscule. It looks like a string of abbreviated allegations, with single letters followed by points. I cannot identify a rubric, a lex or a term of art from the letters. Because no reading in context is better supported than the blind reading, I did not consult the banks. Calling them would have meant creating candidates the ink does not support.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Enb[...1...] ofin",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "[...1...]urget . j . e . l . ti .",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "bo arep ij . d . enbu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "iall . li .",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "+ to 115[...1...] .",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line segmentation does not match. The ink shows six rows of writing between y≈40 and y≈170, but the checklist gives four bands (L1-L4). I assigned two visual rows each to L2 and L3. This needs checking with zoom_line.",
+    "No expansion was attempted. The marks are reported, but the abbreviated words cannot be identified from the letters alone.",
+    "L5 ('+ to 115_') and the bottom group (M3/M4/M5) are in a different ductus from the main note. They may be a later reference or foliation note rather than part of the note itself.",
+    "The bottom group, M4 '.' M3, reads either 'q . 8' or 'ff . 8'. The letter shapes do not decide between them."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "id": "L1",
+      "answer": "read in line 1 as 'Enb[...1...] ofin'"
+     },
+     {
+      "id": "L2",
+      "answer": "read in line 2 as '[...1...]urget . j . e . l . ti .' (two visual rows)"
+     },
+     {
+      "id": "L3",
+      "answer": "read in line 3 as 'bo arep ij . d . enbu' (two visual rows)"
+     },
+     {
+      "id": "L4",
+      "answer": "read in line 4 as 'iall . li .'; the 2 small strokes just off the line are the two dots M2"
+     },
+     {
+      "id": "L5",
+      "answer": "read in line 5 as '+ to 115[...1...] .'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "attached to 'Enb' (L1) as an abbreviation stroke above the letters"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to L4 'iall' as two dots below it, probably a pointing or reference sign"
+     },
+     {
+      "id": "M3",
+      "answer": "read in the bottom group as the second glyph, '8'-like, unresolved [...1...]"
+     },
+     {
+      "id": "M4",
+      "answer": "read in the bottom group as the first glyph, 'q' or 'ff', unresolved [...1...]"
+     },
+     {
+      "id": "M5",
+      "answer": "attached between M4 and M3 as a suspension point"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": "all",
+     "blind": "Latin Gothic minuscule letters",
+     "constrained": "Latin Gothic minuscule letters",
+     "second_seat": "Greek text ('ἐν τοῖς οὐραν.' ...)",
+     "why_it_differs": "The second seat reads the note as Greek script. The ink shows Latin letterforms (E, b, g, t with Gothic ductus) and Latin-style suspension points, so the second seat's reading is wrong at the level of script and cannot be matched letter by letter."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "Enb[...1...] ofin",
+     "constrained": "Enb[...1...] ofin",
+     "second_seat": "ἐν τοῖς οὐραν.",
+     "why_it_differs": "Different script. The 'ofin' group matches 'οὐραν' only loosely in outline. The first-glyph count is unresolved."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "[...1...]urget . j . e . l . ti .",
+     "constrained": "[...1...]urget . j . e . l . ti .",
+     "second_seat": "βριντε καὶ τ / ρι· εν ἐκ τῶ",
+     "why_it_differs": "The second seat splits the rows differently and reads Greek. '-urget' versus 'βριντε' is a letter-shape disagreement."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "bo arep ij . d . enbu",
+     "constrained": "bo arep ij . d . enbu",
+     "second_seat": "βολαστερ / τι δὲ τὸ βριν",
+     "why_it_differs": "'bo arep' compared with 'βολαστερ' is the same ink outline read in two different scripts. The second seat also misses the suspension points after 'ij' and 'd'."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "iall . li .",
+     "constrained": "iall . li .",
+     "second_seat": "τι αλλ· ἱς",
+     "why_it_differs": "Both have 'all' plus a point, but the second seat adds a 'τι' prefix and reads 'li.' as 'ἱς'."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "+ to 115[...1...] .",
+     "constrained": "+ to 115[...1...] .",
+     "second_seat": "✠ 116.",
+     "why_it_differs": "The second seat leaves out 'to' and reads the numeral as 116. Here the third digit looks like 5 and the last glyph is undetermined."
+    },
+    {
+     "id": "D7",
+     "line": "M4/M5/M3",
+     "blind": "[...1...] . [...1...]",
+     "constrained": "[...1...] . [...1...]",
+     "second_seat": "φ. ς",
+     "why_it_differs": "The second seat gives Greek letters. I read the glyphs as possibly 'q'/'ff' and '8' but left them unresolved."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": "all",
+     "span": "",
+     "text": "Latin Gothic minuscule letters",
+     "evidence": "G",
+     "why": "Zoomed lines show Latin letterforms (E, b, g, t) and Latin suspension points. No Greek letterforms are present.",
+     "authority": null,
+     "rejected_rivals": [
+      "Greek script (second seat)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "Enb[...1...] ofin",
+     "text": "Enb[...1...] ofin",
+     "evidence": "unresolved",
+     "why": "Fourth glyph is a looped stroke the crop does not determine. 'ofin' is clear in Latin minuscule.",
+     "authority": null,
+     "rejected_rivals": [
+      "ἐν τοῖς οὐραν."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...1...]urget . j . e . l . ti .",
+     "text": "[...1...]urget . j . e . l . ti .",
+     "evidence": "unresolved",
+     "why": "Initial capital-like glyph is not determined. 'urget' and the pointed sigla are legible Latin.",
+     "authority": null,
+     "rejected_rivals": [
+      "βριντε καὶ τ / ρι· εν ἐκ τῶ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "bo arep ij . d . enbu",
+     "text": "bo arep ij . d . enbu",
+     "evidence": "G",
+     "why": "Crop shows 'bo arep', then 'ij' and 'd' each followed by a clear point, then 'enbu'.",
+     "authority": null,
+     "rejected_rivals": [
+      "βολαστερ / τι δὲ τὸ βριν"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "iall . li .",
+     "text": "iall . li .",
+     "evidence": "G",
+     "why": "Crop shows 'ial[l]' with a point, then 'li' with a point. There is no prefix before 'i'.",
+     "authority": null,
+     "rejected_rivals": [
+      "τι αλλ· ἱς"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "+ to 115[...1...] .",
+     "text": "+ to 115[...1...] .",
+     "evidence": "unresolved",
+     "why": "Cross and 'to' are visible. The third digit reads 5, not 6. The last glyph is not determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "✠ 116."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": "M4/M5/M3",
+     "span": "[...1...] . [...1...]",
+     "text": "[...1...] . [...1...]",
+     "evidence": "unresolved",
+     "why": "Glyphs are too small and ambiguous (q/ff, 8). None of the Greek letterforms the second seat proposed are visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "φ. ς"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  3954,
+  7803,
+  11163
+ ],
+ "usd": 0.1763,
+ "protocol": "compact-fresh-adj"
+}

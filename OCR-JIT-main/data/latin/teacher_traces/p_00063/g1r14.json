@@ -1,0 +1,352 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r14",
+ "unit": "g1r14",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 3 line(s), 3 item(s).\n  L1: rows 22-54 of the image\n  L2: rows 54-81 of the image\n  L3: rows 81-102 of the image\n  M1: isolated, at x 141-149, y 32-37 (64% across, 24% down)\n  M2: interlinear, at x 188-194, y 75-79 (86% across, 57% down)\n  M3: isolated, at x 86-93, y 97-100 (39% across, 74% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .021.\n  1·4·161\n  57\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"points between graphs: · c · 2 · c ·\", \"position\": \"points on the baseline or at mid-height, separating each graph\", \"expanded\": false},\n  {\"line\": 2, \"mark\": \"points between graphs: 1 · 4 · 4b1 · y ·\", \"position\": \"mid-height points separating the groups\", \"expanded\": false},\n  {\"line\": 2, \"mark\": \"possible stroke on the shaft of the 'b' in the third group\", \"position\": \"on the ascender of 'b'; I can't tell whether it is a cross-stroke or part of the letter\", \"expanded\": false},\n  {\"line\": 3, \"mark\": \"none identifiable\", \"position\": \"the line is too faint to separate marks from letters\", \"expanded\": false}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"·c·2·c·\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"1·4·4b1·y·\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"[...6...]\", \"unresolved_spans\": [\"the whole line: faint cursive strokes, about 6 glyphs, no letter forms I can determine\"]}\n],\n\"context_named\": \"A marginal citation made of points and numerals, probably an allegation reference (rubric or chapter marker plus numbers). I did not consult any bank because there is no rubric text to resolve. In line 1, the letters allow 'c' (capitulum or codex) as the first and last graph, and the middle graph is the numeral 2. The final graph could also be 'q' or a stroke shaped like 'c', and context cannot choose between them. In line 2, the first graph is '1' or 'l' (lex) and the second is the numeral 4. The third group looks like '4b1' but could be '161' or 'lib', and the letters do not settle it. The last graph is 'y' or '9'. Line 3 can't be read.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"·c·2·c·\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"1·4·[...3...]·[...1...]·\", \"unresolved_spans\": [\"third group: '4b1' / '161' / 'lib', 3 glyphs, not decided\", \"last graph: 'y' or '9', not decided\"]},\n  {\"line\": 3, \"text\": \"[...6...]\", \"unresolved_spans\": [\"the whole line is too faint\"]}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"c(apitulum?) 2 c[...]: not expanded, because the referent can't be resolved\"},\n  {\"line\": 2, \"text\": \"l(ex?) 4 [...3...] [...1...]: not expanded\"},\n  {\"line\": 3, \"text\": \"[...6...]\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No bank consulted: no readable rubric or term of art to filter against.\",\n  \"Line 1: the first and last graphs read as 'c'. The second seat reads '0' and '1', but the ink shows open 'c' bowls rather than closed '0' loops; the last graph could be 'q'.\",\n  \"Line 2: the third group is ambiguous between '4b1', '161' and 'lib', so I left it as a gap.\",\n  \"Line 3: the second seat's '57' is not supported by any letter shape I can see, so I left it as a gap.\"\n],\n\"unclassified_marks\": [\n  \"M3 (x 86-93, y 97-100): a faint short stroke at the bottom of line 3. I can't classify it as writing or as a stain or bleed-through.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": \"L1\", \"answer\": \"read in line 1 as ·c·2·c·\"},\n    {\"line\": \"L2\", \"answer\": \"read in line 2 as 1·4·[...3...]·[...1...]·\"},\n    {\"line\": \"L3\", \"answer\": \"read in line 3 as [...6...], too faint to determine\"}\n  ],\n  \"items\": [\n    {\"item\": \"M1\", \"answer\": \"attached to the final 'c' of line 1 as a separating point or the end of that graph (x 141-149 falls at the end of the line 1 group)\"},\n    {\"item\": \"M2\", \"answer\": \"attached to the last graph of line 2 ('y'/'9') as its tail or a final point\"},\n    {\"item\": \"M3\", \"answer\": \"not writing as far as I can tell: a faint isolated stroke in line 3 that I can't determine; listed in unclassified_marks\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"·c·2·c·\", \"constrained\": \"·c·2·c·\", \"second_seat\": \".021.\", \"why_it_differs\": \"The second seat reads the first and last graphs as the numerals 0 and 1. I read open 'c' forms. Whether each bowl is closed decides it; check by zooming in.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"1·4·4b1·y·\", \"constrained\": \"1·4·[...3...]·[...1...]·\", \"second_seat\": \"1·4·161\", \"why_it_differs\": \"In the third group, my blind reading has '4b1' and the second seat has '161'. The question is whether the middle graph is 'b' with an ascender or the numeral '6'.\"},\n  {\"id\": \"D3\", \"line\": 2, \"blind\": \"y· (final graph)\", \"constrained\": \"[...1...]\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat leaves out the last graph and point of line 2 (around M2). I see ink there that is 'y' or '9'.\"},\n  {\"id\": \"D4\", \"line\": 3, \"blind\": \"[...6...]\", \"constrained\": \"[...6...]\", \"second_seat\": \"57\", \"why_it_differs\": \"The second seat reads two numerals. I see about 6 faint glyphs and can't determine any of them. Zoom in to see whether '57' can be supported.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 3 line(s), 3 item(s).\n  L1: rows 22-54 of the image\n  L2: rows 54-81 of the image\n  L3: rows 81-102 of the image\n  M1: isolated, at x 141-149, y 32-37 (64% across, 24% down)\n  M2: interlinear, at x 188-194, y 75-79 (86% across, 57% down)\n  M3: isolated, at x 86-93, y 97-100 (39% across, 74% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"·c·2·c·\", \"constrained\": \"·c·2·c·\", \"second_seat\": \".021.\", \"why_it_differs\": \"The second seat reads the first and last graphs as the numerals 0 and 1. I read open 'c' forms. Whether each bowl is closed decides it; check by zooming in.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"1·4·4b1·y·\", \"constrained\": \"1·4·[...3...]·[...1...]·\", \"second_seat\": \"1·4·161\", \"why_it_differs\": \"In the third group, my blind reading has '4b1' and the second seat has '161'. The question is whether the middle graph is 'b' with an ascender or the numeral '6'.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"y· (final graph)\", \"constrained\": \"[...1...]\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat leaves out the last graph and point of line 2 (around M2). I see ink there that is 'y' or '9'.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"[...6...]\", \"constrained\": \"[...6...]\", \"second_seat\": \"57\", \"why_it_differs\": \"The second seat reads two numerals. I see about 6 faint glyphs and can't determine any of them. Zoom in to see whether '57' can be supported.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011EVhUo4dWicxUH42qWrWCk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01YCSyWxFSdt4Dqm8YkooNiS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01KWGuXf2yYe4bbxsdVvJYZR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011EVhUo4dWicxUH42qWrWCk",
+   "content": "line 1: rows 14-62, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YCSyWxFSdt4Dqm8YkooNiS",
+   "content": "line 2: rows 46-89, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KWGuXf2yYe4bbxsdVvJYZR",
+   "content": "line 3: rows 73-110, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r14__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r14__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r14__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled two of the four disputed spots from the ink and left two unreadable. None of the reference lists could pick between the possible readings, so all four decisions rest on the ink alone.\n\n- **D1, line 1:** Both disputed marks are open on the right, so they are the letter c, not the numerals 0 and 1. Separately, there seems to be an extra mark between the 2 and the last c, shaped like a T or r. I haven't added it to the line, because that wasn't the question here.\n- **D2, line 2:** The middle of the third group is the letter b: it has a straight upright stroke with a closed bowl at the bottom, not the curved top a 6 would have. That rules out the second seat's \"161\". The marks on either side of the b are still unclear, so each stays as a one-character gap.\n- **D3, line 2:** There is a mark at the end of the line, so the second seat was wrong to leave it out. It could be a y or a 9 and I can't tell which, so it stays a one-character gap.\n- **D4, line 3:** I see about six faint letter-like marks, not two numerals, so \"57\" isn't supported. None of them can be identified, so the line stays a six-character gap.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"·c·2·c·\", \"text\": \"·c·2·c·\", \"evidence\": \"G\", \"why\": \"Both bowls open on the right: c, not 0 or 1. A T-like graph after 2 is noted, unadjudicated.\", \"authority\": null, \"rejected_rivals\": [\"0\", \"1\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 2, \"span\": \"[...3...]\", \"text\": \"[...1...]b[...1...]\", \"evidence\": \"G\", \"why\": \"Middle graph: straight ascender, closed bottom bowl, so b not 6. Flanking graphs stay undetermined.\", \"authority\": null, \"rejected_rivals\": [\"6\", \"161\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Ink is present, so it is not absent. Converging strokes with a descender fit both y and 9.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D4\", \"line\": 3, \"span\": \"[...6...]\", \"text\": \"[...6...]\", \"evidence\": \"unresolved\", \"why\": \"About six faint letter-like graphs, not two numerals. 57 is unsupported and none can be determined.\", \"authority\": null, \"rejected_rivals\": [\"57\"], \"glyph_count\": 6}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "points between graphs: · c · 2 · c ·",
+     "position": "points on the baseline or at mid-height, separating each graph",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "mark": "points between graphs: 1 · 4 · 4b1 · y ·",
+     "position": "mid-height points separating the groups",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "mark": "possible stroke on the shaft of the 'b' in the third group",
+     "position": "on the ascender of 'b'; I can't tell whether it is a cross-stroke or part of the letter",
+     "expanded": false
+    },
+    {
+     "line": 3,
+     "mark": "none identifiable",
+     "position": "the line is too faint to separate marks from letters",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "·c·2·c·",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "1·4·4b1·y·",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...6...]",
+     "unresolved_spans": [
+      "the whole line: faint cursive strokes, about 6 glyphs, no letter forms I can determine"
+     ]
+    }
+   ],
+   "context_named": "A marginal citation made of points and numerals, probably an allegation reference (rubric or chapter marker plus numbers). I did not consult any bank because there is no rubric text to resolve. In line 1, the letters allow 'c' (capitulum or codex) as the first and last graph, and the middle graph is the numeral 2. The final graph could also be 'q' or a stroke shaped like 'c', and context cannot choose between them. In line 2, the first graph is '1' or 'l' (lex) and the second is the numeral 4. The third group looks like '4b1' but could be '161' or 'lib', and the letters do not settle it. The last graph is 'y' or '9'. Line 3 can't be read.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "·c·2·c·",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "1·4·[...3...]·[...1...]·",
+     "unresolved_spans": [
+      "third group: '4b1' / '161' / 'lib', 3 glyphs, not decided",
+      "last graph: 'y' or '9', not decided"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "[...6...]",
+     "unresolved_spans": [
+      "the whole line is too faint"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "c(apitulum?) 2 c[...]: not expanded, because the referent can't be resolved"
+    },
+    {
+     "line": 2,
+     "text": "l(ex?) 4 [...3...] [...1...]: not expanded"
+    },
+    {
+     "line": 3,
+     "text": "[...6...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank consulted: no readable rubric or term of art to filter against.",
+    "Line 1: the first and last graphs read as 'c'. The second seat reads '0' and '1', but the ink shows open 'c' bowls rather than closed '0' loops; the last graph could be 'q'.",
+    "Line 2: the third group is ambiguous between '4b1', '161' and 'lib', so I left it as a gap.",
+    "Line 3: the second seat's '57' is not supported by any letter shape I can see, so I left it as a gap."
+   ],
+   "unclassified_marks": [
+    "M3 (x 86-93, y 97-100): a faint short stroke at the bottom of line 3. I can't classify it as writing or as a stain or bleed-through."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as ·c·2·c·"
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as 1·4·[...3...]·[...1...]·"
+     },
+     {
+      "line": "L3",
+      "answer": "read in line 3 as [...6...], too faint to determine"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "attached to the final 'c' of line 1 as a separating point or the end of that graph (x 141-149 falls at the end of the line 1 group)"
+     },
+     {
+      "item": "M2",
+      "answer": "attached to the last graph of line 2 ('y'/'9') as its tail or a final point"
+     },
+     {
+      "item": "M3",
+      "answer": "not writing as far as I can tell: a faint isolated stroke in line 3 that I can't determine; listed in unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "·c·2·c·",
+     "constrained": "·c·2·c·",
+     "second_seat": ".021.",
+     "why_it_differs": "The second seat reads the first and last graphs as the numerals 0 and 1. I read open 'c' forms. Whether each bowl is closed decides it; check by zooming in."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "1·4·4b1·y·",
+     "constrained": "1·4·[...3...]·[...1...]·",
+     "second_seat": "1·4·161",
+     "why_it_differs": "In the third group, my blind reading has '4b1' and the second seat has '161'. The question is whether the middle graph is 'b' with an ascender or the numeral '6'."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "y· (final graph)",
+     "constrained": "[...1...]",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat leaves out the last graph and point of line 2 (around M2). I see ink there that is 'y' or '9'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "[...6...]",
+     "constrained": "[...6...]",
+     "second_seat": "57",
+     "why_it_differs": "The second seat reads two numerals. I see about 6 faint glyphs and can't determine any of them. Zoom in to see whether '57' can be supported."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "·c·2·c·",
+     "text": "·c·2·c·",
+     "evidence": "G",
+     "why": "Both bowls open on the right: c, not 0 or 1. A T-like graph after 2 is noted, unadjudicated.",
+     "authority": null,
+     "rejected_rivals": [
+      "0",
+      "1"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...3...]",
+     "text": "[...1...]b[...1...]",
+     "evidence": "G",
+     "why": "Middle graph: straight ascender, closed bottom bowl, so b not 6. Flanking graphs stay undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "6",
+      "161"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Ink is present, so it is not absent. Converging strokes with a descender fit both y and 9.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "[...6...]",
+     "text": "[...6...]",
+     "evidence": "unresolved",
+     "why": "About six faint letter-like graphs, not two numerals. 57 is unsupported and none can be determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "57"
+     ],
+     "glyph_count": 6
+    }
+   ]
+  }
+ },
+ "usage": [
+  4144,
+  6710,
+  13362
+ ],
+ "usd": 0.1561,
+ "protocol": "compact-fresh-adj"
+}

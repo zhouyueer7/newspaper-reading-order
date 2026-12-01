@@ -1,0 +1,315 @@
+{
+ "leaf": "p_00061",
+ "region": "g0r00",
+ "unit": "g0r00",
+ "first_line": 1,
+ "role": "foliation-number",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00061 (role recorded: foliation-number).\nINK CHECKLIST for g0r00: 1 line(s), 3 item(s).\n  L1: rows 66-113 of the image; 1 small stroke(s) just off the line\n  M1: rule-or-edge, at x 14-390, y 16-25 (3% across, 12% down)\n  M2: isolated, at x 179-187, y 71-89 (44% across, 53% down)\n  M3: isolated, at x 235-240, y 86-91 (58% across, 65% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  de opate videre\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_019JbWzQauiJzXKWHSsdrXi6",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"opati\"}"
+     }
+    },
+    {
+     "id": "toolu_014YCZNxaomysJBW4ZqZC5yp",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de operis ... videre\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019JbWzQauiJzXKWHSsdrXi6",
+   "content": "{\"query\": \"opati\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014YCZNxaomysJBW4ZqZC5yp",
+   "content": "{\"query\": \"de operis ... videre\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE OPERIS SERVORUM\", \"particle\": null, \"jaccard\": 0.5, \"quality\": \"running-head\", \"citations\": [\"D 7.7\"]}, {\"rubric\": \"Nec audiendus:._de overis lihertorum\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"ok\", \"citations\": [\"D 38.1\"]}, {\"rubric\": \"Operis servorum\", \"particle\": \"de\", \"jaccard\": 0.25, \"quality\": \"ok\", \"citations\": [\"D 7.7\"]}, {\"rubric\": \"operis libertorum\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 38.1\"]}, {\"rubric\": \"operis libertorum\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 38.1\"]}], \"decision_rule\": \"margin between best and second best is 0.214. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"word_index\": 2, \"word_as_seen\": \"opati\", \"mark\": \"possible stroke on the 'p' (a horizontal bar or loop through the descender cannot be confirmed at this resolution)\", \"position\": \"on/through the p, x roughly 60-75\"}, {\"line\": 1, \"word_index\": 4, \"word_as_seen\": \"final sign\", \"mark\": \"a sign like 'R' with an oblique slash ('ꝶ/'-like), might be a rubric or paragraph mark or an abbreviation, not determined\", \"position\": \"end of line, x roughly 355-385\"}, {\"line\": 1, \"word_index\": null, \"word_as_seen\": \"M2\", \"mark\": \"isolated vertical stroke, x 179-187, y 71-89, at the head of 'vide...'; could be an ascender or a suspension, not determined\", \"position\": \"above or before the 'v' of word 3\"}, {\"line\": 1, \"word_index\": null, \"word_as_seen\": \"M3\", \"mark\": \"small dot or tick, x 235-240, y 86-91, inside word 3; could be an i-dot or a small mark, not determined\", \"position\": \"inside word 3 at mid-height\"}], \"blind\": [{\"line\": 1, \"text\": \"de opati vide[...3...] [...1...]\", \"unresolved_spans\": [{\"after\": \"vide\", \"glyph_count\": 3, \"why\": \"faint, washed-out minims and round strokes; the letters are not determined\"}, {\"at\": \"end of line\", \"glyph_count\": 1, \"why\": \"R-like sign with oblique slash; identity not determined\"}]}], \"context_named\": \"This is a single line that looks like a running head or catchword. It sits under a ruled line or page edge at the top of the region. The recorded role is foliation-number, but what is here is words, not a number. The titulus bank's top hit was 'DE OPERIS SERVORUM' (D 7.7). The letters 'opati' do not admit 'operis' (there is an a-t-i sequence, not e-r-i-s), and the letters 'vide...' do not admit 'servorum'. So that hit is rejected. 'opati' is not in the abbreviation inventory, so no expansion is supplied. No term-of-art selection was made.\", \"diplomatic\": [{\"line\": 1, \"text\": \"de opati vide[...3...] [...1...]\", \"unresolved_spans\": [{\"after\": \"vide\", \"glyph_count\": 3}, {\"at\": \"end of line\", \"glyph_count\": 1}]}], \"expansion\": [{\"line\": 1, \"text\": \"de [opati: not expanded, form not in the inventory] vide[...3...] [...1...]\"}], \"constrained_by_authority\": [], \"flags\": [\"'opati' is absent from the closed abbreviation inventory: either a misreading or an unattested abbreviation. Left unexpanded.\", \"Titulus bank top match 'DE OPERIS SERVORUM' (D 7.7, margin 0.214) was rejected because the letters do not admit it. The citation stays unresolved.\", \"Recorded role is 'foliation-number', but the ink is a short line of words (running head or catchword?), not a number. The role label looks wrong.\", \"The word after 'de opati' is read only as far as 'vide'. The second seat's 'videre' needs 2 glyphs, but the faint span looks like 3. Not adopted at this pass.\"], \"unclassified_marks\": [\"M2: isolated vertical stroke at x 179-187, y 71-89; may belong to word 3 (ascender or suspension) or be a stray stroke; not determined.\", \"M3: small dot at x 235-240, y 86-91; may be an i-dot inside word 3 or a speck; not determined.\"], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"answer\": \"read in line 1 as 'de opati vide[...3...] [...1...]'\"}], \"items\": [{\"id\": \"M1\", \"answer\": \"not writing: a horizontal ruled line or page/frame edge across the top of the region\"}, {\"id\": \"M2\", \"answer\": \"attached to word 3 ('vide...') as a possible ascender or suspension stroke; identity undetermined, also listed in unclassified_marks\"}, {\"id\": \"M3\", \"answer\": \"attached to word 3 ('vide...') as a possible i-dot or small mark; identity undetermined, also listed in unclassified_marks\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"vide[...3...]\", \"constrained\": \"vide[...3...]\", \"second_seat\": \"videre\", \"why_it_differs\": \"The second seat finishes the word as 'videre' (2 more glyphs). My reading leaves a faint span of about 3 glyphs undetermined. Need to check: glyph count and whether the faint letters are 're' plus something, or another ending.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...] (final R-like sign with slash)\", \"constrained\": \"[...1...]\", \"second_seat\": \"(nothing)\", \"why_it_differs\": \"The second seat leaves out the final sign at the end of the line. Need to check whether it is writing (rubric or paragraph mark, abbreviation) or not writing.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"opati (possible mark on p)\", \"constrained\": \"opati, unexpanded\", \"second_seat\": \"opate\", \"why_it_differs\": \"Final letter of word 2: I read 'i', the second seat reads 'e'. A possible abbreviation stroke on the p is also unconfirmed. Need to check the last minim and whether the p carries a mark.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00061 (role recorded: foliation-number).\nINK CHECKLIST for g0r00: 1 line(s), 3 item(s).\n  L1: rows 66-113 of the image; 1 small stroke(s) just off the line\n  M1: rule-or-edge, at x 14-390, y 16-25 (3% across, 12% down)\n  M2: isolated, at x 179-187, y 71-89 (44% across, 53% down)\n  M3: isolated, at x 235-240, y 86-91 (58% across, 65% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"vide[...3...]\", \"constrained\": \"vide[...3...]\", \"second_seat\": \"videre\", \"why_it_differs\": \"The second seat finishes the word as 'videre' (2 more glyphs). My reading leaves a faint span of about 3 glyphs undetermined. Need to check: glyph count and whether the faint letters are 're' plus something, or another ending.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...] (final R-like sign with slash)\", \"constrained\": \"[...1...]\", \"second_seat\": \"(nothing)\", \"why_it_differs\": \"The second seat leaves out the final sign at the end of the line. Need to check whether it is writing (rubric or paragraph mark, abbreviation) or not writing.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"opati (possible mark on p)\", \"constrained\": \"opati, unexpanded\", \"second_seat\": \"opate\", \"why_it_differs\": \"Final letter of word 2: I read 'i', the second seat reads 'e'. A possible abbreviation stroke on the p is also unconfirmed. Need to check the last minim and whether the p carries a mark.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_017APAtb9rpkjtkkVftyuWBS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017APAtb9rpkjtkkVftyuWBS",
+   "content": "line 1: rows 58-121, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g0r00__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Nothing on line 1 could be settled from the ink, so all three items stay unresolved. In the magnified crop, the end of \"opat-\" has a tall stroke with a hooked bowl, which isn't an \"e\" but isn't clearly an \"i\" either, and no mark is visible on the p. After \"vide\" the extra letters are too faint to count as \"re\". The sign at the end of the line is visibly ink, so it can't simply be left out.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"vide[...3...]\", \"text\": \"vide[...3...]\", \"evidence\": \"unresolved\", \"why\": \"Faint span after 'vide' is about 3 glyphs; the strokes don't show the 're' ending clearly enough.\", \"authority\": null, \"rejected_rivals\": [\"videre\"], \"glyph_count\": 3}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Ink is present: an R-like sign with a slash. It is writing, but which mark it is isn't certain.\", \"authority\": null, \"rejected_rivals\": [\"(nothing)\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 1, \"span\": \"opati\", \"text\": \"opat[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Last letter is a tall stroke with a hooked bowl, not 'e'; 'i' isn't certain. No mark on the p.\", \"authority\": null, \"rejected_rivals\": [\"opate\", \"opati\"], \"glyph_count\": 1}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word_index": 2,
+     "word_as_seen": "opati",
+     "mark": "possible stroke on the 'p' (a horizontal bar or loop through the descender cannot be confirmed at this resolution)",
+     "position": "on/through the p, x roughly 60-75"
+    },
+    {
+     "line": 1,
+     "word_index": 4,
+     "word_as_seen": "final sign",
+     "mark": "a sign like 'R' with an oblique slash ('ꝶ/'-like), might be a rubric or paragraph mark or an abbreviation, not determined",
+     "position": "end of line, x roughly 355-385"
+    },
+    {
+     "line": 1,
+     "word_index": null,
+     "word_as_seen": "M2",
+     "mark": "isolated vertical stroke, x 179-187, y 71-89, at the head of 'vide...'; could be an ascender or a suspension, not determined",
+     "position": "above or before the 'v' of word 3"
+    },
+    {
+     "line": 1,
+     "word_index": null,
+     "word_as_seen": "M3",
+     "mark": "small dot or tick, x 235-240, y 86-91, inside word 3; could be an i-dot or a small mark, not determined",
+     "position": "inside word 3 at mid-height"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "de opati vide[...3...] [...1...]",
+     "unresolved_spans": [
+      {
+       "after": "vide",
+       "glyph_count": 3,
+       "why": "faint, washed-out minims and round strokes; the letters are not determined"
+      },
+      {
+       "at": "end of line",
+       "glyph_count": 1,
+       "why": "R-like sign with oblique slash; identity not determined"
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a single line that looks like a running head or catchword. It sits under a ruled line or page edge at the top of the region. The recorded role is foliation-number, but what is here is words, not a number. The titulus bank's top hit was 'DE OPERIS SERVORUM' (D 7.7). The letters 'opati' do not admit 'operis' (there is an a-t-i sequence, not e-r-i-s), and the letters 'vide...' do not admit 'servorum'. So that hit is rejected. 'opati' is not in the abbreviation inventory, so no expansion is supplied. No term-of-art selection was made.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "de opati vide[...3...] [...1...]",
+     "unresolved_spans": [
+      {
+       "after": "vide",
+       "glyph_count": 3
+      },
+      {
+       "at": "end of line",
+       "glyph_count": 1
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "de [opati: not expanded, form not in the inventory] vide[...3...] [...1...]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "'opati' is absent from the closed abbreviation inventory: either a misreading or an unattested abbreviation. Left unexpanded.",
+    "Titulus bank top match 'DE OPERIS SERVORUM' (D 7.7, margin 0.214) was rejected because the letters do not admit it. The citation stays unresolved.",
+    "Recorded role is 'foliation-number', but the ink is a short line of words (running head or catchword?), not a number. The role label looks wrong.",
+    "The word after 'de opati' is read only as far as 'vide'. The second seat's 'videre' needs 2 glyphs, but the faint span looks like 3. Not adopted at this pass."
+   ],
+   "unclassified_marks": [
+    "M2: isolated vertical stroke at x 179-187, y 71-89; may belong to word 3 (ascender or suspension) or be a stray stroke; not determined.",
+    "M3: small dot at x 235-240, y 86-91; may be an i-dot inside word 3 or a speck; not determined."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'de opati vide[...3...] [...1...]'"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: a horizontal ruled line or page/frame edge across the top of the region"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to word 3 ('vide...') as a possible ascender or suspension stroke; identity undetermined, also listed in unclassified_marks"
+     },
+     {
+      "id": "M3",
+      "answer": "attached to word 3 ('vide...') as a possible i-dot or small mark; identity undetermined, also listed in unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "vide[...3...]",
+     "constrained": "vide[...3...]",
+     "second_seat": "videre",
+     "why_it_differs": "The second seat finishes the word as 'videre' (2 more glyphs). My reading leaves a faint span of about 3 glyphs undetermined. Need to check: glyph count and whether the faint letters are 're' plus something, or another ending."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...1...] (final R-like sign with slash)",
+     "constrained": "[...1...]",
+     "second_seat": "(nothing)",
+     "why_it_differs": "The second seat leaves out the final sign at the end of the line. Need to check whether it is writing (rubric or paragraph mark, abbreviation) or not writing."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "opati (possible mark on p)",
+     "constrained": "opati, unexpanded",
+     "second_seat": "opate",
+     "why_it_differs": "Final letter of word 2: I read 'i', the second seat reads 'e'. A possible abbreviation stroke on the p is also unconfirmed. Need to check the last minim and whether the p carries a mark."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "vide[...3...]",
+     "text": "vide[...3...]",
+     "evidence": "unresolved",
+     "why": "Faint span after 'vide' is about 3 glyphs; the strokes don't show the 're' ending clearly enough.",
+     "authority": null,
+     "rejected_rivals": [
+      "videre"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Ink is present: an R-like sign with a slash. It is writing, but which mark it is isn't certain.",
+     "authority": null,
+     "rejected_rivals": [
+      "(nothing)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "opati",
+     "text": "opat[...1...]",
+     "evidence": "unresolved",
+     "why": "Last letter is a tall stroke with a hooked bowl, not 'e'; 'i' isn't certain. No mark on the p.",
+     "authority": null,
+     "rejected_rivals": [
+      "opate",
+      "opati"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  3161,
+  3616,
+  7665
+ ],
+ "usd": 0.088,
+ "protocol": "compact-fresh-adj"
+}

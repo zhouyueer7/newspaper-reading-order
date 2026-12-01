@@ -1,0 +1,586 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r06",
+ "unit": "g1r06_b07",
+ "first_line": 49,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-110 of the image\n  L4: rows 110-143 of the image\n  L5: rows 143-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-240 of the image\n  L8: rows 240-291 of the image; 2 small stroke(s) just off the line\n  M10: large, at x 191-272, y 49-107 (56% across, 16% down)\n  M11: large, at x 118-153, y 149-207 (34% across, 50% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  uis ⁊depeis\n  ſi quis aliqd̄.\n  sͦ. qui aborci\n  onis ⁊depen.\n  ante facta. sͦ.\n  fi. accuꝛ ſue\n  g.\n  Quid diſce\n  diu. demathx\n  ma. l. culpi.\n  contraſo. hxc\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"long-s with a point after it ('ſ.'), a section sign or abbreviation\",\"position\":\"start of line\"},{\"line\":2,\"mark\":\"Tironian et '⁊'\",\"position\":\"between 'onis' and 'depen'\"},{\"line\":2,\"mark\":\"point after 'depen'; an abbreviation mark over n is possible but not certain\",\"position\":\"end of line\"},{\"line\":3,\"mark\":\"point after 'facta', then 'ſ.'\",\"position\":\"end of line\"},{\"line\":4,\"mark\":\"point after 'fi'\",\"position\":\"start of line\"},{\"line\":4,\"mark\":\"'-us' ending marked after the long-s, then a point\",\"position\":\"end of 'accurſ'\"},{\"line\":5,\"mark\":\"a stroke over or after the final letters of 'diſce'; a horizontal stroke ending the word\",\"position\":\"end of line\"},{\"line\":6,\"mark\":\"points before and after 'ſ'\",\"position\":\"after 'diu'\"},{\"line\":6,\"mark\":\"a horizontal stroke through or over the 't' or 'x' cluster\",\"position\":\"end of line\"},{\"line\":7,\"mark\":\"points around 'l'\",\"position\":\"middle of line\"},{\"line\":7,\"mark\":\"point after 'culpi'\",\"position\":\"end of line\"},{\"line\":8,\"mark\":\"point after 'ſo'\",\"position\":\"middle of line\"},{\"line\":8,\"mark\":\"two small strokes just off the line, one below near 'ſo' and one above near the final 'c'\",\"position\":\"below and above the line\"}],\n\"blind\":[{\"line\":1,\"text\":\"ſ. qui aborci\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"onis ⁊ depen.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ante facta. ſ.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"fi. accurſius.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"Quid diſce[...1...]\",\"unresolved_spans\":[\"[...1...] final letter after 'diſce', c or r with a stroke\"]},{\"line\":6,\"text\":\"diu. ſ. dema[...2...]x\",\"unresolved_spans\":[\"[...2...] t-r or t-h cluster\"]},{\"line\":7,\"text\":\"ma. l. culpi.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"contra ſo. l[...1...]c\",\"unresolved_spans\":[\"[...1...] x-like letter\"]}],\n\"context_named\":\"A marginal gloss with cross-references, using the 'ſ.' (supra) sign. It cites a passage about abortion ('qui abortionis ... ante facta'). Accursius is named in line 4. A new paragraph starts in line 5 with a large initial Q; the number '6.' is written in the left margin beside it. Lines 6 and 7 appear to cite 'de ma[...]' and a lex 'culpi...'. I did not call the banks, so nothing below is constrained by authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſ. qui aborci\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"onis ⁊ depen.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ante facta. ſ.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"fi. accurſius.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"Quid diſce[...1...]\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":6,\"text\":\"diu. ſ. dema[...2...]x\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":7,\"text\":\"ma. l. culpi.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"contra ſo. l[...1...]c\",\"unresolved_spans\":[\"[...1...]\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"s(upra) qui aborci-\"},{\"line\":2,\"text\":\"-onis et depen(...)\"},{\"line\":3,\"text\":\"ante facta s(upra)\"},{\"line\":4,\"text\":\"fi(...) accursius\"},{\"line\":5,\"text\":\"Quid disce[...1...]\"},{\"line\":6,\"text\":\"diu(...) s(upra) de ma[...2...]x\"},{\"line\":7,\"text\":\"ma(...) l(ege) culpi(...)\"},{\"line\":8,\"text\":\"contra so(...) l[...1...]c\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No bank lookups were made, so no reading is constrained by doctrine.\",\"The '6.' in the left margin at line 5 is not on the item list. It may be a later numbering.\",\"Line 6 'dema[...2...]x' is only partly read. Taking it as 'de matre' would be a guess.\"],\n\"unclassified_marks\":[\"The cut top edge (rows 0-8) has fragments of letter tops from a line above this region. They cannot be read and belong outside lines 1-8.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ſ. qui aborci'\",\"L2 read as 'onis ⁊ depen.'; the small stroke off the line is attached to 'depen' as an abbreviation or point\",\"L3 read as 'ante facta. ſ.'\",\"L4 read as 'fi. accurſius.'\",\"L5 read as 'Quid diſce[...1...]'\",\"L6 read as 'diu. ſ. dema[...2...]x'\",\"L7 read as 'ma. l. culpi.'\",\"L8 read as 'contra ſo. l[...1...]c'; the two strokes off the line are a descender or abbreviation below 'ſo' and a stroke above the final 'c'\"],\"items\":[\"M10: attached to 'depen.' (L2) and 'facta. ſ.' (L3). These are the letter bodies of those words, already read; there is no separate writing\",\"M11: attached to 'Quid' (L5) as the large initial Q with its paragraph bracket\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"uis ⁊depeis / ſi quis aliqd̄.\",\"why_it_differs\":\"The second seat gives two lines that are not in this region's ink. Only cut fragments show at the top edge; they probably belong to lines 47-48.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ſ. qui aborci\",\"constrained\":\"ſ. qui aborci\",\"second_seat\":\"sͦ. qui aborci\",\"why_it_differs\":\"The opening mark: I read a plain 'ſ.' where the second seat reads s with superscript o.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"ſ.\",\"constrained\":\"ſ.\",\"second_seat\":\"sͦ.\",\"why_it_differs\":\"The same superscript-o question for the final mark.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"accurſius.\",\"constrained\":\"accurſius.\",\"second_seat\":\"accuꝛ ſue\",\"why_it_differs\":\"How the ending after 'accur' is split and read: I read one word, 'accurſius', where the second seat reads 'accuꝛ ſue'.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"(margin '6.' noted; Quid in L5)\",\"constrained\":\"same\",\"second_seat\":\"g. (separate line)\",\"why_it_differs\":\"The second seat makes the marginal number a separate line and reads it as 'g'. I read it as '6'.\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"diſce[...1...]\",\"constrained\":\"diſce[...1...]\",\"second_seat\":\"diſce\",\"why_it_differs\":\"The second seat leaves out the final stroked letter.\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"diu. ſ. dema[...2...]x\",\"constrained\":\"same\",\"second_seat\":\"diu. demathx\",\"why_it_differs\":\"The second seat omits the 'ſ.' between the points and reads the cluster as 'th'.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"l[...1...]c\",\"constrained\":\"l[...1...]c\",\"second_seat\":\"hxc\",\"why_it_differs\":\"First letter: l versus h.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "long-s with a point after it ('ſ.'), a section sign or abbreviation",
+     "position": "start of line"
+    },
+    {
+     "line": 2,
+     "mark": "Tironian et '⁊'",
+     "position": "between 'onis' and 'depen'"
+    },
+    {
+     "line": 2,
+     "mark": "point after 'depen'; an abbreviation mark over n is possible but not certain",
+     "position": "end of line"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'facta', then 'ſ.'",
+     "position": "end of line"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'fi'",
+     "position": "start of line"
+    },
+    {
+     "line": 4,
+     "mark": "'-us' ending marked after the long-s, then a point",
+     "position": "end of 'accurſ'"
+    },
+    {
+     "line": 5,
+     "mark": "a stroke over or after the final letters of 'diſce'; a horizontal stroke ending the word",
+     "position": "end of line"
+    },
+    {
+     "line": 6,
+     "mark": "points before and after 'ſ'",
+     "position": "after 'diu'"
+    },
+    {
+     "line": 6,
+     "mark": "a horizontal stroke through or over the 't' or 'x' cluster",
+     "position": "end of line"
+    },
+    {
+     "line": 7,
+     "mark": "points around 'l'",
+     "position": "middle of line"
+    },
+    {
+     "line": 7,
+     "mark": "point after 'culpi'",
+     "position": "end of line"
+    },
+    {
+     "line": 8,
+     "mark": "point after 'ſo'",
+     "position": "middle of line"
+    },
+    {
+     "line": 8,
+     "mark": "two small strokes just off the line, one below near 'ſo' and one above near the final 'c'",
+     "position": "below and above the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſ. qui aborci",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "onis ⁊ depen.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ante facta. ſ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "fi. accurſius.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "Quid diſce[...1...]",
+     "unresolved_spans": [
+      "[...1...] final letter after 'diſce', c or r with a stroke"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "diu. ſ. dema[...2...]x",
+     "unresolved_spans": [
+      "[...2...] t-r or t-h cluster"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ma. l. culpi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "contra ſo. l[...1...]c",
+     "unresolved_spans": [
+      "[...1...] x-like letter"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss with cross-references, using the 'ſ.' (supra) sign. It cites a passage about abortion ('qui abortionis ... ante facta'). Accursius is named in line 4. A new paragraph starts in line 5 with a large initial Q; the number '6.' is written in the left margin beside it. Lines 6 and 7 appear to cite 'de ma[...]' and a lex 'culpi...'. I did not call the banks, so nothing below is constrained by authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſ. qui aborci",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "onis ⁊ depen.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ante facta. ſ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "fi. accurſius.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "Quid diſce[...1...]",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "diu. ſ. dema[...2...]x",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ma. l. culpi.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "contra ſo. l[...1...]c",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "s(upra) qui aborci-"
+    },
+    {
+     "line": 2,
+     "text": "-onis et depen(...)"
+    },
+    {
+     "line": 3,
+     "text": "ante facta s(upra)"
+    },
+    {
+     "line": 4,
+     "text": "fi(...) accursius"
+    },
+    {
+     "line": 5,
+     "text": "Quid disce[...1...]"
+    },
+    {
+     "line": 6,
+     "text": "diu(...) s(upra) de ma[...2...]x"
+    },
+    {
+     "line": 7,
+     "text": "ma(...) l(ege) culpi(...)"
+    },
+    {
+     "line": 8,
+     "text": "contra so(...) l[...1...]c"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank lookups were made, so no reading is constrained by doctrine.",
+    "The '6.' in the left margin at line 5 is not on the item list. It may be a later numbering.",
+    "Line 6 'dema[...2...]x' is only partly read. Taking it as 'de matre' would be a guess."
+   ],
+   "unclassified_marks": [
+    "The cut top edge (rows 0-8) has fragments of letter tops from a line above this region. They cannot be read and belong outside lines 1-8."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ſ. qui aborci'",
+     "L2 read as 'onis ⁊ depen.'; the small stroke off the line is attached to 'depen' as an abbreviation or point",
+     "L3 read as 'ante facta. ſ.'",
+     "L4 read as 'fi. accurſius.'",
+     "L5 read as 'Quid diſce[...1...]'",
+     "L6 read as 'diu. ſ. dema[...2...]x'",
+     "L7 read as 'ma. l. culpi.'",
+     "L8 read as 'contra ſo. l[...1...]c'; the two strokes off the line are a descender or abbreviation below 'ſo' and a stroke above the final 'c'"
+    ],
+    "items": [
+     "M10: attached to 'depen.' (L2) and 'facta. ſ.' (L3). These are the letter bodies of those words, already read; there is no separate writing",
+     "M11: attached to 'Quid' (L5) as the large initial Q with its paragraph bracket"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "uis ⁊depeis / ſi quis aliqd̄.",
+     "why_it_differs": "The second seat gives two lines that are not in this region's ink. Only cut fragments show at the top edge; they probably belong to lines 47-48."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ſ. qui aborci",
+     "constrained": "ſ. qui aborci",
+     "second_seat": "sͦ. qui aborci",
+     "why_it_differs": "The opening mark: I read a plain 'ſ.' where the second seat reads s with superscript o."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "ſ.",
+     "constrained": "ſ.",
+     "second_seat": "sͦ.",
+     "why_it_differs": "The same superscript-o question for the final mark."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "accurſius.",
+     "constrained": "accurſius.",
+     "second_seat": "accuꝛ ſue",
+     "why_it_differs": "How the ending after 'accur' is split and read: I read one word, 'accurſius', where the second seat reads 'accuꝛ ſue'."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "(margin '6.' noted; Quid in L5)",
+     "constrained": "same",
+     "second_seat": "g. (separate line)",
+     "why_it_differs": "The second seat makes the marginal number a separate line and reads it as 'g'. I read it as '6'."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "diſce[...1...]",
+     "constrained": "diſce[...1...]",
+     "second_seat": "diſce",
+     "why_it_differs": "The second seat leaves out the final stroked letter."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "diu. ſ. dema[...2...]x",
+     "constrained": "same",
+     "second_seat": "diu. demathx",
+     "why_it_differs": "The second seat omits the 'ſ.' between the points and reads the cluster as 'th'."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "l[...1...]c",
+     "constrained": "l[...1...]c",
+     "second_seat": "hxc",
+     "why_it_differs": "First letter: l versus h."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Top edge holds only cut descenders of lines 47-48; no whole line of ink here.",
+     "authority": null,
+     "rejected_rivals": [
+      "uis ⁊depeis / ſi quis aliqd̄."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ſ. qui aborci",
+     "text": "ſ. qui aborci",
+     "evidence": "G",
+     "why": "Long s carries only its own head-curl; nothing written above it, and a point follows.",
+     "authority": null,
+     "rejected_rivals": [
+      "sͦ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "ſ.",
+     "text": "ſ.",
+     "evidence": "G",
+     "why": "Same plain long s with point at line end; no superscript o in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "sͦ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "accurſius.",
+     "text": "accurſiu[...1...].",
+     "evidence": "unresolved",
+     "why": "Ink runs unbroken after accur (no word space), but the final glyph s/e is indistinct.",
+     "authority": null,
+     "rejected_rivals": [
+      "accuꝛ ſue"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "6.",
+     "text": "[...1...].",
+     "evidence": "unresolved",
+     "why": "Marginal siglum is a small closed loop with upper curl; 6 and g both admitted.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "diſce[...1...]",
+     "text": "diſce[...1...]",
+     "evidence": "unresolved",
+     "why": "Ink clearly continues after diſce with one stroked letter; its identity is not determinable.",
+     "authority": null,
+     "rejected_rivals": [
+      "diſce"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "diu. ſ. dema[...2...]x",
+     "text": "diu.[...1...].dema[...2...]x",
+     "evidence": "unresolved",
+     "why": "Both points are in the ink; the letter between them is too blotted to fix.",
+     "authority": null,
+     "rejected_rivals": [
+      "diu. demathx"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "l[...1...]c",
+     "text": "l[...1...]c",
+     "evidence": "G",
+     "why": "First letter is a single tall stroke with no shoulder or second limb: l, not h.",
+     "authority": null,
+     "rejected_rivals": [
+      "hxc"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  41115,
+  8547,
+  27600
+ ],
+ "usd": 0.5714,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 2 item(s).\n  L1: rows 8-47 of the image\n  L2: rows 47-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-110 of the image\n  L4: rows 110-143 of the image\n  L5: rows 143-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-240 of the image\n  L8: rows 240-291 of the image; 2 small stroke(s) just off the line\n  M10: large, at x 191-272, y 49-107 (56% across, 16% down)\n  M11: large, at x 118-153, y 149-207 (34% across, 50% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"uis ⁊depeis / ſi quis aliqd̄.\", \"why_it_differs\": \"The second seat gives two lines that are not in this region's ink. Only cut fragments show at the top edge; they probably belong to lines 47-48.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ſ. qui aborci\", \"constrained\": \"ſ. qui aborci\", \"second_seat\": \"sͦ. qui aborci\", \"why_it_differs\": \"The opening mark: I read a plain 'ſ.' where the second seat reads s with superscript o.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"ſ.\", \"constrained\": \"ſ.\", \"second_seat\": \"sͦ.\", \"why_it_differs\": \"The same superscript-o question for the final mark.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"accurſius.\", \"constrained\": \"accurſius.\", \"second_seat\": \"accuꝛ ſue\", \"why_it_differs\": \"How the ending after 'accur' is split and read: I read one word, 'accurſius', where the second seat reads 'accuꝛ ſue'.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"(margin '6.' noted; Quid in L5)\", \"constrained\": \"same\", \"second_seat\": \"g. (separate line)\", \"why_it_differs\": \"The second seat makes the marginal number a separate line and reads it as 'g'. I read it as '6'.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"diſce[...1...]\", \"constrained\": \"diſce[...1...]\", \"second_seat\": \"diſce\", \"why_it_differs\": \"The second seat leaves out the final stroked letter.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"diu. ſ. dema[...2...]x\", \"constrained\": \"same\", \"second_seat\": \"diu. demathx\", \"why_it_differs\": \"The second seat omits the 'ſ.' between the points and reads the cluster as 'th'.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"l[...1...]c\", \"constrained\": \"l[...1...]c\", \"second_seat\": \"hxc\", \"why_it_differs\": \"First letter: l versus h.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01GzcUwL2AptR4TBu5YfL1XK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_012PmKTXUNmX5tnRgUodadQM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01D1CdzpwiKXuw9PxtfJwvLK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01VuJ2TyXs52qR4B2iwC5hVP",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019wCnFDPtMaTPjc7PU5BcRQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01M4NzamfrsDjDBRbpC9RJKy",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GzcUwL2AptR4TBu5YfL1XK",
+   "content": "line 1: rows 0-55, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012PmKTXUNmX5tnRgUodadQM",
+   "content": "line 3: rows 69-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01D1CdzpwiKXuw9PxtfJwvLK",
+   "content": "line 4: rows 102-151, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VuJ2TyXs52qR4B2iwC5hVP",
+   "content": "line 5: rows 135-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019wCnFDPtMaTPjc7PU5BcRQ",
+   "content": "line 6: rows 168-216, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M4NzamfrsDjDBRbpC9RJKy",
+   "content": "line 8: rows 232-299, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b07__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Top edge holds only cut descenders of lines 47-48; no whole line of ink here.\", \"authority\": null, \"rejected_rivals\": [\"uis ⁊depeis / ſi quis aliqd̄.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"ſ. qui aborci\", \"text\": \"ſ. qui aborci\", \"evidence\": \"G\", \"why\": \"Long s carries only its own head-curl; nothing written above it, and a point follows.\", \"authority\": null, \"rejected_rivals\": [\"sͦ.\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"ſ.\", \"text\": \"ſ.\", \"evidence\": \"G\", \"why\": \"Same plain long s with point at line end; no superscript o in the ink.\", \"authority\": null, \"rejected_rivals\": [\"sͦ.\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 4, \"span\": \"accurſius.\", \"text\": \"accurſiu[...1...].\", \"evidence\": \"unresolved\", \"why\": \"Ink runs unbroken after accur (no word space), but the final glyph s/e is indistinct.\", \"authority\": null, \"rejected_rivals\": [\"accuꝛ ſue\"], \"glyph_count\": 1}, {\"id\": \"D5\", \"line\": 5, \"span\": \"6.\", \"text\": \"[...1...].\", \"evidence\": \"unresolved\", \"why\": \"Marginal siglum is a small closed loop with upper curl; 6 and g both admitted.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}, {\"id\": \"D6\", \"line\": 5, \"span\": \"diſce[...1...]\", \"text\": \"diſce[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Ink clearly continues after diſce with one stroked letter; its identity is not determinable.\", \"authority\": null, \"rejected_rivals\": [\"diſce\"], \"glyph_count\": 1}, {\"id\": \"D7\", \"line\": 6, \"span\": \"diu. ſ. dema[...2...]x\", \"text\": \"diu.[...1...].dema[...2...]x\", \"evidence\": \"unresolved\", \"why\": \"Both points are in the ink; the letter between them is too blotted to fix.\", \"authority\": null, \"rejected_rivals\": [\"diu. demathx\"], \"glyph_count\": 1}, {\"id\": \"D8\", \"line\": 8, \"span\": \"l[...1...]c\", \"text\": \"l[...1...]c\", \"evidence\": \"G\", \"why\": \"First letter is a single tall stroke with no shoulder or second limb: l, not h.\", \"authority\": null, \"rejected_rivals\": [\"hxc\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": true,
+   "retries": 6
+  }
+ ]
+}

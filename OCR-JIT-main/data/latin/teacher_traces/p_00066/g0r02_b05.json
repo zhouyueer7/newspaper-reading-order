@@ -1,0 +1,586 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r02",
+ "unit": "g0r02_b05",
+ "first_line": 33,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r02_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b05: 8 line(s), 1 item(s).\n  L1: rows 8-61 of the image\n  L2: rows 61-95 of the image\n  L3: rows 95-137 of the image\n  L4: rows 137-190 of the image\n  L5: rows 190-232 of the image\n  L6: rows 232-280 of the image\n  L7: rows 280-322 of the image\n  L8: rows 322-374 of the image\n  M2: large, at x 461-497, y 325-397 (60% across, 85% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  mum in poffōm ul̄ in\n  moāſtium recepint ac paſ\n  ſi fiunt illicitas paſinaxis\n  conuentuſqƺ celebrari. ſimil̄\n  et abiecce conditionis ſuc\n  fustibꝰ publice et in peām\n  ſuam et maliorum coher\n  ceantur exemplum ſi bone\n  ſte uo pſone ſunt .x. libras\n  auri mulete nomine fiſeo\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_011mk1qkkhTWyJG9wKAN4GSn",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"po\\u017f\\u017f\\u014dm\"}"
+     }
+    },
+    {
+     "id": "toolu_01Nshicw2anry76PVi5MJSkY",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"recepint\"}"
+     }
+    },
+    {
+     "id": "toolu_01VYjHLiAqLBURytDJHKKkxJ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fimil'\"}"
+     }
+    },
+    {
+     "id": "toolu_01HXpNGVX9bKSahuTHEKtna2",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"pa\\u017fin.axis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011mk1qkkhTWyJG9wKAN4GSn",
+   "content": "{\"query\": \"poſſōm\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Nshicw2anry76PVi5MJSkY",
+   "content": "{\"query\": \"recepint\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VYjHLiAqLBURytDJHKKkxJ",
+   "content": "{\"query\": \"ſimil'\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HXpNGVX9bKSahuTHEKtna2",
+   "content": "{\"query\": \"paſin.axis\", \"n_hits\": 12, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"si pars\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI PARS HEREDITATIS PETATUR\", \"Si pars hereditatis petatur\"]}, {\"form\": \"natis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Natis ex libero ventre\"]}, {\"form\": \"si in\", \"source\": \"title rubric\", \"in_rubrics\": [\"si in Causa iudicati\", \"si in communi\", \"si in fraudem\"]}, {\"form\": \"si is\", \"source\": \"title rubric\", \"in_rubrics\": [\"si is qui testam. liber\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ſınt\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"Sı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"poſſōm\",\"mark\":\"overline above the o after ſſ\",\"position\":\"above the 2nd o\"},{\"line\":1,\"word\":\"ul'\",\"mark\":\"apostrophe-like stroke after l, or a horizontal stroke through l\",\"position\":\"at the top right of l\"},{\"line\":2,\"word\":\"moāſtium\",\"mark\":\"possible horizontal stroke above the a; uncertain\",\"position\":\"above the 3rd letter\"},{\"line\":2,\"word\":\"recepint\",\"mark\":\"possible stroke on the descender of p (per/er type); not certain from the ink\",\"position\":\"on the descender of p\"},{\"line\":3,\"word\":\"paſin.axis\",\"mark\":\"point inside the word, between n and a\",\"position\":\"on the baseline\"},{\"line\":4,\"word\":\"conuentiſqꝫ\",\"mark\":\"3-shaped -que sign after q\",\"position\":\"at the end of the word\"},{\"line\":4,\"word\":\"ſimil'\",\"mark\":\"apostrophe-like stroke after l\",\"position\":\"at the top right of the final l\"},{\"line\":5,\"word\":\"et.abiecte\",\"mark\":\"point after et\",\"position\":\"on the baseline\"},{\"line\":6,\"word\":\"fuſtibꝰ\",\"mark\":\"9-shaped -us sign after b\",\"position\":\"at the top right of b\"},{\"line\":6,\"word\":\"pc:im\",\"mark\":\"colon-like double point or overline between c and i\",\"position\":\"in the middle of the word\"}],\n\"blind\":[{\"line\":1,\"text\":\"mum uel in poſſōm ul' in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"moāſtium recepint ac paſ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſi fiunt illicitas paſin.axis\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"conuentiſqꝫ celebrari.ſimil'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"et.abiecte conditionis ſiic\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"fuſtibꝰ publice et in [...5...]\",\"unresolved_spans\":[\"[...5...] after 'in': p, c/e, a double point or mark, i, m; not determined\"]},{\"line\":7,\"text\":\"ſuam et in aliorum coher\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ceantur exemplum ſi bone\",\"unresolved_spans\":[]}],\n\"context_named\":\"This passage is from Codex Book 1, a constitution on heretics. It covers people who receive heretics into their possession or a monastery, unlawful synaxes and assemblies, and penalties for persons of low status (beating with clubs in public) as against persons of honest status (a fine in pounds of gold). The banks returned no hits for poſſōm, recepint or ſimil'. The term-of-art bank gave nothing the letters admit for paſin.axis, so no reading was constrained by authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"mum uel in poſſōm ul' in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"moāſtium recepint ac paſ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſi fiunt illicitas paſin.axis\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"conuentiſqꝫ celebrari.ſimil'\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"et.abiecte conditionis ſiic\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"fuſtibꝰ publice et in [...5...]\",\"unresolved_spans\":[\"[...5...]\"]},{\"line\":7,\"text\":\"ſuam et in aliorum coher\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ceantur exemplum ſi bone\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"diplomatic\":\"poſſōm\",\"expanded\":\"[...7...]\",\"note\":\"Not in the abbreviation inventory. Left unexpanded.\"},{\"line\":1,\"diplomatic\":\"ul'\",\"expanded\":\"u(e)l\",\"note\":\"The same scribe wrote 'uel' in full earlier in this line. The reading is likely but not checked against the inventory.\"},{\"line\":2,\"diplomatic\":\"moāſtium\",\"expanded\":\"[...8...]\",\"note\":\"The letters do not settle whether this is a contracted mon(aster)ium. Left unexpanded.\"},{\"line\":2,\"diplomatic\":\"recepint\",\"expanded\":\"[...8...]\",\"note\":\"Not in the abbreviation inventory. An expansion to rece(per)int is not confirmed.\"},{\"line\":4,\"diplomatic\":\"conuentiſqꝫ\",\"expanded\":\"conuenti(us)q(ue)?\",\"note\":\"The -que sign is certain. Whether the vowel before ſ is i or u is unclear.\"},{\"line\":4,\"diplomatic\":\"ſimil'\",\"expanded\":\"[...6...]\",\"note\":\"Not in the abbreviation inventory.\"},{\"line\":6,\"diplomatic\":\"fuſtibꝰ\",\"expanded\":\"fuſtib(us)\",\"note\":\"Standard -us sign.\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1 poſſōm: absent from the abbreviation inventory.\",\"L2 recepint: absent from the abbreviation inventory.\",\"L4 ſimil': absent from the abbreviation inventory.\",\"L3 paſin.axis: the term-of-art bank returned no form the letters admit. The internal point is kept as written.\",\"L5: the final word reads graphically as ſiic or ſuc. Context expects ſue, but the letters were not changed to match it.\",\"L6: the last word is unresolved, 5 glyphs.\"],\n\"unclassified_marks\":[\"Left margin, x about 175-240, y about 230-310: a curving flourish and a 2-shaped stroke. They are not on the checklist, may be ink left over from another region, and are not read as text.\",\"Bottom edge, below row 360: tops of the letters of a following line (looks like 'ſte uo pſone ſunt x libras'). They fall outside the 8 checklist lines, so they are not transcribed.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'mum uel in poſſōm ul' in'\",\"L2 read as 'moāſtium recepint ac paſ'\",\"L3 read as 'ſi fiunt illicitas paſin.axis'\",\"L4 read as 'conuentiſqꝫ celebrari.ſimil''\",\"L5 read as 'et.abiecte conditionis ſiic'\",\"L6 read as 'fuſtibꝰ publice et in [...5...]'\",\"L7 read as 'ſuam et in aliorum coher'\",\"L8 read as 'ceantur exemplum ſi bone'\"],\"items\":[\"M2 (x 461-497, y 325-397): attached to 'ſi' in line 8 as a curved bracket or paragraph-type mark around the word, probably signalling a new clause. It is not a letter.\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"mum uel in poſſōm\",\"constrained\":\"mum uel in poſſōm\",\"second_seat\":\"mum in poffōm\",\"why_it_differs\":\"The second seat leaves out 'uel', which is clearly in the ink, and reads ſſ as ff.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"moāſtium\",\"constrained\":\"moāſtium\",\"second_seat\":\"moāſtium\",\"why_it_differs\":\"Both readings agree, but the overline is uncertain and should be checked on a zoom.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"paſin.axis\",\"constrained\":\"paſin.axis\",\"second_seat\":\"paſinaxis\",\"why_it_differs\":\"The second seat drops the internal point.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"conuentiſqꝫ celebrari.ſimil'\",\"constrained\":\"same\",\"second_seat\":\"conuentuſqƺ celebrari. ſimil̄\",\"why_it_differs\":\"Three differences: i vs u before ſ; the shape of the -que sign; and an apostrophe-like stroke vs an overline on the l of ſimil.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"et.abiecte conditionis ſiic\",\"constrained\":\"same\",\"second_seat\":\"et abiecce conditionis ſuc\",\"why_it_differs\":\"The second seat reads 'abiecce' where the ink has 'abiecte', omits the point after 'et', and reads the final word as ſuc rather than ſiic.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"fuſtibꝰ publice et in [...5...]\",\"constrained\":\"same\",\"second_seat\":\"fustibꝰ publice et in peām\",\"why_it_differs\":\"The second seat resolves the last word as peām with an overline. I leave it as a 5-glyph gap because the letter after p and the mark are not determined.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ſuam et in aliorum\",\"constrained\":\"same\",\"second_seat\":\"ſuam et maliorum\",\"why_it_differs\":\"Word division: the second seat runs 'in' and 'aliorum' together as 'maliorum'.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"ceantur exemplum ſi bone\",\"constrained\":\"same\",\"second_seat\":\"ceantur exemplum ſi bone\",\"why_it_differs\":\"The letters agree. The second seat does not record the M2 bracket around 'ſi'.\"},{\"id\":\"D9\",\"line\":\"9-10\",\"blind\":\"(outside the checklist)\",\"constrained\":\"(outside the checklist)\",\"second_seat\":\"ſte uo pſone ſunt .x. libras / auri mulete nomine fiſeo\",\"why_it_differs\":\"The second seat transcribes two lines beyond the region's 8 lines. Only letter tops of the first of them show at the bottom edge, and the second is not visible.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "poſſōm",
+     "mark": "overline above the o after ſſ",
+     "position": "above the 2nd o"
+    },
+    {
+     "line": 1,
+     "word": "ul'",
+     "mark": "apostrophe-like stroke after l, or a horizontal stroke through l",
+     "position": "at the top right of l"
+    },
+    {
+     "line": 2,
+     "word": "moāſtium",
+     "mark": "possible horizontal stroke above the a; uncertain",
+     "position": "above the 3rd letter"
+    },
+    {
+     "line": 2,
+     "word": "recepint",
+     "mark": "possible stroke on the descender of p (per/er type); not certain from the ink",
+     "position": "on the descender of p"
+    },
+    {
+     "line": 3,
+     "word": "paſin.axis",
+     "mark": "point inside the word, between n and a",
+     "position": "on the baseline"
+    },
+    {
+     "line": 4,
+     "word": "conuentiſqꝫ",
+     "mark": "3-shaped -que sign after q",
+     "position": "at the end of the word"
+    },
+    {
+     "line": 4,
+     "word": "ſimil'",
+     "mark": "apostrophe-like stroke after l",
+     "position": "at the top right of the final l"
+    },
+    {
+     "line": 5,
+     "word": "et.abiecte",
+     "mark": "point after et",
+     "position": "on the baseline"
+    },
+    {
+     "line": 6,
+     "word": "fuſtibꝰ",
+     "mark": "9-shaped -us sign after b",
+     "position": "at the top right of b"
+    },
+    {
+     "line": 6,
+     "word": "pc:im",
+     "mark": "colon-like double point or overline between c and i",
+     "position": "in the middle of the word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "mum uel in poſſōm ul' in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "moāſtium recepint ac paſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſi fiunt illicitas paſin.axis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "conuentiſqꝫ celebrari.ſimil'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "et.abiecte conditionis ſiic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "fuſtibꝰ publice et in [...5...]",
+     "unresolved_spans": [
+      "[...5...] after 'in': p, c/e, a double point or mark, i, m; not determined"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſuam et in aliorum coher",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ceantur exemplum ſi bone",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This passage is from Codex Book 1, a constitution on heretics. It covers people who receive heretics into their possession or a monastery, unlawful synaxes and assemblies, and penalties for persons of low status (beating with clubs in public) as against persons of honest status (a fine in pounds of gold). The banks returned no hits for poſſōm, recepint or ſimil'. The term-of-art bank gave nothing the letters admit for paſin.axis, so no reading was constrained by authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "mum uel in poſſōm ul' in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "moāſtium recepint ac paſ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſi fiunt illicitas paſin.axis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "conuentiſqꝫ celebrari.ſimil'",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "et.abiecte conditionis ſiic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "fuſtibꝰ publice et in [...5...]",
+     "unresolved_spans": [
+      "[...5...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ſuam et in aliorum coher",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ceantur exemplum ſi bone",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "poſſōm",
+     "expanded": "[...7...]",
+     "note": "Not in the abbreviation inventory. Left unexpanded."
+    },
+    {
+     "line": 1,
+     "diplomatic": "ul'",
+     "expanded": "u(e)l",
+     "note": "The same scribe wrote 'uel' in full earlier in this line. The reading is likely but not checked against the inventory."
+    },
+    {
+     "line": 2,
+     "diplomatic": "moāſtium",
+     "expanded": "[...8...]",
+     "note": "The letters do not settle whether this is a contracted mon(aster)ium. Left unexpanded."
+    },
+    {
+     "line": 2,
+     "diplomatic": "recepint",
+     "expanded": "[...8...]",
+     "note": "Not in the abbreviation inventory. An expansion to rece(per)int is not confirmed."
+    },
+    {
+     "line": 4,
+     "diplomatic": "conuentiſqꝫ",
+     "expanded": "conuenti(us)q(ue)?",
+     "note": "The -que sign is certain. Whether the vowel before ſ is i or u is unclear."
+    },
+    {
+     "line": 4,
+     "diplomatic": "ſimil'",
+     "expanded": "[...6...]",
+     "note": "Not in the abbreviation inventory."
+    },
+    {
+     "line": 6,
+     "diplomatic": "fuſtibꝰ",
+     "expanded": "fuſtib(us)",
+     "note": "Standard -us sign."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 poſſōm: absent from the abbreviation inventory.",
+    "L2 recepint: absent from the abbreviation inventory.",
+    "L4 ſimil': absent from the abbreviation inventory.",
+    "L3 paſin.axis: the term-of-art bank returned no form the letters admit. The internal point is kept as written.",
+    "L5: the final word reads graphically as ſiic or ſuc. Context expects ſue, but the letters were not changed to match it.",
+    "L6: the last word is unresolved, 5 glyphs."
+   ],
+   "unclassified_marks": [
+    "Left margin, x about 175-240, y about 230-310: a curving flourish and a 2-shaped stroke. They are not on the checklist, may be ink left over from another region, and are not read as text.",
+    "Bottom edge, below row 360: tops of the letters of a following line (looks like 'ſte uo pſone ſunt x libras'). They fall outside the 8 checklist lines, so they are not transcribed."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'mum uel in poſſōm ul' in'",
+     "L2 read as 'moāſtium recepint ac paſ'",
+     "L3 read as 'ſi fiunt illicitas paſin.axis'",
+     "L4 read as 'conuentiſqꝫ celebrari.ſimil''",
+     "L5 read as 'et.abiecte conditionis ſiic'",
+     "L6 read as 'fuſtibꝰ publice et in [...5...]'",
+     "L7 read as 'ſuam et in aliorum coher'",
+     "L8 read as 'ceantur exemplum ſi bone'"
+    ],
+    "items": [
+     "M2 (x 461-497, y 325-397): attached to 'ſi' in line 8 as a curved bracket or paragraph-type mark around the word, probably signalling a new clause. It is not a letter."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "mum uel in poſſōm",
+     "constrained": "mum uel in poſſōm",
+     "second_seat": "mum in poffōm",
+     "why_it_differs": "The second seat leaves out 'uel', which is clearly in the ink, and reads ſſ as ff."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "moāſtium",
+     "constrained": "moāſtium",
+     "second_seat": "moāſtium",
+     "why_it_differs": "Both readings agree, but the overline is uncertain and should be checked on a zoom."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "paſin.axis",
+     "constrained": "paſin.axis",
+     "second_seat": "paſinaxis",
+     "why_it_differs": "The second seat drops the internal point."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "conuentiſqꝫ celebrari.ſimil'",
+     "constrained": "same",
+     "second_seat": "conuentuſqƺ celebrari. ſimil̄",
+     "why_it_differs": "Three differences: i vs u before ſ; the shape of the -que sign; and an apostrophe-like stroke vs an overline on the l of ſimil."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "et.abiecte conditionis ſiic",
+     "constrained": "same",
+     "second_seat": "et abiecce conditionis ſuc",
+     "why_it_differs": "The second seat reads 'abiecce' where the ink has 'abiecte', omits the point after 'et', and reads the final word as ſuc rather than ſiic."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "fuſtibꝰ publice et in [...5...]",
+     "constrained": "same",
+     "second_seat": "fustibꝰ publice et in peām",
+     "why_it_differs": "The second seat resolves the last word as peām with an overline. I leave it as a 5-glyph gap because the letter after p and the mark are not determined."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ſuam et in aliorum",
+     "constrained": "same",
+     "second_seat": "ſuam et maliorum",
+     "why_it_differs": "Word division: the second seat runs 'in' and 'aliorum' together as 'maliorum'."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "ceantur exemplum ſi bone",
+     "constrained": "same",
+     "second_seat": "ceantur exemplum ſi bone",
+     "why_it_differs": "The letters agree. The second seat does not record the M2 bracket around 'ſi'."
+    },
+    {
+     "id": "D9",
+     "line": "9-10",
+     "blind": "(outside the checklist)",
+     "constrained": "(outside the checklist)",
+     "second_seat": "ſte uo pſone ſunt .x. libras / auri mulete nomine fiſeo",
+     "why_it_differs": "The second seat transcribes two lines beyond the region's 8 lines. Only letter tops of the first of them show at the bottom edge, and the second is not visible."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  124910,
+  13159,
+  46779
+ ],
+ "usd": 1.2262,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r02 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b05: 8 line(s), 1 item(s).\n  L1: rows 8-61 of the image\n  L2: rows 61-95 of the image\n  L3: rows 95-137 of the image\n  L4: rows 137-190 of the image\n  L5: rows 190-232 of the image\n  L6: rows 232-280 of the image\n  L7: rows 280-322 of the image\n  L8: rows 322-374 of the image\n  M2: large, at x 461-497, y 325-397 (60% across, 85% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"mum uel in poſſōm\", \"constrained\": \"mum uel in poſſōm\", \"second_seat\": \"mum in poffōm\", \"why_it_differs\": \"The second seat leaves out 'uel', which is clearly in the ink, and reads ſſ as ff.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"moāſtium\", \"constrained\": \"moāſtium\", \"second_seat\": \"moāſtium\", \"why_it_differs\": \"Both readings agree, but the overline is uncertain and should be checked on a zoom.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"paſin.axis\", \"constrained\": \"paſin.axis\", \"second_seat\": \"paſinaxis\", \"why_it_differs\": \"The second seat drops the internal point.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"conuentiſqꝫ celebrari.ſimil'\", \"constrained\": \"same\", \"second_seat\": \"conuentuſqƺ celebrari. ſimil̄\", \"why_it_differs\": \"Three differences: i vs u before ſ; the shape of the -que sign; and an apostrophe-like stroke vs an overline on the l of ſimil.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"et.abiecte conditionis ſiic\", \"constrained\": \"same\", \"second_seat\": \"et abiecce conditionis ſuc\", \"why_it_differs\": \"The second seat reads 'abiecce' where the ink has 'abiecte', omits the point after 'et', and reads the final word as ſuc rather than ſiic.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"fuſtibꝰ publice et in [...5...]\", \"constrained\": \"same\", \"second_seat\": \"fustibꝰ publice et in peām\", \"why_it_differs\": \"The second seat resolves the last word as peām with an overline. I leave it as a 5-glyph gap because the letter after p and the mark are not determined.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ſuam et in aliorum\", \"constrained\": \"same\", \"second_seat\": \"ſuam et maliorum\", \"why_it_differs\": \"Word division: the second seat runs 'in' and 'aliorum' together as 'maliorum'.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"ceantur exemplum ſi bone\", \"constrained\": \"same\", \"second_seat\": \"ceantur exemplum ſi bone\", \"why_it_differs\": \"The letters agree. The second seat does not record the M2 bracket around 'ſi'.\"}, {\"id\": \"D9\", \"line\": \"9-10\", \"blind\": \"(outside the checklist)\", \"constrained\": \"(outside the checklist)\", \"second_seat\": \"ſte uo pſone ſunt .x. libras / auri mulete nomine fiſeo\", \"why_it_differs\": \"The second seat transcribes two lines beyond the region's 8 lines. Only letter tops of the first of them show at the bottom edge, and the second is not visible.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EWudCUqaUMVnSoUo1BGJqd",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_014BcTfunHUMaNrG82rz4BFF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_011nmTjkQyRs85Bnn4onHUMN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01RMJ59YoFHKLu59RXP8EqE1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01G9uYa2JqbxbWf3L8CnXjvb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_011XCHUkhUcf596ACoz2uMFX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01CKHLoetbkBNJn8JVAGgAeJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01T964YjoD1uM8t68rWn9ATT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EWudCUqaUMVnSoUo1BGJqd",
+   "content": "line 1: rows 0-69, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014BcTfunHUMaNrG82rz4BFF",
+   "content": "line 2: rows 53-103, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011nmTjkQyRs85Bnn4onHUMN",
+   "content": "line 3: rows 87-145, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RMJ59YoFHKLu59RXP8EqE1",
+   "content": "line 4: rows 129-198, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01G9uYa2JqbxbWf3L8CnXjvb",
+   "content": "line 5: rows 182-240, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011XCHUkhUcf596ACoz2uMFX",
+   "content": "line 6: rows 224-288, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CKHLoetbkBNJn8JVAGgAeJ",
+   "content": "line 7: rows 272-330, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T964YjoD1uM8t68rWn9ATT",
+   "content": "line 8: rows 314-382, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom107.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r02_b05__adj__zoom108.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ]
+}

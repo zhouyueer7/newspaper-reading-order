@@ -1,0 +1,590 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r02",
+ "unit": "g1r02_b07",
+ "first_line": 49,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 56-line region g1r02 of leaf p_00068 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r02_b07: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-74 of the image\n  L3: rows 74-114 of the image\n  L4: rows 114-144 of the image\n  L5: rows 144-176 of the image\n  L6: rows 176-211 of the image\n  L7: rows 211-246 of the image\n  L8: rows 246-291 of the image\n  M11: large, at x 141-161, y 81-142 (55% across, 27% down)\n  M12: large, at x 106-128, y 151-211 (41% across, 51% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  l.ſi filium\n  7l.deſofit\n  l.iaream:ꝙ\n  ff.ſiquis\n  omif.ci.t.\n  l.qm̄daꝫ.\n  l.ſinoſol̄.\n  ꝑ.aff.ne\n  q̄ īlocopn.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01ES483SkKQyZppc79RxLuVt",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"si quis omis. ca. t.\"}"
+     }
+    },
+    {
+     "id": "toolu_01JAdjoRu18sMMi655o5w9ru",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"ne q in loco pu.\"}"
+     }
+    },
+    {
+     "id": "toolu_01G48U2XYLo4kh9WtNSHiV2f",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"qm\\u0304da\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ES483SkKQyZppc79RxLuVt",
+   "content": "{\"query\": \"si quis omis. ca. t.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"SI A PARENTE QUIS MANUMISSUS SIT\", \"particle\": null, \"jaccard\": 0.444, \"quality\": \"running-head\", \"citations\": [\"D 37.12\"]}, {\"rubric\": \"si a parente\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"derived-from-legum\", \"citations\": [\"D 37.12\"]}, {\"rubric\": \"Quis a quo appelletur\", \"particle\": null, \"jaccard\": 0.375, \"quality\": \"ok\", \"citations\": [\"D 49.3\"]}, {\"rubric\": \"vel a se factam\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 2.32\"]}, {\"rubric\": \"si quis ignorans\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"derived-from-legum\", \"citations\": [\"C 5.73\"]}], \"decision_rule\": \"margin between best and second best is 0.016. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JAdjoRu18sMMi655o5w9ru",
+   "content": "{\"query\": \"ne q in loco pu.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"In cognitione..'..qe SC Silaniano\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"D 29.5\"]}, {\"rubric\": \"In metallum 2 ..:.de poenis\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"D 48.19\"]}, {\"rubric\": \"her e d i b u s instituento\", \"particle\": null, \"jaccard\": 0.308, \"quality\": \"suspect-ocr-mangled\", \"citations\": [\"D 40.4\"]}, {\"rubric\": \"ILLICITISQUE PA C T 1 0 N 1B US\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"running-head\", \"citations\": [\"C 4.59\"]}, {\"rubric\": \"In omnibus 2 ...:.de obligationibus et act\", \"particle\": null, \"jaccard\": 0.273, \"quality\": \"ok\", \"citations\": [\"D 44.7\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01G48U2XYLo4kh9WtNSHiV2f",
+   "content": "{\"query\": \"qm̄da\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"7-shaped sign (et / tironian) at the start of the line, before l.\", \"position\": \"start of line\"},\n {\"line\": 1, \"mark\": \"point after l\", \"position\": \"after the first letter\"},\n {\"line\": 2, \"mark\": \"point after l\", \"position\": \"after l\"},\n {\"line\": 2, \"mark\": \"colon-like stop followed by ꝗ (q with a stroke through the descender)\", \"position\": \"end of line\"},\n {\"line\": 3, \"mark\": \"ff with a crossbar (sign for Digest), then a point\", \"position\": \"start of line\"},\n {\"line\": 4, \"mark\": \"points after omis, ci and t\", \"position\": \"inside the line and at its end\"},\n {\"line\": 5, \"mark\": \"bar over the a in -da\", \"position\": \"middle of the line\"},\n {\"line\": 5, \"mark\": \"colon-like stop followed by ꝗ, or a ꝫ-type sign\", \"position\": \"end of line\"},\n {\"line\": 6, \"mark\": \"bar or loop on the final l (sol̄), then a point\", \"position\": \"end of line\"},\n {\"line\": 7, \"mark\": \"ꝑ (p with a stroke through the descender) followed by a point\", \"position\": \"start of line\"},\n {\"line\": 7, \"mark\": \"7 or ꝗ-like sign before ff\", \"position\": \"middle of the line\"},\n {\"line\": 8, \"mark\": \"bar over q (q̄)\", \"position\": \"start of line\"},\n {\"line\": 8, \"mark\": \"bar over i (ī)\", \"position\": \"second word\"},\n {\"line\": 8, \"mark\": \"final point after pu/pn\", \"position\": \"end of line\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"7l.deſofitt\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"l.iaream:ꝗ\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"ff.ſiquis\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"omis.ci.t.\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"l.q[...3...]ā:ꝗ\", \"unresolved_spans\": [\"after q: 3 minim-type glyphs that could be ind, m d, or ui d\"]},\n {\"line\": 6, \"text\": \"l.ſinoſol̄.\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"ꝑ.i.7ff.ne\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"q̄ ilocop[...1...].\", \"unresolved_spans\": [\"final letter: u or n\"]}\n],\n\"context_named\": \"This is a chain of allegations in a gloss: 'l.' (lex) and 'ff.' (Digest) references with incipits and rubrics, joined by et (7) and ꝗ, which is probably quod or que.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"7l.deſofitt\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"l.iaream:ꝗ\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"ff.ſiquis\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"omis.ci.t.\", \"unresolved_spans\": []},\n {\"line\": 5, \"text\": \"l.q[...3...]ā:ꝗ\", \"unresolved_spans\": [\"3 glyphs undetermined; the form qm̄da is not attested in the inventory\"]},\n {\"line\": 6, \"text\": \"l.ſinoſol̄.\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"ꝑ.i.7ff.ne\", \"unresolved_spans\": []},\n {\"line\": 8, \"text\": \"q̄ ilocop[...1...].\", \"unresolved_spans\": [\"u/n\"]}\n],\n\"expansion\": [\n {\"line\": 1, \"text\": \"et l(ege) de sofitt[...]\"},\n {\"line\": 2, \"text\": \"l(ege) iaream q(ue)/q(uod)\"},\n {\"line\": 3, \"text\": \"ff(=Digest) si quis\"},\n {\"line\": 4, \"text\": \"omis(sa) ci(tatione)? t(estamento)? (unexpanded and unresolved)\"},\n {\"line\": 5, \"text\": \"l(ege) q[...3...]a q(ue)\"},\n {\"line\": 6, \"text\": \"l(ege) si no(n) sol(...)\"},\n {\"line\": 7, \"text\": \"p(er) i(llam)? et ff(=Digest) ne\"},\n {\"line\": 8, \"text\": \"q(ui)d in loco p[u/n](blico)?: unresolved\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"The rubric 'si quis omis. ci. t.' was looked up in the titles index (lookup_titulus). The lookup refused because the margin was 0.016, so the citation is unresolved.\",\n \"The rubric 'ne q in loco pu.' was looked up in the titles index. The lookup refused because the margin was 0.000, so the citation is unresolved. The expansion 'publico' is not adopted.\",\n \"'qm̄da' is absent from the abbreviation inventory (lookup_abbreviation), so L5 is left as a declared gap.\",\n \"The second seat has a ninth line, 'l.ſi filium', above my L1. That line is cropped at the top of this image and only its bottom strokes are visible.\"\n],\n\"unclassified_marks\": [\n \"The strokes cropped at the top edge, above L1, are the bottoms of a line outside this region's rows. They are probably what the checklist calls the small stroke off L1. They are not read here.\"\n],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 7l.deſofitt; the small stroke off the line is not writing: it is the cropped descenders of the line above\",\n  \"L2: read as l.iaream:ꝗ\",\n  \"L3: read as ff.ſiquis\",\n  \"L4: read as omis.ci.t.\",\n  \"L5: read as l.q[...3...]ā:ꝗ\",\n  \"L6: read as l.ſinoſol̄.\",\n  \"L7: read as ꝑ.i.7ff.ne\",\n  \"L8: read as q̄ ilocop[...1...].\"\n ],\n \"items\": [\n  \"M11 (x141-161, y81-142): the final tall ſ/s of 'ſiquis' in L3, with its descender reaching into L4 above 't.'\",\n  \"M12 (x106-128, y151-211): the 'dā'/ꝗ group of L5 and the 'ſ' of 'ſol̄' in L6, which make a tall stroke cluster across both lines\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 0, \"blind\": \"(cropped, not read)\", \"constrained\": \"(cropped)\", \"second_seat\": \"l.ſi filium\", \"why_it_differs\": \"The second seat reads a line that is cropped at the top of this image. It lies outside L1-L8.\"},\n {\"id\": \"D2\", \"line\": 2, \"blind\": \"l.iaream:ꝗ\", \"constrained\": \"l.iaream:ꝗ\", \"second_seat\": \"l.iaream:ꝙ\", \"why_it_differs\": \"It is unclear which form of the q abbreviation ends the line: ꝗ (stroke through the descender) or ꝙ (stroke-loop form).\"},\n {\"id\": \"D3\", \"line\": 4, \"blind\": \"omis.ci.t.\", \"constrained\": \"omis.ci.t.\", \"second_seat\": \"omif.ci.t.\", \"why_it_differs\": \"The letter after omi could be a round s or an f.\"},\n {\"id\": \"D4\", \"line\": 5, \"blind\": \"l.q[...3...]ā:ꝗ\", \"constrained\": \"l.q[...3...]ā:ꝗ\", \"second_seat\": \"l.qm̄daꝫ.\", \"why_it_differs\": \"I count three ambiguous minims. The final sign could be :ꝗ or ꝫ. qm̄da is not in the abbreviation inventory.\"},\n {\"id\": \"D5\", \"line\": 7, \"blind\": \"ꝑ.i.7ff.ne\", \"constrained\": \"ꝑ.i.7ff.ne\", \"second_seat\": \"ꝑ.aff.ne\", \"why_it_differs\": \"I read 'i.7' between the point and ff; the second seat reads only 'a'.\"},\n {\"id\": \"D6\", \"line\": 8, \"blind\": \"q̄ ilocop[...1...].\", \"constrained\": \"q̄ ilocop[...1...].\", \"second_seat\": \"q̄ īlocopn.\", \"why_it_differs\": \"We disagree on whether i carries a bar. The final letter could be u or n.\"}\n]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Er1HyAWZDnthEjaEjpMK1t",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_017F6V9BP1aYJS94ZviLGkWq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_019sWgFaq97DCxbwFcpsdArA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01DPfG3adJeQRKHCWid9qfox",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_017gpQFKg7Cw2CL76SSehWjY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01L22zLGeAYaZZxNLM45tuMw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Er1HyAWZDnthEjaEjpMK1t",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017F6V9BP1aYJS94ZviLGkWq",
+   "content": "line 2: rows 33-82, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019sWgFaq97DCxbwFcpsdArA",
+   "content": "line 4: rows 106-152, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DPfG3adJeQRKHCWid9qfox",
+   "content": "line 5: rows 136-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017gpQFKg7Cw2CL76SSehWjY",
+   "content": "line 7: rows 203-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L22zLGeAYaZZxNLM45tuMw",
+   "content": "line 8: rows 238-299, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r02_b07__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n {\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The second seat's extra line is region line 48. It is outside rows 8-291; only cropped descenders show.\", \"authority\": null, \"rejected_rivals\": [\"l.ſi filium\"], \"glyph_count\": null},\n {\"id\": \"D2\", \"line\": 2, \"span\": \"ꝗ\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The small final sign is a 7-shaped stroke with a dot. The zoom cannot separate ꝗ from ꝙ.\", \"authority\": null, \"rejected_rivals\": [\"ꝗ\", \"ꝙ\"], \"glyph_count\": 1},\n {\"id\": \"D3\", \"line\": 4, \"span\": \"omis\", \"text\": \"omiſ\", \"evidence\": \"G\", \"why\": \"The zoom shows a tall ſ with no crossbar, so it is not f. Round s was also wrong.\", \"authority\": null, \"rejected_rivals\": [\"omif\", \"omis\"], \"glyph_count\": null},\n {\"id\": \"D4\", \"line\": 5, \"span\": \"q[...3...]ā:ꝗ\", \"text\": \"q[...3...]ā:[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The minims after q still admit uid, nd or m̄d. The final sign could be ꝗ, 7 or ꝫ. qm̄da is not in the inventory.\", \"authority\": null, \"rejected_rivals\": [\"qm̄daꝫ\", \"quidā\"], \"glyph_count\": 3},\n {\"id\": \"D5\", \"line\": 7, \"span\": \"ꝑ.i.7ff.ne\", \"text\": \"ꝑ.i.7ff.ne\", \"evidence\": \"G\", \"why\": \"The zoom clearly shows the i between the points, then the 7, then ff with a crossbar. There is no a.\", \"authority\": null, \"rejected_rivals\": [\"ꝑ.aff.ne\"], \"glyph_count\": null},\n {\"id\": \"D6\", \"line\": 8, \"span\": \"ilocop[...1...]\", \"text\": \"ilocop[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The i has no bar; the stroke is q's mark. The final minim pair still admits u or n.\", \"authority\": null, \"rejected_rivals\": [\"īlocopn\", \"ilocopu\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "7-shaped sign (et / tironian) at the start of the line, before l.",
+     "position": "start of line"
+    },
+    {
+     "line": 1,
+     "mark": "point after l",
+     "position": "after the first letter"
+    },
+    {
+     "line": 2,
+     "mark": "point after l",
+     "position": "after l"
+    },
+    {
+     "line": 2,
+     "mark": "colon-like stop followed by ꝗ (q with a stroke through the descender)",
+     "position": "end of line"
+    },
+    {
+     "line": 3,
+     "mark": "ff with a crossbar (sign for Digest), then a point",
+     "position": "start of line"
+    },
+    {
+     "line": 4,
+     "mark": "points after omis, ci and t",
+     "position": "inside the line and at its end"
+    },
+    {
+     "line": 5,
+     "mark": "bar over the a in -da",
+     "position": "middle of the line"
+    },
+    {
+     "line": 5,
+     "mark": "colon-like stop followed by ꝗ, or a ꝫ-type sign",
+     "position": "end of line"
+    },
+    {
+     "line": 6,
+     "mark": "bar or loop on the final l (sol̄), then a point",
+     "position": "end of line"
+    },
+    {
+     "line": 7,
+     "mark": "ꝑ (p with a stroke through the descender) followed by a point",
+     "position": "start of line"
+    },
+    {
+     "line": 7,
+     "mark": "7 or ꝗ-like sign before ff",
+     "position": "middle of the line"
+    },
+    {
+     "line": 8,
+     "mark": "bar over q (q̄)",
+     "position": "start of line"
+    },
+    {
+     "line": 8,
+     "mark": "bar over i (ī)",
+     "position": "second word"
+    },
+    {
+     "line": 8,
+     "mark": "final point after pu/pn",
+     "position": "end of line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "7l.deſofitt",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "l.iaream:ꝗ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ff.ſiquis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "omis.ci.t.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "l.q[...3...]ā:ꝗ",
+     "unresolved_spans": [
+      "after q: 3 minim-type glyphs that could be ind, m d, or ui d"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "l.ſinoſol̄.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ꝑ.i.7ff.ne",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "q̄ ilocop[...1...].",
+     "unresolved_spans": [
+      "final letter: u or n"
+     ]
+    }
+   ],
+   "context_named": "This is a chain of allegations in a gloss: 'l.' (lex) and 'ff.' (Digest) references with incipits and rubrics, joined by et (7) and ꝗ, which is probably quod or que.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "7l.deſofitt",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "l.iaream:ꝗ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ff.ſiquis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "omis.ci.t.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "l.q[...3...]ā:ꝗ",
+     "unresolved_spans": [
+      "3 glyphs undetermined; the form qm̄da is not attested in the inventory"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "l.ſinoſol̄.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ꝑ.i.7ff.ne",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "q̄ ilocop[...1...].",
+     "unresolved_spans": [
+      "u/n"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "et l(ege) de sofitt[...]"
+    },
+    {
+     "line": 2,
+     "text": "l(ege) iaream q(ue)/q(uod)"
+    },
+    {
+     "line": 3,
+     "text": "ff(=Digest) si quis"
+    },
+    {
+     "line": 4,
+     "text": "omis(sa) ci(tatione)? t(estamento)? (unexpanded and unresolved)"
+    },
+    {
+     "line": 5,
+     "text": "l(ege) q[...3...]a q(ue)"
+    },
+    {
+     "line": 6,
+     "text": "l(ege) si no(n) sol(...)"
+    },
+    {
+     "line": 7,
+     "text": "p(er) i(llam)? et ff(=Digest) ne"
+    },
+    {
+     "line": 8,
+     "text": "q(ui)d in loco p[u/n](blico)?: unresolved"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The rubric 'si quis omis. ci. t.' was looked up in the titles index (lookup_titulus). The lookup refused because the margin was 0.016, so the citation is unresolved.",
+    "The rubric 'ne q in loco pu.' was looked up in the titles index. The lookup refused because the margin was 0.000, so the citation is unresolved. The expansion 'publico' is not adopted.",
+    "'qm̄da' is absent from the abbreviation inventory (lookup_abbreviation), so L5 is left as a declared gap.",
+    "The second seat has a ninth line, 'l.ſi filium', above my L1. That line is cropped at the top of this image and only its bottom strokes are visible."
+   ],
+   "unclassified_marks": [
+    "The strokes cropped at the top edge, above L1, are the bottoms of a line outside this region's rows. They are probably what the checklist calls the small stroke off L1. They are not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 7l.deſofitt; the small stroke off the line is not writing: it is the cropped descenders of the line above",
+     "L2: read as l.iaream:ꝗ",
+     "L3: read as ff.ſiquis",
+     "L4: read as omis.ci.t.",
+     "L5: read as l.q[...3...]ā:ꝗ",
+     "L6: read as l.ſinoſol̄.",
+     "L7: read as ꝑ.i.7ff.ne",
+     "L8: read as q̄ ilocop[...1...]."
+    ],
+    "items": [
+     "M11 (x141-161, y81-142): the final tall ſ/s of 'ſiquis' in L3, with its descender reaching into L4 above 't.'",
+     "M12 (x106-128, y151-211): the 'dā'/ꝗ group of L5 and the 'ſ' of 'ſol̄' in L6, which make a tall stroke cluster across both lines"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(cropped, not read)",
+     "constrained": "(cropped)",
+     "second_seat": "l.ſi filium",
+     "why_it_differs": "The second seat reads a line that is cropped at the top of this image. It lies outside L1-L8."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "l.iaream:ꝗ",
+     "constrained": "l.iaream:ꝗ",
+     "second_seat": "l.iaream:ꝙ",
+     "why_it_differs": "It is unclear which form of the q abbreviation ends the line: ꝗ (stroke through the descender) or ꝙ (stroke-loop form)."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "omis.ci.t.",
+     "constrained": "omis.ci.t.",
+     "second_seat": "omif.ci.t.",
+     "why_it_differs": "The letter after omi could be a round s or an f."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "l.q[...3...]ā:ꝗ",
+     "constrained": "l.q[...3...]ā:ꝗ",
+     "second_seat": "l.qm̄daꝫ.",
+     "why_it_differs": "I count three ambiguous minims. The final sign could be :ꝗ or ꝫ. qm̄da is not in the abbreviation inventory."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "ꝑ.i.7ff.ne",
+     "constrained": "ꝑ.i.7ff.ne",
+     "second_seat": "ꝑ.aff.ne",
+     "why_it_differs": "I read 'i.7' between the point and ff; the second seat reads only 'a'."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "q̄ ilocop[...1...].",
+     "constrained": "q̄ ilocop[...1...].",
+     "second_seat": "q̄ īlocopn.",
+     "why_it_differs": "We disagree on whether i carries a bar. The final letter could be u or n."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's extra line is region line 48. It is outside rows 8-291; only cropped descenders show.",
+     "authority": null,
+     "rejected_rivals": [
+      "l.ſi filium"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ꝗ",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The small final sign is a 7-shaped stroke with a dot. The zoom cannot separate ꝗ from ꝙ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝗ",
+      "ꝙ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "omis",
+     "text": "omiſ",
+     "evidence": "G",
+     "why": "The zoom shows a tall ſ with no crossbar, so it is not f. Round s was also wrong.",
+     "authority": null,
+     "rejected_rivals": [
+      "omif",
+      "omis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "q[...3...]ā:ꝗ",
+     "text": "q[...3...]ā:[...1...]",
+     "evidence": "unresolved",
+     "why": "The minims after q still admit uid, nd or m̄d. The final sign could be ꝗ, 7 or ꝫ. qm̄da is not in the inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "qm̄daꝫ",
+      "quidā"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "ꝑ.i.7ff.ne",
+     "text": "ꝑ.i.7ff.ne",
+     "evidence": "G",
+     "why": "The zoom clearly shows the i between the points, then the 7, then ff with a crossbar. There is no a.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝑ.aff.ne"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ilocop[...1...]",
+     "text": "ilocop[...1...]",
+     "evidence": "unresolved",
+     "why": "The i has no bar; the stroke is q's mark. The final minim pair still admits u or n.",
+     "authority": null,
+     "rejected_rivals": [
+      "īlocopn",
+      "ilocopu"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  44372,
+  9301,
+  20589
+ ],
+ "usd": 0.3717,
+ "protocol": "compact"
+}

@@ -1,0 +1,398 @@
+{
+ "leaf": "p_00065",
+ "region": "i00",
+ "unit": "i00_b01",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-5 of the 9-line region i00 of leaf p_00065 (role recorded: display), numbered here from 1.\nINK CHECKLIST for i00_b01: 5 line(s), 9 item(s).\n  L1: rows 8-66 of the image\n  L2: rows 220-251 of the image\n  L3: rows 339-394 of the image\n  L4: rows 1235-1297 of the image\n  L5: rows 1319-1384 of the image\n  M5: interlinear, at x 899-903, y 39-62 (45% across, 3% down)\n  M6: isolated, at x 1348-1353, y 259-266 (68% across, 19% down)\n  M7: isolated, at x 114-116, y 427-449 (6% across, 31% down)\n  M8: large, at x 868-950, y 1017-1180 (44% across, 73% down)\n  M9: isolated, at x 868-950, y 1017-1180 (44% across, 73% down)\n  M10: isolated, at x 865-891, y 1088-1094 (44% across, 78% down)\n  M11: isolated, at x 1515-1524, y 1177-1187 (76% across, 85% down)\n  M12: isolated, at x 1527-1531, y 1178-1186 (77% across, 85% down)\n  M13: large, at x 284-397, y 1330-1453 (14% across, 96% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  b\n  Do\n  lest\n  Qs\n  2\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 3, \"at\": \"b (x~125-160, y~365-385)\", \"mark\": \"a small stroke at the top right of the b, maybe an apostrophe-type mark; I can't tell which kind\"},\n  {\"line\": 4, \"at\": \"after the last letter of the word at x~760-840\", \"mark\": \"an apostrophe-like hook at the top right of the final letter\"},\n  {\"line\": 5, \"at\": \"small sign at x~1470-1480, y~1368\", \"mark\": \"a small hook or apostrophe beside a minim\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"[...1...]\", \"unresolved_spans\": [\"x~1470-1505: one faint glyph shaped like a 2 with a stroke under it; it may be 2 or the con-mark (ꝯ)\"]},\n  {\"line\": 3, \"text\": \"b' l\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"lc[...2...]'\", \"unresolved_spans\": [\"x~790-840: two joined letters, perhaps o+r or s+t; I can't decide\"]},\n  {\"line\": 5, \"text\": \"D[...1...] [...1...]'\", \"unresolved_spans\": [\"the part of the D initial at x~350-397 cut off at the bottom of the image: one glyph or a flourish\", \"x~1470-1480: one small glyph with a hook\"]}\n],\n\"context_named\": \"This is a display region: decorated initials and a few stray letters on a page where all other regions are painted out. Nothing is legible enough to place in the text, so I did not use the reference banks to choose between readings.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"[...1...]\", \"unresolved_spans\": [\"faint glyph at x~1490\"]},\n  {\"line\": 3, \"text\": \"b' l\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"lc[...2...]'\", \"unresolved_spans\": [\"2 glyphs, ambiguous\"]},\n  {\"line\": 5, \"text\": \"D[...1...] [...1...]'\", \"unresolved_spans\": [\"the end of the initial is cut off\", \"small glyph at x~1475\"]}\n],\n\"expansion\": [\n  {\"line\": 3, \"text\": \"b' l\", \"note\": \"not expanded: the mark is unclear\"},\n  {\"line\": 4, \"text\": \"lc[...2...]'\", \"note\": \"not expanded\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No reference bank was used. Every reading here comes from the letter shapes alone.\",\n  \"L3: the 'l' at x~845 is a single letter standing alone. It might be a numeral or a reference letter rather than part of a word.\",\n  \"L4: the second seat reads 'lest'. The ink shows l, c, then two joined glyphs. A long s is not clearly there, so the span stays as a gap.\",\n  \"M8: a large Q-type initial lies between L3 and L4 (y 1017-1180), outside every numbered line's rows. The second seat reads it as 'Qs'; I see no 's'.\"\n],\n\"unclassified_marks\": [\n  \"L1 (rows 8-66): only scattered dots (x~620, 840, 1058) and one vertical stroke (M5). No legible letters, so the line reading is empty.\",\n  \"M8/M9: a large decorated initial, a C-bowl with a descending stem, probably Q. It is a display letter and belongs to no numbered line.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: no writing; empty reading\",\n    \"L2: read as [...1...] (faint glyph at x~1490)\",\n    \"L3: read as 'b' l'\",\n    \"L4: read as 'lc[...2...]''\",\n    \"L5: read as 'D[...1...] [...1...]''\"\n  ],\n  \"items\": [\n    \"M5: not writing: a single vertical stroke near the top margin, probably ruling or a pen stroke\",\n    \"M6: not writing: a tiny speck or faint stroke in the L2 area\",\n    \"M7: not writing: a short vertical stroke in the left margin below the b\",\n    \"M8: a large display initial, probably Q; noted under unclassified marks and outside the numbered lines\",\n    \"M9: the same ink as M8 (the same bounding box): the stem and bowl of the large initial\",\n    \"M10: not writing: a horizontal flourish or hairline at the lower left of the M8 initial\",\n    \"M11: not writing: a small mark at x~1520, y~1182, perhaps a reference sign; not read as a letter\",\n    \"M12: not writing: a small hook next to M11, part of the same sign\",\n    \"M13: read in line 5 as the decorated initial D (cut off at the bottom of the image)\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 2, \"blind\": \"[...1...]\", \"constrained\": \"[...1...]\", \"second_seat\": \"2\", \"why_it_differs\": \"The second seat takes the faint glyph as the numeral 2. I leave it as a gap because the con-mark (ꝯ) is also possible and the ink is too faint to choose.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"b' l\", \"constrained\": \"b' l\", \"second_seat\": \"b\", \"why_it_differs\": \"The second seat leaves out the lone l at x~845 and gives no mark on the b.\"},\n  {\"id\": \"D3\", \"line\": 4, \"blind\": \"lc[...2...]'\", \"constrained\": \"lc[...2...]'\", \"second_seat\": \"lest\", \"why_it_differs\": \"The second seat reads the letters as e-s-t and drops the final mark. To me the second glyph looks like c, not e, and the last two letters are undetermined.\"},\n  {\"id\": \"D4\", \"line\": 5, \"blind\": \"D[...1...] [...1...]'\", \"constrained\": \"D[...1...] [...1...]'\", \"second_seat\": \"Do\", \"why_it_differs\": \"The second seat finishes the cut-off part of the initial as 'o' and does not record the small glyph at x~1475.\"},\n  {\"id\": \"D5\", \"line\": null, \"blind\": \"(not on a line: M8 initial)\", \"constrained\": \"(not on a line)\", \"second_seat\": \"Qs\", \"why_it_differs\": \"The second seat transcribes the large initial as text, 'Qs', with an 's' I can't see. I treat it as a display initial outside the numbered lines.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-5 of the 9-line region i00 of leaf p_00065 (role recorded: display), numbered here from 1.\nINK CHECKLIST for i00_b01: 5 line(s), 9 item(s).\n  L1: rows 8-66 of the image\n  L2: rows 220-251 of the image\n  L3: rows 339-394 of the image\n  L4: rows 1235-1297 of the image\n  L5: rows 1319-1384 of the image\n  M5: interlinear, at x 899-903, y 39-62 (45% across, 3% down)\n  M6: isolated, at x 1348-1353, y 259-266 (68% across, 19% down)\n  M7: isolated, at x 114-116, y 427-449 (6% across, 31% down)\n  M8: large, at x 868-950, y 1017-1180 (44% across, 73% down)\n  M9: isolated, at x 868-950, y 1017-1180 (44% across, 73% down)\n  M10: isolated, at x 865-891, y 1088-1094 (44% across, 78% down)\n  M11: isolated, at x 1515-1524, y 1177-1187 (76% across, 85% down)\n  M12: isolated, at x 1527-1531, y 1178-1186 (77% across, 85% down)\n  M13: large, at x 284-397, y 1330-1453 (14% across, 96% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"[...1...]\", \"constrained\": \"[...1...]\", \"second_seat\": \"2\", \"why_it_differs\": \"The second seat takes the faint glyph as the numeral 2. I leave it as a gap because the con-mark (ꝯ) is also possible and the ink is too faint to choose.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"b' l\", \"constrained\": \"b' l\", \"second_seat\": \"b\", \"why_it_differs\": \"The second seat leaves out the lone l at x~845 and gives no mark on the b.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"lc[...2...]'\", \"constrained\": \"lc[...2...]'\", \"second_seat\": \"lest\", \"why_it_differs\": \"The second seat reads the letters as e-s-t and drops the final mark. To me the second glyph looks like c, not e, and the last two letters are undetermined.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"D[...1...] [...1...]'\", \"constrained\": \"D[...1...] [...1...]'\", \"second_seat\": \"Do\", \"why_it_differs\": \"The second seat finishes the cut-off part of the initial as 'o' and does not record the small glyph at x~1475.\"}, {\"id\": \"D5\", \"line\": null, \"blind\": \"(not on a line: M8 initial)\", \"constrained\": \"(not on a line)\", \"second_seat\": \"Qs\", \"why_it_differs\": \"The second seat transcribes the large initial as text, 'Qs', with an 's' I can't see. I treat it as a display initial outside the numbered lines.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01HyrQoAAJ5qpgCZQWj1ewR4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01BTy2Zk2e2FcanL5RPzCJUz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01DaidnbyVVgoqs4pyGjCn11",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01UWfdBGKMgcuhcxpA2cG1XT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HyrQoAAJ5qpgCZQWj1ewR4",
+   "content": "line 2: rows 212-259, magnified x0.81; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BTy2Zk2e2FcanL5RPzCJUz",
+   "content": "line 3: rows 331-402, magnified x0.81; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DaidnbyVVgoqs4pyGjCn11",
+   "content": "line 4: rows 1227-1305, magnified x0.81; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UWfdBGKMgcuhcxpA2cG1XT",
+   "content": "line 5: rows 1311-1392, magnified x0.81; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/i00_b01__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the zoomed crops of lines 2–5. None of the five disputed spans could be filled from the ink: D1, D3 and D4 stay as gaps, and D2 and D5 keep the earlier reading. I made no bank lookups, because none of the spans had two clear candidates for a bank to choose between.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Glyph at x~1485 too faint; could be the numeral 2 or the con-mark ꝯ; ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"2\", \"ꝯ\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"b' l\", \"text\": \"b' l\", \"evidence\": \"G\", \"why\": \"Zoom shows a stroke at the top right of b and a clear separate l at x~845.\", \"authority\": null, \"rejected_rivals\": [\"b\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"lc[...2...]'\", \"text\": \"lc[...2...]'\", \"evidence\": \"unresolved\", \"why\": \"Second glyph looks like c; the joined last two letters are not clear; final mark is present.\", \"authority\": null, \"rejected_rivals\": [\"lest\"], \"glyph_count\": 2},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"D[...1...] [...1...]'\", \"text\": \"D[...1...] [...1...]'\", \"evidence\": \"unresolved\", \"why\": \"Initial is cut off at the image edge; the small double mark at x~1475 is ink and stays.\", \"authority\": null, \"rejected_rivals\": [\"Do\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": null, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"M8 is a large display Q outside the numbered lines; no s visible next to it.\", \"authority\": null, \"rejected_rivals\": [\"Qs\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 3,
+     "at": "b (x~125-160, y~365-385)",
+     "mark": "a small stroke at the top right of the b, maybe an apostrophe-type mark; I can't tell which kind"
+    },
+    {
+     "line": 4,
+     "at": "after the last letter of the word at x~760-840",
+     "mark": "an apostrophe-like hook at the top right of the final letter"
+    },
+    {
+     "line": 5,
+     "at": "small sign at x~1470-1480, y~1368",
+     "mark": "a small hook or apostrophe beside a minim"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...1...]",
+     "unresolved_spans": [
+      "x~1470-1505: one faint glyph shaped like a 2 with a stroke under it; it may be 2 or the con-mark (ꝯ)"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "b' l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lc[...2...]'",
+     "unresolved_spans": [
+      "x~790-840: two joined letters, perhaps o+r or s+t; I can't decide"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "D[...1...] [...1...]'",
+     "unresolved_spans": [
+      "the part of the D initial at x~350-397 cut off at the bottom of the image: one glyph or a flourish",
+      "x~1470-1480: one small glyph with a hook"
+     ]
+    }
+   ],
+   "context_named": "This is a display region: decorated initials and a few stray letters on a page where all other regions are painted out. Nothing is legible enough to place in the text, so I did not use the reference banks to choose between readings.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...1...]",
+     "unresolved_spans": [
+      "faint glyph at x~1490"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "b' l",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "lc[...2...]'",
+     "unresolved_spans": [
+      "2 glyphs, ambiguous"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "D[...1...] [...1...]'",
+     "unresolved_spans": [
+      "the end of the initial is cut off",
+      "small glyph at x~1475"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "text": "b' l",
+     "note": "not expanded: the mark is unclear"
+    },
+    {
+     "line": 4,
+     "text": "lc[...2...]'",
+     "note": "not expanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No reference bank was used. Every reading here comes from the letter shapes alone.",
+    "L3: the 'l' at x~845 is a single letter standing alone. It might be a numeral or a reference letter rather than part of a word.",
+    "L4: the second seat reads 'lest'. The ink shows l, c, then two joined glyphs. A long s is not clearly there, so the span stays as a gap.",
+    "M8: a large Q-type initial lies between L3 and L4 (y 1017-1180), outside every numbered line's rows. The second seat reads it as 'Qs'; I see no 's'."
+   ],
+   "unclassified_marks": [
+    "L1 (rows 8-66): only scattered dots (x~620, 840, 1058) and one vertical stroke (M5). No legible letters, so the line reading is empty.",
+    "M8/M9: a large decorated initial, a C-bowl with a descending stem, probably Q. It is a display letter and belongs to no numbered line."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: no writing; empty reading",
+     "L2: read as [...1...] (faint glyph at x~1490)",
+     "L3: read as 'b' l'",
+     "L4: read as 'lc[...2...]''",
+     "L5: read as 'D[...1...] [...1...]''"
+    ],
+    "items": [
+     "M5: not writing: a single vertical stroke near the top margin, probably ruling or a pen stroke",
+     "M6: not writing: a tiny speck or faint stroke in the L2 area",
+     "M7: not writing: a short vertical stroke in the left margin below the b",
+     "M8: a large display initial, probably Q; noted under unclassified marks and outside the numbered lines",
+     "M9: the same ink as M8 (the same bounding box): the stem and bowl of the large initial",
+     "M10: not writing: a horizontal flourish or hairline at the lower left of the M8 initial",
+     "M11: not writing: a small mark at x~1520, y~1182, perhaps a reference sign; not read as a letter",
+     "M12: not writing: a small hook next to M11, part of the same sign",
+     "M13: read in line 5 as the decorated initial D (cut off at the bottom of the image)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "[...1...]",
+     "constrained": "[...1...]",
+     "second_seat": "2",
+     "why_it_differs": "The second seat takes the faint glyph as the numeral 2. I leave it as a gap because the con-mark (ꝯ) is also possible and the ink is too faint to choose."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "b' l",
+     "constrained": "b' l",
+     "second_seat": "b",
+     "why_it_differs": "The second seat leaves out the lone l at x~845 and gives no mark on the b."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "lc[...2...]'",
+     "constrained": "lc[...2...]'",
+     "second_seat": "lest",
+     "why_it_differs": "The second seat reads the letters as e-s-t and drops the final mark. To me the second glyph looks like c, not e, and the last two letters are undetermined."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "D[...1...] [...1...]'",
+     "constrained": "D[...1...] [...1...]'",
+     "second_seat": "Do",
+     "why_it_differs": "The second seat finishes the cut-off part of the initial as 'o' and does not record the small glyph at x~1475."
+    },
+    {
+     "id": "D5",
+     "line": null,
+     "blind": "(not on a line: M8 initial)",
+     "constrained": "(not on a line)",
+     "second_seat": "Qs",
+     "why_it_differs": "The second seat transcribes the large initial as text, 'Qs', with an 's' I can't see. I treat it as a display initial outside the numbered lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Glyph at x~1485 too faint; could be the numeral 2 or the con-mark ꝯ; ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "2",
+      "ꝯ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "b' l",
+     "text": "b' l",
+     "evidence": "G",
+     "why": "Zoom shows a stroke at the top right of b and a clear separate l at x~845.",
+     "authority": null,
+     "rejected_rivals": [
+      "b"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "lc[...2...]'",
+     "text": "lc[...2...]'",
+     "evidence": "unresolved",
+     "why": "Second glyph looks like c; the joined last two letters are not clear; final mark is present.",
+     "authority": null,
+     "rejected_rivals": [
+      "lest"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "D[...1...] [...1...]'",
+     "text": "D[...1...] [...1...]'",
+     "evidence": "unresolved",
+     "why": "Initial is cut off at the image edge; the small double mark at x~1475 is ink and stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "Do"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": null,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "M8 is a large display Q outside the numbered lines; no s visible next to it.",
+     "authority": null,
+     "rejected_rivals": [
+      "Qs"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  10711,
+  4617,
+  9317
+ ],
+ "usd": 0.1389,
+ "protocol": "compact-fresh-adj"
+}

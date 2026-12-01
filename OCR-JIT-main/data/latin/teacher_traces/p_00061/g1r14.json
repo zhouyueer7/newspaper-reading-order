@@ -1,0 +1,525 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r14",
+ "unit": "g1r14",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 3 line(s), 6 item(s).\n  L1: rows 133-154 of the image\n  L2: rows 154-246 of the image; 1 small stroke(s) just off the line\n  L3: rows 280-364 of the image\n  M1: isolated, at x 141-145, y 127-130 (44% across, 32% down)\n  M2: isolated, at x 140-177, y 264-275 (44% across, 66% down)\n  M3: isolated, at x 160-166, y 273-277 (50% across, 68% down)\n  M4: interlinear, at x 157-186, y 291-311 (49% across, 73% down)\n  M5: isolated, at x 180-209, y 346-361 (56% across, 86% down)\n  M6: isolated, at x 155-159, y 351-358 (48% across, 88% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  120\n  e in q̄da\n  in q̄da p̄p̄m\n  2 mod̄i\n  oſtibꝰ procede\n  onbꝰ oꝑꝑ\n  too\n  lā dote\n  an̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"faint strokes over the minims, possibly a tilde over the second letter group\",\"position\":\"over the 2nd group, x~110-125, y~138\",\"status\":\"uncertain\"},{\"line\":2,\"sub_line\":\"a (y~160)\",\"mark\":\"horizontal bar over q\",\"position\":\"over 'q' of the 3rd group\"},{\"line\":2,\"sub_line\":\"b (y~178)\",\"mark\":\"barred-descender p (p with a stroke through the descender)\",\"position\":\"first letter of the 2nd group, x~150\"},{\"line\":2,\"sub_line\":\"c (y~197)\",\"mark\":\"stroke over or after final minim\",\"position\":\"end of 'mod', x~170\",\"status\":\"uncertain\"},{\"line\":2,\"sub_line\":\"d (y~215)\",\"mark\":\"9-shaped -us sign\",\"position\":\"after 'b' of the 1st group, x~140\"},{\"line\":2,\"sub_line\":\"d (y~215)\",\"mark\":\"pro-loop on p\",\"position\":\"first letter of the 2nd group, x~158\"},{\"line\":2,\"sub_line\":\"e (y~232)\",\"mark\":\"9-shaped -us sign\",\"position\":\"after 'b' of the 1st group, x~135\"},{\"line\":2,\"sub_line\":\"e (y~232)\",\"mark\":\"underline below the 2nd group\",\"position\":\"x~160-195, y~240\",\"status\":\"probably an emphasis or cancellation stroke, not an abbreviation\"},{\"line\":3,\"mark\":\"bar over a\",\"position\":\"over 'a' of 'la', x~170, y~318\"},{\"line\":3,\"mark\":\"bar over final minims\",\"position\":\"over the bottom group, x~185-205, y~348\",\"status\":\"uncertain\"}],\n\"blind\":[{\"line\":1,\"text\":\"[...5...]\",\"unresolved_spans\":[\"faint, about 5 glyphs: minims plus one round letter with a mark above; cannot determine\"]},{\"line\":2,\"text\":\"e in q̄d[...1...] / [...5...] ꝑp[...2...] / 2 mod[...1...] / o[...1...]tibꝰ ꝓcede / [...2...]bꝰ o[...2...]\",\"unresolved_spans\":[\"sub-line a: final glyph after q̄d\",\"sub-line b: about 5 minim-heavy glyphs before ꝑp, and 2 after it\",\"sub-line c: final glyph after mod\",\"sub-line d: the glyph after the initial o (long s or nothing)\",\"sub-line e: 2 glyphs before bꝰ; 2 glyphs after o, under the underline (d-like or p-like)\"]},{\"line\":3,\"text\":\"lā dote / [...3...]\",\"unresolved_spans\":[\"bottom group: about 3 glyphs of minims and an a-like letter\"]}],\n\"context_named\":\"A marginal note in a glossed legal manuscript. 'dote' in line 3 points to a dowry (dos) context. The notes in line 2 are short tags of the type 'in quadam', '2 modis', 'ex/omnibus procedere'. I made no bank lookups: no span had a closed rival set that the letters admitted. So nothing below is constrained by authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"[...5...]\",\"unresolved_spans\":[\"about 5 glyphs, too faint\"]},{\"line\":2,\"text\":\"e in q̄d[...1...] / [...5...] ꝑp[...2...] / 2 mod[...1...] / o[...1...]tibꝰ ꝓcede / [...2...]bꝰ o[...2...]\",\"unresolved_spans\":[\"as in the blind reading; in context I expect q̄da, but the last stroke is not determined\"]},{\"line\":3,\"text\":\"lā dote / [...3...]\",\"unresolved_spans\":[\"bottom group, about 3 glyphs\"]}],\n\"expansion\":[{\"line\":2,\"diplomatic\":\"q̄d[...1...]\",\"expansion\":\"q(ua)d[...1...]\",\"note\":\"probably quadam, but not confirmed\"},{\"line\":2,\"diplomatic\":\"o[...1...]tibꝰ\",\"expansion\":\"o[...1...]tib(us)\"},{\"line\":2,\"diplomatic\":\"ꝓcede\",\"expansion\":\"p(ro)cede\"},{\"line\":3,\"diplomatic\":\"lā\",\"expansion\":\"la(m)\",\"note\":\"or la(n); the meaning is unclear\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 2 is a block of about 5 written sub-lines merged into one checklist line. Each sub-line is separated by ' / '.\",\"'2 mod[...1...]': this looks like '2 modis', but the final glyph was not read.\",\"The underline below '[...2...]bꝰ o[...2...]' could be a cancellation and not an emphasis; I cannot decide which.\",\"There is no titulus or term-of-art resolution anywhere.\"],\n\"unclassified_marks\":[\"M4 (x157-186, y291-311): an interlinear z- or r-shaped mark above 'lā dote'. It may be a signe de renvoi (a cross-reference mark); not classified.\",\"M6 (x155-159, y351-358): a short stroke to the left of the bottom group; possibly a paragraph stroke or a stray stroke.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":\"L1\",\"answer\":\"read in line 1 as [...5...], too faint to determine\"},{\"line\":\"L2\",\"answer\":\"read in line 2 as 5 sub-lines (see diplomatic); the small stroke just off the line is the underline under sub-line e, not letters\"},{\"line\":\"L3\",\"answer\":\"read in line 3 as 'lā dote' plus the bottom group [...3...]\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"not writing: a dot or speck above line 1, possibly a ruling or prick mark\"},{\"item\":\"M2\",\"answer\":\"read as isolated letters 'too', x140-177; meaning undetermined\"},{\"item\":\"M3\",\"answer\":\"attached to 'too' (M2) as its lowest stroke\"},{\"item\":\"M4\",\"answer\":\"not determined: an interlinear z- or r-like sign, possibly a renvoi; see unclassified_marks\"},{\"item\":\"M5\",\"answer\":\"read in line 3 as the bottom group [...3...], an a-like letter plus minims with a possible bar\"},{\"item\":\"M6\",\"answer\":\"not writing determined: a short stroke before M5; see unclassified_marks\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"[...5...]\",\"constrained\":\"[...5...]\",\"second_seat\":\"120\",\"why_it_differs\":\"The second seat reads numerals; I see only faint minims and a marked round letter that I could not identify.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"e in q̄d[...1...]\",\"constrained\":\"e in q̄d[...1...]\",\"second_seat\":\"e in q̄da\",\"why_it_differs\":\"The second seat closes the final glyph as 'a'. I leave it open.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"[...5...] ꝑp[...2...]\",\"constrained\":\"[...5...] ꝑp[...2...]\",\"second_seat\":\"in q̄da p̄p̄m\",\"why_it_differs\":\"The second seat repeats 'in q̄da'. The minims could carry it, but I could not see a q. The second seat also reads the p-marks as overbars where I see a barred descender, and closes the end as 'm'.\"},{\"id\":\"D4\",\"line\":2,\"blind\":\"2 mod[...1...]\",\"constrained\":\"2 mod[...1...]\",\"second_seat\":\"2 mod̄i\",\"why_it_differs\":\"The second seat reads the final glyph as i with a mark. I left it unresolved.\"},{\"id\":\"D5\",\"line\":2,\"blind\":\"o[...1...]tibꝰ ꝓcede\",\"constrained\":\"o[...1...]tibꝰ ꝓcede\",\"second_seat\":\"oſtibꝰ procede\",\"why_it_differs\":\"The second seat reads a long s and writes 'pro' in full where I record the ꝓ mark.\"},{\"id\":\"D6\",\"line\":2,\"blind\":\"[...2...]bꝰ o[...2...]\",\"constrained\":\"[...2...]bꝰ o[...2...]\",\"second_seat\":\"onbꝰ oꝑꝑ\",\"why_it_differs\":\"The second seat reads 'on' and two barred p's. I see d- or p-like forms under the underline that I cannot decide between.\"},{\"id\":\"D7\",\"line\":\"M2\",\"blind\":\"too\",\"constrained\":\"too\",\"second_seat\":\"too\",\"why_it_differs\":\"No difference. This is recorded as an isolated item, not part of a line.\"},{\"id\":\"D8\",\"line\":\"M4\",\"blind\":\"unclassified mark\",\"constrained\":\"unclassified mark\",\"second_seat\":\"(not given)\",\"why_it_differs\":\"The second seat omits the interlinear mark.\"},{\"id\":\"D9\",\"line\":3,\"blind\":\"[...3...]\",\"constrained\":\"[...3...]\",\"second_seat\":\"an̄\",\"why_it_differs\":\"The second seat reads 'an' with a bar and omits M6. I see about 3 glyphs and leave them open.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r14__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r14 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r14: 3 line(s), 6 item(s).\n  L1: rows 133-154 of the image\n  L2: rows 154-246 of the image; 1 small stroke(s) just off the line\n  L3: rows 280-364 of the image\n  M1: isolated, at x 141-145, y 127-130 (44% across, 32% down)\n  M2: isolated, at x 140-177, y 264-275 (44% across, 66% down)\n  M3: isolated, at x 160-166, y 273-277 (50% across, 68% down)\n  M4: interlinear, at x 157-186, y 291-311 (49% across, 73% down)\n  M5: isolated, at x 180-209, y 346-361 (56% across, 86% down)\n  M6: isolated, at x 155-159, y 351-358 (48% across, 88% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...5...]\", \"constrained\": \"[...5...]\", \"second_seat\": \"120\", \"why_it_differs\": \"The second seat reads numerals; I see only faint minims and a marked round letter that I could not identify.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"e in q̄d[...1...]\", \"constrained\": \"e in q̄d[...1...]\", \"second_seat\": \"e in q̄da\", \"why_it_differs\": \"The second seat closes the final glyph as 'a'. I leave it open.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"[...5...] ꝑp[...2...]\", \"constrained\": \"[...5...] ꝑp[...2...]\", \"second_seat\": \"in q̄da p̄p̄m\", \"why_it_differs\": \"The second seat repeats 'in q̄da'. The minims could carry it, but I could not see a q. The second seat also reads the p-marks as overbars where I see a barred descender, and closes the end as 'm'.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"2 mod[...1...]\", \"constrained\": \"2 mod[...1...]\", \"second_seat\": \"2 mod̄i\", \"why_it_differs\": \"The second seat reads the final glyph as i with a mark. I left it unresolved.\"}, {\"id\": \"D5\", \"line\": 2, \"blind\": \"o[...1...]tibꝰ ꝓcede\", \"constrained\": \"o[...1...]tibꝰ ꝓcede\", \"second_seat\": \"oſtibꝰ procede\", \"why_it_differs\": \"The second seat reads a long s and writes 'pro' in full where I record the ꝓ mark.\"}, {\"id\": \"D6\", \"line\": 2, \"blind\": \"[...2...]bꝰ o[...2...]\", \"constrained\": \"[...2...]bꝰ o[...2...]\", \"second_seat\": \"onbꝰ oꝑꝑ\", \"why_it_differs\": \"The second seat reads 'on' and two barred p's. I see d- or p-like forms under the underline that I cannot decide between.\"}, {\"id\": \"D7\", \"line\": \"M2\", \"blind\": \"too\", \"constrained\": \"too\", \"second_seat\": \"too\", \"why_it_differs\": \"No difference. This is recorded as an isolated item, not part of a line.\"}, {\"id\": \"D8\", \"line\": \"M4\", \"blind\": \"unclassified mark\", \"constrained\": \"unclassified mark\", \"second_seat\": \"(not given)\", \"why_it_differs\": \"The second seat omits the interlinear mark.\"}, {\"id\": \"D9\", \"line\": 3, \"blind\": \"[...3...]\", \"constrained\": \"[...3...]\", \"second_seat\": \"an̄\", \"why_it_differs\": \"The second seat reads 'an' with a bar and omits M6. I see about 3 glyphs and leave them open.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_017Vb35F2RgT8gLUZryadv8i",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01LPNDMsyF6hTNq5kKBK5QHK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01S9aavLPGXqiegvQRJzXunW",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017Vb35F2RgT8gLUZryadv8i",
+   "content": "line 1: rows 125-162, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LPNDMsyF6hTNq5kKBK5QHK",
+   "content": "line 2: rows 146-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S9aavLPGXqiegvQRJzXunW",
+   "content": "line 3: rows 272-372, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r14__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r14__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r14__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled one of the nine items from the ink (D9, and that only partly). D8 is decided as not writing, and the other seven stay open with their glyph counts. No reference bank was used, because none of the letter shapes left a short list of candidates for a bank to choose between.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...5...]\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"Faint strokes look like r-rotunda/t shapes plus a dot, not clearly numerals. The ink does not decide the letters.\", \"authority\": null, \"rejected_rivals\": [\"120\"], \"glyph_count\": 5},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"e in q̄d[...1...]\", \"text\": \"e in q̄d[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The last glyph after d merges into a stroke; I cannot securely close it as a.\", \"authority\": null, \"rejected_rivals\": [\"e in q̄da\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"[...5...] ꝑp[...2...]\", \"text\": \"[...5...] ꝑp[...2...]\", \"evidence\": \"unresolved\", \"why\": \"No q visible in the minim cluster; I cannot tell a barred descender from an overbar; the end is not legible.\", \"authority\": null, \"rejected_rivals\": [\"in q̄da p̄p̄m\"], \"glyph_count\": 7},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"2 mod[...1...]\", \"text\": \"2 mod[...1...]\", \"evidence\": \"unresolved\", \"why\": \"After d come dotted strokes (·i·?). I cannot tell whether that is an i with a mark or punctuation.\", \"authority\": null, \"rejected_rivals\": [\"2 mod̄i\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 2, \"span\": \"o[...1...]tibꝰ ꝓcede\", \"text\": \"o[...1...]tibꝰ ꝓcede\", \"evidence\": \"unresolved\", \"why\": \"The second glyph does not clearly show a long-s shaft. Keep ꝓ: diplomatic, do not expand.\", \"authority\": null, \"rejected_rivals\": [\"oſtibꝰ procede\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 2, \"span\": \"[...2...]bꝰ o[...2...]\", \"text\": \"[...2...]bꝰ o[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The underlined forms could be d or p; the first two glyphs are blotted. Nothing decides between them.\", \"authority\": null, \"rejected_rivals\": [\"onbꝰ oꝑꝑ\"], \"glyph_count\": 4},\n{\"id\": \"D7\", \"line\": \"M2\", \"span\": \"too\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"The first stroke could be a crossed T or the numeral 1; only part of it shows in the crop. Two readers agreeing does not settle it.\", \"authority\": null, \"rejected_rivals\": [\"too\", \"100\"], \"glyph_count\": 3},\n{\"id\": \"D8\", \"line\": \"M4\", \"span\": \"\", \"text\": \"not writing: unclassified interlinear mark (short z-like stroke above line 3)\", \"evidence\": \"G\", \"why\": \"A single short stroke, a signe-de-renvoi or tick, with no letter form. It goes in unclassified_marks.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 3, \"span\": \"[...3...]\", \"text\": \"[...1...]an̄\", \"evidence\": \"G\", \"why\": \"The zoom shows a, then n with an overbar. The first small mark (M6) stays unread.\", \"authority\": null, \"rejected_rivals\": [\"an̄ (omitting M6)\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "faint strokes over the minims, possibly a tilde over the second letter group",
+     "position": "over the 2nd group, x~110-125, y~138",
+     "status": "uncertain"
+    },
+    {
+     "line": 2,
+     "sub_line": "a (y~160)",
+     "mark": "horizontal bar over q",
+     "position": "over 'q' of the 3rd group"
+    },
+    {
+     "line": 2,
+     "sub_line": "b (y~178)",
+     "mark": "barred-descender p (p with a stroke through the descender)",
+     "position": "first letter of the 2nd group, x~150"
+    },
+    {
+     "line": 2,
+     "sub_line": "c (y~197)",
+     "mark": "stroke over or after final minim",
+     "position": "end of 'mod', x~170",
+     "status": "uncertain"
+    },
+    {
+     "line": 2,
+     "sub_line": "d (y~215)",
+     "mark": "9-shaped -us sign",
+     "position": "after 'b' of the 1st group, x~140"
+    },
+    {
+     "line": 2,
+     "sub_line": "d (y~215)",
+     "mark": "pro-loop on p",
+     "position": "first letter of the 2nd group, x~158"
+    },
+    {
+     "line": 2,
+     "sub_line": "e (y~232)",
+     "mark": "9-shaped -us sign",
+     "position": "after 'b' of the 1st group, x~135"
+    },
+    {
+     "line": 2,
+     "sub_line": "e (y~232)",
+     "mark": "underline below the 2nd group",
+     "position": "x~160-195, y~240",
+     "status": "probably an emphasis or cancellation stroke, not an abbreviation"
+    },
+    {
+     "line": 3,
+     "mark": "bar over a",
+     "position": "over 'a' of 'la', x~170, y~318"
+    },
+    {
+     "line": 3,
+     "mark": "bar over final minims",
+     "position": "over the bottom group, x~185-205, y~348",
+     "status": "uncertain"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...5...]",
+     "unresolved_spans": [
+      "faint, about 5 glyphs: minims plus one round letter with a mark above; cannot determine"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "e in q̄d[...1...] / [...5...] ꝑp[...2...] / 2 mod[...1...] / o[...1...]tibꝰ ꝓcede / [...2...]bꝰ o[...2...]",
+     "unresolved_spans": [
+      "sub-line a: final glyph after q̄d",
+      "sub-line b: about 5 minim-heavy glyphs before ꝑp, and 2 after it",
+      "sub-line c: final glyph after mod",
+      "sub-line d: the glyph after the initial o (long s or nothing)",
+      "sub-line e: 2 glyphs before bꝰ; 2 glyphs after o, under the underline (d-like or p-like)"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "lā dote / [...3...]",
+     "unresolved_spans": [
+      "bottom group: about 3 glyphs of minims and an a-like letter"
+     ]
+    }
+   ],
+   "context_named": "A marginal note in a glossed legal manuscript. 'dote' in line 3 points to a dowry (dos) context. The notes in line 2 are short tags of the type 'in quadam', '2 modis', 'ex/omnibus procedere'. I made no bank lookups: no span had a closed rival set that the letters admitted. So nothing below is constrained by authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...5...]",
+     "unresolved_spans": [
+      "about 5 glyphs, too faint"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "e in q̄d[...1...] / [...5...] ꝑp[...2...] / 2 mod[...1...] / o[...1...]tibꝰ ꝓcede / [...2...]bꝰ o[...2...]",
+     "unresolved_spans": [
+      "as in the blind reading; in context I expect q̄da, but the last stroke is not determined"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "lā dote / [...3...]",
+     "unresolved_spans": [
+      "bottom group, about 3 glyphs"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "diplomatic": "q̄d[...1...]",
+     "expansion": "q(ua)d[...1...]",
+     "note": "probably quadam, but not confirmed"
+    },
+    {
+     "line": 2,
+     "diplomatic": "o[...1...]tibꝰ",
+     "expansion": "o[...1...]tib(us)"
+    },
+    {
+     "line": 2,
+     "diplomatic": "ꝓcede",
+     "expansion": "p(ro)cede"
+    },
+    {
+     "line": 3,
+     "diplomatic": "lā",
+     "expansion": "la(m)",
+     "note": "or la(n); the meaning is unclear"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 2 is a block of about 5 written sub-lines merged into one checklist line. Each sub-line is separated by ' / '.",
+    "'2 mod[...1...]': this looks like '2 modis', but the final glyph was not read.",
+    "The underline below '[...2...]bꝰ o[...2...]' could be a cancellation and not an emphasis; I cannot decide which.",
+    "There is no titulus or term-of-art resolution anywhere."
+   ],
+   "unclassified_marks": [
+    "M4 (x157-186, y291-311): an interlinear z- or r-shaped mark above 'lā dote'. It may be a signe de renvoi (a cross-reference mark); not classified.",
+    "M6 (x155-159, y351-358): a short stroke to the left of the bottom group; possibly a paragraph stroke or a stray stroke."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as [...5...], too faint to determine"
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as 5 sub-lines (see diplomatic); the small stroke just off the line is the underline under sub-line e, not letters"
+     },
+     {
+      "line": "L3",
+      "answer": "read in line 3 as 'lā dote' plus the bottom group [...3...]"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: a dot or speck above line 1, possibly a ruling or prick mark"
+     },
+     {
+      "item": "M2",
+      "answer": "read as isolated letters 'too', x140-177; meaning undetermined"
+     },
+     {
+      "item": "M3",
+      "answer": "attached to 'too' (M2) as its lowest stroke"
+     },
+     {
+      "item": "M4",
+      "answer": "not determined: an interlinear z- or r-like sign, possibly a renvoi; see unclassified_marks"
+     },
+     {
+      "item": "M5",
+      "answer": "read in line 3 as the bottom group [...3...], an a-like letter plus minims with a possible bar"
+     },
+     {
+      "item": "M6",
+      "answer": "not writing determined: a short stroke before M5; see unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...5...]",
+     "constrained": "[...5...]",
+     "second_seat": "120",
+     "why_it_differs": "The second seat reads numerals; I see only faint minims and a marked round letter that I could not identify."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "e in q̄d[...1...]",
+     "constrained": "e in q̄d[...1...]",
+     "second_seat": "e in q̄da",
+     "why_it_differs": "The second seat closes the final glyph as 'a'. I leave it open."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "[...5...] ꝑp[...2...]",
+     "constrained": "[...5...] ꝑp[...2...]",
+     "second_seat": "in q̄da p̄p̄m",
+     "why_it_differs": "The second seat repeats 'in q̄da'. The minims could carry it, but I could not see a q. The second seat also reads the p-marks as overbars where I see a barred descender, and closes the end as 'm'."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "2 mod[...1...]",
+     "constrained": "2 mod[...1...]",
+     "second_seat": "2 mod̄i",
+     "why_it_differs": "The second seat reads the final glyph as i with a mark. I left it unresolved."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "o[...1...]tibꝰ ꝓcede",
+     "constrained": "o[...1...]tibꝰ ꝓcede",
+     "second_seat": "oſtibꝰ procede",
+     "why_it_differs": "The second seat reads a long s and writes 'pro' in full where I record the ꝓ mark."
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "blind": "[...2...]bꝰ o[...2...]",
+     "constrained": "[...2...]bꝰ o[...2...]",
+     "second_seat": "onbꝰ oꝑꝑ",
+     "why_it_differs": "The second seat reads 'on' and two barred p's. I see d- or p-like forms under the underline that I cannot decide between."
+    },
+    {
+     "id": "D7",
+     "line": "M2",
+     "blind": "too",
+     "constrained": "too",
+     "second_seat": "too",
+     "why_it_differs": "No difference. This is recorded as an isolated item, not part of a line."
+    },
+    {
+     "id": "D8",
+     "line": "M4",
+     "blind": "unclassified mark",
+     "constrained": "unclassified mark",
+     "second_seat": "(not given)",
+     "why_it_differs": "The second seat omits the interlinear mark."
+    },
+    {
+     "id": "D9",
+     "line": 3,
+     "blind": "[...3...]",
+     "constrained": "[...3...]",
+     "second_seat": "an̄",
+     "why_it_differs": "The second seat reads 'an' with a bar and omits M6. I see about 3 glyphs and leave them open."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...5...]",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Faint strokes look like r-rotunda/t shapes plus a dot, not clearly numerals. The ink does not decide the letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "120"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "e in q̄d[...1...]",
+     "text": "e in q̄d[...1...]",
+     "evidence": "unresolved",
+     "why": "The last glyph after d merges into a stroke; I cannot securely close it as a.",
+     "authority": null,
+     "rejected_rivals": [
+      "e in q̄da"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...5...] ꝑp[...2...]",
+     "text": "[...5...] ꝑp[...2...]",
+     "evidence": "unresolved",
+     "why": "No q visible in the minim cluster; I cannot tell a barred descender from an overbar; the end is not legible.",
+     "authority": null,
+     "rejected_rivals": [
+      "in q̄da p̄p̄m"
+     ],
+     "glyph_count": 7
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "2 mod[...1...]",
+     "text": "2 mod[...1...]",
+     "evidence": "unresolved",
+     "why": "After d come dotted strokes (·i·?). I cannot tell whether that is an i with a mark or punctuation.",
+     "authority": null,
+     "rejected_rivals": [
+      "2 mod̄i"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "o[...1...]tibꝰ ꝓcede",
+     "text": "o[...1...]tibꝰ ꝓcede",
+     "evidence": "unresolved",
+     "why": "The second glyph does not clearly show a long-s shaft. Keep ꝓ: diplomatic, do not expand.",
+     "authority": null,
+     "rejected_rivals": [
+      "oſtibꝰ procede"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 2,
+     "span": "[...2...]bꝰ o[...2...]",
+     "text": "[...2...]bꝰ o[...2...]",
+     "evidence": "unresolved",
+     "why": "The underlined forms could be d or p; the first two glyphs are blotted. Nothing decides between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "onbꝰ oꝑꝑ"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D7",
+     "line": "M2",
+     "span": "too",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "The first stroke could be a crossed T or the numeral 1; only part of it shows in the crop. Two readers agreeing does not settle it.",
+     "authority": null,
+     "rejected_rivals": [
+      "too",
+      "100"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D8",
+     "line": "M4",
+     "span": "",
+     "text": "not writing: unclassified interlinear mark (short z-like stroke above line 3)",
+     "evidence": "G",
+     "why": "A single short stroke, a signe-de-renvoi or tick, with no letter form. It goes in unclassified_marks.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 3,
+     "span": "[...3...]",
+     "text": "[...1...]an̄",
+     "evidence": "G",
+     "why": "The zoom shows a, then n with an overbar. The first small mark (M6) stays unread.",
+     "authority": null,
+     "rejected_rivals": [
+      "an̄ (omitting M6)"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  3835,
+  6645,
+  6207
+ ],
+ "usd": 0.1507,
+ "protocol": "compact-fresh-adj"
+}

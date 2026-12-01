@@ -1,0 +1,509 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r01",
+ "unit": "g0r01_b03",
+ "first_line": 17,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 1 item(s).\n  L1: rows 8-54 of the image\n  L2: rows 54-98 of the image\n  L3: rows 98-142 of the image\n  L4: rows 142-185 of the image\n  L5: rows 185-235 of the image\n  L6: rows 235-276 of the image\n  L7: rows 276-320 of the image; 1 small stroke(s) just off the line\n  L8: rows 320-364 of the image; 3 small stroke(s) just off the line\n  M1: interlinear, at x 445-467, y 142-149 (57% across, 38% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſunt ſecuti. ſeqꝛ hujon̄is qui\n  apollinaris nel eutichetis\n  priſicatem ſecuntur illis pe\n  nis q̄d morum retro princi\n  pum conſtitucionibꝰ s̄. apo\n  llinaristas nel ſeremitatis\n  uē poſtmolum ſcīcē cͣ ēti\n  chianistas nel hanc ip̄a. au\n  gutiffima lege cͣ eoſdem de\n  ciere ſunt nouint ſe cē plec\n  tendos. idm̄to apollinariste\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"mark_layer\": [\n    {\"line\": 2, \"where\": \"word 1, initial p\", \"mark\": \"stroke through or attached to the descender of p (p-with-stroke class); not expanded\"},\n    {\"line\": 2, \"where\": \"word 2, after secunt-\", \"mark\": \"possible final -ur/-tur sign; its shape is not certain\"},\n    {\"line\": 3, \"where\": \"word 2, q\", \"mark\": \"superscript stroke or bar over q, followed by a d-like glyph\"},\n    {\"line\": 4, \"where\": \"word 2, final -b\", \"mark\": \"-us sign (ꝰ-type) after b\"},\n    {\"line\": 4, \"where\": \"word 3\", \"mark\": \"free-standing 3-/z-shaped sign (ꝫ type) with a dot after it; interlinear stroke M1 above it\"},\n    {\"line\": 6, \"where\": \"word 1, u-e\", \"mark\": \"bar over e\"},\n    {\"line\": 6, \"where\": \"word 3, scice\", \"mark\": \"bar over the c-i-c group and a hooked mark over the final e\"},\n    {\"line\": 6, \"where\": \"word 4, ec\", \"mark\": \"bars over both letters\"},\n    {\"line\": 6, \"where\": \"word 5, eti\", \"mark\": \"bar over e\"},\n    {\"line\": 7, \"where\": \"word 4, ipa\", \"mark\": \"bar over final a (this is the small stroke just off the line)\"},\n    {\"line\": 8, \"where\": \"word 3, ec\", \"mark\": \"bars over both letters (part of the strokes just off the line)\"}\n  ],\n  \"blind\": [\n    {\"line\": 1, \"text\": \"apollinaris nel eutichetis\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"p[...1...]sitatem secunt[...1...] illis pe\", \"unresolved_spans\": [\"after p: one glyph, u or ui with a superscript, [...1...]\", \"end of secunt-: abbreviation sign, [...1...]\"]},\n    {\"line\": 3, \"text\": \"nis q[...1...] inorum retro princi\", \"unresolved_spans\": [\"after the barred q: one d-like glyph or a separate mark, [...1...]\"]},\n    {\"line\": 4, \"text\": \"pum constitucionibꝰ [...1...]. apo\", \"unresolved_spans\": [\"3-/z-shaped sign with M1 above, [...1...]\"]},\n    {\"line\": 5, \"text\": \"llinaristas nel serenitatis si\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"ue postmodum scice ec eti\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"chianistas nel hanc ipa au\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"gustissima lege ec eosdem de\", \"unresolved_spans\": []}\n  ],\n  \"context_named\": \"A constitution against followers of Apollinaris and Eutyches, threatening the penalties set out in the constitutions of earlier emperors. The rubric was not read in this region, so no titulus lookup was made.\",\n  \"diplomatic\": [\n    {\"line\": 1, \"text\": \"apollinaris nel eutichetis\", \"unresolved_spans\": []},\n    {\"line\": 2, \"text\": \"p̄[...1...]sitatem secunt[...1...] illis pe\", \"unresolved_spans\": [\"[...1...] after p\", \"[...1...] after secunt\"]},\n    {\"line\": 3, \"text\": \"nis q̄[...1...] inorum retro princi\", \"unresolved_spans\": [\"[...1...] after q̄\"]},\n    {\"line\": 4, \"text\": \"pum constitucionibꝰ [...1...]. apo\", \"unresolved_spans\": [\"[...1...] the sign with M1\"]},\n    {\"line\": 5, \"text\": \"llinaristas nel serenitatis si\", \"unresolved_spans\": []},\n    {\"line\": 6, \"text\": \"uē postmodum sc̄ic̄ẽ ēc̄ ēti\", \"unresolved_spans\": []},\n    {\"line\": 7, \"text\": \"chianistas nel hanc ipā au\", \"unresolved_spans\": []},\n    {\"line\": 8, \"text\": \"gustissima lege ēc̄ eosdem de\", \"unresolved_spans\": []}\n  ],\n  \"expansion\": [\n    {\"line\": 1, \"text\": \"Apollinaris uel Eutichetis\"},\n    {\"line\": 2, \"text\": \"[...1...]sitatem secunt[...1...] illis pe-\"},\n    {\"line\": 3, \"text\": \"-nis q[...1...] inorum retro princi-\"},\n    {\"line\": 4, \"text\": \"-pum constitucionibus [...1...]. Apo-\"},\n    {\"line\": 5, \"text\": \"-llinaristas uel serenitatis si-\"},\n    {\"line\": 6, \"text\": \"-ue postmodum [...4...] [...2...] eti-\"},\n    {\"line\": 7, \"text\": \"-chianistas uel hanc ip[...1...] au-\"},\n    {\"line\": 8, \"text\": \"-gustissima lege [...2...] eosdem de-\"}\n  ],\n  \"constrained_by_authority\": [],\n  \"flags\": [\n    \"I did not consult the authority banks. No reading here was chosen by an inventory or doctrine lookup.\",\n    \"Throughout, n and u look the same: 'nel' is written as seen and expanded as 'uel' only because the letters are identical.\",\n    \"L1 and L8: the first letter of 'eutichetis' and of 'eosdem' could be read as e or c.\",\n    \"L2 word 1: the stroked p plus the next glyph may stand for 'per-' but is left unresolved.\",\n    \"L3: the reading 'inorum' may have lost a letter (possibly 'in eorum'); the ink shows no e.\",\n    \"L5-6: 'si-' and 'ue' are joined across the line break as 'siue', based on how the letters sit.\",\n    \"L6 'sc̄ic̄ẽ', and the barred 'ec' in L6 and L8: the abbreviations are not expanded.\"\n  ],\n  \"unclassified_marks\": [],\n  \"ink_checklist\": {\n    \"lines\": [\n      \"L1 read as 'apollinaris nel eutichetis'\",\n      \"L2 read as 'p̄[...1...]sitatem secunt[...1...] illis pe'\",\n      \"L3 read as 'nis q̄[...1...] inorum retro princi'\",\n      \"L4 read as 'pum constitucionibꝰ [...1...]. apo'\",\n      \"L5 read as 'llinaristas nel serenitatis si'\",\n      \"L6 read as 'uē postmodum sc̄ic̄ẽ ēc̄ ēti'\",\n      \"L7 read as 'chianistas nel hanc ipā au'; the small stroke just off the line is attached to 'ipā' as its bar\",\n      \"L8 read as 'gustissima lege ēc̄ eosdem de'; the 3 small strokes are the bars over 'ēc̄' and stray tops of letters, not separate writing\"\n    ],\n    \"items\": [\n      \"M1 (x 445-467, y 142-149): attached to the 3-/z-shaped sign in L4 as a superscript bar; not expanded\"\n    ]\n  },\n  \"disagreements\": [\n    {\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ſunt ſecuti. ſeqꝛ hujon̄is qui\", \"why_it_differs\": \"The second seat has a line before L1 that is not part of this region's ink.\"},\n    {\"id\": \"D2\", \"line\": 2, \"blind\": \"p[...1...]sitatem\", \"constrained\": \"p̄[...1...]sitatem\", \"second_seat\": \"priſicatem\", \"why_it_differs\": \"The second seat reads r-i-s-i-c where I see a stroked p, one uncertain glyph, and t.\"},\n    {\"id\": \"D3\", \"line\": 2, \"blind\": \"secunt[...1...]\", \"constrained\": \"secunt[...1...]\", \"second_seat\": \"ſecuntur\", \"why_it_differs\": \"The second seat writes out the ending; I left the final sign unresolved.\"},\n    {\"id\": \"D4\", \"line\": 3, \"blind\": \"q[...1...] inorum\", \"constrained\": \"q̄[...1...] inorum\", \"second_seat\": \"q̄d morum\", \"why_it_differs\": \"Disputed: whether the glyph after q̄ is a d, and whether the next word is 'in-' or 'm-'.\"},\n    {\"id\": \"D5\", \"line\": 4, \"blind\": \"[...1...].\", \"constrained\": \"[...1...].\", \"second_seat\": \"s̄.\", \"why_it_differs\": \"The second seat reads the 3-/z sign plus M1 as a barred s; I left it unresolved.\"},\n    {\"id\": \"D6\", \"line\": 5, \"blind\": \"serenitatis si\", \"constrained\": \"serenitatis si\", \"second_seat\": \"ſeremitatis\", \"why_it_differs\": \"The second seat reads 'ni' as 'mi' (minim count) and does not have the final 'si'.\"},\n    {\"id\": \"D7\", \"line\": 6, \"blind\": \"ue postmodum scice ec eti\", \"constrained\": \"uē postmodum sc̄ic̄ẽ ēc̄ ēti\", \"second_seat\": \"uē poſtmolum ſcīcē cͣ ēti\", \"why_it_differs\": \"We differ on d versus l in 'postmodum', on where the marks sit in 'scice', and on whether the next word is 'ec' or 'cͣ'.\"},\n    {\"id\": \"D8\", \"line\": 7, \"blind\": \"hanc ipa au\", \"constrained\": \"hanc ipā au\", \"second_seat\": \"hanc ip̄a. au\", \"why_it_differs\": \"We put the bar on different letters (over a versus over p), and the second seat adds a point after the word.\"},\n    {\"id\": \"D9\", \"line\": 8, \"blind\": \"gustissima lege ec eosdem de\", \"constrained\": \"gustissima lege ēc̄ eosdem de\", \"second_seat\": \"gutiffima lege cͣ eoſdem de\", \"why_it_differs\": \"The second seat leaves out the s in 'gust-', reads long s as f, and reads 'cͣ' where I read 'ēc̄'.\"},\n    {\"id\": \"D10\", \"line\": 9, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ciere ſunt nouint ſe cē plec / tendos. idm̄to apollinariste\", \"why_it_differs\": \"The second seat has two lines after L8 that are outside this region.\"}\n  ]\n}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b03: 8 line(s), 1 item(s).\n  L1: rows 8-54 of the image\n  L2: rows 54-98 of the image\n  L3: rows 98-142 of the image\n  L4: rows 142-185 of the image\n  L5: rows 185-235 of the image\n  L6: rows 235-276 of the image\n  L7: rows 276-320 of the image; 1 small stroke(s) just off the line\n  L8: rows 320-364 of the image; 3 small stroke(s) just off the line\n  M1: interlinear, at x 445-467, y 142-149 (57% across, 38% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ſunt ſecuti. ſeqꝛ hujon̄is qui\", \"why_it_differs\": \"The second seat has a line before L1 that is not part of this region's ink.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"p[...1...]sitatem\", \"constrained\": \"p̄[...1...]sitatem\", \"second_seat\": \"priſicatem\", \"why_it_differs\": \"The second seat reads r-i-s-i-c where I see a stroked p, one uncertain glyph, and t.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"secunt[...1...]\", \"constrained\": \"secunt[...1...]\", \"second_seat\": \"ſecuntur\", \"why_it_differs\": \"The second seat writes out the ending; I left the final sign unresolved.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"q[...1...] inorum\", \"constrained\": \"q̄[...1...] inorum\", \"second_seat\": \"q̄d morum\", \"why_it_differs\": \"Disputed: whether the glyph after q̄ is a d, and whether the next word is 'in-' or 'm-'.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"[...1...].\", \"constrained\": \"[...1...].\", \"second_seat\": \"s̄.\", \"why_it_differs\": \"The second seat reads the 3-/z sign plus M1 as a barred s; I left it unresolved.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"serenitatis si\", \"constrained\": \"serenitatis si\", \"second_seat\": \"ſeremitatis\", \"why_it_differs\": \"The second seat reads 'ni' as 'mi' (minim count) and does not have the final 'si'.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"ue postmodum scice ec eti\", \"constrained\": \"uē postmodum sc̄ic̄ẽ ēc̄ ēti\", \"second_seat\": \"uē poſtmolum ſcīcē cͣ ēti\", \"why_it_differs\": \"We differ on d versus l in 'postmodum', on where the marks sit in 'scice', and on whether the next word is 'ec' or 'cͣ'.\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"hanc ipa au\", \"constrained\": \"hanc ipā au\", \"second_seat\": \"hanc ip̄a. au\", \"why_it_differs\": \"We put the bar on different letters (over a versus over p), and the second seat adds a point after the word.\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"gustissima lege ec eosdem de\", \"constrained\": \"gustissima lege ēc̄ eosdem de\", \"second_seat\": \"gutiffima lege cͣ eoſdem de\", \"why_it_differs\": \"The second seat leaves out the s in 'gust-', reads long s as f, and reads 'cͣ' where I read 'ēc̄'.\"}, {\"id\": \"D10\", \"line\": 9, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"ciere ſunt nouint ſe cē plec / tendos. idm̄to apollinariste\", \"why_it_differs\": \"The second seat has two lines after L8 that are outside this region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01LYfo4DhiuCySguMkWTF8tg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_014c2xYt9sabpjcCRsCYgDMf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01PobhLZCB9Pfyx9Cy7akXQm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_0151fj3ajFmu4CbuSj3mvZxD",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_017n1riydXxb65FKc9gV4AK9",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Fdo7CY1dxaTuZz7LotEv99",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01AdNVzqujdmdR3giFDPdbfV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LYfo4DhiuCySguMkWTF8tg",
+   "content": "line 2: rows 46-106, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014c2xYt9sabpjcCRsCYgDMf",
+   "content": "line 3: rows 90-150, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PobhLZCB9Pfyx9Cy7akXQm",
+   "content": "line 4: rows 134-193, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0151fj3ajFmu4CbuSj3mvZxD",
+   "content": "line 5: rows 177-243, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017n1riydXxb65FKc9gV4AK9",
+   "content": "line 6: rows 227-284, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Fdo7CY1dxaTuZz7LotEv99",
+   "content": "line 7: rows 268-328, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AdNVzqujdmdR3giFDPdbfV",
+   "content": "line 8: rows 312-372, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00066/g0r01_b03__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "where": "word 1, initial p",
+     "mark": "stroke through or attached to the descender of p (p-with-stroke class); not expanded"
+    },
+    {
+     "line": 2,
+     "where": "word 2, after secunt-",
+     "mark": "possible final -ur/-tur sign; its shape is not certain"
+    },
+    {
+     "line": 3,
+     "where": "word 2, q",
+     "mark": "superscript stroke or bar over q, followed by a d-like glyph"
+    },
+    {
+     "line": 4,
+     "where": "word 2, final -b",
+     "mark": "-us sign (ꝰ-type) after b"
+    },
+    {
+     "line": 4,
+     "where": "word 3",
+     "mark": "free-standing 3-/z-shaped sign (ꝫ type) with a dot after it; interlinear stroke M1 above it"
+    },
+    {
+     "line": 6,
+     "where": "word 1, u-e",
+     "mark": "bar over e"
+    },
+    {
+     "line": 6,
+     "where": "word 3, scice",
+     "mark": "bar over the c-i-c group and a hooked mark over the final e"
+    },
+    {
+     "line": 6,
+     "where": "word 4, ec",
+     "mark": "bars over both letters"
+    },
+    {
+     "line": 6,
+     "where": "word 5, eti",
+     "mark": "bar over e"
+    },
+    {
+     "line": 7,
+     "where": "word 4, ipa",
+     "mark": "bar over final a (this is the small stroke just off the line)"
+    },
+    {
+     "line": 8,
+     "where": "word 3, ec",
+     "mark": "bars over both letters (part of the strokes just off the line)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "apollinaris nel eutichetis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "p[...1...]sitatem secunt[...1...] illis pe",
+     "unresolved_spans": [
+      "after p: one glyph, u or ui with a superscript, [...1...]",
+      "end of secunt-: abbreviation sign, [...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "nis q[...1...] inorum retro princi",
+     "unresolved_spans": [
+      "after the barred q: one d-like glyph or a separate mark, [...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "pum constitucionibꝰ [...1...]. apo",
+     "unresolved_spans": [
+      "3-/z-shaped sign with M1 above, [...1...]"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "llinaristas nel serenitatis si",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ue postmodum scice ec eti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "chianistas nel hanc ipa au",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gustissima lege ec eosdem de",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A constitution against followers of Apollinaris and Eutyches, threatening the penalties set out in the constitutions of earlier emperors. The rubric was not read in this region, so no titulus lookup was made.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "apollinaris nel eutichetis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "p̄[...1...]sitatem secunt[...1...] illis pe",
+     "unresolved_spans": [
+      "[...1...] after p",
+      "[...1...] after secunt"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "nis q̄[...1...] inorum retro princi",
+     "unresolved_spans": [
+      "[...1...] after q̄"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "pum constitucionibꝰ [...1...]. apo",
+     "unresolved_spans": [
+      "[...1...] the sign with M1"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "llinaristas nel serenitatis si",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "uē postmodum sc̄ic̄ẽ ēc̄ ēti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "chianistas nel hanc ipā au",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "gustissima lege ēc̄ eosdem de",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "Apollinaris uel Eutichetis"
+    },
+    {
+     "line": 2,
+     "text": "[...1...]sitatem secunt[...1...] illis pe-"
+    },
+    {
+     "line": 3,
+     "text": "-nis q[...1...] inorum retro princi-"
+    },
+    {
+     "line": 4,
+     "text": "-pum constitucionibus [...1...]. Apo-"
+    },
+    {
+     "line": 5,
+     "text": "-llinaristas uel serenitatis si-"
+    },
+    {
+     "line": 6,
+     "text": "-ue postmodum [...4...] [...2...] eti-"
+    },
+    {
+     "line": 7,
+     "text": "-chianistas uel hanc ip[...1...] au-"
+    },
+    {
+     "line": 8,
+     "text": "-gustissima lege [...2...] eosdem de-"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult the authority banks. No reading here was chosen by an inventory or doctrine lookup.",
+    "Throughout, n and u look the same: 'nel' is written as seen and expanded as 'uel' only because the letters are identical.",
+    "L1 and L8: the first letter of 'eutichetis' and of 'eosdem' could be read as e or c.",
+    "L2 word 1: the stroked p plus the next glyph may stand for 'per-' but is left unresolved.",
+    "L3: the reading 'inorum' may have lost a letter (possibly 'in eorum'); the ink shows no e.",
+    "L5-6: 'si-' and 'ue' are joined across the line break as 'siue', based on how the letters sit.",
+    "L6 'sc̄ic̄ẽ', and the barred 'ec' in L6 and L8: the abbreviations are not expanded."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'apollinaris nel eutichetis'",
+     "L2 read as 'p̄[...1...]sitatem secunt[...1...] illis pe'",
+     "L3 read as 'nis q̄[...1...] inorum retro princi'",
+     "L4 read as 'pum constitucionibꝰ [...1...]. apo'",
+     "L5 read as 'llinaristas nel serenitatis si'",
+     "L6 read as 'uē postmodum sc̄ic̄ẽ ēc̄ ēti'",
+     "L7 read as 'chianistas nel hanc ipā au'; the small stroke just off the line is attached to 'ipā' as its bar",
+     "L8 read as 'gustissima lege ēc̄ eosdem de'; the 3 small strokes are the bars over 'ēc̄' and stray tops of letters, not separate writing"
+    ],
+    "items": [
+     "M1 (x 445-467, y 142-149): attached to the 3-/z-shaped sign in L4 as a superscript bar; not expanded"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "ſunt ſecuti. ſeqꝛ hujon̄is qui",
+     "why_it_differs": "The second seat has a line before L1 that is not part of this region's ink."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "p[...1...]sitatem",
+     "constrained": "p̄[...1...]sitatem",
+     "second_seat": "priſicatem",
+     "why_it_differs": "The second seat reads r-i-s-i-c where I see a stroked p, one uncertain glyph, and t."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "secunt[...1...]",
+     "constrained": "secunt[...1...]",
+     "second_seat": "ſecuntur",
+     "why_it_differs": "The second seat writes out the ending; I left the final sign unresolved."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "q[...1...] inorum",
+     "constrained": "q̄[...1...] inorum",
+     "second_seat": "q̄d morum",
+     "why_it_differs": "Disputed: whether the glyph after q̄ is a d, and whether the next word is 'in-' or 'm-'."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "[...1...].",
+     "constrained": "[...1...].",
+     "second_seat": "s̄.",
+     "why_it_differs": "The second seat reads the 3-/z sign plus M1 as a barred s; I left it unresolved."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "serenitatis si",
+     "constrained": "serenitatis si",
+     "second_seat": "ſeremitatis",
+     "why_it_differs": "The second seat reads 'ni' as 'mi' (minim count) and does not have the final 'si'."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "ue postmodum scice ec eti",
+     "constrained": "uē postmodum sc̄ic̄ẽ ēc̄ ēti",
+     "second_seat": "uē poſtmolum ſcīcē cͣ ēti",
+     "why_it_differs": "We differ on d versus l in 'postmodum', on where the marks sit in 'scice', and on whether the next word is 'ec' or 'cͣ'."
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "hanc ipa au",
+     "constrained": "hanc ipā au",
+     "second_seat": "hanc ip̄a. au",
+     "why_it_differs": "We put the bar on different letters (over a versus over p), and the second seat adds a point after the word."
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "gustissima lege ec eosdem de",
+     "constrained": "gustissima lege ēc̄ eosdem de",
+     "second_seat": "gutiffima lege cͣ eoſdem de",
+     "why_it_differs": "The second seat leaves out the s in 'gust-', reads long s as f, and reads 'cͣ' where I read 'ēc̄'."
+    },
+    {
+     "id": "D10",
+     "line": 9,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "ciere ſunt nouint ſe cē plec / tendos. idm̄to apollinariste",
+     "why_it_differs": "The second seat has two lines after L8 that are outside this region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  30686,
+  10140,
+  35606
+ ],
+ "usd": 0.3398,
+ "protocol": "compact-fresh-adj"
+}

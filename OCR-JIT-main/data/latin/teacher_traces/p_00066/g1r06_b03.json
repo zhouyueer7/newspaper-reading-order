@@ -1,0 +1,519 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r06",
+ "unit": "g1r06_b03",
+ "first_line": 17,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b03: 8 line(s), 3 item(s).\n  L1: rows 8-44 of the image; 1 small stroke(s) just off the line\n  L2: rows 44-76 of the image\n  L3: rows 76-110 of the image; 1 small stroke(s) just off the line\n  L4: rows 110-148 of the image\n  L5: rows 148-182 of the image; 1 small stroke(s) just off the line\n  L6: rows 182-215 of the image\n  L7: rows 215-245 of the image\n  L8: rows 245-286 of the image\n  M3: large, at x 77-249, y -29-285 (22% across, -10% down)\n  M4: large, at x 157-190, y 16-73 (46% across, 5% down)\n  M5: large, at x 90-107, y 156-212 (26% across, 53% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  nis l.ancille\n  ⁊ff. locati hoc\n  diffinitio. sͦ.\n  cum fundū\n  ⁊de. unł. ſub\n  l. cu̓filio sͦ. fi.\n  proprie q̄\n  aut dicitur\n  deduobꝰ. ac.\n  et\n  b\n  Eſmeſtiſſe.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"superscript stroke above the 's' after 'diffinitio.'\", \"position\": \"just above the line, at the end of the line (this is L1's small stroke off the line)\"},\n  {\"line\": 2, \"mark\": \"horizontal stroke above the final 'u' of 'fundu'\", \"position\": \"above the last letter\"},\n  {\"line\": 3, \"mark\": \"first glyph shaped like the tironian et '⁊'\", \"position\": \"start of the line\"},\n  {\"line\": 3, \"mark\": \"short stroke above or through the 'l' of 'u?nl'\", \"position\": \"just above the line, at the middle of the line (this is L3's small stroke off the line)\"},\n  {\"line\": 4, \"mark\": \"possible stroke above 'cu'\", \"position\": \"above the second word\"},\n  {\"line\": 4, \"mark\": \"superscript stroke above the 's' before 'fi.'\", \"position\": \"above the line\"},\n  {\"line\": 5, \"mark\": \"large looped sign shaped like '&' or 'q' between 'proprie' and 'ia'\", \"position\": \"middle of the line, rising above it (this is L5's small stroke off the line)\"},\n  {\"line\": 7, \"mark\": \"'ꝰ'-shaped -us sign after 'duob'\", \"position\": \"level with the line, after the 'b'\"},\n  {\"line\": 7, \"mark\": \"rule under the whole line\", \"position\": \"below the line\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"diffinitio. s.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cum fundu\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"⁊ de. uinl. sub\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"l. cu[...1...]ilio. s. fi.\", \"unresolved_spans\": [\"[...1...] after 'cu': a tall stroke that could be f or long s\"]},\n  {\"line\": 5, \"text\": \"proprie [...1...] ia\", \"unresolved_spans\": [\"[...1...] the looped sign\"]},\n  {\"line\": 6, \"text\": \"aut dicitur\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"de duobꝰ. ac.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"b. Estimestisse.\", \"unresolved_spans\": []}\n],\n\"context_named\": \"This is a marginal gloss built from cross-references: 'diffinitio' marked 's.' (supra, 'above'), citations of laws ('l.' plus the opening word of the law), what looks like a title reference 'de duobus' ('about two ...'), and a gloss letter 'b.' at the left that opens the next note. I did not call the reference banks. Every expansion below is offered as a possibility only.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"diffinitio. sͦ.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"cum fundū\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"⁊ de. u[...2...]l. sub\", \"unresolved_spans\": [\"[...2...] the minims between u and l: 'in', 'n' or 'ni' cannot be told apart\"]},\n  {\"line\": 4, \"text\": \"l. cu[...1...]ilio. sͦ. fi.\", \"unresolved_spans\": [\"[...1...] f or long s\"]},\n  {\"line\": 5, \"text\": \"proprie [...1...] ia\", \"unresolved_spans\": [\"[...1...] the looped sign; it may be a 'q'-type abbreviation\"]},\n  {\"line\": 6, \"text\": \"aut dicitur\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"de duobꝰ. ac.\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"b. Estimestisse.\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"diffinitio. s(upra).\"},\n  {\"line\": 2, \"text\": \"cum fundu(m)\"},\n  {\"line\": 3, \"text\": \"et de. [...]. sub\"},\n  {\"line\": 4, \"text\": \"l(ege). cu[...]ilio. s(upra). fi.\"},\n  {\"line\": 5, \"text\": \"proprie [...] ia\"},\n  {\"line\": 6, \"text\": \"aut dicitur\"},\n  {\"line\": 7, \"text\": \"de duob(us). ac.\"},\n  {\"line\": 8, \"text\": \"b. Estimestisse.\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"I did not consult any reference bank, so no reading was chosen with their help.\",\n  \"L1 and L4: 'sͦ' expanded as 'supra' only because that is the usual habit; not checked against the abbreviation inventory.\",\n  \"L3: the cited word 'u..l' is unresolved; the minims are ambiguous.\",\n  \"L4: whether the letter after 'cu' is f or long s is unresolved; 'cu(m) filio' and 'cu(n)silio' both remain possible.\",\n  \"L5: the sign between 'proprie' and 'ia' is unresolved. A reading like 'quia' is possible but the ink does not settle it.\",\n  \"L8: 'Estimestisse' is copied letter by letter; I have not divided it into words. 'b.' is a gloss marker in the left margin.\"\n],\n\"unclassified_marks\": [\n  \"Above L1 there are cut-off strokes at the top edge of the image, probably the ends of letters from the line before this region. I did not read them.\",\n  \"Below L8 there are cut-off strokes at the bottom edge, belonging to the next line outside this region. I did not read them.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'diffinitio. sͦ.'; the small stroke off the line is the superscript over the s\",\n    \"L2: read as 'cum fundū'\",\n    \"L3: read as '⁊ de. u[...2...]l. sub'; the small stroke off the line is the mark at the 'l'\",\n    \"L4: read as 'l. cu[...1...]ilio. sͦ. fi.'\",\n    \"L5: read as 'proprie [...1...] ia'; the small stroke off the line is the top of the looped sign\",\n    \"L6: read as 'aut dicitur'\",\n    \"L7: read as 'de duobꝰ. ac.', with a rule beneath\",\n    \"L8: read as 'b. Estimestisse.'\"\n  ],\n  \"items\": [\n    \"M3: not writing in itself: this is the outline of the whole text column (x 77-249, y -29 to 285), whose ink is the letters read in L1-L8\",\n    \"M4: attached to the letters of L1-L2 ('ti' of 'diffinitio' and 'nd' of 'fundū'), read as part of those words\",\n    \"M5: attached to the left edge of L5-L6, the descender of 'p' in 'proprie' and the 'a' of 'aut', read as part of those words\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing: outside the region)\", \"constrained\": \"(nothing)\", \"second_seat\": \"nis l.ancille / ⁊ff. locati hoc\", \"why_it_differs\": \"The second seat reads two lines that are not in this region's ink, except possibly the cut-off strokes at the top edge.\"},\n  {\"id\": \"D2\", \"line\": 3, \"blind\": \"uinl\", \"constrained\": \"u[...2...]l\", \"second_seat\": \"unł\", \"why_it_differs\": \"The minims are ambiguous, and the second seat reads the stroke as a crossed ł.\"},\n  {\"id\": \"D3\", \"line\": 4, \"blind\": \"cu[...1...]ilio\", \"constrained\": \"cu[...1...]ilio\", \"second_seat\": \"cu̓filio\", \"why_it_differs\": \"f versus long s, and whether there is a superscript over 'cu'.\"},\n  {\"id\": \"D4\", \"line\": 5, \"blind\": \"proprie [...1...] ia\", \"constrained\": \"proprie [...1...] ia\", \"second_seat\": \"proprie q̄\", \"why_it_differs\": \"The second seat reads the sign as 'q̄' and leaves out 'ia'.\"},\n  {\"id\": \"D5\", \"line\": 8, \"blind\": \"b. Estimestisse.\", \"constrained\": \"b. Estimestisse.\", \"second_seat\": \"et / b / Eſmeſtiſſe.\", \"why_it_differs\": \"The second seat adds an 'et' line I cannot see, sets 'b' on its own line, and reads 'Eſme-' where I see 'Estime-'.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01QrNLcV4nWkZh6wB8oA7tN5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01VMVuoBP5ye8HQnykxVojcp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01BA6pp8MeErNRunGBqCWmRm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01R9BK9cjEePgSg5FT6TwZAx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01DN2NmXZvQoGpGf9K8iDafa",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QrNLcV4nWkZh6wB8oA7tN5",
+   "content": "line 1: rows 0-52, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VMVuoBP5ye8HQnykxVojcp",
+   "content": "line 3: rows 68-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BA6pp8MeErNRunGBqCWmRm",
+   "content": "line 4: rows 102-156, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R9BK9cjEePgSg5FT6TwZAx",
+   "content": "line 5: rows 140-190, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DN2NmXZvQoGpGf9K8iDafa",
+   "content": "line 8: rows 237-294, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b03__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01HKh84k89FXzCLsbyipSvFZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"cu?ilio\"}"
+     }
+    },
+    {
+     "id": "toolu_015oy5ZsscU5ECMF4BSR9v19",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HKh84k89FXzCLsbyipSvFZ",
+   "content": "{\"query\": \"cu?ilio\", \"n_hits\": 11, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"peculio\", \"source\": \"title rubric\", \"in_rubrics\": [\"Castrensi peculio\", \"DE PECULIO\", \"DE PECULIO EIUS QUI LIBERTATEM MERUIT\"]}, {\"form\": \"utili\", \"source\": \"title rubric\", \"in_rubrics\": [\"Confirmatione utili vel inutili\", \"Contraria tutelae et utili actione\", \"Tutelae et rationibus distrahendis et utili curationis causa actione\"]}, {\"form\": \"filio\", \"source\": \"title rubric\", \"in_rubrics\": [\"Filio familias minore\", \"MATER PRO FILIO CONVENIATUR\", \"mater pro filio conveniatur\"]}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"l.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"l\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"alıo\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"l̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"lı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}, {\"form\": \"ō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 2}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015oy5ZsscU5ECMF4BSR9v19",
+   "content": "{\"query\": \"q̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Q\", \"expansions\": [\"Quintus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": null}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"above:1|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the zoomed crops of lines 1, 3, 4, 5 and 8. Only two items are settled from the ink alone (D1 and D5). D2, D3 and D4 stay unresolved, each written with its glyph count.\n\n```json\n{\"decisions\": [\n  {\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Line 1 starts with 'diffinitio'. The two lines above it are outside this region's ink, so nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"nis l.ancille / ⁊ff. locati hoc\"], \"glyph_count\": null},\n  {\"id\": \"D2\", \"line\": 3, \"span\": \"u[...2...]l\", \"text\": \"u[...2...]l\", \"evidence\": \"unresolved\", \"why\": \"The minims between u and l can be split as in, ni or n with ł. No bank chooses among them.\", \"authority\": null, \"rejected_rivals\": [\"unł\", \"uinl\"], \"glyph_count\": 2},\n  {\"id\": \"D3\", \"line\": 4, \"span\": \"cu[...1...]ilio\", \"text\": \"cu[...1...]ilio\", \"evidence\": \"unresolved\", \"why\": \"The tall letter could be f or long s. 'filio' is a rubric word, but the ink does not prove f.\", \"authority\": null, \"rejected_rivals\": [\"cu̓filio\", \"cu(n)ſilio\"], \"glyph_count\": 1},\n  {\"id\": \"D4\", \"line\": 5, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The looped sign has no clear q-bowl with a bar. Plain 'ia' follows it, so the second seat's omission is rejected.\", \"authority\": null, \"rejected_rivals\": [\"q̄\", \"q(uia)\"], \"glyph_count\": 1},\n  {\"id\": \"D5\", \"line\": 8, \"span\": \"b. Estimestisse.\", \"text\": \"b. Estimestisse.\", \"evidence\": \"G\", \"why\": \"The crop shows 'ti' after 'Es' and no 'et'. 'b.' sits on the same line in the margin.\", \"authority\": null, \"rejected_rivals\": [\"et / b / Eſmeſtiſſe.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "superscript stroke above the 's' after 'diffinitio.'",
+     "position": "just above the line, at the end of the line (this is L1's small stroke off the line)"
+    },
+    {
+     "line": 2,
+     "mark": "horizontal stroke above the final 'u' of 'fundu'",
+     "position": "above the last letter"
+    },
+    {
+     "line": 3,
+     "mark": "first glyph shaped like the tironian et '⁊'",
+     "position": "start of the line"
+    },
+    {
+     "line": 3,
+     "mark": "short stroke above or through the 'l' of 'u?nl'",
+     "position": "just above the line, at the middle of the line (this is L3's small stroke off the line)"
+    },
+    {
+     "line": 4,
+     "mark": "possible stroke above 'cu'",
+     "position": "above the second word"
+    },
+    {
+     "line": 4,
+     "mark": "superscript stroke above the 's' before 'fi.'",
+     "position": "above the line"
+    },
+    {
+     "line": 5,
+     "mark": "large looped sign shaped like '&' or 'q' between 'proprie' and 'ia'",
+     "position": "middle of the line, rising above it (this is L5's small stroke off the line)"
+    },
+    {
+     "line": 7,
+     "mark": "'ꝰ'-shaped -us sign after 'duob'",
+     "position": "level with the line, after the 'b'"
+    },
+    {
+     "line": 7,
+     "mark": "rule under the whole line",
+     "position": "below the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "diffinitio. s.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cum fundu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "⁊ de. uinl. sub",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "l. cu[...1...]ilio. s. fi.",
+     "unresolved_spans": [
+      "[...1...] after 'cu': a tall stroke that could be f or long s"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "proprie [...1...] ia",
+     "unresolved_spans": [
+      "[...1...] the looped sign"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "aut dicitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "de duobꝰ. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "b. Estimestisse.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a marginal gloss built from cross-references: 'diffinitio' marked 's.' (supra, 'above'), citations of laws ('l.' plus the opening word of the law), what looks like a title reference 'de duobus' ('about two ...'), and a gloss letter 'b.' at the left that opens the next note. I did not call the reference banks. Every expansion below is offered as a possibility only.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "diffinitio. sͦ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "cum fundū",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "⁊ de. u[...2...]l. sub",
+     "unresolved_spans": [
+      "[...2...] the minims between u and l: 'in', 'n' or 'ni' cannot be told apart"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "l. cu[...1...]ilio. sͦ. fi.",
+     "unresolved_spans": [
+      "[...1...] f or long s"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "proprie [...1...] ia",
+     "unresolved_spans": [
+      "[...1...] the looped sign; it may be a 'q'-type abbreviation"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "aut dicitur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "de duobꝰ. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "b. Estimestisse.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "diffinitio. s(upra)."
+    },
+    {
+     "line": 2,
+     "text": "cum fundu(m)"
+    },
+    {
+     "line": 3,
+     "text": "et de. [...]. sub"
+    },
+    {
+     "line": 4,
+     "text": "l(ege). cu[...]ilio. s(upra). fi."
+    },
+    {
+     "line": 5,
+     "text": "proprie [...] ia"
+    },
+    {
+     "line": 6,
+     "text": "aut dicitur"
+    },
+    {
+     "line": 7,
+     "text": "de duob(us). ac."
+    },
+    {
+     "line": 8,
+     "text": "b. Estimestisse."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not consult any reference bank, so no reading was chosen with their help.",
+    "L1 and L4: 'sͦ' expanded as 'supra' only because that is the usual habit; not checked against the abbreviation inventory.",
+    "L3: the cited word 'u..l' is unresolved; the minims are ambiguous.",
+    "L4: whether the letter after 'cu' is f or long s is unresolved; 'cu(m) filio' and 'cu(n)silio' both remain possible.",
+    "L5: the sign between 'proprie' and 'ia' is unresolved. A reading like 'quia' is possible but the ink does not settle it.",
+    "L8: 'Estimestisse' is copied letter by letter; I have not divided it into words. 'b.' is a gloss marker in the left margin."
+   ],
+   "unclassified_marks": [
+    "Above L1 there are cut-off strokes at the top edge of the image, probably the ends of letters from the line before this region. I did not read them.",
+    "Below L8 there are cut-off strokes at the bottom edge, belonging to the next line outside this region. I did not read them."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'diffinitio. sͦ.'; the small stroke off the line is the superscript over the s",
+     "L2: read as 'cum fundū'",
+     "L3: read as '⁊ de. u[...2...]l. sub'; the small stroke off the line is the mark at the 'l'",
+     "L4: read as 'l. cu[...1...]ilio. sͦ. fi.'",
+     "L5: read as 'proprie [...1...] ia'; the small stroke off the line is the top of the looped sign",
+     "L6: read as 'aut dicitur'",
+     "L7: read as 'de duobꝰ. ac.', with a rule beneath",
+     "L8: read as 'b. Estimestisse.'"
+    ],
+    "items": [
+     "M3: not writing in itself: this is the outline of the whole text column (x 77-249, y -29 to 285), whose ink is the letters read in L1-L8",
+     "M4: attached to the letters of L1-L2 ('ti' of 'diffinitio' and 'nd' of 'fundū'), read as part of those words",
+     "M5: attached to the left edge of L5-L6, the descender of 'p' in 'proprie' and the 'a' of 'aut', read as part of those words"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing: outside the region)",
+     "constrained": "(nothing)",
+     "second_seat": "nis l.ancille / ⁊ff. locati hoc",
+     "why_it_differs": "The second seat reads two lines that are not in this region's ink, except possibly the cut-off strokes at the top edge."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "uinl",
+     "constrained": "u[...2...]l",
+     "second_seat": "unł",
+     "why_it_differs": "The minims are ambiguous, and the second seat reads the stroke as a crossed ł."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "cu[...1...]ilio",
+     "constrained": "cu[...1...]ilio",
+     "second_seat": "cu̓filio",
+     "why_it_differs": "f versus long s, and whether there is a superscript over 'cu'."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "proprie [...1...] ia",
+     "constrained": "proprie [...1...] ia",
+     "second_seat": "proprie q̄",
+     "why_it_differs": "The second seat reads the sign as 'q̄' and leaves out 'ia'."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "b. Estimestisse.",
+     "constrained": "b. Estimestisse.",
+     "second_seat": "et / b / Eſmeſtiſſe.",
+     "why_it_differs": "The second seat adds an 'et' line I cannot see, sets 'b' on its own line, and reads 'Eſme-' where I see 'Estime-'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Line 1 starts with 'diffinitio'. The two lines above it are outside this region's ink, so nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "nis l.ancille / ⁊ff. locati hoc"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "u[...2...]l",
+     "text": "u[...2...]l",
+     "evidence": "unresolved",
+     "why": "The minims between u and l can be split as in, ni or n with ł. No bank chooses among them.",
+     "authority": null,
+     "rejected_rivals": [
+      "unł",
+      "uinl"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "cu[...1...]ilio",
+     "text": "cu[...1...]ilio",
+     "evidence": "unresolved",
+     "why": "The tall letter could be f or long s. 'filio' is a rubric word, but the ink does not prove f.",
+     "authority": null,
+     "rejected_rivals": [
+      "cu̓filio",
+      "cu(n)ſilio"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The looped sign has no clear q-bowl with a bar. Plain 'ia' follows it, so the second seat's omission is rejected.",
+     "authority": null,
+     "rejected_rivals": [
+      "q̄",
+      "q(uia)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "b. Estimestisse.",
+     "text": "b. Estimestisse.",
+     "evidence": "G",
+     "why": "The crop shows 'ti' after 'Es' and no 'et'. 'b.' sits on the same line in the margin.",
+     "authority": null,
+     "rejected_rivals": [
+      "et / b / Eſmeſtiſſe."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  28619,
+  9021,
+  16165
+ ],
+ "usd": 0.3014,
+ "protocol": "compact"
+}

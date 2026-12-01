@@ -1,0 +1,287 @@
+{
+ "leaf": "p_00064",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00064 (role recorded: marginal-note).\nINK CHECKLIST for g1r08: 2 line(s), 4 item(s).\n  L1: rows 16-59 of the image; 1 small stroke(s) just off the line\n  L2: rows 59-120 of the image\n  M1: isolated, at x 115-120, y 119-126 (65% across, 60% down)\n  M2: isolated, at x 84-94, y 123-136 (48% across, 62% down)\n  M3: isolated, at x 96-100, y 127-134 (55% across, 64% down)\n  M4: isolated, at x 102-106, y 128-136 (58% across, 65% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  . iñ\n  t n\n  bii\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"over the last letter of the group at the right of L1 (x~93-105)\", \"mark\": \"horizontal tilde/stroke over the letter read as n\", \"note\": \"this is the small stroke just off the line named in the checklist\"},\n  {\"line\": 2, \"position\": \"over the first minim group of the lower tier of L2 (x~75-88, y~103-108)\", \"mark\": \"short horizontal stroke over a round letter (o with a macron)\"},\n  {\"line\": \"M1\", \"position\": \"x 115-120, y 119-126, raised to the right of the M2-M4 group\", \"mark\": \"small raised loop (superscript o or a raised loop-shaped mark)\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \". : iñ\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"t / nō n\", \"unresolved_spans\": [], \"note\": \"two stacked tiers inside rows 59-120: a large isolated t (y~70-95), then 'nō n' (y~103-118)\"}\n],\n\"context_named\": \"Marginal-note region. The letters do not form a legal phrase, rubric or allegation that I can recognise: there is no lex/§ siglum and no titulus word. The ink looks like scattered note or signe-de-renvoi material: punctuation dots, a short abbreviated group, a large single t, and a short abbreviated group under it. I did not consult the banks, because there is nothing coherent enough to filter. No expansion is supplied by context.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \". : iñ\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"t / nō n\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \". : i[n]\", \"note\": \"tilde as nasal suspension is possible but not confirmed; the word stays unidentified\"},\n  {\"line\": 2, \"text\": \"t / n[...1...] n\", \"note\": \"nō could be no[n] or n[ost]ro etc.; the letters do not decide, so the suspension is left unexpanded\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"No bank consulted: no reading is constrained by doctrine or by the inventory\",\n  \"nō in L2 is not expanded: the mark admits several resolutions\",\n  \"M1-M4 form a third short group 'bii' + raised loop under L2. The checklist classes these as isolated marks, so I do not promote them to a line\"\n],\n\"unclassified_marks\": [\n  \"Faint grey strokes below M2-M4 (y~140-160): not writing; looks like show-through or offset from the verso, not ink of this region\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    {\"line\": \"L1\", \"answer\": \"read in line 1 as '. : iñ'; the small stroke just off the line is the tilde over n\"},\n    {\"line\": \"L2\", \"answer\": \"read in line 2 as 't' (large) over 'nō n'\"}\n  ],\n  \"items\": [\n    {\"item\": \"M1\", \"answer\": \"attached to the M2-M4 group as a raised small loop (superscript o or a loop-shaped abbreviation mark), unexpanded\"},\n    {\"item\": \"M2\", \"answer\": \"attached to the group as 'b' (ascender with a closed bowl)\"},\n    {\"item\": \"M3\", \"answer\": \"attached to the group as 'i' (single minim)\"},\n    {\"item\": \"M4\", \"answer\": \"attached to the group as 'i' (single minim); group reads 'bii' + raised loop, word unidentified\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \". : iñ\", \"constrained\": \". : iñ\", \"second_seat\": \". iñ\", \"why_it_differs\": \"The second seat records one point before iñ; I see a single point followed by a colon-like pair of dots. Whether the colon is ink or a speck needs a zoom.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"t / nō n\", \"constrained\": \"t / nō n\", \"second_seat\": \"t n\", \"why_it_differs\": \"The second seat records only one n under or after t and drops the marked 'nō'. Either it merged the two tiers or it did not see the round letter with its macron.\"},\n  {\"id\": \"D3\", \"line\": \"M1-M4\", \"blind\": \"bii + raised loop (as marks)\", \"constrained\": \"bii + raised loop (as marks)\", \"second_seat\": \"bii (as a third line)\", \"why_it_differs\": \"We agree on the letters. The difference is that the second seat gives them as a text line and omits the raised loop M1, while the checklist classes them as isolated marks.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00064 (role recorded: marginal-note).\nINK CHECKLIST for g1r08: 2 line(s), 4 item(s).\n  L1: rows 16-59 of the image; 1 small stroke(s) just off the line\n  L2: rows 59-120 of the image\n  M1: isolated, at x 115-120, y 119-126 (65% across, 60% down)\n  M2: isolated, at x 84-94, y 123-136 (48% across, 62% down)\n  M3: isolated, at x 96-100, y 127-134 (55% across, 64% down)\n  M4: isolated, at x 102-106, y 128-136 (58% across, 65% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \". : iñ\", \"constrained\": \". : iñ\", \"second_seat\": \". iñ\", \"why_it_differs\": \"The second seat records one point before iñ; I see a single point followed by a colon-like pair of dots. Whether the colon is ink or a speck needs a zoom.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"t / nō n\", \"constrained\": \"t / nō n\", \"second_seat\": \"t n\", \"why_it_differs\": \"The second seat records only one n under or after t and drops the marked 'nō'. Either it merged the two tiers or it did not see the round letter with its macron.\"}, {\"id\": \"D3\", \"line\": \"M1-M4\", \"blind\": \"bii + raised loop (as marks)\", \"constrained\": \"bii + raised loop (as marks)\", \"second_seat\": \"bii (as a third line)\", \"why_it_differs\": \"We agree on the letters. The difference is that the second seat gives them as a text line and omits the raised loop M1, while the checklist classes them as isolated marks.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014JLeAy362Ap4VopBuHPX3M",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01YGfEYgzwaHVz1mrjpLJuZQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014JLeAy362Ap4VopBuHPX3M",
+   "content": "line 1: rows 8-67, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YGfEYgzwaHVz1mrjpLJuZQ",
+   "content": "line 2: rows 51-128, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g1r08__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the zoomed crops for both lines and resolved D1 and D2 from the ink. D3 is resolved partly from the ink but rests mainly on the checklist's classification.\n\n- **D1:** Line 1 has a single point followed by a colon, then iñ. The colon is two stacked dots of solid ink, not a speck, so it stays.\n- **D2:** Line 2 has the large t. Below it are two tiers: nō, with a round letter carrying a stroke, and then a separate n after a gap. The second seat's single n merges them. The macron is the weakest part of this reading.\n- **D3:** The line 2 crop stops at row 128, so it only partly covers marks M2 to M4 (rows 123 to 136). I read the letters bii from the full image, and both seats agree on them. The real question is how to classify them. I followed the checklist, which lists them as isolated marks, and kept the raised loop M1, which the second seat left out.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \". : iñ\", \"text\": \". : iñ\", \"evidence\": \"G\", \"why\": \"Zoom shows a single point, then two stacked dots of solid ink (a colon), then iñ.\", \"authority\": null, \"rejected_rivals\": [\". iñ\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"t / nō n\", \"text\": \"t / nō n\", \"evidence\": \"G\", \"why\": \"Zoom shows t above two separate tiers: n plus round letter with stroke, then isolated n.\", \"authority\": null, \"rejected_rivals\": [\"t n\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": \"M1-M4\", \"span\": \"bii + raised loop (as marks)\", \"text\": \"bii + raised loop (as marks)\", \"evidence\": \"G\", \"why\": \"Checklist lists M1-M4 as isolated marks; letters read on full image; raised loop M1 is ink.\", \"authority\": null, \"rejected_rivals\": [\"bii (as a third line)\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "over the last letter of the group at the right of L1 (x~93-105)",
+     "mark": "horizontal tilde/stroke over the letter read as n",
+     "note": "this is the small stroke just off the line named in the checklist"
+    },
+    {
+     "line": 2,
+     "position": "over the first minim group of the lower tier of L2 (x~75-88, y~103-108)",
+     "mark": "short horizontal stroke over a round letter (o with a macron)"
+    },
+    {
+     "line": "M1",
+     "position": "x 115-120, y 119-126, raised to the right of the M2-M4 group",
+     "mark": "small raised loop (superscript o or a raised loop-shaped mark)"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ". : iñ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "t / nō n",
+     "unresolved_spans": [],
+     "note": "two stacked tiers inside rows 59-120: a large isolated t (y~70-95), then 'nō n' (y~103-118)"
+    }
+   ],
+   "context_named": "Marginal-note region. The letters do not form a legal phrase, rubric or allegation that I can recognise: there is no lex/§ siglum and no titulus word. The ink looks like scattered note or signe-de-renvoi material: punctuation dots, a short abbreviated group, a large single t, and a short abbreviated group under it. I did not consult the banks, because there is nothing coherent enough to filter. No expansion is supplied by context.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ". : iñ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "t / nō n",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": ". : i[n]",
+     "note": "tilde as nasal suspension is possible but not confirmed; the word stays unidentified"
+    },
+    {
+     "line": 2,
+     "text": "t / n[...1...] n",
+     "note": "nō could be no[n] or n[ost]ro etc.; the letters do not decide, so the suspension is left unexpanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank consulted: no reading is constrained by doctrine or by the inventory",
+    "nō in L2 is not expanded: the mark admits several resolutions",
+    "M1-M4 form a third short group 'bii' + raised loop under L2. The checklist classes these as isolated marks, so I do not promote them to a line"
+   ],
+   "unclassified_marks": [
+    "Faint grey strokes below M2-M4 (y~140-160): not writing; looks like show-through or offset from the verso, not ink of this region"
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as '. : iñ'; the small stroke just off the line is the tilde over n"
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as 't' (large) over 'nō n'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "attached to the M2-M4 group as a raised small loop (superscript o or a loop-shaped abbreviation mark), unexpanded"
+     },
+     {
+      "item": "M2",
+      "answer": "attached to the group as 'b' (ascender with a closed bowl)"
+     },
+     {
+      "item": "M3",
+      "answer": "attached to the group as 'i' (single minim)"
+     },
+     {
+      "item": "M4",
+      "answer": "attached to the group as 'i' (single minim); group reads 'bii' + raised loop, word unidentified"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": ". : iñ",
+     "constrained": ". : iñ",
+     "second_seat": ". iñ",
+     "why_it_differs": "The second seat records one point before iñ; I see a single point followed by a colon-like pair of dots. Whether the colon is ink or a speck needs a zoom."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "t / nō n",
+     "constrained": "t / nō n",
+     "second_seat": "t n",
+     "why_it_differs": "The second seat records only one n under or after t and drops the marked 'nō'. Either it merged the two tiers or it did not see the round letter with its macron."
+    },
+    {
+     "id": "D3",
+     "line": "M1-M4",
+     "blind": "bii + raised loop (as marks)",
+     "constrained": "bii + raised loop (as marks)",
+     "second_seat": "bii (as a third line)",
+     "why_it_differs": "We agree on the letters. The difference is that the second seat gives them as a text line and omits the raised loop M1, while the checklist classes them as isolated marks."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": ". : iñ",
+     "text": ". : iñ",
+     "evidence": "G",
+     "why": "Zoom shows a single point, then two stacked dots of solid ink (a colon), then iñ.",
+     "authority": null,
+     "rejected_rivals": [
+      ". iñ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "t / nō n",
+     "text": "t / nō n",
+     "evidence": "G",
+     "why": "Zoom shows t above two separate tiers: n plus round letter with stroke, then isolated n.",
+     "authority": null,
+     "rejected_rivals": [
+      "t n"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": "M1-M4",
+     "span": "bii + raised loop (as marks)",
+     "text": "bii + raised loop (as marks)",
+     "evidence": "G",
+     "why": "Checklist lists M1-M4 as isolated marks; letters read on full image; raised loop M1 is ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "bii (as a third line)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2785,
+  5132,
+  10236
+ ],
+ "usd": 0.1179,
+ "protocol": "compact-fresh-adj"
+}

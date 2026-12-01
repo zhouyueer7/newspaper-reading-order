@@ -1,0 +1,573 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r04",
+ "unit": "g1r04",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 4 line(s), 8 item(s).\n  L1: rows 33-100 of the image\n  L2: rows 100-123 of the image; 1 small stroke(s) just off the line\n  L3: rows 123-146 of the image; 3 small stroke(s) just off the line\n  L4: rows 146-175 of the image; 5 small stroke(s) just off the line\n  M1: isolated, at x 314-320, y 44-49 (45% across, 22% down)\n  M2: isolated, at x 199-219, y 54-59 (29% across, 26% down)\n  M3: isolated, at x 155-166, y 56-61 (22% across, 27% down)\n  M4: large, at x 465-481, y 95-140 (67% across, 47% down)\n  M5: interlinear, at x 511-522, y 121-126 (74% across, 59% down)\n  M6: interlinear, at x 194-197, y 141-148 (28% across, 69% down)\n  M7: isolated, at x 183-193, y 161-171 (26% across, 79% down)\n  M8: isolated, at x 240-247, y 162-167 (35% across, 79% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  I. P. oēs\n  Nona debēt sil̓ere ⁊ expono no\n  tum in uno aut̄ido discordat a fide q̄\n  idē cūcūno debēt nere hanc locū īb\n  missās dicit neq̄ lecamas q̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01TDmmSU6YCzD3c3zSwcszTq",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"o\\u0113s\"}"
+     }
+    },
+    {
+     "id": "toolu_018BMLrKF7nYPbQdvWXSmy3f",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"id\\u0113\"}"
+     }
+    },
+    {
+     "id": "toolu_01LmLSS7GJVvxxweyM2i3PKA",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"loc\\u016b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TDmmSU6YCzD3c3zSwcszTq",
+   "content": "{\"query\": \"oēs\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻ[o]es\", \"expansions\": [\"conclusiones\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"oes\", \"expansions\": [\"omnes\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"oes\", \"expansions\": [\"omnes\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018BMLrKF7nYPbQdvWXSmy3f",
+   "content": "{\"query\": \"idē\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ide\", \"expansions\": [\"id es\", \"idem\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ide\", \"expansions\": [\"idem\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ide\", \"expansions\": [\"indictione\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LmLSS7GJVvxxweyM2i3PKA",
+   "content": "{\"query\": \"locū\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"locu[r]\", \"expansions\": [\"locuntur (loquuntur)\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"stroke above the first letter (i/ī)\", \"item\": \"M3\"},\n {\"line\": 1, \"mark\": \"macron above 'oes' (second word group)\", \"item\": \"M2\"},\n {\"line\": 1, \"mark\": \"horizontal stroke above the 'e' of 'debet' (visual row 2)\"},\n {\"line\": 1, \"mark\": \"possible stroke at the end of 'expono'; I cannot tell if it is an abbreviation mark or the end of the letter\"},\n {\"line\": 2, \"mark\": \"large sign after 'fide' at the end of the line, shaped like q with a stroke or like a renvoi '4'\", \"item\": \"M4\"},\n {\"line\": 3, \"mark\": \"macron above 'cucugno'/'cucuno' (written over the middle letters)\"},\n {\"line\": 3, \"mark\": \"stroke above 'locu' (u with a macron?)\"},\n {\"line\": 3, \"mark\": \"stroke above the final 'b'\", \"item\": \"M5\"},\n {\"line\": 3, \"mark\": \"stroke below the line at the start of 'cucugno', probably a descender or a hook\", \"item\": \"M6\"},\n {\"line\": 4, \"mark\": \"looped stroke at the start of 'missio', possibly a con/us sign or the tail of the first letter\", \"item\": \"M7\"},\n {\"line\": 4, \"mark\": \"small stroke over 'dicit'\", \"item\": \"M8\"},\n {\"line\": 4, \"mark\": \"dashes after the final word that look like line-fill\"}\n],\n\"blind\": [\n {\"line\": 1, \"text\": \"ı̄. f. oēs / Nona debet silere ⁊ expono no\", \"unresolved_spans\": [\"the 'f' could be 'P'; the last letter of 'oēs' could be s or b\"]},\n {\"line\": 2, \"text\": \"ı minimo articlo discordat a fide [...1...]\", \"unresolved_spans\": [\"[...1...] = M4 sign\"]},\n {\"line\": 3, \"text\": \"ı. f. cucugno debet nere hanc locū ı̄ b\", \"unresolved_spans\": [\"'nere' could be 'uere'/'nec'\"]},\n {\"line\": 4, \"text\": \"missio dicit neq lectam [...4...]\", \"unresolved_spans\": [\"[...4...] after 'lectam': 'ss.qu'-like strokes, then line-fill\"]}\n],\n\"context_named\": \"A marginal gloss: someone (Nona?) must stay silent; 'I explain'; it differs from the faith in the smallest article (in minimo articulo discordat a fide). Line 3 names an authority with i.e./scilicet and contains 'debet ... hanc locum'. Line 4: 'missio(nem) dicit neque lectam'. The legal context does not fix the proper names.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"ı̄. f. oēs / Nona debet silere ⁊ expono no\", \"unresolved_spans\": [\"second letter f/P\"]},\n {\"line\": 2, \"text\": \"ı minimo articlo discordat a fide [...1...]\", \"unresolved_spans\": [\"M4\"]},\n {\"line\": 3, \"text\": \"ı. f. cucūgno debet nere hanc locū ı̄b\", \"unresolved_spans\": [\"nere\"]},\n {\"line\": 4, \"text\": \"missio dicit neq lectam [...4...]\", \"unresolved_spans\": [\"tail\"]}\n],\n\"expansion\": [\n {\"line\": 1, \"text\": \"i. f. omnes / Nona debet silere et expono no[n]\"},\n {\"line\": 2, \"text\": \"i[n] minimo articulo discordat a fide [...1...]\"},\n {\"line\": 3, \"text\": \"i. f. cucugno debet [...4...] hanc locum ib[i]\"},\n {\"line\": 4, \"text\": \"missio[nem] dicit neque lectam [...4...]\"}\n],\n\"constrained_by_authority\": [\n {\"form\": \"oēs\", \"authority\": \"lookup_abbreviation: 'oes' with mark above = omnes\", \"rejected_rival\": \"conclusiones (that form needs a ꝯ, and there is none)\"}\n],\n\"flags\": [\n \"'locū' is attested only as locu[r] = loquuntur. I expanded it as 'locum' from the grammar (after 'hanc'), not from the bank.\",\n \"The checklist has 4 lines, but there are 5 visual rows. Checklist L1 (rows 33-100) covers both 'ı̄. f. oēs' and 'Nona debet ...'.\",\n \"I can't tell whether M4 is the letter q̄ or a signe-de-renvoi.\"\n],\n\"unclassified_marks\": [\"M1: an isolated dot above line 1 at x≈316. Not writing: an ink speck or a pricking.\"],\n\"ink_checklist\": {\n \"lines\": [\"L1 read as two visual rows: 'ı̄. f. oēs' and 'Nona debet silere ⁊ expono no'\", \"L2 read as 'ı minimo articlo discordat a fide [...1...]'\", \"L3 read as 'ı. f. cucūgno debet nere hanc locū ı̄b'\", \"L4 read as 'missio dicit neq lectam [...4...]'\"],\n \"items\": [\n  \"M1: not writing: an isolated dot\",\n  \"M2: attached to oēs as its macron\",\n  \"M3: attached to the first ı as a stroke above it\",\n  \"M4: read in L2 as the final sign [...1...] (q̄ or renvoi)\",\n  \"M5: attached to the final 'b' of L3 as an abbreviation stroke\",\n  \"M6: attached to cucūgno as a descender or hook below the line\",\n  \"M7: attached to 'missio' as the loop of its first letter or an abbreviation sign\",\n  \"M8: attached to 'dicit' as a stroke or i-mark\"\n ]\n},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 1, \"blind\": \"ı̄. f.\", \"constrained\": \"ı̄. f.\", \"second_seat\": \"I. P.\", \"why_it_differs\": \"The second letter is ambiguous between f and P.\"},\n {\"id\": \"D2\", \"line\": 1, \"blind\": \"expono no\", \"constrained\": \"expono no\", \"second_seat\": \"expono no\", \"why_it_differs\": \"We agree. Logged because the final stroke may be an abbreviation.\"},\n {\"id\": \"D3\", \"line\": 2, \"blind\": \"ı minimo articlo\", \"constrained\": \"ı minimo articlo\", \"second_seat\": \"tum in uno aut̄ido\", \"why_it_differs\": \"The minims are split differently ('minimo' vs 'tum in uno'). 'articlo' vs 'aut̄ido': the second seat reads c-l as t-i-d.\"},\n {\"id\": \"D4\", \"line\": 2, \"blind\": \"[...1...]\", \"constrained\": \"[...1...]\", \"second_seat\": \"q̄\", \"why_it_differs\": \"M4 could be q̄ or a renvoi sign. I left it unresolved.\"},\n {\"id\": \"D5\", \"line\": 3, \"blind\": \"ı. f. cucugno\", \"constrained\": \"ı. f. cucūgno\", \"second_seat\": \"idē cūcūno\", \"why_it_differs\": \"The second seat reads the opening as 'idē' and puts the macron in a different place. I don't see the d.\"},\n {\"id\": \"D6\", \"line\": 3, \"blind\": \"nere\", \"constrained\": \"nere\", \"second_seat\": \"nere\", \"why_it_differs\": \"We agree, but the minims also admit 'uere'.\"},\n {\"id\": \"D7\", \"line\": 3, \"blind\": \"ı̄ b\", \"constrained\": \"ı̄b\", \"second_seat\": \"īb\", \"why_it_differs\": \"Only the word division differs.\"},\n {\"id\": \"D8\", \"line\": 4, \"blind\": \"missio\", \"constrained\": \"missio\", \"second_seat\": \"missās\", \"why_it_differs\": \"The second seat reads the ending as -ās with a mark (M7/M8 area). I read -io.\"},\n {\"id\": \"D9\", \"line\": 4, \"blind\": \"neq lectam [...4...]\", \"constrained\": \"neq lectam [...4...]\", \"second_seat\": \"neq̄ lecamas q̄\", \"why_it_differs\": \"We differ on the t in 'lectam' and on the tail strokes, which I left as an unresolved span plus line-fill.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r04 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r04: 4 line(s), 8 item(s).\n  L1: rows 33-100 of the image\n  L2: rows 100-123 of the image; 1 small stroke(s) just off the line\n  L3: rows 123-146 of the image; 3 small stroke(s) just off the line\n  L4: rows 146-175 of the image; 5 small stroke(s) just off the line\n  M1: isolated, at x 314-320, y 44-49 (45% across, 22% down)\n  M2: isolated, at x 199-219, y 54-59 (29% across, 26% down)\n  M3: isolated, at x 155-166, y 56-61 (22% across, 27% down)\n  M4: large, at x 465-481, y 95-140 (67% across, 47% down)\n  M5: interlinear, at x 511-522, y 121-126 (74% across, 59% down)\n  M6: interlinear, at x 194-197, y 141-148 (28% across, 69% down)\n  M7: isolated, at x 183-193, y 161-171 (26% across, 79% down)\n  M8: isolated, at x 240-247, y 162-167 (35% across, 79% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ı̄. f.\", \"constrained\": \"ı̄. f.\", \"second_seat\": \"I. P.\", \"why_it_differs\": \"The second letter is ambiguous between f and P.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"expono no\", \"constrained\": \"expono no\", \"second_seat\": \"expono no\", \"why_it_differs\": \"We agree. Logged because the final stroke may be an abbreviation.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"ı minimo articlo\", \"constrained\": \"ı minimo articlo\", \"second_seat\": \"tum in uno aut̄ido\", \"why_it_differs\": \"The minims are split differently ('minimo' vs 'tum in uno'). 'articlo' vs 'aut̄ido': the second seat reads c-l as t-i-d.\"}, {\"id\": \"D4\", \"line\": 2, \"blind\": \"[...1...]\", \"constrained\": \"[...1...]\", \"second_seat\": \"q̄\", \"why_it_differs\": \"M4 could be q̄ or a renvoi sign. I left it unresolved.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"ı. f. cucugno\", \"constrained\": \"ı. f. cucūgno\", \"second_seat\": \"idē cūcūno\", \"why_it_differs\": \"The second seat reads the opening as 'idē' and puts the macron in a different place. I don't see the d.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"nere\", \"constrained\": \"nere\", \"second_seat\": \"nere\", \"why_it_differs\": \"We agree, but the minims also admit 'uere'.\"}, {\"id\": \"D7\", \"line\": 3, \"blind\": \"ı̄ b\", \"constrained\": \"ı̄b\", \"second_seat\": \"īb\", \"why_it_differs\": \"Only the word division differs.\"}, {\"id\": \"D8\", \"line\": 4, \"blind\": \"missio\", \"constrained\": \"missio\", \"second_seat\": \"missās\", \"why_it_differs\": \"The second seat reads the ending as -ās with a mark (M7/M8 area). I read -io.\"}, {\"id\": \"D9\", \"line\": 4, \"blind\": \"neq lectam [...4...]\", \"constrained\": \"neq lectam [...4...]\", \"second_seat\": \"neq̄ lecamas q̄\", \"why_it_differs\": \"We differ on the t in 'lectam' and on the tail strokes, which I left as an unresolved span plus line-fill.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01L3yjCvAT6dK3NESuufH4xm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_014UtMtapXrUjrwPTKnhshhr",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01UmKD68CQ81Ys94ZuaWQUDb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01WvwVpE2CeKDCZEAqBYk7DJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01L3yjCvAT6dK3NESuufH4xm",
+   "content": "line 1: rows 25-108, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014UtMtapXrUjrwPTKnhshhr",
+   "content": "line 2: rows 92-131, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UmKD68CQ81Ys94ZuaWQUDb",
+   "content": "line 3: rows 115-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WvwVpE2CeKDCZEAqBYk7DJ",
+   "content": "line 4: rows 138-183, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r04__adj__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01DjW3vnWLCZnspFNh59Ji5a",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"in uno articulo discordat a fide\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DjW3vnWLCZnspFNh59Ji5a",
+   "content": "{\"query\": \"in uno articulo discordat a fide\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"cohortalibus principibus corniculariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Cohortalibus principibus corniculariis et prirnipilaribus\", \"DE COHORTALIBUS PRINCIPIBUS CORNICULARIIS ET PRIMIPILARIBUS\"]}, {\"form\": \"testamentis quernadrnodum testarnenta\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamentis: quernadrnodum testarnenta ordinantur\"]}, {\"form\": \"apparitoribus praefectorum praetorio\", \"source\": \"title rubric\", \"in_rubrics\": [\"Apparitoribus praefectorum praetorio et privilegiis eorum\", \"DE APPARITORIBUS PRAEFECTORUM PRAETORIO ET PRIVILEGIIS EORUM\"]}, {\"form\": \"quernadrnodum testarnenta ordinantur\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamentis: quernadrnodum testarnenta ordinantur\"]}, {\"form\": \"quemadmodum aperiantur inspiciantur\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamenta quemadmodum aperiantur inspiciantur et describantur\"]}, {\"form\": \"magistratusve creatus appellaverit\", \"source\": \"title rubric\", \"in_rubrics\": [\"Si tutor vel curator magistratusve creatus appellaverit\"]}, {\"form\": \"fideicommissorum servandorum causa\", \"source\": \"title rubric\", \"in_rubrics\": [\"UT . IN POSSESSIONEM LEGATORUM VEL FIDEICOMMISSORUM SERVANDORUM CAUSA ESSE LICEAT\", \"in posesionem legatorum vel fideicommissorum servandorum causa mittatur et quando satisdari debet (v=debeat)\", \"legatorum seu fideicommissorum servandorum causa caveatur\"]}, {\"form\": \"reverentiam pontificalem pertinent\", \"source\": \"title rubric\", \"in_rubrics\": [\"ET REVERENTIAM PONTIFICALEM PERTINENT\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ꝺe\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 22}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"nō\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I made 9 decisions after zooming lines 1–4. Four readings are confirmed from the ink: no (D2), ı̄ b (D7), missio (D8) and lectam (D9). D9 also keeps a 4-glyph unresolved tail, so it is marked unresolved. The other five spans stay unresolved (D1, D3–D6), each with a glyph count. I didn't choose anything using the reference banks. The terms-of-art bank returned nothing relevant for line 2, and agreement between readers didn't count as evidence.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"ı̄. f.\", \"text\": \"ı̄. [...1...].\", \"evidence\": \"unresolved\", \"why\": \"Tall looped second letter fits both f and P; nothing in the ink decides it.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"no\", \"text\": \"no\", \"evidence\": \"G\", \"why\": \"Final stroke is plain o with no mark above it.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"ı minimo\", \"text\": \"[...7...]\", \"evidence\": \"unresolved\", \"why\": \"Minims can be split as 'minimo' or 'in uno'; no t visible for 'tum'. 'articlo' kept: r-t-i-c is clear.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 7},\n{\"id\": \"D4\", \"line\": 2, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"M4 could be q̄ or a reference sign; the ink can't decide.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 3, \"span\": \"cucūgno\", \"text\": \"[...7...]\", \"evidence\": \"unresolved\", \"why\": \"Opening 'ı. f.' is confirmed (no d visible); the word's letters and macron position can't be fixed.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 7},\n{\"id\": \"D6\", \"line\": 3, \"span\": \"nere\", \"text\": \"[...1...]ere\", \"evidence\": \"unresolved\", \"why\": \"First letter's minims fit both n and u; nothing decides.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 3, \"span\": \"ı̄b\", \"text\": \"ı̄ b\", \"evidence\": \"G\", \"why\": \"Visible space between ı̄ and b in the zoomed line.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 4, \"span\": \"missio\", \"text\": \"missio\", \"evidence\": \"G\", \"why\": \"Ending i-o is visible; no a or s at the end. M6 is the stroke above the word.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 4, \"span\": \"neq lectam [...4...]\", \"text\": \"neq lectam [...4...]\", \"evidence\": \"unresolved\", \"why\": \"t in 'lectam' is visible; the tail strokes and line-fill stay unresolved.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 4}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke above the first letter (i/ī)",
+     "item": "M3"
+    },
+    {
+     "line": 1,
+     "mark": "macron above 'oes' (second word group)",
+     "item": "M2"
+    },
+    {
+     "line": 1,
+     "mark": "horizontal stroke above the 'e' of 'debet' (visual row 2)"
+    },
+    {
+     "line": 1,
+     "mark": "possible stroke at the end of 'expono'; I cannot tell if it is an abbreviation mark or the end of the letter"
+    },
+    {
+     "line": 2,
+     "mark": "large sign after 'fide' at the end of the line, shaped like q with a stroke or like a renvoi '4'",
+     "item": "M4"
+    },
+    {
+     "line": 3,
+     "mark": "macron above 'cucugno'/'cucuno' (written over the middle letters)"
+    },
+    {
+     "line": 3,
+     "mark": "stroke above 'locu' (u with a macron?)"
+    },
+    {
+     "line": 3,
+     "mark": "stroke above the final 'b'",
+     "item": "M5"
+    },
+    {
+     "line": 3,
+     "mark": "stroke below the line at the start of 'cucugno', probably a descender or a hook",
+     "item": "M6"
+    },
+    {
+     "line": 4,
+     "mark": "looped stroke at the start of 'missio', possibly a con/us sign or the tail of the first letter",
+     "item": "M7"
+    },
+    {
+     "line": 4,
+     "mark": "small stroke over 'dicit'",
+     "item": "M8"
+    },
+    {
+     "line": 4,
+     "mark": "dashes after the final word that look like line-fill"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ı̄. f. oēs / Nona debet silere ⁊ expono no",
+     "unresolved_spans": [
+      "the 'f' could be 'P'; the last letter of 'oēs' could be s or b"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ı minimo articlo discordat a fide [...1...]",
+     "unresolved_spans": [
+      "[...1...] = M4 sign"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ı. f. cucugno debet nere hanc locū ı̄ b",
+     "unresolved_spans": [
+      "'nere' could be 'uere'/'nec'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "missio dicit neq lectam [...4...]",
+     "unresolved_spans": [
+      "[...4...] after 'lectam': 'ss.qu'-like strokes, then line-fill"
+     ]
+    }
+   ],
+   "context_named": "A marginal gloss: someone (Nona?) must stay silent; 'I explain'; it differs from the faith in the smallest article (in minimo articulo discordat a fide). Line 3 names an authority with i.e./scilicet and contains 'debet ... hanc locum'. Line 4: 'missio(nem) dicit neque lectam'. The legal context does not fix the proper names.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ı̄. f. oēs / Nona debet silere ⁊ expono no",
+     "unresolved_spans": [
+      "second letter f/P"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ı minimo articlo discordat a fide [...1...]",
+     "unresolved_spans": [
+      "M4"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "ı. f. cucūgno debet nere hanc locū ı̄b",
+     "unresolved_spans": [
+      "nere"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "missio dicit neq lectam [...4...]",
+     "unresolved_spans": [
+      "tail"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "i. f. omnes / Nona debet silere et expono no[n]"
+    },
+    {
+     "line": 2,
+     "text": "i[n] minimo articulo discordat a fide [...1...]"
+    },
+    {
+     "line": 3,
+     "text": "i. f. cucugno debet [...4...] hanc locum ib[i]"
+    },
+    {
+     "line": 4,
+     "text": "missio[nem] dicit neque lectam [...4...]"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "form": "oēs",
+     "authority": "lookup_abbreviation: 'oes' with mark above = omnes",
+     "rejected_rival": "conclusiones (that form needs a ꝯ, and there is none)"
+    }
+   ],
+   "flags": [
+    "'locū' is attested only as locu[r] = loquuntur. I expanded it as 'locum' from the grammar (after 'hanc'), not from the bank.",
+    "The checklist has 4 lines, but there are 5 visual rows. Checklist L1 (rows 33-100) covers both 'ı̄. f. oēs' and 'Nona debet ...'.",
+    "I can't tell whether M4 is the letter q̄ or a signe-de-renvoi."
+   ],
+   "unclassified_marks": [
+    "M1: an isolated dot above line 1 at x≈316. Not writing: an ink speck or a pricking."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as two visual rows: 'ı̄. f. oēs' and 'Nona debet silere ⁊ expono no'",
+     "L2 read as 'ı minimo articlo discordat a fide [...1...]'",
+     "L3 read as 'ı. f. cucūgno debet nere hanc locū ı̄b'",
+     "L4 read as 'missio dicit neq lectam [...4...]'"
+    ],
+    "items": [
+     "M1: not writing: an isolated dot",
+     "M2: attached to oēs as its macron",
+     "M3: attached to the first ı as a stroke above it",
+     "M4: read in L2 as the final sign [...1...] (q̄ or renvoi)",
+     "M5: attached to the final 'b' of L3 as an abbreviation stroke",
+     "M6: attached to cucūgno as a descender or hook below the line",
+     "M7: attached to 'missio' as the loop of its first letter or an abbreviation sign",
+     "M8: attached to 'dicit' as a stroke or i-mark"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ı̄. f.",
+     "constrained": "ı̄. f.",
+     "second_seat": "I. P.",
+     "why_it_differs": "The second letter is ambiguous between f and P."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "expono no",
+     "constrained": "expono no",
+     "second_seat": "expono no",
+     "why_it_differs": "We agree. Logged because the final stroke may be an abbreviation."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "ı minimo articlo",
+     "constrained": "ı minimo articlo",
+     "second_seat": "tum in uno aut̄ido",
+     "why_it_differs": "The minims are split differently ('minimo' vs 'tum in uno'). 'articlo' vs 'aut̄ido': the second seat reads c-l as t-i-d."
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "blind": "[...1...]",
+     "constrained": "[...1...]",
+     "second_seat": "q̄",
+     "why_it_differs": "M4 could be q̄ or a renvoi sign. I left it unresolved."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "ı. f. cucugno",
+     "constrained": "ı. f. cucūgno",
+     "second_seat": "idē cūcūno",
+     "why_it_differs": "The second seat reads the opening as 'idē' and puts the macron in a different place. I don't see the d."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "nere",
+     "constrained": "nere",
+     "second_seat": "nere",
+     "why_it_differs": "We agree, but the minims also admit 'uere'."
+    },
+    {
+     "id": "D7",
+     "line": 3,
+     "blind": "ı̄ b",
+     "constrained": "ı̄b",
+     "second_seat": "īb",
+     "why_it_differs": "Only the word division differs."
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "blind": "missio",
+     "constrained": "missio",
+     "second_seat": "missās",
+     "why_it_differs": "The second seat reads the ending as -ās with a mark (M7/M8 area). I read -io."
+    },
+    {
+     "id": "D9",
+     "line": 4,
+     "blind": "neq lectam [...4...]",
+     "constrained": "neq lectam [...4...]",
+     "second_seat": "neq̄ lecamas q̄",
+     "why_it_differs": "We differ on the t in 'lectam' and on the tail strokes, which I left as an unresolved span plus line-fill."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ı̄. f.",
+     "text": "ı̄. [...1...].",
+     "evidence": "unresolved",
+     "why": "Tall looped second letter fits both f and P; nothing in the ink decides it.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "no",
+     "text": "no",
+     "evidence": "G",
+     "why": "Final stroke is plain o with no mark above it.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "ı minimo",
+     "text": "[...7...]",
+     "evidence": "unresolved",
+     "why": "Minims can be split as 'minimo' or 'in uno'; no t visible for 'tum'. 'articlo' kept: r-t-i-c is clear.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 7
+    },
+    {
+     "id": "D4",
+     "line": 2,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "M4 could be q̄ or a reference sign; the ink can't decide.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "cucūgno",
+     "text": "[...7...]",
+     "evidence": "unresolved",
+     "why": "Opening 'ı. f.' is confirmed (no d visible); the word's letters and macron position can't be fixed.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 7
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "nere",
+     "text": "[...1...]ere",
+     "evidence": "unresolved",
+     "why": "First letter's minims fit both n and u; nothing decides.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 3,
+     "span": "ı̄b",
+     "text": "ı̄ b",
+     "evidence": "G",
+     "why": "Visible space between ı̄ and b in the zoomed line.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "span": "missio",
+     "text": "missio",
+     "evidence": "G",
+     "why": "Ending i-o is visible; no a or s at the end. M6 is the stroke above the word.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 4,
+     "span": "neq lectam [...4...]",
+     "text": "neq lectam [...4...]",
+     "evidence": "unresolved",
+     "why": "t in 'lectam' is visible; the tail strokes and line-fill stay unresolved.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 4
+    }
+   ]
+  }
+ },
+ "usage": [
+  10582,
+  11785,
+  18957
+ ],
+ "usd": 0.2856,
+ "protocol": "compact-fresh-adj"
+}

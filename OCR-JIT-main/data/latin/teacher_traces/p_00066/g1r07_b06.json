@@ -1,0 +1,478 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r07",
+ "unit": "g1r07_b06",
+ "first_line": 41,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 41-48 of the 54-line region g1r07 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r07_b06: 8 line(s), 1 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-110 of the image\n  L4: rows 110-146 of the image; 1 small stroke(s) just off the line\n  L5: rows 146-177 of the image\n  L6: rows 177-217 of the image\n  L7: rows 217-248 of the image\n  L8: rows 248-282 of the image\n  M7: large, at x 141-273, y 151-252 (41% across, 52% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  s. ca. ma\n  themati\n  cos. acc.\n  n. par pe\n  nc. ſic. s. c.\n  ij. l. ſiqui\n  quamin\n  fi. accur.\n  -a Cnesle\n  xennt pri\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n {\"line\":1,\"mark\":\"point after 'cos' and after 'acc'\",\"sits\":\"on the baseline\"},\n {\"line\":1,\"mark\":\"small stroke just off the line (checklist item)\",\"sits\":\"above 'acc'. It may be an abbreviation stroke or a speck. I am not expanding it.\"},\n {\"line\":2,\"mark\":\"'n.' with a point\",\"sits\":\"left margin, outside the text column\"},\n {\"line\":2,\"mark\":\"grey C-shaped stroke before 'par' (checklist small stroke)\",\"sits\":\"at the left edge of the column. It is a paragraph mark, not a letter.\"},\n {\"line\":3,\"mark\":\"points after 'nc', 'sic', 's' and 'c'\",\"sits\":\"on the baseline\"},\n {\"line\":4,\"mark\":\"points after 'ij' and 'l'\",\"sits\":\"on the baseline\"},\n {\"line\":4,\"mark\":\"stroke over the last letters of 'siq?c' (checklist small stroke)\",\"sits\":\"above the last two letters. It may be the abbreviation stroke for 'que' or 'quis'.\"},\n {\"line\":6,\"mark\":\"points after 'fi' and after 'accur'\",\"sits\":\"on the baseline\"},\n {\"line\":7,\"mark\":\"'-a' (or '-1')\",\"sits\":\"left margin\"},\n {\"line\":7,\"mark\":\"large flourished initial C with a long hairline tail rising to the right (checklist item M7)\",\"sits\":\"at the start of line 7. The tail runs up past the end of line 6.\"}\n],\n\"blind\":[\n {\"line\":1,\"text\":\"cos.acc.\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"n. par pe\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"nc.sic.s.c.\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ij.l.siq[...1...]c\",\"unresolved_spans\":[\"letter after q: ink like u/n with the stroke above; letter count is 1\"]},\n {\"line\":5,\"text\":\"quamin\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"fi.accur.\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"-a C nesle\",\"unresolved_spans\":[]},\n {\"line\":8,\"text\":\"xennt pr\",\"unresolved_spans\":[]}\n],\n\"context_named\":\"This looks like the end of one marginal gloss, signed 'accur.' in line 6, and the start of the next one at the flourished C in line 7. Line 1 'cos. acc.' looks like the end of a word broken from the line above ('-cos') followed by a siglum. Lines 2-4 look like a cross-reference: 'par pe/nc.' (possibly a form of par/pena, not confirmed), 'sic' (so), 's.c.' (possibly supra/senatus consultum, not determined), 'ij l.' (second law), 'si qu-' (opening words of a law). I did not consult the banks, so no citation or rubric is resolved.\",\n\"diplomatic\":[\n {\"line\":1,\"text\":\"cos.acc.\",\"unresolved_spans\":[]},\n {\"line\":2,\"text\":\"n. par pe\",\"unresolved_spans\":[]},\n {\"line\":3,\"text\":\"nc.sic.s.c.\",\"unresolved_spans\":[]},\n {\"line\":4,\"text\":\"ij.l.siqu[...1...]\",\"unresolved_spans\":[\"final letter under the abbreviation stroke: c or e with the stroke, not determined\"]},\n {\"line\":5,\"text\":\"quamin\",\"unresolved_spans\":[]},\n {\"line\":6,\"text\":\"fi.accur.\",\"unresolved_spans\":[]},\n {\"line\":7,\"text\":\"-a C[...5...]\",\"unresolved_spans\":[\"after the initial: n e s l e by shape, but 's' against 'f' and 'l' against 't' are not decided; 5 glyphs\"]},\n {\"line\":8,\"text\":\"xennt pr\",\"unresolved_spans\":[\"line cut at the right edge\"]}\n],\n\"expansion\":[\n {\"line\":4,\"text\":\"ij. l. si qu[...]\",\"note\":\"'ij l.' read as the second law ('lex'); 'si qu-' as the opening words of a law. The ending is not expanded.\"},\n {\"line\":6,\"text\":\"accur.\",\"note\":\"Siglum. I am not expanding it here because no bank was consulted.\"}\n],\n\"constrained_by_authority\":[],\n\"flags\":[\n \"No bank was called, so no citation, rubric or term of art is resolved. 's.c.', 'par pe/nc.' and 'accur.' are left as they stand.\",\n \"Line 4 ending is not determined: 'siqui' (second seat) and 'siquc/sique' (my blind reading) are both still possible.\",\n \"Line 7: the letters after the initial C are uncertain.\",\n \"Faint ink cut off at the very top of the image (rows 0-8) belongs to the line above this region and is not read.\"\n],\n\"unclassified_marks\":[\n \"Cut-off strokes along the top edge (rows 0-8): part of the line before line 1, outside the 8 lines on the checklist.\",\n \"Grey C-shaped paragraph mark at the start of line 2.\"\n],\n\"ink_checklist\":{\n \"lines\":[\n  \"L1: read as 'cos.acc.'; the small stroke is above 'acc', attached as a possible mark\",\n  \"L2: read as 'n. par pe'; the small stroke is the paragraph mark before 'par'\",\n  \"L3: read as 'nc.sic.s.c.'\",\n  \"L4: read as 'ij.l.siqu[...1...]'; the small stroke is the abbreviation stroke over the end of the word\",\n  \"L5: read as 'quamin'\",\n  \"L6: read as 'fi.accur.'\",\n  \"L7: read as '-a C[...5...]'\",\n  \"L8: read as 'xennt pr' (cut at the edge)\"\n ],\n \"items\":[\n  \"M7: not writing, decoration: the flourished initial C of line 7 with its rising hairline tail (x 141-273, y 151-252)\"\n ]\n},\n\"disagreements\":[\n {\"id\":\"D1\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"s. ca. ma / themati\",\"why_it_differs\":\"The second seat reads two lines above line 1. That ink is painted out here and only cut-off traces remain at the top edge, so this region has no such lines.\"},\n {\"id\":\"D2\",\"line\":1,\"blind\":\"cos.acc.\",\"constrained\":\"cos.acc.\",\"second_seat\":\"cos. acc.\",\"why_it_differs\":\"Spacing only. The letters agree.\"},\n {\"id\":\"D3\",\"line\":3,\"blind\":\"nc.sic.s.c.\",\"constrained\":\"nc.sic.s.c.\",\"second_seat\":\"nc. ſic. s. c.\",\"why_it_differs\":\"Long s against round s, plus spacing. The letters agree.\"},\n {\"id\":\"D4\",\"line\":4,\"blind\":\"ij.l.siq[...1...]c\",\"constrained\":\"ij.l.siqu[...1...]\",\"second_seat\":\"ij. l. ſiqui\",\"why_it_differs\":\"The last letter under the abbreviation stroke reads as c or e to me but as i to the second seat. The question is whether the stroke counts as a letter or a mark.\"},\n {\"id\":\"D5\",\"line\":7,\"blind\":\"-a C nesle\",\"constrained\":\"-a C[...5...]\",\"second_seat\":\"-a Cnesle\",\"why_it_differs\":\"Same letters, but the contextual reading holds back on the letter shapes (s/f, l/t) and declares a 5-glyph gap.\"},\n {\"id\":\"D6\",\"line\":8,\"blind\":\"xennt pr\",\"constrained\":\"xennt pr\",\"second_seat\":\"xennt pri\",\"why_it_differs\":\"The second seat reads an extra i at the cut right edge. I do not see it clearly.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016rDu3Xwj1zA91Hxi1bJJL7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019GobUEhvVdRUpyLr15KaSH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01U6z3QHZW1mfjd9EPbxW7nb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01WnAPu6R7NipiDTYKcWJsuQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01FawJFFUuvd2opbP2H9L8SJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016rDu3Xwj1zA91Hxi1bJJL7",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019GobUEhvVdRUpyLr15KaSH",
+   "content": "line 3: rows 69-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U6z3QHZW1mfjd9EPbxW7nb",
+   "content": "line 4: rows 102-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WnAPu6R7NipiDTYKcWJsuQ",
+   "content": "line 7: rows 209-256, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FawJFFUuvd2opbP2H9L8SJ",
+   "content": "line 8: rows 240-290, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r07_b06__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\":[\n {\"id\":\"D1\",\"line\":1,\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"In the zoom, the ink above 'cos' is only cut-off traces belonging to another region. No lines are inserted.\",\"authority\":null,\"rejected_rivals\":[\"s. ca. ma / themati\"],\"glyph_count\":null},\n {\"id\":\"D2\",\"line\":1,\"span\":\"cos.acc.\",\"text\":\"cos.acc.\",\"evidence\":\"G\",\"why\":\"Every letter and both points are clear. The readers differ only in spacing.\",\"authority\":null,\"rejected_rivals\":[],\"glyph_count\":null},\n {\"id\":\"D3\",\"line\":3,\"span\":\"nc.sic.s.c.\",\"text\":\"nc.ſic.s.c.\",\"evidence\":\"G\",\"why\":\"The zoom shows a tall long s in 'ſic'. The s after it is short.\",\"authority\":null,\"rejected_rivals\":[\"nc.sic.s.c.\"],\"glyph_count\":null},\n {\"id\":\"D4\",\"line\":4,\"span\":\"ij.l.siqu[...1...]\",\"text\":\"ij.l.ſiqu[...1...]\",\"evidence\":\"unresolved\",\"why\":\"The last glyph, under its hooked stroke, could be c, e or i. No bank was used to choose.\",\"authority\":null,\"rejected_rivals\":[\"ſiqui\",\"ſiquc\"],\"glyph_count\":1},\n {\"id\":\"D5\",\"line\":7,\"span\":\"C[...5...]\",\"text\":\"Cne[...2...]e\",\"evidence\":\"unresolved\",\"why\":\"The n, the first e and the final e are clear. The middle two glyphs could be s/f/b and l/t.\",\"authority\":null,\"rejected_rivals\":[\"Cnesle\"],\"glyph_count\":2},\n {\"id\":\"D6\",\"line\":8,\"span\":\"xennt pr\",\"text\":\"xennt pr\",\"evidence\":\"G\",\"why\":\"The zoom shows the 'r' ending in a hook. No separate i follows it.\",\"authority\":null,\"rejected_rivals\":[\"xennt pri\"],\"glyph_count\":null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after 'cos' and after 'acc'",
+     "sits": "on the baseline"
+    },
+    {
+     "line": 1,
+     "mark": "small stroke just off the line (checklist item)",
+     "sits": "above 'acc'. It may be an abbreviation stroke or a speck. I am not expanding it."
+    },
+    {
+     "line": 2,
+     "mark": "'n.' with a point",
+     "sits": "left margin, outside the text column"
+    },
+    {
+     "line": 2,
+     "mark": "grey C-shaped stroke before 'par' (checklist small stroke)",
+     "sits": "at the left edge of the column. It is a paragraph mark, not a letter."
+    },
+    {
+     "line": 3,
+     "mark": "points after 'nc', 'sic', 's' and 'c'",
+     "sits": "on the baseline"
+    },
+    {
+     "line": 4,
+     "mark": "points after 'ij' and 'l'",
+     "sits": "on the baseline"
+    },
+    {
+     "line": 4,
+     "mark": "stroke over the last letters of 'siq?c' (checklist small stroke)",
+     "sits": "above the last two letters. It may be the abbreviation stroke for 'que' or 'quis'."
+    },
+    {
+     "line": 6,
+     "mark": "points after 'fi' and after 'accur'",
+     "sits": "on the baseline"
+    },
+    {
+     "line": 7,
+     "mark": "'-a' (or '-1')",
+     "sits": "left margin"
+    },
+    {
+     "line": 7,
+     "mark": "large flourished initial C with a long hairline tail rising to the right (checklist item M7)",
+     "sits": "at the start of line 7. The tail runs up past the end of line 6."
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "cos.acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "n. par pe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nc.sic.s.c.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ij.l.siq[...1...]c",
+     "unresolved_spans": [
+      "letter after q: ink like u/n with the stroke above; letter count is 1"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "quamin",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "fi.accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "-a C nesle",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "xennt pr",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This looks like the end of one marginal gloss, signed 'accur.' in line 6, and the start of the next one at the flourished C in line 7. Line 1 'cos. acc.' looks like the end of a word broken from the line above ('-cos') followed by a siglum. Lines 2-4 look like a cross-reference: 'par pe/nc.' (possibly a form of par/pena, not confirmed), 'sic' (so), 's.c.' (possibly supra/senatus consultum, not determined), 'ij l.' (second law), 'si qu-' (opening words of a law). I did not consult the banks, so no citation or rubric is resolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "cos.acc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "n. par pe",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nc.sic.s.c.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ij.l.siqu[...1...]",
+     "unresolved_spans": [
+      "final letter under the abbreviation stroke: c or e with the stroke, not determined"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "quamin",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "fi.accur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "-a C[...5...]",
+     "unresolved_spans": [
+      "after the initial: n e s l e by shape, but 's' against 'f' and 'l' against 't' are not decided; 5 glyphs"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "xennt pr",
+     "unresolved_spans": [
+      "line cut at the right edge"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "text": "ij. l. si qu[...]",
+     "note": "'ij l.' read as the second law ('lex'); 'si qu-' as the opening words of a law. The ending is not expanded."
+    },
+    {
+     "line": 6,
+     "text": "accur.",
+     "note": "Siglum. I am not expanding it here because no bank was consulted."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No bank was called, so no citation, rubric or term of art is resolved. 's.c.', 'par pe/nc.' and 'accur.' are left as they stand.",
+    "Line 4 ending is not determined: 'siqui' (second seat) and 'siquc/sique' (my blind reading) are both still possible.",
+    "Line 7: the letters after the initial C are uncertain.",
+    "Faint ink cut off at the very top of the image (rows 0-8) belongs to the line above this region and is not read."
+   ],
+   "unclassified_marks": [
+    "Cut-off strokes along the top edge (rows 0-8): part of the line before line 1, outside the 8 lines on the checklist.",
+    "Grey C-shaped paragraph mark at the start of line 2."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'cos.acc.'; the small stroke is above 'acc', attached as a possible mark",
+     "L2: read as 'n. par pe'; the small stroke is the paragraph mark before 'par'",
+     "L3: read as 'nc.sic.s.c.'",
+     "L4: read as 'ij.l.siqu[...1...]'; the small stroke is the abbreviation stroke over the end of the word",
+     "L5: read as 'quamin'",
+     "L6: read as 'fi.accur.'",
+     "L7: read as '-a C[...5...]'",
+     "L8: read as 'xennt pr' (cut at the edge)"
+    ],
+    "items": [
+     "M7: not writing, decoration: the flourished initial C of line 7 with its rising hairline tail (x 141-273, y 151-252)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "s. ca. ma / themati",
+     "why_it_differs": "The second seat reads two lines above line 1. That ink is painted out here and only cut-off traces remain at the top edge, so this region has no such lines."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "cos.acc.",
+     "constrained": "cos.acc.",
+     "second_seat": "cos. acc.",
+     "why_it_differs": "Spacing only. The letters agree."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "nc.sic.s.c.",
+     "constrained": "nc.sic.s.c.",
+     "second_seat": "nc. ſic. s. c.",
+     "why_it_differs": "Long s against round s, plus spacing. The letters agree."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "ij.l.siq[...1...]c",
+     "constrained": "ij.l.siqu[...1...]",
+     "second_seat": "ij. l. ſiqui",
+     "why_it_differs": "The last letter under the abbreviation stroke reads as c or e to me but as i to the second seat. The question is whether the stroke counts as a letter or a mark."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "-a C nesle",
+     "constrained": "-a C[...5...]",
+     "second_seat": "-a Cnesle",
+     "why_it_differs": "Same letters, but the contextual reading holds back on the letter shapes (s/f, l/t) and declares a 5-glyph gap."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "xennt pr",
+     "constrained": "xennt pr",
+     "second_seat": "xennt pri",
+     "why_it_differs": "The second seat reads an extra i at the cut right edge. I do not see it clearly."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "In the zoom, the ink above 'cos' is only cut-off traces belonging to another region. No lines are inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "s. ca. ma / themati"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "cos.acc.",
+     "text": "cos.acc.",
+     "evidence": "G",
+     "why": "Every letter and both points are clear. The readers differ only in spacing.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "nc.sic.s.c.",
+     "text": "nc.ſic.s.c.",
+     "evidence": "G",
+     "why": "The zoom shows a tall long s in 'ſic'. The s after it is short.",
+     "authority": null,
+     "rejected_rivals": [
+      "nc.sic.s.c."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "ij.l.siqu[...1...]",
+     "text": "ij.l.ſiqu[...1...]",
+     "evidence": "unresolved",
+     "why": "The last glyph, under its hooked stroke, could be c, e or i. No bank was used to choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſiqui",
+      "ſiquc"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "C[...5...]",
+     "text": "Cne[...2...]e",
+     "evidence": "unresolved",
+     "why": "The n, the first e and the final e are clear. The middle two glyphs could be s/f/b and l/t.",
+     "authority": null,
+     "rejected_rivals": [
+      "Cnesle"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "xennt pr",
+     "text": "xennt pr",
+     "evidence": "G",
+     "why": "The zoom shows the 'r' ending in a hook. No separate i follows it.",
+     "authority": null,
+     "rejected_rivals": [
+      "xennt pri"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  13266,
+  8056,
+  17800
+ ],
+ "usd": 0.2213,
+ "protocol": "compact"
+}

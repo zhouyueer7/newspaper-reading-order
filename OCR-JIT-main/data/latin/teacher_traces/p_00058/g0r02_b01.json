@@ -1,0 +1,631 @@
+{
+ "leaf": "p_00058",
+ "region": "g0r02",
+ "unit": "g0r02_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00058 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 1 item(s).\n  L1: rows 8-69 of the image; 1 small stroke(s) just off the line\n  L2: rows 69-112 of the image; 1 small stroke(s) just off the line\n  L3: rows 112-154 of the image; 1 small stroke(s) just off the line\n  L4: rows 154-199 of the image; 5 small stroke(s) just off the line\n  L5: rows 199-241 of the image; 2 small stroke(s) just off the line\n  L6: rows 241-284 of the image; 1 small stroke(s) just off the line\n  L7: rows 284-330 of the image\n  L8: rows 330-374 of the image\n  M1: large, at x 424-504, y 295-372 (47% across, 77% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ni hac lege ꝓhibuimus a\n  monachis ꝑpetratum eẽ co\n  gnou̾int nec undicau̾int\n  quibꝰ in eã criminali huma\n  nitatis constãtice si tibi i\n  sufficas ante interponende\n  pucrationis copiam nõ\n  Negamus. Item\n  qui ex conſensu apud ſacre\n  legis incutientes licitare\n  lucerint ñ uocabuntur ſed\n  experientur illi in ciuili di\n  caxat ne sedeo arbitri more\n  ſponte iudicium quatinus\n  obẽ ñ potent nec debebit qui\n  ad predictũ c̃cutoris exam̃\n  conuenitos pocius ub fugiſ\n  se quam sponte venisse co\n  ſtinent. Inpr.\n  b\n  leo\n  fr\n  ſi\n  d̃\n  iunct\n  ſidẽ\n  o\n  of. q̃\n  ſide\n  o\n  f. eĩ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":\"p(?)hibuimus\",\"mark\":\"possible stroke on p or at the h-shaft; I cannot tell which\",\"sits\":\"word 3\"},{\"line\":2,\"word\":\"monachis\",\"mark\":\"small hook or superscript over the final s\",\"sits\":\"word 1\"},{\"line\":2,\"word\":\"pp(?)etratum\",\"mark\":\"stroke across the descender of the first p (ꝑ)\",\"sits\":\"word 2\"},{\"line\":2,\"word\":\"ee\",\"mark\":\"tilde over the second e\",\"sits\":\"word 3\"},{\"line\":4,\"word\":\"quib-\",\"mark\":\"9-shaped mark after b (ꝫ/ꝰ)\",\"sits\":\"word 1\"},{\"line\":4,\"word\":\"ea\",\"mark\":\"tilde over a\",\"sits\":\"word 3\"},{\"line\":5,\"word\":\"constãtie\",\"mark\":\"tilde over a; a mark over the final e\",\"sits\":\"word 2\"},{\"line\":5,\"word\":\"t?bi\",\"mark\":\"superscript stroke(s) above the word\",\"sits\":\"word 4\"},{\"line\":6,\"word\":\"suffi?as\",\"mark\":\"superscript over the middle of the word\",\"sits\":\"word 1\"},{\"line\":6,\"word\":\"ante(r)\",\"mark\":\"two tall superscript strokes above it (looks like 'tt'); these may be a superscript abbreviation for the next word\",\"sits\":\"word 2\"},{\"line\":7,\"word\":\"puocationis\",\"mark\":\"bar or hook on the p (ꝓ?)\",\"sits\":\"word 1\"},{\"line\":7,\"word\":\"no\",\"mark\":\"tilde over o\",\"sits\":\"last word\"}],\n\"blind\":[{\"line\":1,\"text\":\"n hac lege p[...1...]hibuimus a\",\"unresolved_spans\":[\"[...1...] = a mark on p that I cannot pin down; there may be an initial letter before n that I cannot see\"]},{\"line\":2,\"text\":\"monachis ꝑpetratum eẽ co\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"gnouint nec u[...1...]dicauint\",\"unresolved_spans\":[\"[...1...] = minims that could read as i or n\"]},{\"line\":4,\"text\":\"quibꝫ in eã criminali huma\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nitatis constãtiẽ si t[...1...]bi i\",\"unresolved_spans\":[\"[...1...] = letter under the superscript\"]},{\"line\":6,\"text\":\"suffi[...2...]as ante[...1...] interponende\",\"unresolved_spans\":[\"[...2...] after suffi\",\"[...1...] = a superscript (tt?) above ante\"]},{\"line\":7,\"text\":\"puocationis copiam nõ\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"negamus. Item\",\"unresolved_spans\":[]}],\n\"context_named\":\"This is imperial constitution text in Code style. It names monks (monachis), a crime committed (perpetratum), recognising and punishing it (cognouerint / uindicauerint), and the rule that a right of appeal is not refused (interponende prouocationis copiam non negamus). I did not call any bank. I did not use any printed edition.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"n hac lege ꝓhibuimus a\",\"unresolved_spans\":[\"it is unclear whether the mark on p is ꝓ\"]},{\"line\":2,\"text\":\"monachis ꝑpetratum eẽ co\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"gnouint nec uindicauint\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"quibꝫ in eã criminali huma\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nitatis constãtiẽ si tibi i\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"suffi[...2...]as ante[...1...] interponende\",\"unresolved_spans\":[\"[...2...]\",\"[...1...]\"]},{\"line\":7,\"text\":\"ꝓuocationis copiam nõ\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"negamus. Item\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"n hac lege prohibuimus a\"},{\"line\":2,\"text\":\"monachis perpetratum esse co\"},{\"line\":3,\"text\":\"gnouerint nec uindicauerint\"},{\"line\":4,\"text\":\"quibus in eam criminali huma\"},{\"line\":5,\"text\":\"nitatis constantie si tibi i\"},{\"line\":6,\"text\":\"suffi[...2...]as ante[...1...] interponende\"},{\"line\":7,\"text\":\"prouocationis copiam non\"},{\"line\":8,\"text\":\"negamus. Item\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: reading the p-mark as ꝓ (pro) comes from the sense, not from clear ink.\",\"L3: 'uindicauint' depends on how the minims are split. The second seat's 'undicau̾int' is also possible.\",\"L3: the -erint expansions assume an er-mark that I cannot clearly see in the ink.\",\"L6: the middle of 'suffi..as' is unresolved. The superscript above 'ante' is not expanded.\",\"L8: 'negamus' starts with a lowercase n in the ink. The second seat writes 'Negamus'.\",\"No authority bank was consulted, so no reading in this pass is constrained by doctrine.\"],\n\"unclassified_marks\":[\"A small star- or cross-shaped mark in the left margin at about x 180, y 70 (between L1 and L2). It does not look like writing; it may be a pricking or a reader's mark.\",\"A flourished line-filler or paragraph stroke in the left margin at L7 (about x 175, y 285).\",\"A flourished stroke in the left margin below L8 (about x 205, y 350).\",\"A smudge near the right edge (x 770-810, y 85-185). It is not writing in this region.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"read in line 1 as 'n hac lege ꝓhibuimus a'. The stroke just off the line is the marginal star mark (not writing).\"},{\"line\":2,\"answer\":\"read in line 2. The stroke just off the line is attached to 'monachis' as a hook over the final s.\"},{\"line\":3,\"answer\":\"read in line 3. The stroke just off the line is a possible abbreviation mark attached to 'uindicauint'.\"},{\"line\":4,\"answer\":\"read in line 4. Of the 5 strokes just off the line, two attach to 'quibꝫ' as the 9-shaped mark, one is the tilde on 'eã', and two are the ascenders and superscript of the line-5 words above 'tibi', which reach into this band.\"},{\"line\":5,\"answer\":\"read in line 5. The two strokes just off the line are attached to 'tibi' as superscripts.\"},{\"line\":6,\"answer\":\"read in line 6. The stroke just off the line is attached to 'ante' as a tall superscript (tt?).\"},{\"line\":7,\"answer\":\"read in line 7. The marginal flourish is not writing.\"},{\"line\":8,\"answer\":\"read in line 8 as 'negamus. Item'.\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"read in line 8 as the large initial I of 'Item'.\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"n\",\"constrained\":\"n\",\"second_seat\":\"ni\",\"why_it_differs\":\"The second seat reads an extra i after n. I see no i in the painted ink.\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"u[...1...]dicauint\",\"constrained\":\"uindicauint\",\"second_seat\":\"undicau̾int\",\"why_it_differs\":\"The minims can be split in different ways. The second seat also puts an er-mark over u that I have not confirmed.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"gnouint\",\"constrained\":\"gnouint\",\"second_seat\":\"gnou̾int\",\"why_it_differs\":\"The second seat sees an er-mark here. I have not confirmed it.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"constãtiẽ\",\"constrained\":\"constãtiẽ\",\"second_seat\":\"constãtice\",\"why_it_differs\":\"The final letters differ: I read the ẽ-mark as an abbreviation, while the second seat reads it as a letter c.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"suffi[...2...]as ante[...1...]\",\"constrained\":\"same\",\"second_seat\":\"sufficas ante\",\"why_it_differs\":\"The second seat resolves the letters I left as a gap and ignores the superscript above 'ante'.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"puocationis\",\"constrained\":\"ꝓuocationis\",\"second_seat\":\"pucrationis\",\"why_it_differs\":\"I read the p-mark as ꝓ and the letters as oc. The second seat reads them as cr.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"negamus\",\"constrained\":\"negamus\",\"second_seat\":\"Negamus\",\"why_it_differs\":\"Capitalisation. The second seat's initial N is not in the ink.\"},{\"id\":\"D8\",\"line\":\"9+\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"lines 'qui ex conſensu…' to 'f. eĩ'\",\"why_it_differs\":\"The second seat transcribes more than 20 lines and marginal words that are not among the 8 lines of this block. They are outside the region, or invented.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "p(?)hibuimus",
+     "mark": "possible stroke on p or at the h-shaft; I cannot tell which",
+     "sits": "word 3"
+    },
+    {
+     "line": 2,
+     "word": "monachis",
+     "mark": "small hook or superscript over the final s",
+     "sits": "word 1"
+    },
+    {
+     "line": 2,
+     "word": "pp(?)etratum",
+     "mark": "stroke across the descender of the first p (ꝑ)",
+     "sits": "word 2"
+    },
+    {
+     "line": 2,
+     "word": "ee",
+     "mark": "tilde over the second e",
+     "sits": "word 3"
+    },
+    {
+     "line": 4,
+     "word": "quib-",
+     "mark": "9-shaped mark after b (ꝫ/ꝰ)",
+     "sits": "word 1"
+    },
+    {
+     "line": 4,
+     "word": "ea",
+     "mark": "tilde over a",
+     "sits": "word 3"
+    },
+    {
+     "line": 5,
+     "word": "constãtie",
+     "mark": "tilde over a; a mark over the final e",
+     "sits": "word 2"
+    },
+    {
+     "line": 5,
+     "word": "t?bi",
+     "mark": "superscript stroke(s) above the word",
+     "sits": "word 4"
+    },
+    {
+     "line": 6,
+     "word": "suffi?as",
+     "mark": "superscript over the middle of the word",
+     "sits": "word 1"
+    },
+    {
+     "line": 6,
+     "word": "ante(r)",
+     "mark": "two tall superscript strokes above it (looks like 'tt'); these may be a superscript abbreviation for the next word",
+     "sits": "word 2"
+    },
+    {
+     "line": 7,
+     "word": "puocationis",
+     "mark": "bar or hook on the p (ꝓ?)",
+     "sits": "word 1"
+    },
+    {
+     "line": 7,
+     "word": "no",
+     "mark": "tilde over o",
+     "sits": "last word"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "n hac lege p[...1...]hibuimus a",
+     "unresolved_spans": [
+      "[...1...] = a mark on p that I cannot pin down; there may be an initial letter before n that I cannot see"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "monachis ꝑpetratum eẽ co",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "gnouint nec u[...1...]dicauint",
+     "unresolved_spans": [
+      "[...1...] = minims that could read as i or n"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "quibꝫ in eã criminali huma",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nitatis constãtiẽ si t[...1...]bi i",
+     "unresolved_spans": [
+      "[...1...] = letter under the superscript"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "suffi[...2...]as ante[...1...] interponende",
+     "unresolved_spans": [
+      "[...2...] after suffi",
+      "[...1...] = a superscript (tt?) above ante"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "puocationis copiam nõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "negamus. Item",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is imperial constitution text in Code style. It names monks (monachis), a crime committed (perpetratum), recognising and punishing it (cognouerint / uindicauerint), and the rule that a right of appeal is not refused (interponende prouocationis copiam non negamus). I did not call any bank. I did not use any printed edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "n hac lege ꝓhibuimus a",
+     "unresolved_spans": [
+      "it is unclear whether the mark on p is ꝓ"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "monachis ꝑpetratum eẽ co",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "gnouint nec uindicauint",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "quibꝫ in eã criminali huma",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nitatis constãtiẽ si tibi i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "suffi[...2...]as ante[...1...] interponende",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ꝓuocationis copiam nõ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "negamus. Item",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "n hac lege prohibuimus a"
+    },
+    {
+     "line": 2,
+     "text": "monachis perpetratum esse co"
+    },
+    {
+     "line": 3,
+     "text": "gnouerint nec uindicauerint"
+    },
+    {
+     "line": 4,
+     "text": "quibus in eam criminali huma"
+    },
+    {
+     "line": 5,
+     "text": "nitatis constantie si tibi i"
+    },
+    {
+     "line": 6,
+     "text": "suffi[...2...]as ante[...1...] interponende"
+    },
+    {
+     "line": 7,
+     "text": "prouocationis copiam non"
+    },
+    {
+     "line": 8,
+     "text": "negamus. Item"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: reading the p-mark as ꝓ (pro) comes from the sense, not from clear ink.",
+    "L3: 'uindicauint' depends on how the minims are split. The second seat's 'undicau̾int' is also possible.",
+    "L3: the -erint expansions assume an er-mark that I cannot clearly see in the ink.",
+    "L6: the middle of 'suffi..as' is unresolved. The superscript above 'ante' is not expanded.",
+    "L8: 'negamus' starts with a lowercase n in the ink. The second seat writes 'Negamus'.",
+    "No authority bank was consulted, so no reading in this pass is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    "A small star- or cross-shaped mark in the left margin at about x 180, y 70 (between L1 and L2). It does not look like writing; it may be a pricking or a reader's mark.",
+    "A flourished line-filler or paragraph stroke in the left margin at L7 (about x 175, y 285).",
+    "A flourished stroke in the left margin below L8 (about x 205, y 350).",
+    "A smudge near the right edge (x 770-810, y 85-185). It is not writing in this region."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'n hac lege ꝓhibuimus a'. The stroke just off the line is the marginal star mark (not writing)."
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2. The stroke just off the line is attached to 'monachis' as a hook over the final s."
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3. The stroke just off the line is a possible abbreviation mark attached to 'uindicauint'."
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4. Of the 5 strokes just off the line, two attach to 'quibꝫ' as the 9-shaped mark, one is the tilde on 'eã', and two are the ascenders and superscript of the line-5 words above 'tibi', which reach into this band."
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5. The two strokes just off the line are attached to 'tibi' as superscripts."
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6. The stroke just off the line is attached to 'ante' as a tall superscript (tt?)."
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7. The marginal flourish is not writing."
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8 as 'negamus. Item'."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "read in line 8 as the large initial I of 'Item'."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "n",
+     "constrained": "n",
+     "second_seat": "ni",
+     "why_it_differs": "The second seat reads an extra i after n. I see no i in the painted ink."
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "u[...1...]dicauint",
+     "constrained": "uindicauint",
+     "second_seat": "undicau̾int",
+     "why_it_differs": "The minims can be split in different ways. The second seat also puts an er-mark over u that I have not confirmed."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "gnouint",
+     "constrained": "gnouint",
+     "second_seat": "gnou̾int",
+     "why_it_differs": "The second seat sees an er-mark here. I have not confirmed it."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "constãtiẽ",
+     "constrained": "constãtiẽ",
+     "second_seat": "constãtice",
+     "why_it_differs": "The final letters differ: I read the ẽ-mark as an abbreviation, while the second seat reads it as a letter c."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "suffi[...2...]as ante[...1...]",
+     "constrained": "same",
+     "second_seat": "sufficas ante",
+     "why_it_differs": "The second seat resolves the letters I left as a gap and ignores the superscript above 'ante'."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "puocationis",
+     "constrained": "ꝓuocationis",
+     "second_seat": "pucrationis",
+     "why_it_differs": "I read the p-mark as ꝓ and the letters as oc. The second seat reads them as cr."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "negamus",
+     "constrained": "negamus",
+     "second_seat": "Negamus",
+     "why_it_differs": "Capitalisation. The second seat's initial N is not in the ink."
+    },
+    {
+     "id": "D8",
+     "line": "9+",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "lines 'qui ex conſensu…' to 'f. eĩ'",
+     "why_it_differs": "The second seat transcribes more than 20 lines and marginal words that are not among the 8 lines of this block. They are outside the region, or invented."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "n",
+     "text": "n",
+     "evidence": "G",
+     "why": "The zoomed ink shows a single n before 'hac'. There is no stroke for an extra i.",
+     "authority": null,
+     "rejected_rivals": [
+      "ni"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "uindicauint",
+     "text": "u[...2...]dicauint",
+     "evidence": "unresolved",
+     "why": "The minims before d split several ways (in/n/m). No er-mark is visible over u.",
+     "authority": null,
+     "rejected_rivals": [
+      "undicau̾int"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "gnouint",
+     "text": "gnouint",
+     "evidence": "G",
+     "why": "No suspension stroke is visible over the u in the zoomed crop. The letters are clear.",
+     "authority": null,
+     "rejected_rivals": [
+      "gnou̾int"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "ẽ",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "The final letters form a joined c/e shape with a mark above. The ink fits both ẽ and ce, and nothing settles it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ẽ",
+      "ce"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "suffi[...2...]as ante[...1...]",
+     "text": "suffi[...2...]as ante[...1...]",
+     "evidence": "unresolved",
+     "why": "The letters in the gap are not determined. The superscript above 'ante' is real ink and cannot be ignored.",
+     "authority": null,
+     "rejected_rivals": [
+      "sufficas ante"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "ꝓuocationis",
+     "text": "puocationis",
+     "evidence": "G",
+     "why": "No pro-loop is visible on the p. The joined letters read as o+c, and the shape does not fit cr.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝓuocationis",
+      "pucrationis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "negamus",
+     "text": "negamus",
+     "evidence": "G",
+     "why": "The first letter is a minuscule n of ordinary text height. There is no capital.",
+     "authority": null,
+     "rejected_rivals": [
+      "Negamus"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": "9+",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region has only 8 lines. The second seat's extra lines are not in this region's ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "lines 'qui ex conſensu…' to 'f. eĩ'"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  54833,
+  7230,
+  25138
+ ],
+ "usd": 0.8503,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r02 of leaf p_00058 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b01: 8 line(s), 1 item(s).\n  L1: rows 8-69 of the image; 1 small stroke(s) just off the line\n  L2: rows 69-112 of the image; 1 small stroke(s) just off the line\n  L3: rows 112-154 of the image; 1 small stroke(s) just off the line\n  L4: rows 154-199 of the image; 5 small stroke(s) just off the line\n  L5: rows 199-241 of the image; 2 small stroke(s) just off the line\n  L6: rows 241-284 of the image; 1 small stroke(s) just off the line\n  L7: rows 284-330 of the image\n  L8: rows 330-374 of the image\n  M1: large, at x 424-504, y 295-372 (47% across, 77% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"n\", \"constrained\": \"n\", \"second_seat\": \"ni\", \"why_it_differs\": \"The second seat reads an extra i after n. I see no i in the painted ink.\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"u[...1...]dicauint\", \"constrained\": \"uindicauint\", \"second_seat\": \"undicau̾int\", \"why_it_differs\": \"The minims can be split in different ways. The second seat also puts an er-mark over u that I have not confirmed.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"gnouint\", \"constrained\": \"gnouint\", \"second_seat\": \"gnou̾int\", \"why_it_differs\": \"The second seat sees an er-mark here. I have not confirmed it.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"constãtiẽ\", \"constrained\": \"constãtiẽ\", \"second_seat\": \"constãtice\", \"why_it_differs\": \"The final letters differ: I read the ẽ-mark as an abbreviation, while the second seat reads it as a letter c.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"suffi[...2...]as ante[...1...]\", \"constrained\": \"same\", \"second_seat\": \"sufficas ante\", \"why_it_differs\": \"The second seat resolves the letters I left as a gap and ignores the superscript above 'ante'.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"puocationis\", \"constrained\": \"ꝓuocationis\", \"second_seat\": \"pucrationis\", \"why_it_differs\": \"I read the p-mark as ꝓ and the letters as oc. The second seat reads them as cr.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"negamus\", \"constrained\": \"negamus\", \"second_seat\": \"Negamus\", \"why_it_differs\": \"Capitalisation. The second seat's initial N is not in the ink.\"}, {\"id\": \"D8\", \"line\": \"9+\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"lines 'qui ex conſensu…' to 'f. eĩ'\", \"why_it_differs\": \"The second seat transcribes more than 20 lines and marginal words that are not among the 8 lines of this block. They are outside the region, or invented.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01YPfW5eQRNyq9wnA76eojvf",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01BED3Hg9pnZm6b2jkD2gieC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_016ciae2NkGorkqsA8yLWvWn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Kw7rdy8gP5ZrKYM5y7FoSz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_013QUPD8ykeFLwsMExfJnwBq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_0158txpVceGiSVHm1u27Rq3e",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YPfW5eQRNyq9wnA76eojvf",
+   "content": "line 1: rows 0-77, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BED3Hg9pnZm6b2jkD2gieC",
+   "content": "line 3: rows 104-162, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ciae2NkGorkqsA8yLWvWn",
+   "content": "line 5: rows 191-249, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kw7rdy8gP5ZrKYM5y7FoSz",
+   "content": "line 6: rows 233-292, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013QUPD8ykeFLwsMExfJnwBq",
+   "content": "line 7: rows 276-338, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0158txpVceGiSVHm1u27Rq3e",
+   "content": "line 8: rows 322-382, magnified x1.77; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00058/g0r02_b01__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"n\", \"text\": \"n\", \"evidence\": \"G\", \"why\": \"The zoomed ink shows a single n before 'hac'. There is no stroke for an extra i.\", \"authority\": null, \"rejected_rivals\": [\"ni\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 3, \"span\": \"uindicauint\", \"text\": \"u[...2...]dicauint\", \"evidence\": \"unresolved\", \"why\": \"The minims before d split several ways (in/n/m). No er-mark is visible over u.\", \"authority\": null, \"rejected_rivals\": [\"undicau̾int\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 3, \"span\": \"gnouint\", \"text\": \"gnouint\", \"evidence\": \"G\", \"why\": \"No suspension stroke is visible over the u in the zoomed crop. The letters are clear.\", \"authority\": null, \"rejected_rivals\": [\"gnou̾int\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 5, \"span\": \"ẽ\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"The final letters form a joined c/e shape with a mark above. The ink fits both ẽ and ce, and nothing settles it.\", \"authority\": null, \"rejected_rivals\": [\"ẽ\", \"ce\"], \"glyph_count\": 2}, {\"id\": \"D5\", \"line\": 6, \"span\": \"suffi[...2...]as ante[...1...]\", \"text\": \"suffi[...2...]as ante[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The letters in the gap are not determined. The superscript above 'ante' is real ink and cannot be ignored.\", \"authority\": null, \"rejected_rivals\": [\"sufficas ante\"], \"glyph_count\": 3}, {\"id\": \"D6\", \"line\": 7, \"span\": \"ꝓuocationis\", \"text\": \"puocationis\", \"evidence\": \"G\", \"why\": \"No pro-loop is visible on the p. The joined letters read as o+c, and the shape does not fit cr.\", \"authority\": null, \"rejected_rivals\": [\"ꝓuocationis\", \"pucrationis\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 8, \"span\": \"negamus\", \"text\": \"negamus\", \"evidence\": \"G\", \"why\": \"The first letter is a minuscule n of ordinary text height. There is no capital.\", \"authority\": null, \"rejected_rivals\": [\"Negamus\"], \"glyph_count\": null}, {\"id\": \"D8\", \"line\": \"9+\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region has only 8 lines. The second seat's extra lines are not in this region's ink.\", \"authority\": null, \"rejected_rivals\": [\"lines 'qui ex conſensu…' to 'f. eĩ'\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ]
+}

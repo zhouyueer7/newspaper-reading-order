@@ -1,0 +1,652 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b08",
+ "first_line": 57,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b08: 8 line(s), 2 item(s).\n  L1: rows 8-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-78 of the image\n  L3: rows 78-111 of the image\n  L4: rows 111-143 of the image; 2 small stroke(s) just off the line\n  L5: rows 143-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-244 of the image\n  L8: rows 244-281 of the image; 1 small stroke(s) just off the line\n  M9: large, at x 40-125, y 9-102 (9% across, 3% down)\n  M10: large, at x 68-171, y 149-242 (15% across, 52% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  id qꝫ dicit\n  ad ſilicuꝫ\n  nē. ut j. de\n  admi. tu.\n  poſſō. ac.\n  a.\n  Merant\n  .ſ. xii. ta. et\n  no. ꝙ hoc.\n  cuiꝯ ipꝺigo\n  dit̄ a legꝰ\n  civatorūt\n  hꝰ iſt̄ deni.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_015jwfy1PbGandXFGB4WuSTg",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"poss\\u014d\"}"
+     }
+    },
+    {
+     "id": "toolu_01EdtYT1jVCtEvHNZxbtV5pA",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua753digo\"}"
+     }
+    },
+    {
+     "id": "toolu_01NNW9oGYFk3qwN2B8zwtzyN",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"dit\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015jwfy1PbGandXFGB4WuSTg",
+   "content": "{\"query\": \"possō\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"poss[o]\", \"expansions\": [\"possessorio\"], \"mark_layer\": \"above:3|groundline:5|below:8\"}, {\"characters\": \"posso\", \"expansions\": [\"possessio\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EdtYT1jVCtEvHNZxbtV5pA",
+   "content": "{\"query\": \"ꝓdigo\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NNW9oGYFk3qwN2B8zwtzyN",
+   "content": "{\"query\": \"dit̄\", \"n_hits\": 2, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"dit\", \"expansions\": [\"dicit\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"di[t]\", \"expansions\": [\"deitatis\"], \"mark_layer\": \"above:2,3|groundline:6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"word\": \"posso\", \"mark\": \"horizontal stroke above the final o (above:3)\", \"position\": \"above\"},\n  {\"line\": 1, \"word\": \"ac\", \"mark\": \"point after it (stop or abbreviation point)\", \"position\": \"groundline\"},\n  {\"line\": 2, \"word\": \"a\", \"mark\": \"point after the marginal letter a, which stands left of the writing block\", \"position\": \"groundline, margin\"},\n  {\"line\": 2, \"word\": \"Merant\", \"mark\": \"point at the end of the word\", \"position\": \"groundline\"},\n  {\"line\": 3, \"word\": \"s\", \"mark\": \"points on both sides of s (s. xii.)\", \"position\": \"groundline\"},\n  {\"line\": 3, \"word\": \"ta\", \"mark\": \"point after it; a possible stroke above\", \"position\": \"groundline/above\"},\n  {\"line\": 4, \"word\": \"no\", \"mark\": \"point after it; a possible stroke above n\", \"position\": \"groundline/above\"},\n  {\"line\": 4, \"word\": \"q\", \"mark\": \"apostrophe-shaped mark attached to q\", \"position\": \"above-right\"},\n  {\"line\": 4, \"word\": \"hoc\", \"mark\": \"point at the end\", \"position\": \"groundline\"},\n  {\"line\": 5, \"word\": \"cuiꝯ\", \"mark\": \"us-hook (ꝯ-shaped) after i\", \"position\": \"above\"},\n  {\"line\": 5, \"word\": \"ipdigo\", \"mark\": \"stroke through the descender of p (ꝓ/ꝑ type)\", \"position\": \"below\"},\n  {\"line\": 6, \"word\": \"dat(a)\", \"mark\": \"stroke above the a or t\", \"position\": \"above\"},\n  {\"line\": 6, \"word\": \"lege\", \"mark\": \"possible stroke above the final e\", \"position\": \"above\"},\n  {\"line\": 7, \"word\": \"cuatorur\", \"mark\": \"possible stroke above u\", \"position\": \"above\"},\n  {\"line\": 8, \"word\": \"h'\", \"mark\": \"apostrophe/us-mark after h\", \"position\": \"above\"},\n  {\"line\": 8, \"word\": \"ist\", \"mark\": \"stroke above t\", \"position\": \"above\"},\n  {\"line\": 8, \"word\": \"deni\", \"mark\": \"colon-shaped stop after the word\", \"position\": \"groundline\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"posso. ac.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"a. Merant.\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"s. xii. ta. et\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"no. q' hoc.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"cuiꝯ ipdigo\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"d[...1...]ta lege\", \"unresolved_spans\": [\"[...1...] second letter of the first word: a or i\"]},\n  {\"line\": 7, \"text\": \"cuatorur\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"h' ist deni:\", \"unresolved_spans\": []}\n],\n\"context_named\": \"Gloss column on guardianship (curatores) and the prodigal (prodigus). The text refers to possessio and to 'curatorum'. The letter shapes admit cuiꝯ (cuius) and possibly ꝓdigo (prodigo), but the abbreviation inventory does not attest the ꝓdigo form, so that expansion stays unresolved.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"possō. ac.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"a. Merant.\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \".s. xii. ta. et\", \"unresolved_spans\": []},\n  {\"line\": 4, \"text\": \"no. q' hoc.\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"cuiꝯ ipdigo\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"d[...1...]t̄a lege\", \"unresolved_spans\": [\"[...1...] a or i\"]},\n  {\"line\": 7, \"text\": \"cuatorur\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"h' ist̄ deni:\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"form\": \"possō\", \"expanded\": \"possessio / possessorio — inventory gives both; not decided\"},\n  {\"line\": 5, \"form\": \"cuiꝯ\", \"expanded\": \"cuius\"},\n  {\"line\": 5, \"form\": \"ipdigo\", \"expanded\": \"[...6...] — the ꝓdigo form is ABSENT from the inventory, so it is left unexpanded\"},\n  {\"line\": 6, \"form\": \"d?t̄\", \"expanded\": \"unresolved — 'dicit' (dit̄) is in the inventory but the letters here show d?ta, so it is not adopted\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"L1 possō: the inventory gives two expansions (possessio, possessorio); neither is chosen\",\n  \"L5 'ꝓdigo' is absent from the closed inventory; I did not expand it, even though 'prodigo' would fit the context\",\n  \"L6 second letter undetermined (a/i); the second seat reads 'dit̄ a legꝰ', which the ink does not clearly support (the last word looks like lege, not legꝰ)\",\n  \"L7 'cuatorur' as written; the second seat's 'civatorūt' is not confirmed, and 'curatorum' would be an emendation\"\n],\n\"unclassified_marks\": [\n  \"A partial line below L8 ('Si...', cut off at the bottom edge) is outside the checklist rows; it was not read and probably belongs to the next block\",\n  \"L4: 2 small strokes off the line; one is the 'r'-like mark at the far left (x≈15, y≈140), not identified as writing\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'possō. ac.'; the small off-line stroke is attached to possō as its suspension stroke\",\n    \"L2: read as 'a. Merant.' with the marginal a.\",\n    \"L3: read as '.s. xii. ta. et'\",\n    \"L4: read as 'no. q' hoc.'; of the 2 off-line strokes, one is the q' mark and the other is the unidentified left-margin stroke (not writing: probable pen trial or slip)\",\n    \"L5: read as 'cuiꝯ ipdigo'\",\n    \"L6: read as 'd[...1...]t̄a lege'\",\n    \"L7: read as 'cuatorur'\",\n    \"L8: read as 'h' ist̄ deni:'; the off-line stroke is attached to ist̄ as its suspension stroke\"\n  ],\n  \"items\": [\n    \"M9: the large decorated initial M of 'Merant' (L2), with flourishes reaching into L1–L3; part of line 2\",\n    \"M10: not writing: no letterforms visible at x 68-171, y 149-242 beyond the text of lines 5–7 already read; probably show-through or staining\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 0, \"blind\": \"(no lines)\", \"constrained\": \"(no lines)\", \"second_seat\": \"id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.\", \"why_it_differs\": \"The second seat's first four lines are not in this image (painted out or belonging to the previous block); they are rejected for this region.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"a. Merant.\", \"constrained\": \"a. Merant.\", \"second_seat\": \"a. / Merant\", \"why_it_differs\": \"The second seat makes the marginal 'a.' a separate line; here it is the margin of line 2.\"},\n  {\"id\": \"D3\", \"line\": 4, \"blind\": \"q'\", \"constrained\": \"q'\", \"second_seat\": \"ꝙ\", \"why_it_differs\": \"The mark shape on q is read differently (apostrophe vs. ꝙ). Decide by zooming in.\"},\n  {\"id\": \"D4\", \"line\": 5, \"blind\": \"ipdigo\", \"constrained\": \"ipdigo (unexpanded)\", \"second_seat\": \"ipꝺigo\", \"why_it_differs\": \"Same letters, different glyph for the abbreviated p/d; the inventory does not attest the form.\"},\n  {\"id\": \"D5\", \"line\": 6, \"blind\": \"d[...1...]ta lege\", \"constrained\": \"d[...1...]t̄a lege\", \"second_seat\": \"dit̄ a legꝰ\", \"why_it_differs\": \"Undetermined second letter, word division, and final -e vs. -ꝰ.\"},\n  {\"id\": \"D6\", \"line\": 7, \"blind\": \"cuatorur\", \"constrained\": \"cuatorur\", \"second_seat\": \"civatorūt\", \"why_it_differs\": \"Minim count (u vs. iv), final r vs. t, and the presence of a mark above.\"},\n  {\"id\": \"D7\", \"line\": 8, \"blind\": \"h' ist deni:\", \"constrained\": \"h' ist̄ deni:\", \"second_seat\": \"hꝰ iſt̄ deni.\", \"why_it_differs\": \"Shape of the mark after h (' vs. ꝰ) and the final stop (: vs. .).\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b08: 8 line(s), 2 item(s).\n  L1: rows 8-48 of the image; 1 small stroke(s) just off the line\n  L2: rows 48-78 of the image\n  L3: rows 78-111 of the image\n  L4: rows 111-143 of the image; 2 small stroke(s) just off the line\n  L5: rows 143-176 of the image\n  L6: rows 176-208 of the image\n  L7: rows 208-244 of the image\n  L8: rows 244-281 of the image; 1 small stroke(s) just off the line\n  M9: large, at x 40-125, y 9-102 (9% across, 3% down)\n  M10: large, at x 68-171, y 149-242 (15% across, 52% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no lines)\", \"constrained\": \"(no lines)\", \"second_seat\": \"id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.\", \"why_it_differs\": \"The second seat's first four lines are not in this image (painted out or belonging to the previous block); they are rejected for this region.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"a. Merant.\", \"constrained\": \"a. Merant.\", \"second_seat\": \"a. / Merant\", \"why_it_differs\": \"The second seat makes the marginal 'a.' a separate line; here it is the margin of line 2.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"q'\", \"constrained\": \"q'\", \"second_seat\": \"ꝙ\", \"why_it_differs\": \"The mark shape on q is read differently (apostrophe vs. ꝙ). Decide by zooming in.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"ipdigo\", \"constrained\": \"ipdigo (unexpanded)\", \"second_seat\": \"ipꝺigo\", \"why_it_differs\": \"Same letters, different glyph for the abbreviated p/d; the inventory does not attest the form.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"d[...1...]ta lege\", \"constrained\": \"d[...1...]t̄a lege\", \"second_seat\": \"dit̄ a legꝰ\", \"why_it_differs\": \"Undetermined second letter, word division, and final -e vs. -ꝰ.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"cuatorur\", \"constrained\": \"cuatorur\", \"second_seat\": \"civatorūt\", \"why_it_differs\": \"Minim count (u vs. iv), final r vs. t, and the presence of a mark above.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"h' ist deni:\", \"constrained\": \"h' ist̄ deni:\", \"second_seat\": \"hꝰ iſt̄ deni.\", \"why_it_differs\": \"Shape of the mark after h (' vs. ꝰ) and the final stop (: vs. .).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_011fWxttV6DXWdFEVtpxfxy6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01AR3m4BH1Q3Svq29pHNqjt6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01MnHncZPSwwMC7KMcA3LDgu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01P3ktE3gpVcTGHo9Vz3PDW2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_019G39T3uzq1yRUFz8Wjt6Ly",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_0162vQ36hiVDHgqBW4yAYS8k",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01PqBpjufbBEdJtmGTbRXpMF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011fWxttV6DXWdFEVtpxfxy6",
+   "content": "line 1: rows 0-56, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AR3m4BH1Q3Svq29pHNqjt6",
+   "content": "line 2: rows 40-86, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MnHncZPSwwMC7KMcA3LDgu",
+   "content": "line 4: rows 103-151, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01P3ktE3gpVcTGHo9Vz3PDW2",
+   "content": "line 5: rows 135-184, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019G39T3uzq1yRUFz8Wjt6Ly",
+   "content": "line 6: rows 168-216, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0162vQ36hiVDHgqBW4yAYS8k",
+   "content": "line 7: rows 200-252, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PqBpjufbBEdJtmGTbRXpMF",
+   "content": "line 8: rows 236-289, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b08__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled 6 of the 7 work items from the ink and left D5 unresolved. I didn't use any of the reference banks, so every decision rests on the zoomed lines.\n\n- **D3:** The zoomed line 4 shows no stroke crossing the descender of q, so it is q' and not ꝙ.\n- **D5:** The second letter of the first word in line 6 is still undecided (1 glyph). The space before *lege* and its plain final e are clear, but I recorded this as one unresolved decision.\n- **D6:** I read *cuatorur* as two minims after c. That count is only moderately certain.\n- **D7:** The mark after h has a 9-like shape, so it is ꝰ. That is a correction to the earlier blind reading.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink for 'id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.' in this region; line 1 is .posso.ac.\", \"authority\": null, \"rejected_rivals\": [\"id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"a. Merant.\", \"text\": \"a. Merant.\", \"evidence\": \"G\", \"why\": \"Marginal 'a.' sits level with 'Merant' on line 2's baseline; it is not a separate line.\", \"authority\": null, \"rejected_rivals\": [\"a. / Merant\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"q'\", \"text\": \"q'\", \"evidence\": \"G\", \"why\": \"The mark is a small superscript stroke and no stroke crosses q's descender, so it is not ꝙ.\", \"authority\": null, \"rejected_rivals\": [\"ꝙ\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"ipdigo\", \"text\": \"ipdigo\", \"evidence\": \"G\", \"why\": \"Ordinary textualis round d, not insular ꝺ; no abbreviation mark is visible over p or d.\", \"authority\": null, \"rejected_rivals\": [\"ipꝺigo\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"d[...1...]t̄a lege\", \"text\": \"d[...1...]t̄a lege\", \"evidence\": \"unresolved\", \"why\": \"Second letter still undetermined; the space before 'lege' and its plain final e are visible, with no ꝰ hook.\", \"authority\": null, \"rejected_rivals\": [\"dit̄ a legꝰ\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"cuatorur\", \"text\": \"cuatorur\", \"evidence\": \"G\", \"why\": \"Two minims after c, a clear final r, and no mark above the line in the zoom.\", \"authority\": null, \"rejected_rivals\": [\"civatorūt\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 8, \"span\": \"h' ist̄ deni:\", \"text\": \"hꝰ ist̄ deni:\", \"evidence\": \"G\", \"why\": \"The mark after h is 9-shaped (ꝰ), not an apostrophe; the final stop is clearly a colon.\", \"authority\": null, \"rejected_rivals\": [\"h'\", \"deni.\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": "posso",
+     "mark": "horizontal stroke above the final o (above:3)",
+     "position": "above"
+    },
+    {
+     "line": 1,
+     "word": "ac",
+     "mark": "point after it (stop or abbreviation point)",
+     "position": "groundline"
+    },
+    {
+     "line": 2,
+     "word": "a",
+     "mark": "point after the marginal letter a, which stands left of the writing block",
+     "position": "groundline, margin"
+    },
+    {
+     "line": 2,
+     "word": "Merant",
+     "mark": "point at the end of the word",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "word": "s",
+     "mark": "points on both sides of s (s. xii.)",
+     "position": "groundline"
+    },
+    {
+     "line": 3,
+     "word": "ta",
+     "mark": "point after it; a possible stroke above",
+     "position": "groundline/above"
+    },
+    {
+     "line": 4,
+     "word": "no",
+     "mark": "point after it; a possible stroke above n",
+     "position": "groundline/above"
+    },
+    {
+     "line": 4,
+     "word": "q",
+     "mark": "apostrophe-shaped mark attached to q",
+     "position": "above-right"
+    },
+    {
+     "line": 4,
+     "word": "hoc",
+     "mark": "point at the end",
+     "position": "groundline"
+    },
+    {
+     "line": 5,
+     "word": "cuiꝯ",
+     "mark": "us-hook (ꝯ-shaped) after i",
+     "position": "above"
+    },
+    {
+     "line": 5,
+     "word": "ipdigo",
+     "mark": "stroke through the descender of p (ꝓ/ꝑ type)",
+     "position": "below"
+    },
+    {
+     "line": 6,
+     "word": "dat(a)",
+     "mark": "stroke above the a or t",
+     "position": "above"
+    },
+    {
+     "line": 6,
+     "word": "lege",
+     "mark": "possible stroke above the final e",
+     "position": "above"
+    },
+    {
+     "line": 7,
+     "word": "cuatorur",
+     "mark": "possible stroke above u",
+     "position": "above"
+    },
+    {
+     "line": 8,
+     "word": "h'",
+     "mark": "apostrophe/us-mark after h",
+     "position": "above"
+    },
+    {
+     "line": 8,
+     "word": "ist",
+     "mark": "stroke above t",
+     "position": "above"
+    },
+    {
+     "line": 8,
+     "word": "deni",
+     "mark": "colon-shaped stop after the word",
+     "position": "groundline"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "posso. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "a. Merant.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "s. xii. ta. et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "no. q' hoc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cuiꝯ ipdigo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d[...1...]ta lege",
+     "unresolved_spans": [
+      "[...1...] second letter of the first word: a or i"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "cuatorur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "h' ist deni:",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss column on guardianship (curatores) and the prodigal (prodigus). The text refers to possessio and to 'curatorum'. The letter shapes admit cuiꝯ (cuius) and possibly ꝓdigo (prodigo), but the abbreviation inventory does not attest the ꝓdigo form, so that expansion stays unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "possō. ac.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "a. Merant.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": ".s. xii. ta. et",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "no. q' hoc.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "cuiꝯ ipdigo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "d[...1...]t̄a lege",
+     "unresolved_spans": [
+      "[...1...] a or i"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "cuatorur",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "h' ist̄ deni:",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "form": "possō",
+     "expanded": "possessio / possessorio — inventory gives both; not decided"
+    },
+    {
+     "line": 5,
+     "form": "cuiꝯ",
+     "expanded": "cuius"
+    },
+    {
+     "line": 5,
+     "form": "ipdigo",
+     "expanded": "[...6...] — the ꝓdigo form is ABSENT from the inventory, so it is left unexpanded"
+    },
+    {
+     "line": 6,
+     "form": "d?t̄",
+     "expanded": "unresolved — 'dicit' (dit̄) is in the inventory but the letters here show d?ta, so it is not adopted"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 possō: the inventory gives two expansions (possessio, possessorio); neither is chosen",
+    "L5 'ꝓdigo' is absent from the closed inventory; I did not expand it, even though 'prodigo' would fit the context",
+    "L6 second letter undetermined (a/i); the second seat reads 'dit̄ a legꝰ', which the ink does not clearly support (the last word looks like lege, not legꝰ)",
+    "L7 'cuatorur' as written; the second seat's 'civatorūt' is not confirmed, and 'curatorum' would be an emendation"
+   ],
+   "unclassified_marks": [
+    "A partial line below L8 ('Si...', cut off at the bottom edge) is outside the checklist rows; it was not read and probably belongs to the next block",
+    "L4: 2 small strokes off the line; one is the 'r'-like mark at the far left (x≈15, y≈140), not identified as writing"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'possō. ac.'; the small off-line stroke is attached to possō as its suspension stroke",
+     "L2: read as 'a. Merant.' with the marginal a.",
+     "L3: read as '.s. xii. ta. et'",
+     "L4: read as 'no. q' hoc.'; of the 2 off-line strokes, one is the q' mark and the other is the unidentified left-margin stroke (not writing: probable pen trial or slip)",
+     "L5: read as 'cuiꝯ ipdigo'",
+     "L6: read as 'd[...1...]t̄a lege'",
+     "L7: read as 'cuatorur'",
+     "L8: read as 'h' ist̄ deni:'; the off-line stroke is attached to ist̄ as its suspension stroke"
+    ],
+    "items": [
+     "M9: the large decorated initial M of 'Merant' (L2), with flourishes reaching into L1–L3; part of line 2",
+     "M10: not writing: no letterforms visible at x 68-171, y 149-242 beyond the text of lines 5–7 already read; probably show-through or staining"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no lines)",
+     "constrained": "(no lines)",
+     "second_seat": "id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.",
+     "why_it_differs": "The second seat's first four lines are not in this image (painted out or belonging to the previous block); they are rejected for this region."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "a. Merant.",
+     "constrained": "a. Merant.",
+     "second_seat": "a. / Merant",
+     "why_it_differs": "The second seat makes the marginal 'a.' a separate line; here it is the margin of line 2."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "q'",
+     "constrained": "q'",
+     "second_seat": "ꝙ",
+     "why_it_differs": "The mark shape on q is read differently (apostrophe vs. ꝙ). Decide by zooming in."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "ipdigo",
+     "constrained": "ipdigo (unexpanded)",
+     "second_seat": "ipꝺigo",
+     "why_it_differs": "Same letters, different glyph for the abbreviated p/d; the inventory does not attest the form."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "d[...1...]ta lege",
+     "constrained": "d[...1...]t̄a lege",
+     "second_seat": "dit̄ a legꝰ",
+     "why_it_differs": "Undetermined second letter, word division, and final -e vs. -ꝰ."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "cuatorur",
+     "constrained": "cuatorur",
+     "second_seat": "civatorūt",
+     "why_it_differs": "Minim count (u vs. iv), final r vs. t, and the presence of a mark above."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "h' ist deni:",
+     "constrained": "h' ist̄ deni:",
+     "second_seat": "hꝰ iſt̄ deni.",
+     "why_it_differs": "Shape of the mark after h (' vs. ꝰ) and the final stop (: vs. .)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink for 'id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu.' in this region; line 1 is .posso.ac.",
+     "authority": null,
+     "rejected_rivals": [
+      "id qꝫ dicit / ad ſilicuꝫ / nē. ut j. de / admi. tu."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "a. Merant.",
+     "text": "a. Merant.",
+     "evidence": "G",
+     "why": "Marginal 'a.' sits level with 'Merant' on line 2's baseline; it is not a separate line.",
+     "authority": null,
+     "rejected_rivals": [
+      "a. / Merant"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "q'",
+     "text": "q'",
+     "evidence": "G",
+     "why": "The mark is a small superscript stroke and no stroke crosses q's descender, so it is not ꝙ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝙ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "ipdigo",
+     "text": "ipdigo",
+     "evidence": "G",
+     "why": "Ordinary textualis round d, not insular ꝺ; no abbreviation mark is visible over p or d.",
+     "authority": null,
+     "rejected_rivals": [
+      "ipꝺigo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "d[...1...]t̄a lege",
+     "text": "d[...1...]t̄a lege",
+     "evidence": "unresolved",
+     "why": "Second letter still undetermined; the space before 'lege' and its plain final e are visible, with no ꝰ hook.",
+     "authority": null,
+     "rejected_rivals": [
+      "dit̄ a legꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "cuatorur",
+     "text": "cuatorur",
+     "evidence": "G",
+     "why": "Two minims after c, a clear final r, and no mark above the line in the zoom.",
+     "authority": null,
+     "rejected_rivals": [
+      "civatorūt"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "span": "h' ist̄ deni:",
+     "text": "hꝰ ist̄ deni:",
+     "evidence": "G",
+     "why": "The mark after h is 9-shaped (ꝰ), not an apostrophe; the final stop is clearly a colon.",
+     "authority": null,
+     "rejected_rivals": [
+      "h'",
+      "deni."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14959,
+  12876,
+  26892
+ ],
+ "usd": 0.3281,
+ "protocol": "compact-fresh-adj"
+}

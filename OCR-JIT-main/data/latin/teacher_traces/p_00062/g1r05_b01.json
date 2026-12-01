@@ -1,0 +1,520 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r05",
+ "unit": "g1r05_b01",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b01: 8 line(s), 1 item(s).\n  L1: rows 8-77 of the image\n  L2: rows 77-110 of the image\n  L3: rows 110-141 of the image\n  L4: rows 141-178 of the image\n  L5: rows 178-216 of the image\n  L6: rows 216-247 of the image\n  L7: rows 247-282 of the image; 3 small stroke(s) just off the line\n  L8: rows 282-312 of the image; 2 small stroke(s) just off the line\n  M1: large, at x 152-235, y 139-211 (37% across, 43% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  .G\n  Claudiu\n  tura tene\n  cantur ac.\n  a.\n  OMes\n  disce\n  deit. nam\n  culp̄ filie\n  et c̄ ut pō\n  maste. l. ei\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"stroke over the last letter of 'Claudiu' (a macron or a flourish on the u)\",\"position\":\"above the end of the word\"},{\"line\":2,\"mark\":\"point before and after 'i'\",\"position\":\"middle of the line\"},{\"line\":3,\"mark\":\"point after 'ac'\",\"position\":\"end of the line\"},{\"line\":4,\"mark\":\"possible stroke over the minims after the initial O\",\"position\":\"above 'm'\"},{\"line\":6,\"mark\":\"point after the first word\",\"position\":\"middle of the line\"},{\"line\":7,\"mark\":\"hooked stroke after 'p' (could be a -us or -er mark)\",\"position\":\"end of 'culp'\"},{\"line\":8,\"mark\":\"several points and a p with a crossed or hooked stroke at the end of the line\",\"position\":\"through the whole line\"}],\n\"blind\":[{\"line\":1,\"text\":\".G Claudiu\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nu.i.tene\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]antur ac.\",\"unresolved_spans\":[\"first letter: c, e or g\"]},{\"line\":4,\"text\":\"a. Omes\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"disce\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"[...2...]it. nam\",\"unresolved_spans\":[\"the first two letters could be 'te' or 'de'\"]},{\"line\":7,\"text\":\"culp' filie\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"[...1...].[...2...].ut.ꝓ\",\"unresolved_spans\":[\"first glyph: c or e\",\"glyphs 3-4: tc or &c\"]}],\n\"context_named\":\"A gloss beginning with a marginal sigil '.G'. It opens with 'Claudiu-/nu' split across a line break, which may be the senatusconsultum Claudianum; the note in line 4 starts with a decorated initial O. I did not consult the reference banks, so no reading has been chosen on doctrinal grounds.\",\n\"diplomatic\":[{\"line\":1,\"text\":\".G Claudiu\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nu.i.tene\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"[...1...]antur ac.\",\"unresolved_spans\":[\"c/e/g\"]},{\"line\":4,\"text\":\"a. Omes\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"disce\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"[...2...]it. nam\",\"unresolved_spans\":[\"te/de\"]},{\"line\":7,\"text\":\"culp' filie\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"[...1...].[...2...].ut.ꝓ\",\"unresolved_spans\":[\"c/e\",\"tc/&c\"]}],\n\"expansion\":[{\"line\":4,\"form\":\"Omes\",\"expanded\":\"O(m)n(n)es? → omnes\",\"certainty\":\"low; the stroke over m is not certain\"},{\"line\":2,\"form\":\".i.\",\"expanded\":\"id est\",\"certainty\":\"medium\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Lines 1-2: 'Claudiu|nu' might be read as 'Claudianum', but I did not choose that from the letters and left it unexpanded.\",\"Line 8 is only partly read.\"],\n\"unclassified_marks\":[\"Line 7: 3 small strokes at the right edge, apparently ink belonging to the next region; not writing of this line.\",\"Line 8: 2 small strokes at the right edge, same: not writing of this line.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as '.G Claudiu'\",\"L2 read as 'nu.i.tene'\",\"L3 read as '[...1...]antur ac.'\",\"L4 read as 'a. Omes'\",\"L5 read as 'disce'\",\"L6 read as '[...2...]it. nam'\",\"L7 read as 'culp' filie' + 3 small strokes: not writing (marginal strokes)\",\"L8 read as '[...1...].[...2...].ut.ꝓ' + 2 small strokes: not writing\"],\"items\":[\"M1: the large decorated initial O; read in line 4 as the first letter of 'Omes'\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"nu.i.tene\",\"constrained\":\"nu.i.tene\",\"second_seat\":\"tura tene\",\"why_it_differs\":\"The first minims could be 'nu' or 'tur', and the second seat drops the '.i.'\"},{\"id\":\"D2\",\"line\":3,\"blind\":\"[...1...]antur ac.\",\"constrained\":\"[...1...]antur ac.\",\"second_seat\":\"cantur ac.\",\"why_it_differs\":\"The second seat chooses c for the first letter; e and g are also possible.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"a. Omes\",\"constrained\":\"a. Omes\",\"second_seat\":\"a. / OMes (two lines)\",\"why_it_differs\":\"The second seat puts the marginal 'a.' on a line of its own; in the image it sits on L4.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"[...2...]it. nam\",\"constrained\":\"[...2...]it. nam\",\"second_seat\":\"deit. nam\",\"why_it_differs\":\"The second seat chooses 'de'; 'te' is also possible.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"culp' filie\",\"constrained\":\"culp' filie\",\"second_seat\":\"culp̄ filie\",\"why_it_differs\":\"We read the mark after p differently: a hooked stroke versus a bar.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"[...1...].[...2...].ut.ꝓ\",\"constrained\":\"[...1...].[...2...].ut.ꝓ\",\"second_seat\":\"et c̄ ut pō\",\"why_it_differs\":\"The second seat resolves the opening glyphs as 'et c̄' and the final mark as pō, where I left gaps.\"},{\"id\":\"D7\",\"line\":9,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"maste. l. ei\",\"why_it_differs\":\"The second seat gives a ninth line, which is outside this 8-line image.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b01: 8 line(s), 1 item(s).\n  L1: rows 8-77 of the image\n  L2: rows 77-110 of the image\n  L3: rows 110-141 of the image\n  L4: rows 141-178 of the image\n  L5: rows 178-216 of the image\n  L6: rows 216-247 of the image\n  L7: rows 247-282 of the image; 3 small stroke(s) just off the line\n  L8: rows 282-312 of the image; 2 small stroke(s) just off the line\n  M1: large, at x 152-235, y 139-211 (37% across, 43% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"nu.i.tene\", \"constrained\": \"nu.i.tene\", \"second_seat\": \"tura tene\", \"why_it_differs\": \"The first minims could be 'nu' or 'tur', and the second seat drops the '.i.'\"}, {\"id\": \"D2\", \"line\": 3, \"blind\": \"[...1...]antur ac.\", \"constrained\": \"[...1...]antur ac.\", \"second_seat\": \"cantur ac.\", \"why_it_differs\": \"The second seat chooses c for the first letter; e and g are also possible.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"a. Omes\", \"constrained\": \"a. Omes\", \"second_seat\": \"a. / OMes (two lines)\", \"why_it_differs\": \"The second seat puts the marginal 'a.' on a line of its own; in the image it sits on L4.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"[...2...]it. nam\", \"constrained\": \"[...2...]it. nam\", \"second_seat\": \"deit. nam\", \"why_it_differs\": \"The second seat chooses 'de'; 'te' is also possible.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"culp' filie\", \"constrained\": \"culp' filie\", \"second_seat\": \"culp̄ filie\", \"why_it_differs\": \"We read the mark after p differently: a hooked stroke versus a bar.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"[...1...].[...2...].ut.ꝓ\", \"constrained\": \"[...1...].[...2...].ut.ꝓ\", \"second_seat\": \"et c̄ ut pō\", \"why_it_differs\": \"The second seat resolves the opening glyphs as 'et c̄' and the final mark as pō, where I left gaps.\"}, {\"id\": \"D7\", \"line\": 9, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"maste. l. ei\", \"why_it_differs\": \"The second seat gives a ninth line, which is outside this 8-line image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01RuJiXhaqYL2WvKxdBHjFKK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01H8sB3ahKxRic43FNVS2vng",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_014cqva55mGxiNiUoTJtKNsR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01E5ipqoSM6sinZm19pvCCvj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01EKdpphDpqigqEEe9QFyDEF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01UY1DeUHKSrDXQZAbTAhPvK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RuJiXhaqYL2WvKxdBHjFKK",
+   "content": "line 2: rows 69-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H8sB3ahKxRic43FNVS2vng",
+   "content": "line 3: rows 102-149, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014cqva55mGxiNiUoTJtKNsR",
+   "content": "line 4: rows 133-186, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01E5ipqoSM6sinZm19pvCCvj",
+   "content": "line 6: rows 208-255, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EKdpphDpqigqEEe9QFyDEF",
+   "content": "line 7: rows 239-290, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UY1DeUHKSrDXQZAbTAhPvK",
+   "content": "line 8: rows 274-320, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked all seven disagreements against magnified crops of lines 2–8. Three are settled by the ink, and four stay as declared gaps. I made no bank lookups, because no case narrowed to a short list of letter-readings that a bank could choose between.\n\n- **Settled by the ink (D1, D3, D7):** In line 2 the \".i.\" is clearly there, so the second seat's version is ruled out. The marginal \"a.\" sits on line 4. Line 9 is outside this image, so I add nothing.\n- **Left unresolved (D2, D4, D5, D6):** The ink admits more than one reading in each case. In D5 the mark after \"p\" could also be a full letter \"a\", which neither earlier reading proposed.\n- **Two decisions keep a reading that is not airtight:** In D1 the \"nu\" stands, but \"tur\" is not fully excluded. In D6 the opening \"c\" stands, but I can't rule out \"t\" at this size.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 2, \"span\": \"nu.i.tene\", \"text\": \"nu.i.tene\", \"evidence\": \"G\", \"why\": \"Dotted '.i.' clearly present; minims show two letters without a t-bar, so 'nu' stays.\", \"authority\": null, \"rejected_rivals\": [\"tura tene\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 3, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Initial letter has a looped lower stroke; c, e and g all remain possible.\", \"authority\": null, \"rejected_rivals\": [\"c\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"a. Omes\", \"text\": \"a. Omes\", \"evidence\": \"G\", \"why\": \"The marginal 'a.' sits level with the 'Omes' row, beside the initial, on line 4.\", \"authority\": null, \"rejected_rivals\": [\"a. / OMes (two lines)\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 6, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"First glyph has a flat top that could be t or d; the ink cannot decide between them.\", \"authority\": null, \"rejected_rivals\": [\"de\", \"te\"], \"glyph_count\": 2},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"'\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Ink after p could be a hook, a bar or a full a; the ink cannot decide.\", \"authority\": null, \"rejected_rivals\": [\"̄\", \"'\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"[...1...].[...2...].ut.ꝓ\", \"text\": \"c.[...2...].ut.[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Opening c is reasonably clear; middle stays undecided; final mark could be ꝓ or pō.\", \"authority\": null, \"rejected_rivals\": [\"et c̄ ut pō\"], \"glyph_count\": 2},\n{\"id\": \"D7\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The image has only eight lines; no ink for a ninth line exists here.\", \"authority\": null, \"rejected_rivals\": [\"maste. l. ei\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke over the last letter of 'Claudiu' (a macron or a flourish on the u)",
+     "position": "above the end of the word"
+    },
+    {
+     "line": 2,
+     "mark": "point before and after 'i'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'ac'",
+     "position": "end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "possible stroke over the minims after the initial O",
+     "position": "above 'm'"
+    },
+    {
+     "line": 6,
+     "mark": "point after the first word",
+     "position": "middle of the line"
+    },
+    {
+     "line": 7,
+     "mark": "hooked stroke after 'p' (could be a -us or -er mark)",
+     "position": "end of 'culp'"
+    },
+    {
+     "line": 8,
+     "mark": "several points and a p with a crossed or hooked stroke at the end of the line",
+     "position": "through the whole line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": ".G Claudiu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nu.i.tene",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]antur ac.",
+     "unresolved_spans": [
+      "first letter: c, e or g"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "a. Omes",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "disce",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "[...2...]it. nam",
+     "unresolved_spans": [
+      "the first two letters could be 'te' or 'de'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "culp' filie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[...1...].[...2...].ut.ꝓ",
+     "unresolved_spans": [
+      "first glyph: c or e",
+      "glyphs 3-4: tc or &c"
+     ]
+    }
+   ],
+   "context_named": "A gloss beginning with a marginal sigil '.G'. It opens with 'Claudiu-/nu' split across a line break, which may be the senatusconsultum Claudianum; the note in line 4 starts with a decorated initial O. I did not consult the reference banks, so no reading has been chosen on doctrinal grounds.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": ".G Claudiu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nu.i.tene",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "[...1...]antur ac.",
+     "unresolved_spans": [
+      "c/e/g"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "a. Omes",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "disce",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "[...2...]it. nam",
+     "unresolved_spans": [
+      "te/de"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "culp' filie",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "[...1...].[...2...].ut.ꝓ",
+     "unresolved_spans": [
+      "c/e",
+      "tc/&c"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "form": "Omes",
+     "expanded": "O(m)n(n)es? → omnes",
+     "certainty": "low; the stroke over m is not certain"
+    },
+    {
+     "line": 2,
+     "form": ".i.",
+     "expanded": "id est",
+     "certainty": "medium"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Lines 1-2: 'Claudiu|nu' might be read as 'Claudianum', but I did not choose that from the letters and left it unexpanded.",
+    "Line 8 is only partly read."
+   ],
+   "unclassified_marks": [
+    "Line 7: 3 small strokes at the right edge, apparently ink belonging to the next region; not writing of this line.",
+    "Line 8: 2 small strokes at the right edge, same: not writing of this line."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as '.G Claudiu'",
+     "L2 read as 'nu.i.tene'",
+     "L3 read as '[...1...]antur ac.'",
+     "L4 read as 'a. Omes'",
+     "L5 read as 'disce'",
+     "L6 read as '[...2...]it. nam'",
+     "L7 read as 'culp' filie' + 3 small strokes: not writing (marginal strokes)",
+     "L8 read as '[...1...].[...2...].ut.ꝓ' + 2 small strokes: not writing"
+    ],
+    "items": [
+     "M1: the large decorated initial O; read in line 4 as the first letter of 'Omes'"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "nu.i.tene",
+     "constrained": "nu.i.tene",
+     "second_seat": "tura tene",
+     "why_it_differs": "The first minims could be 'nu' or 'tur', and the second seat drops the '.i.'"
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "blind": "[...1...]antur ac.",
+     "constrained": "[...1...]antur ac.",
+     "second_seat": "cantur ac.",
+     "why_it_differs": "The second seat chooses c for the first letter; e and g are also possible."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "a. Omes",
+     "constrained": "a. Omes",
+     "second_seat": "a. / OMes (two lines)",
+     "why_it_differs": "The second seat puts the marginal 'a.' on a line of its own; in the image it sits on L4."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "[...2...]it. nam",
+     "constrained": "[...2...]it. nam",
+     "second_seat": "deit. nam",
+     "why_it_differs": "The second seat chooses 'de'; 'te' is also possible."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "culp' filie",
+     "constrained": "culp' filie",
+     "second_seat": "culp̄ filie",
+     "why_it_differs": "We read the mark after p differently: a hooked stroke versus a bar."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "[...1...].[...2...].ut.ꝓ",
+     "constrained": "[...1...].[...2...].ut.ꝓ",
+     "second_seat": "et c̄ ut pō",
+     "why_it_differs": "The second seat resolves the opening glyphs as 'et c̄' and the final mark as pō, where I left gaps."
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "maste. l. ei",
+     "why_it_differs": "The second seat gives a ninth line, which is outside this 8-line image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "nu.i.tene",
+     "text": "nu.i.tene",
+     "evidence": "G",
+     "why": "Dotted '.i.' clearly present; minims show two letters without a t-bar, so 'nu' stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "tura tene"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Initial letter has a looped lower stroke; c, e and g all remain possible.",
+     "authority": null,
+     "rejected_rivals": [
+      "c"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "a. Omes",
+     "text": "a. Omes",
+     "evidence": "G",
+     "why": "The marginal 'a.' sits level with the 'Omes' row, beside the initial, on line 4.",
+     "authority": null,
+     "rejected_rivals": [
+      "a. / OMes (two lines)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "First glyph has a flat top that could be t or d; the ink cannot decide between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "de",
+      "te"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "'",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Ink after p could be a hook, a bar or a full a; the ink cannot decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "̄",
+      "'"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "[...1...].[...2...].ut.ꝓ",
+     "text": "c.[...2...].ut.[...2...]",
+     "evidence": "unresolved",
+     "why": "Opening c is reasonably clear; middle stays undecided; final mark could be ꝓ or pō.",
+     "authority": null,
+     "rejected_rivals": [
+      "et c̄ ut pō"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The image has only eight lines; no ink for a ninth line exists here.",
+     "authority": null,
+     "rejected_rivals": [
+      "maste. l. ei"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  5471,
+  7087,
+  18826
+ ],
+ "usd": 0.1712,
+ "protocol": "compact-fresh-adj"
+}

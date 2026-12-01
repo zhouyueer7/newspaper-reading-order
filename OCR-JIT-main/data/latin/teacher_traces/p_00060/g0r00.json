@@ -1,0 +1,331 @@
+{
+ "leaf": "p_00060",
+ "region": "g0r00",
+ "unit": "g0r00",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g0r00: 2 line(s), 0 item(s).\n  L1: rows 22-79 of the image\n  L2: rows 79-117 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  hacō fi\n  ichac\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01KaS1VdmeMLzRfD8HYNBHBe",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u014dsi\"}"
+     }
+    },
+    {
+     "id": "toolu_01Y4b6kmZ9mNaUs1wMaX8ScM",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u014d\\u017fi\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KaS1VdmeMLzRfD8HYNBHBe",
+   "content": "{\"query\": \"cōsi\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Y4b6kmZ9mNaUs1wMaX8ScM",
+   "content": "{\"query\": \"cōſi\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\": [{\"line\": 1, \"position\": \"4th glyph, after 'hac'\", \"mark\": \"a round letter with a stroke or loop on top. It could be o with a macron (ō) or the con-sign 9. The stroke rises above the line and joins the next letter.\", \"expanded\": false}, {\"line\": 2, \"position\": \"none\", \"mark\": \"I see no abbreviation mark on line 2.\", \"expanded\": false}], \"blind\": [{\"line\": 1, \"text\": \"hac[...1...]si\", \"unresolved_spans\": [{\"span\": \"[...1...]\", \"glyphs\": 1, \"note\": \"This round letter carries the mark. It could be ō or the con-sign 9; the ink does not decide between them.\"}]}, {\"line\": 2, \"text\": \"ichac\", \"unresolved_spans\": []}], \"context_named\": \"This is a two-line marginal note with no surrounding text. I can't find a rubric, sigla or allegation that ties it to a title of the Corpus. Line 2 'ichac' could be read as 'hic hac' with a lost or merged h, but nothing in the ink supports that. The note may be a probatio pennae (pen trial). The context does not support any expansion.\", \"diplomatic\": [{\"line\": 1, \"text\": \"hac[...1...]ſi\", \"unresolved_spans\": [{\"span\": \"[...1...]\", \"glyphs\": 1, \"note\": \"The letter with the mark could be ō or the con-sign 9. Neither 'cōſi' nor 'cōsi' is in the abbreviation inventory.\"}]}, {\"line\": 2, \"text\": \"ichac\", \"unresolved_spans\": []}], \"expansion\": [{\"line\": 1, \"text\": \"hac [...1...]ſi\", \"note\": \"Not expanded. The form is not in the inventory, so I am declaring a gap instead of guessing.\"}, {\"line\": 2, \"text\": \"ichac\", \"note\": \"Line 2 has no abbreviation and nothing to expand.\"}], \"constrained_by_authority\": [], \"flags\": [\"L1: I looked up 'cōsi' and 'cōſi' in the abbreviation inventory and neither form is there. This flags either a misreading or a form the inventory doesn't record. I left the span as a gap and did not expand it.\", \"L1: The last two letters could be long s (ſi) or f with a crossbar (fi). The letter has a short crossbar on its left side, so it could be f. I read it as ſ, but this is uncertain.\", \"The whole note could be a pen trial rather than a gloss. I made no doctrinal or titulus lookup because no rubric was read.\"], \"unclassified_marks\": [], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"rows\": \"22-79\", \"answer\": \"Read in line 1 as hac[...1...]ſi.\"}, {\"line\": 2, \"rows\": \"79-117\", \"answer\": \"Read in line 2 as ichac.\"}], \"items\": []}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"hac[...1...]si\", \"constrained\": \"hac[...1...]ſi\", \"second_seat\": \"hacō fi\", \"why_it_differs\": \"The other reader takes the marked letter as ō, which is one of my two candidates. I left it as a 1-glyph gap because the inventory doesn't confirm it.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"si (end of the word)\", \"constrained\": \"ſi\", \"second_seat\": \"fi\", \"why_it_differs\": \"The letter could be long s or f, depending on whether the stroke at mid-height is a real crossbar. Needs zoom_line.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"one word: hac…si\", \"constrained\": \"one word: hac…ſi\", \"second_seat\": \"two words: 'hacō' 'fi'\", \"why_it_differs\": \"The other reader puts a word break before the last two letters. I see no clear gap there, so this needs a closer look at the spacing.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r00 of leaf p_00060 (role recorded: marginal-note).\nINK CHECKLIST for g0r00: 2 line(s), 0 item(s).\n  L1: rows 22-79 of the image\n  L2: rows 79-117 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"hac[...1...]si\", \"constrained\": \"hac[...1...]ſi\", \"second_seat\": \"hacō fi\", \"why_it_differs\": \"The other reader takes the marked letter as ō, which is one of my two candidates. I left it as a 1-glyph gap because the inventory doesn't confirm it.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"si (end of the word)\", \"constrained\": \"ſi\", \"second_seat\": \"fi\", \"why_it_differs\": \"The letter could be long s or f, depending on whether the stroke at mid-height is a real crossbar. Needs zoom_line.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"one word: hac…si\", \"constrained\": \"one word: hac…ſi\", \"second_seat\": \"two words: 'hacō' 'fi'\", \"why_it_differs\": \"The other reader puts a word break before the last two letters. I see no clear gap there, so this needs a closer look at the spacing.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WGBqxPr3YybXAmCwFvdmg5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WGBqxPr3YybXAmCwFvdmg5",
+   "content": "line 1: rows 14-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g0r00__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WwTCYcswsEEPMndLF8ZqXm",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"hac\\u014d\"}"
+     }
+    },
+    {
+     "id": "toolu_01JCLuwQ8RDyQEYWEAkZBTJ2",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua76f\\u017fi\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WwTCYcswsEEPMndLF8ZqXm",
+   "content": "{\"query\": \"hacō\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JCLuwQ8RDyQEYWEAkZBTJ2",
+   "content": "{\"query\": \"ꝯſi\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"SI\", \"expansions\": [\"Sigillum\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"SI\", \"expansions\": [\"Santa Inquisizione\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SI\", \"expansions\": [\"Societatis Iesu\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"si\", \"expansions\": [\"secundi\"], \"mark_layer\": \"groundline:4|below:7\"}, {\"characters\": \"si\", \"expansions\": [\"secundi\"], \"mark_layer\": \"above:2|groundline:4\"}, {\"characters\": \"Si\", \"expansions\": [\"Scripsi\"], \"mark_layer\": \"above:1,2|groundline:4,5|below:8\"}, {\"characters\": \"s:i\", \"expansions\": [\"suprascripti\"], \"mark_layer\": \"above:2,3\"}, {\"characters\": \"s[i]\", \"expansions\": [\"sibi\"], \"mark_layer\": \"above:1\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed in on line 1 to check all three items. It reads h, a, c, then a marked letter, then a tall letter and i. I could only settle D1 and D3 from the ink. D2 stays as a one-letter gap.\n\n- **D1 (resolved by the ink):** the marked letter has a tail that runs below the line, like a 9, so it is the con-mark ꝯ. That rules out the other reader's ō (an o with a bar over it), because ō would not reach below the line. The abbreviation inventory has no entry for \"hacō\".\n- **D2 (still a 1-letter gap):** I can't tell whether the stroke at mid-height of the tall letter is a real crossbar, so it could be a long s (ſ) or an f. The abbreviation inventory doesn't settle it either. I didn't use the term-of-art bank, because the word's opening is unclear and it could only guess at a phrase here.\n- **D3 (resolved by the ink):** the zoom shows no space before the last two letters, so this is one word, not two.\n\nLine 1 now reads \"hacꝯ[...1...]i\". I did not zoom on line 2 (\"ichac\") because none of the items concern it.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"hac[...1...]\", \"text\": \"hacꝯ\", \"evidence\": \"G\", \"why\": \"Zoom shows a 9-shaped mark with a tail below the line, i.e. con-mark ꝯ; not o with a bar over it.\", \"authority\": null, \"rejected_rivals\": [\"ō\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"ſ\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Can't tell if the mid-height stroke is a crossbar; ſ and f both possible; no bank decides.\", \"authority\": null, \"rejected_rivals\": [\"ſ\", \"f\"], \"glyph_count\": 1}, {\"id\": \"D3\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Zoom shows no space before the final two letters; one continuous word, no break inserted.\", \"authority\": null, \"rejected_rivals\": [\"two words: 'hacō' 'fi'\"], \"glyph_count\": null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "4th glyph, after 'hac'",
+     "mark": "a round letter with a stroke or loop on top. It could be o with a macron (ō) or the con-sign 9. The stroke rises above the line and joins the next letter.",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "position": "none",
+     "mark": "I see no abbreviation mark on line 2.",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "hac[...1...]si",
+     "unresolved_spans": [
+      {
+       "span": "[...1...]",
+       "glyphs": 1,
+       "note": "This round letter carries the mark. It could be ō or the con-sign 9; the ink does not decide between them."
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ichac",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a two-line marginal note with no surrounding text. I can't find a rubric, sigla or allegation that ties it to a title of the Corpus. Line 2 'ichac' could be read as 'hic hac' with a lost or merged h, but nothing in the ink supports that. The note may be a probatio pennae (pen trial). The context does not support any expansion.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "hac[...1...]ſi",
+     "unresolved_spans": [
+      {
+       "span": "[...1...]",
+       "glyphs": 1,
+       "note": "The letter with the mark could be ō or the con-sign 9. Neither 'cōſi' nor 'cōsi' is in the abbreviation inventory."
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ichac",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "hac [...1...]ſi",
+     "note": "Not expanded. The form is not in the inventory, so I am declaring a gap instead of guessing."
+    },
+    {
+     "line": 2,
+     "text": "ichac",
+     "note": "Line 2 has no abbreviation and nothing to expand."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: I looked up 'cōsi' and 'cōſi' in the abbreviation inventory and neither form is there. This flags either a misreading or a form the inventory doesn't record. I left the span as a gap and did not expand it.",
+    "L1: The last two letters could be long s (ſi) or f with a crossbar (fi). The letter has a short crossbar on its left side, so it could be f. I read it as ſ, but this is uncertain.",
+    "The whole note could be a pen trial rather than a gloss. I made no doctrinal or titulus lookup because no rubric was read."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "22-79",
+      "answer": "Read in line 1 as hac[...1...]ſi."
+     },
+     {
+      "line": 2,
+      "rows": "79-117",
+      "answer": "Read in line 2 as ichac."
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "hac[...1...]si",
+     "constrained": "hac[...1...]ſi",
+     "second_seat": "hacō fi",
+     "why_it_differs": "The other reader takes the marked letter as ō, which is one of my two candidates. I left it as a 1-glyph gap because the inventory doesn't confirm it."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "si (end of the word)",
+     "constrained": "ſi",
+     "second_seat": "fi",
+     "why_it_differs": "The letter could be long s or f, depending on whether the stroke at mid-height is a real crossbar. Needs zoom_line."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "one word: hac…si",
+     "constrained": "one word: hac…ſi",
+     "second_seat": "two words: 'hacō' 'fi'",
+     "why_it_differs": "The other reader puts a word break before the last two letters. I see no clear gap there, so this needs a closer look at the spacing."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "hac[...1...]",
+     "text": "hacꝯ",
+     "evidence": "G",
+     "why": "Zoom shows a 9-shaped mark with a tail below the line, i.e. con-mark ꝯ; not o with a bar over it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ō"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ſ",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Can't tell if the mid-height stroke is a crossbar; ſ and f both possible; no bank decides.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſ",
+      "f"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Zoom shows no space before the final two letters; one continuous word, no break inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "two words: 'hacō' 'fi'"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  3658,
+  3834,
+  9771
+ ],
+ "usd": 0.0952,
+ "protocol": "compact-fresh-adj"
+}

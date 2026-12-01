@@ -1,0 +1,602 @@
+{
+ "leaf": "p_00066",
+ "region": "g0r01",
+ "unit": "g0r01_b05",
+ "first_line": 33,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b05: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 3 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 1 small stroke(s) just off the line\n  L3: rows 96-139 of the image\n  L4: rows 139-183 of the image\n  L5: rows 183-225 of the image; 3 small stroke(s) just off the line\n  L6: rows 225-269 of the image; 2 small stroke(s) just off the line\n  L7: rows 269-312 of the image; 2 small stroke(s) just off the line\n  L8: rows 312-357 of the image; 3 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  alexandrina ciuitate ſine in\n  tra exerpnacindracesim ſt\n  nitacredunt ut precari uere\n  rabiles p̄res credunt neq;\n  uno reu̓enciſſimo alexāde\n  urb̄ antiſtici pno fidem or\n  thodoxum tenēti cōmunie\n  ante pos nel p̄ſb̄ros ul̄dra\n  econos aliosqƺ el̄os creare et\n  hr̄e philomenſcientibus\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"marks\":[]},{\"line\":2,\"marks\":[\"an abbreviation stroke may stand above or through the final 'ſt'; it cannot be told apart from the ligature\"]},{\"line\":3,\"marks\":[]},{\"line\":4,\"marks\":[\"horizontal bar over 'p' of word 2 (p̄tes / p̄res)\",\"'q' followed by a semicolon-shaped mark at line end (neq;)\"]},{\"line\":5,\"marks\":[\"horizontal bar over word 2 after 're' (reū...)\",\"horizontal bar over the 'a' before 'de' in the last word (alexāde)\"]},{\"line\":6,\"marks\":[\"apostrophe-shaped mark after 'urb' (urb')\",\"the 'p' of word 3 may have a mark on its stem; it is not certainly a bar (pno)\"]},{\"line\":7,\"marks\":[\"horizontal bar over 'e' in word 2 (tenēti)\",\"horizontal bar over 'o' in word 3 (cōmunic)\"]},{\"line\":8,\"marks\":[\"bar through or over 'p' in word 3 (p̄ſb...)\",\"apostrophe/hook after 'ul' (ul')\",\"a hook after 'ſb' may also be a mark (p̄ſb'ros?)\"]}],\n\"blind\":[{\"line\":1,\"text\":\"alexandrina ciuitate ſine in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"tia cerpnacimdracesim ſt\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"nita credunt ut precari uere\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"rabiles p̄tes credebunt neq;\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"uno reūenciſſimo alexāde\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"urb' antiſtici pno fitem oz\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"thodoxam tenēti cōmunic\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ancepos uel p̄ſbros ul' dra\",\"unresolved_spans\":[]}],\n\"context_named\":\"A text column in an ecclesiastical constitution of the Codex. It concerns those in Alexandria who refuse communion with the bishop of the city. They are said to be holding orthodox faith and to have been made priests or deacons. This is a general sense only, used to judge whether the letters admit a reading. No edition text was used.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"alexandrina ciuitate ſine in\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"t[...1...]a [...16...] ſt\",\"unresolved_spans\":[\"the long run after 't?a' is minims plus c/e/r/p/d letters, read blind as 'cerpnacimdracesim'; the word divisions and minim counts are not determined\"]},{\"line\":3,\"text\":\"nita credunt ut precari uere\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"rabiles p̄[.1.]es credebunt neq;\",\"unresolved_spans\":[\"the letter after p̄ is r or t (p̄res / p̄tes)\"]},{\"line\":5,\"text\":\"uno reūenciſſimo alexāde\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"urb' antiſtici pno fidem or\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"thodoxam tenēti cōmunic\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"ante pos uel p̄ſb'ros ul' dra\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":4,\"text\":\"rabiles p(a)tres credebunt neq(ue)\"},{\"line\":5,\"text\":\"uno reu(er)enciſſimo alexa(n)de\"},{\"line\":6,\"text\":\"urb(is) antiſtiti p(r)o fidem or\"},{\"line\":7,\"text\":\"thodoxam tene(n)ti co(m)munic\"},{\"line\":8,\"text\":\"ante pos uel p(re)ſb(yte)ros ul(tra) dra\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Line 2 is a non-word run; it was left unresolved in the diplomatic reading rather than divided by guesswork.\",\"Line 4: 'credebunt' was read from the ink (the 'ebu' sequence is visible). The second seat has 'credunt'.\",\"Line 6: the blind letters 'fitem' and 'oz' are taken as 'fidem' and 'or' (t/d confusion; z-shaped r after o). This is an ordinary letter-form judgement, not a judgement from authority.\",\"Line 6: 'antiſtici' may stand for 'antiſtiti' (c/t confusion). The expansion assumes t; this is unverified.\",\"Line 8: 'ul'' expanded as 'ul(tra)' is a tentative reading of the mark. The bank was not consulted.\",\"The second seat gives 10 lines. The region holds 8, with only the tops of a ninth line visible at the bottom edge and cut off. The second seat's lines 9-10 have no ink in this region.\"],\n\"unclassified_marks\":[\"Line 1: 3 small strokes off the line, probably descender tails from the line above (outside this region).\",\"Bottom of the image, below line 8: tops of letters from the next line, cut off at the edge, so not read.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'alexandrina ciuitate ſine in'; the 3 off-line strokes are not writing (descender tails from above)\",\"L2: read in part; 1 off-line stroke is attached to the final 'ſt' as a possible abbreviation stroke\",\"L3: read as 'nita credunt ut precari uere'\",\"L4: read as 'rabiles p̄[r/t]es credebunt neq;'\",\"L5: read; 3 off-line strokes are the bars over reū and alexāde and the ascender of l\",\"L6: read; 2 off-line strokes are the mark after urb and the long ſ ascenders\",\"L7: read; 2 off-line strokes are the bars over tenēti and cōmunic\",\"L8: read; 3 off-line strokes are the mark over p̄, the mark after ſb and the mark after ul\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"tia cerpnacimdracesim ſt\",\"constrained\":\"t[...1...]a [...16...] ſt\",\"second_seat\":\"tra exerpnacindracesim ſt\",\"why_it_differs\":\"First letter i/r after t, 'cer' vs 'exer', and the minim count in 'cim'/'cin'. Needs a zoom.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"p̄tes credebunt\",\"constrained\":\"p̄[.1.]es credebunt\",\"second_seat\":\"p̄res credunt\",\"why_it_differs\":\"r/t after p̄. The second seat leaves out the 'eb' that is visible in the ink.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"reūenciſſimo\",\"constrained\":\"reūenciſſimo\",\"second_seat\":\"reu̓enciſſimo\",\"why_it_differs\":\"The shape of the mark over u (bar vs hook) gives a different expansion sign.\"},{\"id\":\"D4\",\"line\":6,\"blind\":\"urb' ... fitem oz\",\"constrained\":\"urb' ... fidem or\",\"second_seat\":\"urb̄ ... fidem or\",\"why_it_differs\":\"The mark after b is an apostrophe vs a bar. Also blind t/z vs d/r in letter-form reading.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"thodoxam ... cōmunic\",\"constrained\":\"thodoxam ... cōmunic\",\"second_seat\":\"thodoxum ... cōmunie\",\"why_it_differs\":\"a/u in 'thodox_m'; final c/e in 'cōmuni_'.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"ancepos uel p̄ſbros ul' dra\",\"constrained\":\"ante pos uel p̄ſb'ros ul' dra\",\"second_seat\":\"ante pos nel p̄ſb̄ros ul̄dra\",\"why_it_differs\":\"c/t and the word division in 'ante pos'; uel/nel; the mark on ſb is a hook vs a bar; ul' vs ul̄ and the word division.\"},{\"id\":\"D7\",\"line\":\"9-10\",\"blind\":\"(no lines)\",\"constrained\":\"(no lines)\",\"second_seat\":\"econos aliosqƺ el̄os creare et / hr̄e philomenſcientibus\",\"why_it_differs\":\"The second seat reads two lines that are not in this region's ink. The region ends at line 8, with only cut-off letter tops below it.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": []
+    },
+    {
+     "line": 2,
+     "marks": [
+      "an abbreviation stroke may stand above or through the final 'ſt'; it cannot be told apart from the ligature"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": []
+    },
+    {
+     "line": 4,
+     "marks": [
+      "horizontal bar over 'p' of word 2 (p̄tes / p̄res)",
+      "'q' followed by a semicolon-shaped mark at line end (neq;)"
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "horizontal bar over word 2 after 're' (reū...)",
+      "horizontal bar over the 'a' before 'de' in the last word (alexāde)"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "apostrophe-shaped mark after 'urb' (urb')",
+      "the 'p' of word 3 may have a mark on its stem; it is not certainly a bar (pno)"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "horizontal bar over 'e' in word 2 (tenēti)",
+      "horizontal bar over 'o' in word 3 (cōmunic)"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "bar through or over 'p' in word 3 (p̄ſb...)",
+      "apostrophe/hook after 'ul' (ul')",
+      "a hook after 'ſb' may also be a mark (p̄ſb'ros?)"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "alexandrina ciuitate ſine in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "tia cerpnacimdracesim ſt",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "nita credunt ut precari uere",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "rabiles p̄tes credebunt neq;",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uno reūenciſſimo alexāde",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "urb' antiſtici pno fitem oz",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "thodoxam tenēti cōmunic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ancepos uel p̄ſbros ul' dra",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A text column in an ecclesiastical constitution of the Codex. It concerns those in Alexandria who refuse communion with the bishop of the city. They are said to be holding orthodox faith and to have been made priests or deacons. This is a general sense only, used to judge whether the letters admit a reading. No edition text was used.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "alexandrina ciuitate ſine in",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "t[...1...]a [...16...] ſt",
+     "unresolved_spans": [
+      "the long run after 't?a' is minims plus c/e/r/p/d letters, read blind as 'cerpnacimdracesim'; the word divisions and minim counts are not determined"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "nita credunt ut precari uere",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "rabiles p̄[.1.]es credebunt neq;",
+     "unresolved_spans": [
+      "the letter after p̄ is r or t (p̄res / p̄tes)"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "uno reūenciſſimo alexāde",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "urb' antiſtici pno fidem or",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "thodoxam tenēti cōmunic",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "ante pos uel p̄ſb'ros ul' dra",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "text": "rabiles p(a)tres credebunt neq(ue)"
+    },
+    {
+     "line": 5,
+     "text": "uno reu(er)enciſſimo alexa(n)de"
+    },
+    {
+     "line": 6,
+     "text": "urb(is) antiſtiti p(r)o fidem or"
+    },
+    {
+     "line": 7,
+     "text": "thodoxam tene(n)ti co(m)munic"
+    },
+    {
+     "line": 8,
+     "text": "ante pos uel p(re)ſb(yte)ros ul(tra) dra"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 2 is a non-word run; it was left unresolved in the diplomatic reading rather than divided by guesswork.",
+    "Line 4: 'credebunt' was read from the ink (the 'ebu' sequence is visible). The second seat has 'credunt'.",
+    "Line 6: the blind letters 'fitem' and 'oz' are taken as 'fidem' and 'or' (t/d confusion; z-shaped r after o). This is an ordinary letter-form judgement, not a judgement from authority.",
+    "Line 6: 'antiſtici' may stand for 'antiſtiti' (c/t confusion). The expansion assumes t; this is unverified.",
+    "Line 8: 'ul'' expanded as 'ul(tra)' is a tentative reading of the mark. The bank was not consulted.",
+    "The second seat gives 10 lines. The region holds 8, with only the tops of a ninth line visible at the bottom edge and cut off. The second seat's lines 9-10 have no ink in this region."
+   ],
+   "unclassified_marks": [
+    "Line 1: 3 small strokes off the line, probably descender tails from the line above (outside this region).",
+    "Bottom of the image, below line 8: tops of letters from the next line, cut off at the edge, so not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'alexandrina ciuitate ſine in'; the 3 off-line strokes are not writing (descender tails from above)",
+     "L2: read in part; 1 off-line stroke is attached to the final 'ſt' as a possible abbreviation stroke",
+     "L3: read as 'nita credunt ut precari uere'",
+     "L4: read as 'rabiles p̄[r/t]es credebunt neq;'",
+     "L5: read; 3 off-line strokes are the bars over reū and alexāde and the ascender of l",
+     "L6: read; 2 off-line strokes are the mark after urb and the long ſ ascenders",
+     "L7: read; 2 off-line strokes are the bars over tenēti and cōmunic",
+     "L8: read; 3 off-line strokes are the mark over p̄, the mark after ſb and the mark after ul"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "tia cerpnacimdracesim ſt",
+     "constrained": "t[...1...]a [...16...] ſt",
+     "second_seat": "tra exerpnacindracesim ſt",
+     "why_it_differs": "First letter i/r after t, 'cer' vs 'exer', and the minim count in 'cim'/'cin'. Needs a zoom."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "p̄tes credebunt",
+     "constrained": "p̄[.1.]es credebunt",
+     "second_seat": "p̄res credunt",
+     "why_it_differs": "r/t after p̄. The second seat leaves out the 'eb' that is visible in the ink."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "reūenciſſimo",
+     "constrained": "reūenciſſimo",
+     "second_seat": "reu̓enciſſimo",
+     "why_it_differs": "The shape of the mark over u (bar vs hook) gives a different expansion sign."
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "blind": "urb' ... fitem oz",
+     "constrained": "urb' ... fidem or",
+     "second_seat": "urb̄ ... fidem or",
+     "why_it_differs": "The mark after b is an apostrophe vs a bar. Also blind t/z vs d/r in letter-form reading."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "thodoxam ... cōmunic",
+     "constrained": "thodoxam ... cōmunic",
+     "second_seat": "thodoxum ... cōmunie",
+     "why_it_differs": "a/u in 'thodox_m'; final c/e in 'cōmuni_'."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ancepos uel p̄ſbros ul' dra",
+     "constrained": "ante pos uel p̄ſb'ros ul' dra",
+     "second_seat": "ante pos nel p̄ſb̄ros ul̄dra",
+     "why_it_differs": "c/t and the word division in 'ante pos'; uel/nel; the mark on ſb is a hook vs a bar; ul' vs ul̄ and the word division."
+    },
+    {
+     "id": "D7",
+     "line": "9-10",
+     "blind": "(no lines)",
+     "constrained": "(no lines)",
+     "second_seat": "econos aliosqƺ el̄os creare et / hr̄e philomenſcientibus",
+     "why_it_differs": "The second seat reads two lines that are not in this region's ink. The region ends at line 8, with only cut-off letter tops below it."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 2,
+     "span": "tia cerpnacimdracesim",
+     "text": "t[...1...]a [...16...]",
+     "evidence": "unresolved",
+     "why": "i/r after t, c/ex opening and minim count in cim/cin not settled by the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "tia cerpnacimdracesim",
+      "tra exerpnacindracesim"
+     ],
+     "glyph_count": 17
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "p̄tes",
+     "text": "p̄[.1.]es",
+     "evidence": "unresolved",
+     "why": "Letter after p̄ is ambiguous between r and t in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "p̄res",
+      "p̄tes"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "credebunt",
+     "text": "credebunt",
+     "evidence": "G",
+     "why": "The bowls of e and b before unt are clearly in the ink; 'credunt' leaves out visible letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "credunt"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "reūenciſſimo",
+     "text": "reūenciſſimo",
+     "evidence": "G",
+     "why": "The mark over u is a flat bar stroke, not a hook.",
+     "authority": null,
+     "rejected_rivals": [
+      "reu̓enciſſimo"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "urb'",
+     "text": "urb'",
+     "evidence": "G",
+     "why": "A curled apostrophe-hook stands after b; it is not a horizontal bar.",
+     "authority": null,
+     "rejected_rivals": [
+      "urb̄"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 6,
+     "span": "fitem oz",
+     "text": "fidem or",
+     "evidence": "G",
+     "why": "The letter is round d (same form as in thodoxam); the z-shape after o is round r.",
+     "authority": null,
+     "rejected_rivals": [
+      "fitem oz"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "thodoxam",
+     "text": "thodoxam",
+     "evidence": "G",
+     "why": "A closed a-bowl follows x before the m minims.",
+     "authority": null,
+     "rejected_rivals": [
+      "thodoxum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "cōmunic",
+     "text": "cōmunic",
+     "evidence": "G",
+     "why": "The final letter is an open c with no e-tongue.",
+     "authority": null,
+     "rejected_rivals": [
+      "cōmunie"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ancepos",
+     "text": "antepos",
+     "evidence": "G",
+     "why": "The stroke after n has a crossbar rising above c-height, so t; the ink shows no space.",
+     "authority": null,
+     "rejected_rivals": [
+      "ancepos",
+      "ante pos"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "uel p̄ſbros",
+     "text": "uel p̄ſb'ros",
+     "evidence": "G",
+     "why": "First minim pair is u, not n; a hook, not a bar, stands on b.",
+     "authority": null,
+     "rejected_rivals": [
+      "nel",
+      "p̄ſb̄ros"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ul' dra",
+     "text": "ul' dra",
+     "evidence": "G",
+     "why": "An apostrophe follows l, and a clear space separates it from dra.",
+     "authority": null,
+     "rejected_rivals": [
+      "ul̄dra"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": "9-10",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region ends at line 8; only cut-off letter tops lie below it.",
+     "authority": null,
+     "rejected_rivals": [
+      "econos aliosqƺ el̄os creare et / hr̄e philomenſcientibus"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  52526,
+  6644,
+  24711
+ ],
+ "usd": 0.5319,
+ "protocol": "compact-fresh-adj",
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 45-line region g0r01 of leaf p_00066 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b05: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 3 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 1 small stroke(s) just off the line\n  L3: rows 96-139 of the image\n  L4: rows 139-183 of the image\n  L5: rows 183-225 of the image; 3 small stroke(s) just off the line\n  L6: rows 225-269 of the image; 2 small stroke(s) just off the line\n  L7: rows 269-312 of the image; 2 small stroke(s) just off the line\n  L8: rows 312-357 of the image; 3 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"tia cerpnacimdracesim ſt\", \"constrained\": \"t[...1...]a [...16...] ſt\", \"second_seat\": \"tra exerpnacindracesim ſt\", \"why_it_differs\": \"First letter i/r after t, 'cer' vs 'exer', and the minim count in 'cim'/'cin'. Needs a zoom.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"p̄tes credebunt\", \"constrained\": \"p̄[.1.]es credebunt\", \"second_seat\": \"p̄res credunt\", \"why_it_differs\": \"r/t after p̄. The second seat leaves out the 'eb' that is visible in the ink.\"}, {\"id\": \"D3\", \"line\": 5, \"blind\": \"reūenciſſimo\", \"constrained\": \"reūenciſſimo\", \"second_seat\": \"reu̓enciſſimo\", \"why_it_differs\": \"The shape of the mark over u (bar vs hook) gives a different expansion sign.\"}, {\"id\": \"D4\", \"line\": 6, \"blind\": \"urb' ... fitem oz\", \"constrained\": \"urb' ... fidem or\", \"second_seat\": \"urb̄ ... fidem or\", \"why_it_differs\": \"The mark after b is an apostrophe vs a bar. Also blind t/z vs d/r in letter-form reading.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \"thodoxam ... cōmunic\", \"constrained\": \"thodoxam ... cōmunic\", \"second_seat\": \"thodoxum ... cōmunie\", \"why_it_differs\": \"a/u in 'thodox_m'; final c/e in 'cōmuni_'.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ancepos uel p̄ſbros ul' dra\", \"constrained\": \"ante pos uel p̄ſb'ros ul' dra\", \"second_seat\": \"ante pos nel p̄ſb̄ros ul̄dra\", \"why_it_differs\": \"c/t and the word division in 'ante pos'; uel/nel; the mark on ſb is a hook vs a bar; ul' vs ul̄ and the word division.\"}, {\"id\": \"D7\", \"line\": \"9-10\", \"blind\": \"(no lines)\", \"constrained\": \"(no lines)\", \"second_seat\": \"econos aliosqƺ el̄os creare et / hr̄e philomenſcientibus\", \"why_it_differs\": \"The second seat reads two lines that are not in this region's ink. The region ends at line 8, with only cut-off letter tops below it.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01S63vggUrH7ExqtpzmRog3p",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_012PVirDDbkkf4zE5pXDH8oq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_016sRTRpKs6hSsRzYm9jGNn7",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01PnUd5tCCbb6wwb4BV4qehL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01WZxmEyUiaRV7L67Zj1UFX5",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01G8mhfSkxyzaZidGv4gMUMp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S63vggUrH7ExqtpzmRog3p",
+   "content": "line 2: rows 46-104, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012PVirDDbkkf4zE5pXDH8oq",
+   "content": "line 4: rows 131-191, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016sRTRpKs6hSsRzYm9jGNn7",
+   "content": "line 5: rows 175-233, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PnUd5tCCbb6wwb4BV4qehL",
+   "content": "line 6: rows 217-277, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WZxmEyUiaRV7L67Zj1UFX5",
+   "content": "line 7: rows 261-320, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01G8mhfSkxyzaZidGv4gMUMp",
+   "content": "line 8: rows 304-365, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g0r01_b05__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed each disputed line before deciding. I settled 9 of the 11 points from the ink; two stay as declared gaps (D1, and the second letter of D2's `p̄tes`). No bank lookups were used, so nothing below rests on an outside authority.\n\n- **D1 (line 2):** unresolved. The letters after `t` (`i` or `r`), the `cer`/`exer` start and the minim count in `cim`/`cin` all stay open. It keeps the gap from the earlier constrained text.\n- **D2 (line 4):** The `eb` of `credebunt` is clearly in the ink. The letter after `p̄` (`r` or `t`) is not decided.\n- **D4 (line 6):** The letters read as `t` and `z` are the round `d` and the round `r` used after `o`. The same `d` shape appears in `thodoxam`.\n- **D7:** Lines 9–10 are not in this region. Only the cut-off tops of letters show below line 8.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 2, \"span\": \"tia cerpnacimdracesim\", \"text\": \"t[...1...]a [...16...]\", \"evidence\": \"unresolved\", \"why\": \"i/r after t, c/ex opening and minim count in cim/cin not settled by the ink.\", \"authority\": null, \"rejected_rivals\": [\"tia cerpnacimdracesim\", \"tra exerpnacindracesim\"], \"glyph_count\": 17}, {\"id\": \"D2\", \"line\": 4, \"span\": \"p̄tes\", \"text\": \"p̄[.1.]es\", \"evidence\": \"unresolved\", \"why\": \"Letter after p̄ is ambiguous between r and t in the ink.\", \"authority\": null, \"rejected_rivals\": [\"p̄res\", \"p̄tes\"], \"glyph_count\": 1}, {\"id\": \"D2\", \"line\": 4, \"span\": \"credebunt\", \"text\": \"credebunt\", \"evidence\": \"G\", \"why\": \"The bowls of e and b before unt are clearly in the ink; 'credunt' leaves out visible letters.\", \"authority\": null, \"rejected_rivals\": [\"credunt\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 5, \"span\": \"reūenciſſimo\", \"text\": \"reūenciſſimo\", \"evidence\": \"G\", \"why\": \"The mark over u is a flat bar stroke, not a hook.\", \"authority\": null, \"rejected_rivals\": [\"reu̓enciſſimo\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 6, \"span\": \"urb'\", \"text\": \"urb'\", \"evidence\": \"G\", \"why\": \"A curled apostrophe-hook stands after b; it is not a horizontal bar.\", \"authority\": null, \"rejected_rivals\": [\"urb̄\"], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 6, \"span\": \"fitem oz\", \"text\": \"fidem or\", \"evidence\": \"G\", \"why\": \"The letter is round d (same form as in thodoxam); the z-shape after o is round r.\", \"authority\": null, \"rejected_rivals\": [\"fitem oz\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 7, \"span\": \"thodoxam\", \"text\": \"thodoxam\", \"evidence\": \"G\", \"why\": \"A closed a-bowl follows x before the m minims.\", \"authority\": null, \"rejected_rivals\": [\"thodoxum\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 7, \"span\": \"cōmunic\", \"text\": \"cōmunic\", \"evidence\": \"G\", \"why\": \"The final letter is an open c with no e-tongue.\", \"authority\": null, \"rejected_rivals\": [\"cōmunie\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"ancepos\", \"text\": \"antepos\", \"evidence\": \"G\", \"why\": \"The stroke after n has a crossbar rising above c-height, so t; the ink shows no space.\", \"authority\": null, \"rejected_rivals\": [\"ancepos\", \"ante pos\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"uel p̄ſbros\", \"text\": \"uel p̄ſb'ros\", \"evidence\": \"G\", \"why\": \"First minim pair is u, not n; a hook, not a bar, stands on b.\", \"authority\": null, \"rejected_rivals\": [\"nel\", \"p̄ſb̄ros\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 8, \"span\": \"ul' dra\", \"text\": \"ul' dra\", \"evidence\": \"G\", \"why\": \"An apostrophe follows l, and a clear space separates it from dra.\", \"authority\": null, \"rejected_rivals\": [\"ul̄dra\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": \"9-10\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region ends at line 8; only cut-off letter tops lie below it.\", \"authority\": null, \"rejected_rivals\": [\"econos aliosqƺ el̄os creare et / hr̄e philomenſcientibus\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r16",
+ "unit": "g1r16",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r16__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r16 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r16: 1 line(s), 0 item(s).\n  L1: rows 44-79 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  POM112c\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013mb1h5bc2st2eBiPubSSMC",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"poss\\u0304\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013mb1h5bc2st2eBiPubSSMC",
+   "content": "{\"query\": \"poss̄\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"poss\", \"expansions\": [\"possidendum\", \"possessionem\"], \"mark_layer\": \"groundline:6|below:8\"}, {\"characters\": \"poss\", \"expansions\": [\"possessorem\", \"possit\", \"possunt\"], \"mark_layer\": \"groundline:6|below:8\"}, {\"characters\": \"poss\", \"expansions\": [\"posset\"], \"mark_layer\": \"groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"word\": 1, \"mark\": \"a horizontal bar over the end of the first word, above the double s (or s plus final letter)\", \"position\": \"superscript, over glyphs 3-5\"}, {\"line\": 1, \"word\": 2, \"mark\": \"possibly a short stroke over the second group; it may be the top of a letter\", \"position\": \"superscript, over glyphs 1-2 of word 2, uncertain\"}], \"blind\": [{\"line\": 1, \"text\": \"poss̄ ue[...1...]\", \"unresolved_spans\": [{\"position\": \"after 'ue', separated by a small gap\", \"glyphs\": 1, \"note\": \"a small rounded stroke, c-like or t-like\"}]}], \"context_named\": \"This is a short marginal note in one line. The first word starts with p-o-s-s and has a suspension bar over it. The abbreviation bank has 'poss' followed by a mark, with possible expansions possidendum, possessionem, possessorem, possit, possunt and posset. The letters fit the 'poss' stem, but they do not show which ending is meant, so the ending stays unresolved. The second group looks like 'ue' followed by one small glyph. 'uel' is an obvious word to expect here, but the last glyph does not look like l (it is short and rounded), so I am not expanding it.\", \"diplomatic\": [{\"line\": 1, \"text\": \"poss̄ ue[...1...]\", \"unresolved_spans\": [{\"position\": \"final glyph of word 2\", \"glyphs\": 1, \"note\": \"c-like or t-like; not clearly l\"}]}], \"expansion\": [{\"line\": 1, \"text\": \"poss[...] ue[...1...]\", \"note\": \"The bar on 'poss' allows several bank expansions (possit, possunt, posset, possessorem, possessionem, possidendum). Nothing on the page decides between them, so the ending is left unexpanded.\"}], \"constrained_by_authority\": [], \"flags\": [\"L1 word 1: the abbreviation bank attests 'poss' with a mark, but with 6 competing expansions. None is chosen, so the ending stays unresolved.\", \"L1 word 2: the context suggests 'uel', but the final glyph does not support l. Left as [...1...].\", \"The image is faint and low-resolution, and the note is small. I did not zoom in during this pass.\"], \"unclassified_marks\": [\"Faint specks or spots in the parchment elsewhere in the region. These are not writing: they are part of the background or show-through.\"], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"rows\": \"44-79\", \"answer\": \"read in line 1 as 'poss̄ ue[...1...]'\"}], \"items\": []}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"poss̄\", \"constrained\": \"poss̄ (ending unresolved)\", \"second_seat\": \"POM112\", \"why_it_differs\": \"The second seat read the long-s pair as capital letters or numerals: 'M' for ss plus the bar, and '112' for the following strokes. My reading takes the minims as the round o and two long s with a suspension bar. To settle it, zoom in and check whether the strokes are long s (going below the line) or digits.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ue[...1...]\", \"constrained\": \"ue[...1...]\", \"second_seat\": \"c (joined to the previous group, no space)\", \"why_it_differs\": \"The second seat runs everything together as one word and reads only the final 'c'. I see a separate group 'ue' plus one glyph. The disagreement is over whether there is a word break and what the 'ue' strokes are. To settle it, zoom in on the space between the groups and on the final glyph (c, t or l).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r16__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r16 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r16: 1 line(s), 0 item(s).\n  L1: rows 44-79 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"poss̄\", \"constrained\": \"poss̄ (ending unresolved)\", \"second_seat\": \"POM112\", \"why_it_differs\": \"The second seat read the long-s pair as capital letters or numerals: 'M' for ss plus the bar, and '112' for the following strokes. My reading takes the minims as the round o and two long s with a suspension bar. To settle it, zoom in and check whether the strokes are long s (going below the line) or digits.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ue[...1...]\", \"constrained\": \"ue[...1...]\", \"second_seat\": \"c (joined to the previous group, no space)\", \"why_it_differs\": \"The second seat runs everything together as one word and reads only the final 'c'. I see a separate group 'ue' plus one glyph. The disagreement is over whether there is a word break and what the 'ue' strokes are. To settle it, zoom in on the space between the groups and on the final glyph (c, t or l).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01DUwLfMbj4xtA4zCcVnJrS4",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DUwLfMbj4xtA4zCcVnJrS4",
+   "content": "line 1: rows 36-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r16__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I settled one of the two disagreements from the ink. The other stays unresolved.\n\n- **D1 (`poss̄`):** The tall strokes after `po` rise above the line and have a bar over them, so they are two long s with a suspension mark. Nothing about them looks like the capital M or the digits \"112\" the second seat read, so this rests on the ink alone (G).\n- **D2 (`ue[...1...]`):** Only part of this is settled. There is a clear space after `poss̄`, so the second seat was wrong to run everything into one word. After the `u`, though, the ink fits either e or t, and the last small curved mark could be c or t. None of the reference lists would choose between them, so I left both letters as unresolved gaps.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"poss̄\", \"text\": \"poss̄\", \"evidence\": \"G\", \"why\": \"Strokes rise above the line, have a bar and are shaped like long s; nothing looks like a digit or a capital M.\", \"authority\": null, \"rejected_rivals\": [\"POM112\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 1, \"span\": \"ue[...1...]\", \"text\": \"u[...1...][...1...]\", \"evidence\": \"unresolved\", \"why\": \"A clear word break follows poss̄; after u, the stroke could be e or t, and the final c or t.\", \"authority\": null, \"rejected_rivals\": [\"c (joined to the previous group)\"], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "a horizontal bar over the end of the first word, above the double s (or s plus final letter)",
+     "position": "superscript, over glyphs 3-5"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "possibly a short stroke over the second group; it may be the top of a letter",
+     "position": "superscript, over glyphs 1-2 of word 2, uncertain"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "poss̄ ue[...1...]",
+     "unresolved_spans": [
+      {
+       "position": "after 'ue', separated by a small gap",
+       "glyphs": 1,
+       "note": "a small rounded stroke, c-like or t-like"
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a short marginal note in one line. The first word starts with p-o-s-s and has a suspension bar over it. The abbreviation bank has 'poss' followed by a mark, with possible expansions possidendum, possessionem, possessorem, possit, possunt and posset. The letters fit the 'poss' stem, but they do not show which ending is meant, so the ending stays unresolved. The second group looks like 'ue' followed by one small glyph. 'uel' is an obvious word to expect here, but the last glyph does not look like l (it is short and rounded), so I am not expanding it.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "poss̄ ue[...1...]",
+     "unresolved_spans": [
+      {
+       "position": "final glyph of word 2",
+       "glyphs": 1,
+       "note": "c-like or t-like; not clearly l"
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "poss[...] ue[...1...]",
+     "note": "The bar on 'poss' allows several bank expansions (possit, possunt, posset, possessorem, possessionem, possidendum). Nothing on the page decides between them, so the ending is left unexpanded."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 word 1: the abbreviation bank attests 'poss' with a mark, but with 6 competing expansions. None is chosen, so the ending stays unresolved.",
+    "L1 word 2: the context suggests 'uel', but the final glyph does not support l. Left as [...1...].",
+    "The image is faint and low-resolution, and the note is small. I did not zoom in during this pass."
+   ],
+   "unclassified_marks": [
+    "Faint specks or spots in the parchment elsewhere in the region. These are not writing: they are part of the background or show-through."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "44-79",
+      "answer": "read in line 1 as 'poss̄ ue[...1...]'"
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "poss̄",
+     "constrained": "poss̄ (ending unresolved)",
+     "second_seat": "POM112",
+     "why_it_differs": "The second seat read the long-s pair as capital letters or numerals: 'M' for ss plus the bar, and '112' for the following strokes. My reading takes the minims as the round o and two long s with a suspension bar. To settle it, zoom in and check whether the strokes are long s (going below the line) or digits."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ue[...1...]",
+     "constrained": "ue[...1...]",
+     "second_seat": "c (joined to the previous group, no space)",
+     "why_it_differs": "The second seat runs everything together as one word and reads only the final 'c'. I see a separate group 'ue' plus one glyph. The disagreement is over whether there is a word break and what the 'ue' strokes are. To settle it, zoom in on the space between the groups and on the final glyph (c, t or l)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "poss̄",
+     "text": "poss̄",
+     "evidence": "G",
+     "why": "Strokes rise above the line, have a bar and are shaped like long s; nothing looks like a digit or a capital M.",
+     "authority": null,
+     "rejected_rivals": [
+      "POM112"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ue[...1...]",
+     "text": "u[...1...][...1...]",
+     "evidence": "unresolved",
+     "why": "A clear word break follows poss̄; after u, the stroke could be e or t, and the final c or t.",
+     "authority": null,
+     "rejected_rivals": [
+      "c (joined to the previous group)"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  2546,
+  3078,
+  9377
+ ],
+ "usd": 0.0755,
+ "protocol": "compact-fresh-adj"
+}

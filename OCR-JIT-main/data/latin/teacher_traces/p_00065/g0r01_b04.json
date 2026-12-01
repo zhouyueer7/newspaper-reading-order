@@ -1,0 +1,50 @@
+{
+ "leaf": "p_00065",
+ "region": "g0r01",
+ "unit": "g0r01_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00065/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r01 of leaf p_00065 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 4 small stroke(s) just off the line\n  L2: rows 54-93 of the image; 4 small stroke(s) just off the line\n  L3: rows 93-138 of the image; 3 small stroke(s) just off the line\n  L4: rows 138-187 of the image; 4 small stroke(s) just off the line\n  L5: rows 187-229 of the image\n  L6: rows 229-270 of the image\n  L7: rows 270-314 of the image; 2 small stroke(s) just off the line\n  L8: rows 314-360 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\n  q̄\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "messages_adj": null,
+ "parsed": {
+  "read": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  },
+  "adjudicate": {
+   "_parse_error": "read turn failed"
+  }
+ },
+ "usage": [
+  3042,
+  2671,
+  20026
+ ],
+ "usd": 0.0736,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,605 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r08",
+ "unit": "g1r08_b03",
+ "first_line": 17,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b03: 8 line(s), 2 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-75 of the image\n  L3: rows 75-109 of the image\n  L4: rows 109-143 of the image\n  L5: rows 143-177 of the image; 2 small stroke(s) just off the line\n  L6: rows 177-211 of the image; 1 small stroke(s) just off the line\n  L7: rows 211-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-281 of the image; 1 small stroke(s) just off the line\n  M14: large, at x 940-975, y 151-209 (83% across, 52% down)\n  M15: large, at x 960-979, y 255-312 (85% across, 88% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  int̃ ſuos\n  ſublitis\n  ut excor.\n  pʒ. inſp̄e\n  denti. huc.\n  S. illa qn̄\n  int̃ noſb\n  dicōs ⁊ ple\n  ne dicit\n  incor. ſc.\n  ſit q̄ uallat ſua ī p̄ibꝰ die dimco lata ꝓ .q. eū. d\n  fet. c. fi. q̄l d̄ noīt̃. ſtos p̄udert ne eod\n  Jud̄ ſiet de cōmunicati ſimilitud\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01LtZRTWQXp7hdi6VWds92Vh",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"qn\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_017LTTNJP9e6ujC5jAFBtrjf",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"int\\u0303\"}"
+     }
+    },
+    {
+     "id": "toolu_01HXRiA8KW5ojkQi2BaJmWVd",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0292\"}"
+     }
+    },
+    {
+     "id": "toolu_01796BSr7R8b6o9okStx8zv9",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fb\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LtZRTWQXp7hdi6VWds92Vh",
+   "content": "{\"query\": \"qn̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"qn\", \"expansions\": [\"quoniam\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"qn\", \"expansions\": [\"quandoque\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"qn\", \"expansions\": [\"quandoque\"], \"mark_layer\": \"above:1,2,3|groundline:6|below:9\"}, {\"characters\": \"qn\", \"expansions\": [\"quinque\"], \"mark_layer\": \"above:2,3|groundline:6|below:9\"}, {\"characters\": \"qn\", \"expansions\": [\"quin\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"qn\", \"expansions\": [\"quondam\"], \"mark_layer\": \"above:2|groundline:5|below:7\"}, {\"characters\": \"Qn\", \"expansions\": [\"Quando\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"qn\", \"expansions\": [\"Quando\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017LTTNJP9e6ujC5jAFBtrjf",
+   "content": "{\"query\": \"int̃\", \"n_hits\": 4, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"int\", \"expansions\": [\"intrante mense\"], \"mark_layer\": \"above:2|groundline:6\"}, {\"characters\": \"Int\", \"expansions\": [\"Intus\", \"Interrogatus\", \"Interlocutoria\"], \"mark_layer\": \"above:3|groundline:6|below:8,9\"}, {\"characters\": \"int\", \"expansions\": [\"inter, -interrogatio\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"int\", \"expansions\": [\"interest\"], \"mark_layer\": \"above:3|groundline:6|below:9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HXRiA8KW5ojkQi2BaJmWVd",
+   "content": "{\"query\": \"pʒ\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"p\", \"expansions\": [\"pupilla\"], \"mark_layer\": null}, {\"characters\": \"P\", \"expansions\": [\"Pater\", \"Praesidi\", \"Ponto\", \"Pandectae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Principe\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Placentinus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"Aqua pluvialis\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"p\", \"expansions\": [\"Solutio\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"publicus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"P\", \"expansions\": [\"Psalmus\"], \"mark_layer\": \"groundline:4,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01796BSr7R8b6o9okStx8zv9",
+   "content": "{\"query\": \"ſb\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"sb\", \"expansions\": [\"subest\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"sb\", \"expansions\": [\"subest\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"sb\", \"expansions\": [\"subiectum\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"SB\", \"expansions\": [\"Sua Beatitudine\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SB\", \"expansions\": [\"Sanctus Benedictus\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"SB\", \"expansions\": [\"Sit benedictus\"], \"mark_layer\": \"groundline:5,6\"}, {\"characters\": \"sb\", \"expansions\": [\"sub\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"sb\", \"expansions\": [\"sub\"], \"mark_layer\": \"groundline:4|below:7\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n {\"line\": 1, \"mark\": \"none seen\", \"where\": \"the word reads as ſ-u-b-d-i-t-i-s with no clear mark above it\"},\n {\"line\": 2, \"mark\": \"final r-rotunda (ꝛ) followed by a point\", \"where\": \"end of the second word\"},\n {\"line\": 3, \"mark\": \"z-shaped sign after p (ʒ), with a point\", \"where\": \"first word\"},\n {\"line\": 3, \"mark\": \"point between words\", \"where\": \"after 'ins'\"},\n {\"line\": 3, \"mark\": \"bar above the long-s and c (ſ̄c)\", \"where\": \"last word\"},\n {\"line\": 4, \"mark\": \"points\", \"where\": \"after the first word and at the line end\"},\n {\"line\": 5, \"mark\": \"point or colon after the capital S\", \"where\": \"start of the line\"},\n {\"line\": 5, \"mark\": \"bar or tilde above q-n\", \"where\": \"last word\"},\n {\"line\": 6, \"mark\": \"tilde above the t of int\", \"where\": \"first word\"},\n {\"line\": 6, \"mark\": \"possible stroke through or above the ſ-b group\", \"where\": \"end of the line\"},\n {\"line\": 7, \"mark\": \"Tironian et (⁊)\", \"where\": \"between 'dicos/ditos' and 'ple'\"},\n {\"line\": 8, \"mark\": \"point at the line end, and possibly a stroke above the second i of 'dicit'\", \"where\": \"end of the line\"}],\n\"blind\": [\n {\"line\": 1, \"text\": \"ſubditis\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ut excoꝛ.\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"pʒ. ins. ſ̄c\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"[...1...]enti. huc.\", \"unresolved_spans\": [\"the first letter could be d or t (1 glyph)\"]},\n {\"line\": 5, \"text\": \"S. illa qn̄\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"int̃ noſb\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"di[...1...]os ⁊ ple\", \"unresolved_spans\": [\"the third letter could be c or t (1 glyph)\"]},\n {\"line\": 8, \"text\": \"ne dicit.\", \"unresolved_spans\": []}],\n\"context_named\": \"A gloss-column fragment with short lines broken mid-word. The words run across line ends: 'ple|ne' at lines 7-8 and possibly '[d/t]enti' continuing from 'ſ̄c' at lines 3-4. The banks admit qn̄ as quoniam, quin or quando, int̃ as inter and ſb as sub, but none of these is fixed by the letters alone.\",\n\"diplomatic\": [\n {\"line\": 1, \"text\": \"ſubditis\", \"unresolved_spans\": []},\n {\"line\": 2, \"text\": \"ut excoꝛ.\", \"unresolved_spans\": []},\n {\"line\": 3, \"text\": \"pʒ. ins. ſ̄c\", \"unresolved_spans\": []},\n {\"line\": 4, \"text\": \"[...1...]enti. huc.\", \"unresolved_spans\": [\"d or t (1 glyph)\"]},\n {\"line\": 5, \"text\": \"S. illa qn̄\", \"unresolved_spans\": []},\n {\"line\": 6, \"text\": \"int̃ noſb\", \"unresolved_spans\": []},\n {\"line\": 7, \"text\": \"di[...1...]os ⁊ ple\", \"unresolved_spans\": [\"c or t (1 glyph)\"]},\n {\"line\": 8, \"text\": \"ne dicit.\", \"unresolved_spans\": []}],\n\"expansion\": [\n {\"line\": 3, \"form\": \"pʒ\", \"expansion\": \"unresolved: the bank attests no pʒ form the letters admit\"},\n {\"line\": 5, \"form\": \"qn̄\", \"expansion\": \"unresolved among quoniam / quin / quando (all three attested)\"},\n {\"line\": 6, \"form\": \"int̃\", \"expansion\": \"inter (attested in the bank: int + mark above)\"},\n {\"line\": 6, \"form\": \"noſb\", \"expansion\": \"unresolved: 'nos' + ſb = sub is possible, but the division is not certain\"},\n {\"line\": 7, \"form\": \"⁊\", \"expansion\": \"et\"},\n {\"line\": 7, \"form\": \"ple|ne\", \"expansion\": \"plene (the word continues across the line end)\"}],\n\"constrained_by_authority\": [],\n\"flags\": [\n \"Line 4, first letter: d or t is left open. The second seat reads 'denti'.\",\n \"Line 7: c or t is left open. The second seat reads 'dicōs', with a mark I do not see.\",\n \"Line 5: qn̄ has several attested expansions, and no single one was chosen.\",\n \"The second seat has 'int̃ ſuos' at the top and 'incor. ſc.' plus three long lines at the bottom. None of these falls within checklist lines 1-8. The top one is the cut-off ink above row 8 (line 16 of the region).\"],\n\"unclassified_marks\": [\n \"Rows 0-8: the lower part of the line above (line 16 of the region), not part of this checklist.\",\n \"Bottom edge, rows 281-289: the tops of the next line's letters (line 25), not read.\"],\n\"ink_checklist\": {\n \"lines\": [\n  \"L1: read as 'ſubditis'\",\n  \"L2: read as 'ut excoꝛ.'\",\n  \"L3: read as 'pʒ. ins. ſ̄c'\",\n  \"L4: read as '[...1...]enti. huc.'\",\n  \"L5: read; the 2 small strokes are the point after S and the bar above qn\",\n  \"L6: read; the 1 small stroke is the tilde above int\",\n  \"L7: read; the small stroke is attached to ⁊ / ple, as part of the et-sign\",\n  \"L8: read; the small stroke is attached to 'dicit' as a possible mark above the second i, or it is the tops of line 25's letters\"],\n \"items\": [\n  \"M14: attached to qn̄ in line 5 as the q's descender, running into line 6\",\n  \"M15: not writing for this region: it is ink from below line 8 (line 25's letters) and runs past the bottom of the image\"]},\n\"disagreements\": [\n {\"id\": \"D1\", \"line\": 4, \"blind\": \"[...1...]enti\", \"constrained\": \"[...1...]enti\", \"second_seat\": \"denti\", \"why_it_differs\": \"The first letter could be d or t; the second seat chose d.\"},\n {\"id\": \"D2\", \"line\": 7, \"blind\": \"di[...1...]os\", \"constrained\": \"di[...1...]os\", \"second_seat\": \"dicōs\", \"why_it_differs\": \"The c/t letter is unresolved, and the second seat adds a mark above the o that I do not see.\"},\n {\"id\": \"D3\", \"line\": 3, \"blind\": \"pʒ. ins. ſ̄c\", \"constrained\": \"pʒ. ins. ſ̄c\", \"second_seat\": \"pʒ. inſp̄e\", \"why_it_differs\": \"The second seat reads one word with a marked p; I read separate words with a point after 'ins' and a bar above ſc.\"},\n {\"id\": \"D4\", \"line\": 1, \"blind\": \"ſubditis\", \"constrained\": \"ſubditis\", \"second_seat\": \"ſublitis\", \"why_it_differs\": \"d versus l.\"},\n {\"id\": \"D5\", \"line\": 0, \"blind\": \"(outside the checklist)\", \"constrained\": \"(outside the checklist)\", \"second_seat\": \"int̃ ſuos / incor. ſc. / three long lines\", \"why_it_differs\": \"The second seat transcribed lines outside rows 8-281 of this region.\"},\n {\"id\": \"D6\", \"line\": 8, \"blind\": \"ne dicit.\", \"constrained\": \"ne dicit.\", \"second_seat\": \"ne dicit\", \"why_it_differs\": \"Only the final point differs.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 17-24 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b03: 8 line(s), 2 item(s).\n  L1: rows 8-42 of the image\n  L2: rows 42-75 of the image\n  L3: rows 75-109 of the image\n  L4: rows 109-143 of the image\n  L5: rows 143-177 of the image; 2 small stroke(s) just off the line\n  L6: rows 177-211 of the image; 1 small stroke(s) just off the line\n  L7: rows 211-248 of the image; 1 small stroke(s) just off the line\n  L8: rows 248-281 of the image; 1 small stroke(s) just off the line\n  M14: large, at x 940-975, y 151-209 (83% across, 52% down)\n  M15: large, at x 960-979, y 255-312 (85% across, 88% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 4, \"blind\": \"[...1...]enti\", \"constrained\": \"[...1...]enti\", \"second_seat\": \"denti\", \"why_it_differs\": \"The first letter could be d or t; the second seat chose d.\"}, {\"id\": \"D2\", \"line\": 7, \"blind\": \"di[...1...]os\", \"constrained\": \"di[...1...]os\", \"second_seat\": \"dicōs\", \"why_it_differs\": \"The c/t letter is unresolved, and the second seat adds a mark above the o that I do not see.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"pʒ. ins. ſ̄c\", \"constrained\": \"pʒ. ins. ſ̄c\", \"second_seat\": \"pʒ. inſp̄e\", \"why_it_differs\": \"The second seat reads one word with a marked p; I read separate words with a point after 'ins' and a bar above ſc.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"ſubditis\", \"constrained\": \"ſubditis\", \"second_seat\": \"ſublitis\", \"why_it_differs\": \"d versus l.\"}, {\"id\": \"D5\", \"line\": 0, \"blind\": \"(outside the checklist)\", \"constrained\": \"(outside the checklist)\", \"second_seat\": \"int̃ ſuos / incor. ſc. / three long lines\", \"why_it_differs\": \"The second seat transcribed lines outside rows 8-281 of this region.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ne dicit.\", \"constrained\": \"ne dicit.\", \"second_seat\": \"ne dicit\", \"why_it_differs\": \"Only the final point differs.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0154vHfqdydtcsuTQU1Ke1Yc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01Am1fpFkj4Pr6gnBKMdMTfH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01MNuwnrLXbiNfyfFWbAZCpc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_016ko9rc1ss3c18CcQN7XfeG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Ud8sNsnpzgYU6FfwBrnvoG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0154vHfqdydtcsuTQU1Ke1Yc",
+   "content": "line 4: rows 101-151, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Am1fpFkj4Pr6gnBKMdMTfH",
+   "content": "line 7: rows 203-256, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MNuwnrLXbiNfyfFWbAZCpc",
+   "content": "line 3: rows 67-117, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ko9rc1ss3c18CcQN7XfeG",
+   "content": "line 1: rows 0-50, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ud8sNsnpzgYU6FfwBrnvoG",
+   "content": "line 8: rows 240-289, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b03__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_01RtsVtcyZ2bgEP1MxNWALGm",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"prec[.]enti\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01RtsVtcyZ2bgEP1MxNWALGm",
+   "content": "{\"query\": \"prec[.]enti\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"prudentium\", \"source\": \"title rubric\", \"in_rubrics\": [\"Origine iuris et omnium magistratuum et successione prudentium\", \"PRUDENTIUM QUI IN DIGESTIS REFERUNTUR\", \"prudentium\"]}, {\"form\": \"petentibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"PARTES PETENTIBUS ADCRESCUNT\", \"Quando non petentium partes petentibus adcrescunt (v=accrescant)\"]}, {\"form\": \"competenti\", \"source\": \"title rubric\", \"in_rubrics\": [\"Foro competenti\", \"SI NON A COMPETENTI IUDlCE IUDICATUM ESSE DICATUR\", \"Si non a competenti iudice iudicatum esse dicatur\"]}, {\"form\": \"petentium\", \"source\": \"title rubric\", \"in_rubrics\": [\"Quando non petentium partes petentibus adcrescunt (v=accrescant)\", \"non petentium\"]}, {\"form\": \"receptis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE RECEPTIS\", \"Receptis: qui arbitrium receperint ut sententiam dicant\", \"receptis\"]}, {\"form\": \"petenti\", \"source\": \"title rubric\", \"in_rubrics\": [\"petenti\"]}, {\"form\": \"centis\", \"source\": \"title rubric\", \"in_rubrics\": [\"CENTIS SALVAM FORE\"]}, {\"form\": \"certi\", \"source\": \"title rubric\", \"in_rubrics\": [\"certi) condictione\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"n\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"c\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I checked each disagreement against the zoomed line. I kept three spans as they stand, left three letters unresolved, and kept line 3 split into separate words.\n\n- **D1 (line 4):** I can't tell whether the first letter is d or t, and the terms bank doesn't choose between them.\n- **D2 (line 7):** I can't tell c from t. There is no mark above the o, so I rejected the second seat's \"dicōs\".\n- **D3 (line 3):** The points after \"pʒ\" and \"ins\" are visible, so these are separate words. The first letter of the last word, under its bar, could be ſ or p, so it is now unresolved instead of ſ.\n- **D4 (line 1):** The letter after \"ſub\" is a d, not an l.\n- **D5:** The second seat's extra lines fall outside rows 8–281, so nothing is added.\n- **D6 (line 8):** The final point is in the ink.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 4, \"span\": \"[...1...]enti\", \"text\": \"[...1...]enti\", \"evidence\": \"unresolved\", \"why\": \"First letter's top stroke allows either t or uncial d; the terms bank does not choose between them.\", \"authority\": null, \"rejected_rivals\": [\"denti\", \"tenti\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 7, \"span\": \"di[...1...]os\", \"text\": \"di[...1...]os\", \"evidence\": \"unresolved\", \"why\": \"Third letter could be c or t. No mark visible above the o, so the second seat's 'dicōs' is rejected.\", \"authority\": null, \"rejected_rivals\": [\"dicōs\", \"ditos\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"pʒ. ins. ſ̄c\", \"text\": \"pʒ. ins. [...1...]̄c\", \"evidence\": \"unresolved\", \"why\": \"Points after pʒ and ins are visible, so separate words. Barred first letter could be ſ or p.\", \"authority\": null, \"rejected_rivals\": [\"pʒ. inſp̄e\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"ſubditis\", \"text\": \"ſubditis\", \"evidence\": \"G\", \"why\": \"The fourth letter has the backward-curving ascender of an uncial d, not a straight l.\", \"authority\": null, \"rejected_rivals\": [\"ſublitis\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second seat's lines fall outside rows 8-281; that ink is painted out of this region.\", \"authority\": null, \"rejected_rivals\": [\"int̃ ſuos / incor. ſc. / three long lines\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"ne dicit.\", \"text\": \"ne dicit.\", \"evidence\": \"G\", \"why\": \"The zoom shows a final point after dicit.\", \"authority\": null, \"rejected_rivals\": [\"ne dicit\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "none seen",
+     "where": "the word reads as ſ-u-b-d-i-t-i-s with no clear mark above it"
+    },
+    {
+     "line": 2,
+     "mark": "final r-rotunda (ꝛ) followed by a point",
+     "where": "end of the second word"
+    },
+    {
+     "line": 3,
+     "mark": "z-shaped sign after p (ʒ), with a point",
+     "where": "first word"
+    },
+    {
+     "line": 3,
+     "mark": "point between words",
+     "where": "after 'ins'"
+    },
+    {
+     "line": 3,
+     "mark": "bar above the long-s and c (ſ̄c)",
+     "where": "last word"
+    },
+    {
+     "line": 4,
+     "mark": "points",
+     "where": "after the first word and at the line end"
+    },
+    {
+     "line": 5,
+     "mark": "point or colon after the capital S",
+     "where": "start of the line"
+    },
+    {
+     "line": 5,
+     "mark": "bar or tilde above q-n",
+     "where": "last word"
+    },
+    {
+     "line": 6,
+     "mark": "tilde above the t of int",
+     "where": "first word"
+    },
+    {
+     "line": 6,
+     "mark": "possible stroke through or above the ſ-b group",
+     "where": "end of the line"
+    },
+    {
+     "line": 7,
+     "mark": "Tironian et (⁊)",
+     "where": "between 'dicos/ditos' and 'ple'"
+    },
+    {
+     "line": 8,
+     "mark": "point at the line end, and possibly a stroke above the second i of 'dicit'",
+     "where": "end of the line"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſubditis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ut excoꝛ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "pʒ. ins. ſ̄c",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "[...1...]enti. huc.",
+     "unresolved_spans": [
+      "the first letter could be d or t (1 glyph)"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "S. illa qn̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "int̃ noſb",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "di[...1...]os ⁊ ple",
+     "unresolved_spans": [
+      "the third letter could be c or t (1 glyph)"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ne dicit.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss-column fragment with short lines broken mid-word. The words run across line ends: 'ple|ne' at lines 7-8 and possibly '[d/t]enti' continuing from 'ſ̄c' at lines 3-4. The banks admit qn̄ as quoniam, quin or quando, int̃ as inter and ſb as sub, but none of these is fixed by the letters alone.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſubditis",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ut excoꝛ.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "pʒ. ins. ſ̄c",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "[...1...]enti. huc.",
+     "unresolved_spans": [
+      "d or t (1 glyph)"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "S. illa qn̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "int̃ noſb",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "di[...1...]os ⁊ ple",
+     "unresolved_spans": [
+      "c or t (1 glyph)"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "ne dicit.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "pʒ",
+     "expansion": "unresolved: the bank attests no pʒ form the letters admit"
+    },
+    {
+     "line": 5,
+     "form": "qn̄",
+     "expansion": "unresolved among quoniam / quin / quando (all three attested)"
+    },
+    {
+     "line": 6,
+     "form": "int̃",
+     "expansion": "inter (attested in the bank: int + mark above)"
+    },
+    {
+     "line": 6,
+     "form": "noſb",
+     "expansion": "unresolved: 'nos' + ſb = sub is possible, but the division is not certain"
+    },
+    {
+     "line": 7,
+     "form": "⁊",
+     "expansion": "et"
+    },
+    {
+     "line": 7,
+     "form": "ple|ne",
+     "expansion": "plene (the word continues across the line end)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 4, first letter: d or t is left open. The second seat reads 'denti'.",
+    "Line 7: c or t is left open. The second seat reads 'dicōs', with a mark I do not see.",
+    "Line 5: qn̄ has several attested expansions, and no single one was chosen.",
+    "The second seat has 'int̃ ſuos' at the top and 'incor. ſc.' plus three long lines at the bottom. None of these falls within checklist lines 1-8. The top one is the cut-off ink above row 8 (line 16 of the region)."
+   ],
+   "unclassified_marks": [
+    "Rows 0-8: the lower part of the line above (line 16 of the region), not part of this checklist.",
+    "Bottom edge, rows 281-289: the tops of the next line's letters (line 25), not read."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'ſubditis'",
+     "L2: read as 'ut excoꝛ.'",
+     "L3: read as 'pʒ. ins. ſ̄c'",
+     "L4: read as '[...1...]enti. huc.'",
+     "L5: read; the 2 small strokes are the point after S and the bar above qn",
+     "L6: read; the 1 small stroke is the tilde above int",
+     "L7: read; the small stroke is attached to ⁊ / ple, as part of the et-sign",
+     "L8: read; the small stroke is attached to 'dicit' as a possible mark above the second i, or it is the tops of line 25's letters"
+    ],
+    "items": [
+     "M14: attached to qn̄ in line 5 as the q's descender, running into line 6",
+     "M15: not writing for this region: it is ink from below line 8 (line 25's letters) and runs past the bottom of the image"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 4,
+     "blind": "[...1...]enti",
+     "constrained": "[...1...]enti",
+     "second_seat": "denti",
+     "why_it_differs": "The first letter could be d or t; the second seat chose d."
+    },
+    {
+     "id": "D2",
+     "line": 7,
+     "blind": "di[...1...]os",
+     "constrained": "di[...1...]os",
+     "second_seat": "dicōs",
+     "why_it_differs": "The c/t letter is unresolved, and the second seat adds a mark above the o that I do not see."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "pʒ. ins. ſ̄c",
+     "constrained": "pʒ. ins. ſ̄c",
+     "second_seat": "pʒ. inſp̄e",
+     "why_it_differs": "The second seat reads one word with a marked p; I read separate words with a point after 'ins' and a bar above ſc."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "ſubditis",
+     "constrained": "ſubditis",
+     "second_seat": "ſublitis",
+     "why_it_differs": "d versus l."
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "blind": "(outside the checklist)",
+     "constrained": "(outside the checklist)",
+     "second_seat": "int̃ ſuos / incor. ſc. / three long lines",
+     "why_it_differs": "The second seat transcribed lines outside rows 8-281 of this region."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ne dicit.",
+     "constrained": "ne dicit.",
+     "second_seat": "ne dicit",
+     "why_it_differs": "Only the final point differs."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 4,
+     "span": "[...1...]enti",
+     "text": "[...1...]enti",
+     "evidence": "unresolved",
+     "why": "First letter's top stroke allows either t or uncial d; the terms bank does not choose between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "denti",
+      "tenti"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 7,
+     "span": "di[...1...]os",
+     "text": "di[...1...]os",
+     "evidence": "unresolved",
+     "why": "Third letter could be c or t. No mark visible above the o, so the second seat's 'dicōs' is rejected.",
+     "authority": null,
+     "rejected_rivals": [
+      "dicōs",
+      "ditos"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "pʒ. ins. ſ̄c",
+     "text": "pʒ. ins. [...1...]̄c",
+     "evidence": "unresolved",
+     "why": "Points after pʒ and ins are visible, so separate words. Barred first letter could be ſ or p.",
+     "authority": null,
+     "rejected_rivals": [
+      "pʒ. inſp̄e"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "ſubditis",
+     "text": "ſubditis",
+     "evidence": "G",
+     "why": "The fourth letter has the backward-curving ascender of an uncial d, not a straight l.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſublitis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second seat's lines fall outside rows 8-281; that ink is painted out of this region.",
+     "authority": null,
+     "rejected_rivals": [
+      "int̃ ſuos / incor. ſc. / three long lines"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ne dicit.",
+     "text": "ne dicit.",
+     "evidence": "G",
+     "why": "The zoom shows a final point after dicit.",
+     "authority": null,
+     "rejected_rivals": [
+      "ne dicit"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  12320,
+  10625,
+  24599
+ ],
+ "usd": 0.2716,
+ "protocol": "compact-fresh-adj"
+}

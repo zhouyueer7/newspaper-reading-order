@@ -1,0 +1,712 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r05",
+ "unit": "g1r05_b05",
+ "first_line": 33,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b05: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image; 1 small stroke(s) just off the line\n  L2: rows 39-75 of the image; 2 small stroke(s) just off the line\n  L3: rows 75-109 of the image\n  L4: rows 109-145 of the image\n  L5: rows 145-179 of the image; 1 small stroke(s) just off the line\n  L6: rows 179-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-251 of the image; 1 small stroke(s) just off the line\n  L8: rows 251-284 of the image\n  M7: large, at x 185-270, y 11-72 (45% across, 4% down)\n  M8: large, at x 243-267, y 116-175 (59% across, 40% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  similitatij\n  tion. i. antio\n  lo qui nu\n  infeste deꝫ\n  scin ⁊ dīd\n  unt q̄r p̄ti\n  nacit ut pō\n  affici n̄iat\n  sultō diei\n  cat di c̄idi\n  sputādis\n  ad h̄ q̄ pō\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"stroke rising above the final minims (just off the line)\",\"position\":\"over the end of 'loqui[m/nu]'\"},{\"line\":2,\"mark\":\"ꝫ-shaped final sign (a 3-shape with a tail)\",\"position\":\"at the end of the line, after 'nifeste'\"},{\"line\":2,\"mark\":\"two small strokes just off the line\",\"position\":\"above 'fe' and above the final group\"},{\"line\":3,\"mark\":\"tironian ⁊ (written as a 7-shape)\",\"position\":\"between 'scin' and 'd?d'\"},{\"line\":3,\"mark\":\"overline\",\"position\":\"over the d?d group at the end of the line\"},{\"line\":4,\"mark\":\"overline/loop over q\",\"position\":\"over 'q'\"},{\"line\":4,\"mark\":\"stroke through the descender of p\",\"position\":\"on 'p' in 'pti'\"},{\"line\":5,\"mark\":\"stroke over the final letter group (just off the line)\",\"position\":\"over 'u?o' at the end of the line\"},{\"line\":6,\"mark\":\"overline (just off the line)\",\"position\":\"over 'n' in 'n?iat'\"},{\"line\":7,\"mark\":\"stroke over the o (just off the line)\",\"position\":\"over the final 'o' of 'sulto'\"},{\"line\":8,\"mark\":\"possible overline\",\"position\":\"over 'c' in 'cidi'\"}],\n\"blind\":[{\"line\":1,\"text\":\"loquinu\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nifesteꝫ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"scin ⁊ d[...1...]d\",\"unresolved_spans\":[\"d[...1...]d: the middle glyph could be i or a minim\"]},{\"line\":4,\"text\":\"unt qr pti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nacit u[...1...]o\",\"unresolved_spans\":[\"u[...1...]o: the glyph after 'ut' is unclear, t/p\"]},{\"line\":6,\"text\":\"assici niat\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"sulto diei\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"cat di cidi\",\"unresolved_spans\":[]}],\n\"context_named\":\"Gloss-column fragments with words broken across lines: [ma]nifeste (L1–L2), [ad]nacit/[...]nacit (L5), [con]sulto (L7), [indi]cat/[...]cat (L8). The context does not fix the doctrine, so I did not consult the banks and no reading is constrained by an authority.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"loqui nu\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nifeste dꝫ\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"scin ⁊ d[...1...]d\",\"unresolved_spans\":[\"one glyph between the d's\"]},{\"line\":4,\"text\":\"unt q̄r p̄ti\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"nacit u[...1...]o\",\"unresolved_spans\":[\"one glyph, t or p with an abbreviation mark\"]},{\"line\":6,\"text\":\"assici n̄iat\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"sultō diei\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"cat di c̄idi\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"form\":\"dꝫ\",\"expanded\":\"d(eb)et? — not secured\",\"status\":\"tentative\"},{\"line\":3,\"form\":\"⁊\",\"expanded\":\"et\",\"status\":\"secure\"},{\"line\":4,\"form\":\"q̄r\",\"expanded\":\"q(ua)r(e)? — not secured\",\"status\":\"tentative\"},{\"line\":4,\"form\":\"p̄ti\",\"expanded\":\"p(ar)ti / p(re)ti — open\",\"status\":\"unresolved\"},{\"line\":7,\"form\":\"sultō\",\"expanded\":\"[con]sult(o)/(um) — open\",\"status\":\"unresolved\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"Every expansion is tentative; no authority bank was consulted.\",\"L6: I read the first letters as long-s ('assici'); 'affici' (f) is the rival.\",\"The second seat lists 12 lines against the 8 on the checklist. Its lines 1–2 and 11–12 have no ink in this image, and its line 3 matches my L1.\"],\n\"unclassified_marks\":[\"To the right of the column (x≈330–395), a faint oval and vertical strokes. These are not writing: they look like show-through or a gutter/binding shadow. They are not on the checklist.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'loqui nu'; the stroke off the line is an abbreviation/ascender mark over the final minims\",\"L2: read as 'nifeste dꝫ'; the 2 strokes are marks above 'fe' and the final group\",\"L3: read as 'scin ⁊ d?d'\",\"L4: read as 'unt q̄r p̄ti'\",\"L5: read as 'nacit u?o'; the stroke is a mark over the final group\",\"L6: read as 'assici n̄iat'; the stroke is the overline on n\",\"L7: read as 'sultō diei'; the stroke is the mark over o\",\"L8: read as 'cat di c̄idi'\"],\"items\":[\"M7 (x185–270, y11–72): sits on the letter bodies and ascender marks of L1–L2 ('loqui nu' / 'nifeste dꝫ'), so it is writing already read in those lines and is not a separate mark\",\"M8 (x243–267, y116–175): sits on the right end of L4–L5, so it belongs to 'p̄ti' (L4) and the abbreviated last group 'u?o' (L5)\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(no line)\",\"constrained\":\"(no line)\",\"second_seat\":\"similitatij / tion. i. antio\",\"why_it_differs\":\"The second seat gives 2 lines before my L1, but there is no ink for them in this image. They probably belong to the previous block.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"loquinu\",\"constrained\":\"loqui nu\",\"second_seat\":\"lo qui nu\",\"why_it_differs\":\"Only the word division differs.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"nifesteꝫ\",\"constrained\":\"nifeste dꝫ\",\"second_seat\":\"infeste deꝫ\",\"why_it_differs\":\"The opening letters differ (ni/in, minim ambiguity), and so does the letter before ꝫ.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"scin ⁊ d[...1...]d\",\"constrained\":\"scin ⁊ d[...1...]d\",\"second_seat\":\"scin ⁊ dīd\",\"why_it_differs\":\"The second seat resolves the middle glyph as ī; I leave it open.\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"unt qr pti\",\"constrained\":\"unt q̄r p̄ti\",\"second_seat\":\"unt q̄r p̄ti\",\"why_it_differs\":\"The blind reading leaves out the marks; the letters agree.\"},{\"id\":\"D6\",\"line\":5,\"blind\":\"nacit u[...1...]o\",\"constrained\":\"nacit u[...1...]o\",\"second_seat\":\"nacit ut pō\",\"why_it_differs\":\"The glyphs in the final group are ambiguous (t/p).\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"assici niat\",\"constrained\":\"assici n̄iat\",\"second_seat\":\"affici n̄iat\",\"why_it_differs\":\"Long-s versus f in the opening letters.\"},{\"id\":\"D8\",\"line\":7,\"blind\":\"sulto diei\",\"constrained\":\"sultō diei\",\"second_seat\":\"sultō diei\",\"why_it_differs\":\"Only the mark over o differs (the blind reading omits it).\"},{\"id\":\"D9\",\"line\":8,\"blind\":\"cat di cidi\",\"constrained\":\"cat di c̄idi\",\"second_seat\":\"cat di c̄idi\",\"why_it_differs\":\"Only the overline over c differs.\"},{\"id\":\"D10\",\"line\":9,\"blind\":\"(no line)\",\"constrained\":\"(no line)\",\"second_seat\":\"sputādis / ad h̄ q̄ pō\",\"why_it_differs\":\"The second seat has 2 lines after my L8, but the image is cut off at L8.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r05 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r05_b05: 8 line(s), 2 item(s).\n  L1: rows 8-39 of the image; 1 small stroke(s) just off the line\n  L2: rows 39-75 of the image; 2 small stroke(s) just off the line\n  L3: rows 75-109 of the image\n  L4: rows 109-145 of the image\n  L5: rows 145-179 of the image; 1 small stroke(s) just off the line\n  L6: rows 179-215 of the image; 1 small stroke(s) just off the line\n  L7: rows 215-251 of the image; 1 small stroke(s) just off the line\n  L8: rows 251-284 of the image\n  M7: large, at x 185-270, y 11-72 (45% across, 4% down)\n  M8: large, at x 243-267, y 116-175 (59% across, 40% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"similitatij / tion. i. antio\", \"why_it_differs\": \"The second seat gives 2 lines before my L1, but there is no ink for them in this image. They probably belong to the previous block.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"loquinu\", \"constrained\": \"loqui nu\", \"second_seat\": \"lo qui nu\", \"why_it_differs\": \"Only the word division differs.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"nifesteꝫ\", \"constrained\": \"nifeste dꝫ\", \"second_seat\": \"infeste deꝫ\", \"why_it_differs\": \"The opening letters differ (ni/in, minim ambiguity), and so does the letter before ꝫ.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"scin ⁊ d[...1...]d\", \"constrained\": \"scin ⁊ d[...1...]d\", \"second_seat\": \"scin ⁊ dīd\", \"why_it_differs\": \"The second seat resolves the middle glyph as ī; I leave it open.\"}, {\"id\": \"D5\", \"line\": 4, \"blind\": \"unt qr pti\", \"constrained\": \"unt q̄r p̄ti\", \"second_seat\": \"unt q̄r p̄ti\", \"why_it_differs\": \"The blind reading leaves out the marks; the letters agree.\"}, {\"id\": \"D6\", \"line\": 5, \"blind\": \"nacit u[...1...]o\", \"constrained\": \"nacit u[...1...]o\", \"second_seat\": \"nacit ut pō\", \"why_it_differs\": \"The glyphs in the final group are ambiguous (t/p).\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"assici niat\", \"constrained\": \"assici n̄iat\", \"second_seat\": \"affici n̄iat\", \"why_it_differs\": \"Long-s versus f in the opening letters.\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"sulto diei\", \"constrained\": \"sultō diei\", \"second_seat\": \"sultō diei\", \"why_it_differs\": \"Only the mark over o differs (the blind reading omits it).\"}, {\"id\": \"D9\", \"line\": 8, \"blind\": \"cat di cidi\", \"constrained\": \"cat di c̄idi\", \"second_seat\": \"cat di c̄idi\", \"why_it_differs\": \"Only the overline over c differs.\"}, {\"id\": \"D10\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"sputādis / ad h̄ q̄ pō\", \"why_it_differs\": \"The second seat has 2 lines after my L8, but the image is cut off at L8.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01AvPsX1jCRK6ykfWzg82D9A",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01H3JuzEqSnVxtLR2iJniEbJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_0163DinxS18rEZcWv68CD7MF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_012nPM8W79YjqLkeNizgFXPG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_0195DS63Q2hMy21Zw8vcwjxj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01XiTuGm4B8kgAkCRSiaWKk1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_011r5drCyDsLXPwbkTyBkPtV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_013oqnAbDDe377uLqrJkbJyY",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AvPsX1jCRK6ykfWzg82D9A",
+   "content": "line 1: rows 0-47, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01H3JuzEqSnVxtLR2iJniEbJ",
+   "content": "line 2: rows 31-83, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0163DinxS18rEZcWv68CD7MF",
+   "content": "line 3: rows 67-117, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012nPM8W79YjqLkeNizgFXPG",
+   "content": "line 4: rows 101-153, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0195DS63Q2hMy21Zw8vcwjxj",
+   "content": "line 5: rows 137-187, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XiTuGm4B8kgAkCRSiaWKk1",
+   "content": "line 6: rows 171-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011r5drCyDsLXPwbkTyBkPtV",
+   "content": "line 7: rows 207-259, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013oqnAbDDe377uLqrJkbJyY",
+   "content": "line 8: rows 243-292, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r05_b05__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": true,
+   "retries": 7,
+   "tool_calls": [
+    {
+     "id": "toolu_01S2ZqyJF1yr42vZMz3o7dAD",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"d\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_01G5mnVk23dGZUfDmFwTAi8y",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"de\\ua76b\"}"
+     }
+    },
+    {
+     "id": "toolu_01Ko6jPdX6UZZFwU4qozeffQ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0304r\"}"
+     }
+    },
+    {
+     "id": "toolu_012sEnaLnfmFyR9SQsyEj833",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304ti\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S2ZqyJF1yr42vZMz3o7dAD",
+   "content": "{\"query\": \"dꝫ\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"d[us]\", \"expansions\": [\"dominus\"], \"mark_layer\": \"above:2,3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01G5mnVk23dGZUfDmFwTAi8y",
+   "content": "{\"query\": \"deꝫ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ko6jPdX6UZZFwU4qozeffQ",
+   "content": "{\"query\": \"q̄r\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻq[r]\", \"expansions\": [\"conqueritur\"], \"mark_layer\": \"above:3|groundline:4\"}, {\"characters\": \"qr\", \"expansions\": [\"quaeret\"], \"mark_layer\": \"above:1|groundline:6|below:9\"}, {\"characters\": \"qr\", \"expansions\": [\"quaeris\"], \"mark_layer\": \"above:1,3|groundline:6|below:9\"}, {\"characters\": \"qr\", \"expansions\": [\"quarterio\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"qr\", \"expansions\": [\"qualiter\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"q[r]\", \"expansions\": [\"quartarii\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"q[r]\", \"expansions\": [\"quaeritur\"], \"mark_layer\": \"above:1,2|groundline:5\"}, {\"characters\": \"q[r]\", \"expansions\": [\"quaeritur\"], \"mark_layer\": \"above:2|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012sEnaLnfmFyR9SQsyEj833",
+   "content": "{\"query\": \"p̄ti\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"pti\", \"expansions\": [\"pretio\"], \"mark_layer\": \"above:1|groundline:5|below:8\"}, {\"characters\": \"pti\", \"expansions\": [\"praedicti\"], \"mark_layer\": \"above:1,2,3|groundline:4|below:7\"}, {\"characters\": \"pti\", \"expansions\": [\"praeteriti\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"pti\", \"expansions\": [\"praeteriti\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"pti\", \"expansions\": [\"potestati\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"pti\", \"expansions\": [\"- passati\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"pti\", \"expansions\": [\"posterius\"], \"mark_layer\": \"above:1,2,3\"}, {\"characters\": \"pti\", \"expansions\": [\"pertinet\"], \"mark_layer\": \"groundline:6|below:7,9\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Only one disagreement is settled by a reference bank (D2–D10 are mostly read from the ink alone). D7 and the end of D3 stay open.\n\n- **D1 and D10:** this image has no ink before line 1 or after line 8. The second reader's extra lines likely belong to neighbouring blocks, so I record no line.\n- **D2:** I saw no gap in the ink, so I keep \"loquinu\" as one word. The last letters are a run of near-identical short strokes, so I'm not fully sure of them.\n- **D3:** the opening shape reads as \"ni\", but that rests on the shape alone. The letter before ꝫ has no tall stroke, so it can't be \"d\". The abbreviation list doesn't record \"deꝫ\", which rules out the second reader's version too. That letter stays open.\n- **D5:** I couldn't see the bars over q and p in the enlarged line.\n- **D6:** the second reader's \"ut pō\" doesn't fit, because the letter after \"u\" rises above the line and there is no p tail below it.\n- **D8 and D9:** there is a mark over o in line 7, but none over c in line 8.\n\nThe two large marks in the right margin (M7, M8) and the small strokes just off the lines don't come up in these items. They still need answers on the full ink checklist.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink above L1 in this region; the second seat's lines belong to the previous block.\", \"authority\": null, \"rejected_rivals\": [\"similitatij / tion. i. antio\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"loquinu\", \"text\": \"loquinu\", \"evidence\": \"G\", \"why\": \"No word space visible in the ink; one unbroken run of letters.\", \"authority\": null, \"rejected_rivals\": [\"loqui nu\", \"lo qui nu\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"nifeste dꝫ\", \"text\": \"nifeste[...1...]ꝫ\", \"evidence\": \"unresolved\", \"why\": \"Opening shape reads ni. The letter before ꝫ has no ascender, so not d. 'deꝫ' is not in the inventory.\", \"authority\": null, \"rejected_rivals\": [\"nifeste dꝫ\", \"infeste deꝫ\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"d[...1...]d\", \"text\": \"d[...1...]d\", \"evidence\": \"unresolved\", \"why\": \"Middle glyph is a small rounded form with a mark above it. It can't be told apart from ī.\", \"authority\": null, \"rejected_rivals\": [\"dīd\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 4, \"span\": \"unt q̄r p̄ti\", \"text\": \"unt qr pti\", \"evidence\": \"G\", \"why\": \"Letters agree. No bars over q or p visible in the zoomed crop.\", \"authority\": null, \"rejected_rivals\": [\"unt q̄r p̄ti\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 5, \"span\": \"u[...1...]o\", \"text\": \"u[...1...]o\", \"evidence\": \"unresolved\", \"why\": \"The middle glyph is a tall letter: l, long-s or b. No descender, so not 'ut pō'.\", \"authority\": null, \"rejected_rivals\": [\"ut pō\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"assici\", \"text\": \"a[...2...]ici\", \"evidence\": \"unresolved\", \"why\": \"The crossbar on the two tall letters is unclear at this size, so long-s vs f can't be decided.\", \"authority\": null, \"rejected_rivals\": [\"assici\", \"affici\"], \"glyph_count\": 2},\n{\"id\": \"D8\", \"line\": 7, \"span\": \"sultō\", \"text\": \"sultō\", \"evidence\": \"G\", \"why\": \"Mark over o visible in the zoomed crop.\", \"authority\": null, \"rejected_rivals\": [\"sulto\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 8, \"span\": \"c̄idi\", \"text\": \"cidi\", \"evidence\": \"G\", \"why\": \"No overline over c visible in the zoomed crop.\", \"authority\": null, \"rejected_rivals\": [\"c̄idi\"], \"glyph_count\": null},\n{\"id\": \"D10\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Image ends at L8; no ink for further lines in this region.\", \"authority\": null, \"rejected_rivals\": [\"sputādis / ad h̄ q̄ pō\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "stroke rising above the final minims (just off the line)",
+     "position": "over the end of 'loqui[m/nu]'"
+    },
+    {
+     "line": 2,
+     "mark": "ꝫ-shaped final sign (a 3-shape with a tail)",
+     "position": "at the end of the line, after 'nifeste'"
+    },
+    {
+     "line": 2,
+     "mark": "two small strokes just off the line",
+     "position": "above 'fe' and above the final group"
+    },
+    {
+     "line": 3,
+     "mark": "tironian ⁊ (written as a 7-shape)",
+     "position": "between 'scin' and 'd?d'"
+    },
+    {
+     "line": 3,
+     "mark": "overline",
+     "position": "over the d?d group at the end of the line"
+    },
+    {
+     "line": 4,
+     "mark": "overline/loop over q",
+     "position": "over 'q'"
+    },
+    {
+     "line": 4,
+     "mark": "stroke through the descender of p",
+     "position": "on 'p' in 'pti'"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over the final letter group (just off the line)",
+     "position": "over 'u?o' at the end of the line"
+    },
+    {
+     "line": 6,
+     "mark": "overline (just off the line)",
+     "position": "over 'n' in 'n?iat'"
+    },
+    {
+     "line": 7,
+     "mark": "stroke over the o (just off the line)",
+     "position": "over the final 'o' of 'sulto'"
+    },
+    {
+     "line": 8,
+     "mark": "possible overline",
+     "position": "over 'c' in 'cidi'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "loquinu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nifesteꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "scin ⁊ d[...1...]d",
+     "unresolved_spans": [
+      "d[...1...]d: the middle glyph could be i or a minim"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "unt qr pti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nacit u[...1...]o",
+     "unresolved_spans": [
+      "u[...1...]o: the glyph after 'ut' is unclear, t/p"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "assici niat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "sulto diei",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cat di cidi",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Gloss-column fragments with words broken across lines: [ma]nifeste (L1–L2), [ad]nacit/[...]nacit (L5), [con]sulto (L7), [indi]cat/[...]cat (L8). The context does not fix the doctrine, so I did not consult the banks and no reading is constrained by an authority.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "loqui nu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nifeste dꝫ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "scin ⁊ d[...1...]d",
+     "unresolved_spans": [
+      "one glyph between the d's"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "unt q̄r p̄ti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "nacit u[...1...]o",
+     "unresolved_spans": [
+      "one glyph, t or p with an abbreviation mark"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "assici n̄iat",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "sultō diei",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cat di c̄idi",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "dꝫ",
+     "expanded": "d(eb)et? — not secured",
+     "status": "tentative"
+    },
+    {
+     "line": 3,
+     "form": "⁊",
+     "expanded": "et",
+     "status": "secure"
+    },
+    {
+     "line": 4,
+     "form": "q̄r",
+     "expanded": "q(ua)r(e)? — not secured",
+     "status": "tentative"
+    },
+    {
+     "line": 4,
+     "form": "p̄ti",
+     "expanded": "p(ar)ti / p(re)ti — open",
+     "status": "unresolved"
+    },
+    {
+     "line": 7,
+     "form": "sultō",
+     "expanded": "[con]sult(o)/(um) — open",
+     "status": "unresolved"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Every expansion is tentative; no authority bank was consulted.",
+    "L6: I read the first letters as long-s ('assici'); 'affici' (f) is the rival.",
+    "The second seat lists 12 lines against the 8 on the checklist. Its lines 1–2 and 11–12 have no ink in this image, and its line 3 matches my L1."
+   ],
+   "unclassified_marks": [
+    "To the right of the column (x≈330–395), a faint oval and vertical strokes. These are not writing: they look like show-through or a gutter/binding shadow. They are not on the checklist."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'loqui nu'; the stroke off the line is an abbreviation/ascender mark over the final minims",
+     "L2: read as 'nifeste dꝫ'; the 2 strokes are marks above 'fe' and the final group",
+     "L3: read as 'scin ⁊ d?d'",
+     "L4: read as 'unt q̄r p̄ti'",
+     "L5: read as 'nacit u?o'; the stroke is a mark over the final group",
+     "L6: read as 'assici n̄iat'; the stroke is the overline on n",
+     "L7: read as 'sultō diei'; the stroke is the mark over o",
+     "L8: read as 'cat di c̄idi'"
+    ],
+    "items": [
+     "M7 (x185–270, y11–72): sits on the letter bodies and ascender marks of L1–L2 ('loqui nu' / 'nifeste dꝫ'), so it is writing already read in those lines and is not a separate mark",
+     "M8 (x243–267, y116–175): sits on the right end of L4–L5, so it belongs to 'p̄ti' (L4) and the abbreviated last group 'u?o' (L5)"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "similitatij / tion. i. antio",
+     "why_it_differs": "The second seat gives 2 lines before my L1, but there is no ink for them in this image. They probably belong to the previous block."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "loquinu",
+     "constrained": "loqui nu",
+     "second_seat": "lo qui nu",
+     "why_it_differs": "Only the word division differs."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "nifesteꝫ",
+     "constrained": "nifeste dꝫ",
+     "second_seat": "infeste deꝫ",
+     "why_it_differs": "The opening letters differ (ni/in, minim ambiguity), and so does the letter before ꝫ."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "scin ⁊ d[...1...]d",
+     "constrained": "scin ⁊ d[...1...]d",
+     "second_seat": "scin ⁊ dīd",
+     "why_it_differs": "The second seat resolves the middle glyph as ī; I leave it open."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "unt qr pti",
+     "constrained": "unt q̄r p̄ti",
+     "second_seat": "unt q̄r p̄ti",
+     "why_it_differs": "The blind reading leaves out the marks; the letters agree."
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "blind": "nacit u[...1...]o",
+     "constrained": "nacit u[...1...]o",
+     "second_seat": "nacit ut pō",
+     "why_it_differs": "The glyphs in the final group are ambiguous (t/p)."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "assici niat",
+     "constrained": "assici n̄iat",
+     "second_seat": "affici n̄iat",
+     "why_it_differs": "Long-s versus f in the opening letters."
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "sulto diei",
+     "constrained": "sultō diei",
+     "second_seat": "sultō diei",
+     "why_it_differs": "Only the mark over o differs (the blind reading omits it)."
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "blind": "cat di cidi",
+     "constrained": "cat di c̄idi",
+     "second_seat": "cat di c̄idi",
+     "why_it_differs": "Only the overline over c differs."
+    },
+    {
+     "id": "D10",
+     "line": 9,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "sputādis / ad h̄ q̄ pō",
+     "why_it_differs": "The second seat has 2 lines after my L8, but the image is cut off at L8."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink above L1 in this region; the second seat's lines belong to the previous block.",
+     "authority": null,
+     "rejected_rivals": [
+      "similitatij / tion. i. antio"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "loquinu",
+     "text": "loquinu",
+     "evidence": "G",
+     "why": "No word space visible in the ink; one unbroken run of letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "loqui nu",
+      "lo qui nu"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "nifeste dꝫ",
+     "text": "nifeste[...1...]ꝫ",
+     "evidence": "unresolved",
+     "why": "Opening shape reads ni. The letter before ꝫ has no ascender, so not d. 'deꝫ' is not in the inventory.",
+     "authority": null,
+     "rejected_rivals": [
+      "nifeste dꝫ",
+      "infeste deꝫ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "d[...1...]d",
+     "text": "d[...1...]d",
+     "evidence": "unresolved",
+     "why": "Middle glyph is a small rounded form with a mark above it. It can't be told apart from ī.",
+     "authority": null,
+     "rejected_rivals": [
+      "dīd"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "unt q̄r p̄ti",
+     "text": "unt qr pti",
+     "evidence": "G",
+     "why": "Letters agree. No bars over q or p visible in the zoomed crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "unt q̄r p̄ti"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "u[...1...]o",
+     "text": "u[...1...]o",
+     "evidence": "unresolved",
+     "why": "The middle glyph is a tall letter: l, long-s or b. No descender, so not 'ut pō'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ut pō"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "assici",
+     "text": "a[...2...]ici",
+     "evidence": "unresolved",
+     "why": "The crossbar on the two tall letters is unclear at this size, so long-s vs f can't be decided.",
+     "authority": null,
+     "rejected_rivals": [
+      "assici",
+      "affici"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "span": "sultō",
+     "text": "sultō",
+     "evidence": "G",
+     "why": "Mark over o visible in the zoomed crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "sulto"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 8,
+     "span": "c̄idi",
+     "text": "cidi",
+     "evidence": "G",
+     "why": "No overline over c visible in the zoomed crop.",
+     "authority": null,
+     "rejected_rivals": [
+      "c̄idi"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D10",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Image ends at L8; no ink for further lines in this region.",
+     "authority": null,
+     "rejected_rivals": [
+      "sputādis / ad h̄ q̄ pō"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  25037,
+  14738,
+  34310
+ ],
+ "usd": 0.4086,
+ "protocol": "compact-fresh-adj"
+}

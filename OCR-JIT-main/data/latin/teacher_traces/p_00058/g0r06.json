@@ -1,0 +1,352 @@
+{
+ "leaf": "p_00058",
+ "region": "g0r06",
+ "unit": "g0r06",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g0r06 of leaf p_00058 (role recorded: marginal-note).\nINK CHECKLIST for g0r06: 3 line(s), 1 item(s).\n  L1: rows 60-84 of the image\n  L2: rows 84-109 of the image\n  L3: rows 109-132 of the image\n  M1: large, at x 247-262, y 92-132 (78% across, 47% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  cū.\n  κατ᾽\n  ⁹ͦ ἀπελθάνει πο\n  le s̄ q̄ h̄i\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"horizontal stroke over c and u\",\"sits_on\":\"word 'cu' between two points\"},{\"line\":2,\"mark\":\"stroke or loop at the end of the first word, which looks like 'Ext' or 'Exc'\",\"sits_on\":\"word 1\"},{\"line\":2,\"mark\":\"stroke at the end of 'appellant', perhaps a -ur or -t ending\",\"sits_on\":\"word 3\"},{\"line\":2,\"mark\":\"stroke through or after the last letter p (the large M1 stroke)\",\"sits_on\":\"last letter of line 2, running down beside line 3\"},{\"line\":3,\"mark\":\"stroke over s\",\"sits_on\":\"word 2\"},{\"line\":3,\"mark\":\"stroke over q\",\"sits_on\":\"word 3\"},{\"line\":3,\"mark\":\"stroke over h\",\"sits_on\":\"word 4\"}],\n\"blind\":[{\"line\":1,\"text\":\"·c̄ū·\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[...3...]· et appellant p̄\",\"unresolved_spans\":[\"word 1: 3 letters, E then x or c, then t or c, with a mark\"]},{\"line\":3,\"text\":\"le s̄ q̄ h̄i\",\"unresolved_spans\":[]}],\n\"context_named\":\"A short gloss in the margin, apparently about an appeal: the word 'appellant' or 'appellatur' is clear. Line 3 'le' probably finishes a word split across the line break from the p at the end of line 2. The strokes over s, q and h are standard Latin abbreviation signs. I could not tie the note to any title of the Corpus, so I did not run a title lookup.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"·c̄ū·\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"[...3...]· et appellant p̄\",\"unresolved_spans\":[\"word 1: 3 letters\"]},{\"line\":3,\"text\":\"le s̄ q̄ h̄i\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"text\":\"cu(m)\"},{\"line\":2,\"text\":\"[...3...] et appella(n)t / appellat(ur) p[...]\"},{\"line\":3,\"text\":\"[...]le s[...] q(uod) h[...]i\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"None of the three reference banks was consulted, so no reading here depends on them.\",\"Line 2, word 1: the letters admit 'Ext' or 'Exc'. This is left as a 3-glyph gap.\",\"Line 2: 'appellant' against 'appellatur' depends on what the final stroke stands for. It is not resolved.\",\"Line 2 p + line 3 'le': the split word is not expanded because the mark on p does not fix which syllable it stands for (per, pro or prae).\",\"Line 3: what the marks over s and h stand for is not determined, so only q(uod) is expanded.\"],\n\"unclassified_marks\":[],\n\"ink_checklist\":{\"lines\":[\"L1: read as ·c̄ū·\",\"L2: read as [...3...]· et appellant p̄\",\"L3: read as le s̄ q̄ h̄i\"],\"items\":[\"M1: attached to the last word of line 2 as the p with its long descender and abbreviation stroke, which runs down beside line 3\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"·c̄ū·\",\"constrained\":\"·c̄ū·\",\"second_seat\":\"cū.\",\"why_it_differs\":\"Only the point before the word and the stroke over c differ. This is a small difference in marks.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"[...3...]·\",\"constrained\":\"[...3...]·\",\"second_seat\":\"κατ᾽\",\"why_it_differs\":\"The second seat reads Greek letters. The ink shows Latin letters (E, then x or c, then t or c), so the Greek reading is not admitted. The span stays a 3-glyph gap.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"et appellant p̄\",\"constrained\":\"et appellant p̄\",\"second_seat\":\"⁹ͦ ἀπελθάνει πο\",\"why_it_differs\":\"The second seat reads the Tironian 'et' as ⁹ͦ and the rest as Greek. The letters are Latin 'appellant' with a final stroke. Its last letter 'πο' matches my p with a mark.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"le s̄ q̄ h̄i\",\"constrained\":\"le s̄ q̄ h̄i\",\"second_seat\":\"le s̄ q̄ h̄i\",\"why_it_differs\":\"No difference. The two readings agree, but what the marks over s and h stand for is still open.\"},{\"id\":\"D5\",\"line\":2,\"blind\":\"line 2 written as one line\",\"constrained\":\"line 2 written as one line\",\"second_seat\":\"line 2 split into two lines ('κατ᾽' and '⁹ͦ ἀπελθάνει πο')\",\"why_it_differs\":\"The two readers divide the lines differently. The checklist gives 3 lines, and line 2 (rows 84-109) holds both segments on one baseline.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01PXJq5uGt4JyL3TG71YvBbG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Hazq243QW4pC45wMKW1EMJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01BDZFEzqnwZsk3DFxU1LXJ3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PXJq5uGt4JyL3TG71YvBbG",
+   "content": "line 1: rows 52-92, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Hazq243QW4pC45wMKW1EMJ",
+   "content": "line 2: rows 76-117, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BDZFEzqnwZsk3DFxU1LXJ3",
+   "content": "line 3: rows 101-140, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r06__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r06__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g0r06__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\":[{\"id\":\"D1\",\"line\":1,\"span\":\"·c̄ū·\",\"text\":\"·c̄ū·\",\"evidence\":\"G\",\"why\":\"In the crop there is a point before the word, then c, u, a long stroke over them, and a point after. 'cū.' leaves out the first point.\",\"authority\":null,\"rejected_rivals\":[\"cū.\"],\"glyph_count\":null},{\"id\":\"D2\",\"line\":2,\"span\":\"[...3...]\",\"text\":\"[...3...]\",\"evidence\":\"unresolved\",\"why\":\"Latin E-type letters with a mark above, so Greek is ruled out. The ink allows Ext, Exc or Extr; nothing chooses between them.\",\"authority\":null,\"rejected_rivals\":[\"κατ᾽\",\"Ext\",\"Exc\"],\"glyph_count\":3},{\"id\":\"D3\",\"line\":2,\"span\":\"et appellant p̄\",\"text\":\"et appellant[...1...] p̄\",\"evidence\":\"unresolved\",\"why\":\"The et sign and the letters 'appellant' are clear Latin. The final loop or stroke after t has no clear meaning; the closing p has a mark.\",\"authority\":null,\"rejected_rivals\":[\"⁹ͦ ἀπελθάνει πο\",\"appellatur\",\"appellante\"],\"glyph_count\":1},{\"id\":\"D4\",\"line\":3,\"span\":\"le s̄ q̄ h̄i\",\"text\":\"le s̄ q̄ h̄i\",\"evidence\":\"G\",\"why\":\"The crop shows le, s with a mark, q with a mark, then h with a mark and i. Both readers agree; the ink alone decides.\",\"authority\":null,\"rejected_rivals\":[],\"glyph_count\":null},{\"id\":\"D5\",\"line\":2,\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"Crop of line 2: both segments sit on one baseline, rows 84-109. It stays one line, not two.\",\"authority\":null,\"rejected_rivals\":[\"line 2 split into two lines\"],\"glyph_count\":null}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "horizontal stroke over c and u",
+     "sits_on": "word 'cu' between two points"
+    },
+    {
+     "line": 2,
+     "mark": "stroke or loop at the end of the first word, which looks like 'Ext' or 'Exc'",
+     "sits_on": "word 1"
+    },
+    {
+     "line": 2,
+     "mark": "stroke at the end of 'appellant', perhaps a -ur or -t ending",
+     "sits_on": "word 3"
+    },
+    {
+     "line": 2,
+     "mark": "stroke through or after the last letter p (the large M1 stroke)",
+     "sits_on": "last letter of line 2, running down beside line 3"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over s",
+     "sits_on": "word 2"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over q",
+     "sits_on": "word 3"
+    },
+    {
+     "line": 3,
+     "mark": "stroke over h",
+     "sits_on": "word 4"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "·c̄ū·",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...3...]· et appellant p̄",
+     "unresolved_spans": [
+      "word 1: 3 letters, E then x or c, then t or c, with a mark"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "le s̄ q̄ h̄i",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A short gloss in the margin, apparently about an appeal: the word 'appellant' or 'appellatur' is clear. Line 3 'le' probably finishes a word split across the line break from the p at the end of line 2. The strokes over s, q and h are standard Latin abbreviation signs. I could not tie the note to any title of the Corpus, so I did not run a title lookup.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "·c̄ū·",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "[...3...]· et appellant p̄",
+     "unresolved_spans": [
+      "word 1: 3 letters"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "le s̄ q̄ h̄i",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "cu(m)"
+    },
+    {
+     "line": 2,
+     "text": "[...3...] et appella(n)t / appellat(ur) p[...]"
+    },
+    {
+     "line": 3,
+     "text": "[...]le s[...] q(uod) h[...]i"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "None of the three reference banks was consulted, so no reading here depends on them.",
+    "Line 2, word 1: the letters admit 'Ext' or 'Exc'. This is left as a 3-glyph gap.",
+    "Line 2: 'appellant' against 'appellatur' depends on what the final stroke stands for. It is not resolved.",
+    "Line 2 p + line 3 'le': the split word is not expanded because the mark on p does not fix which syllable it stands for (per, pro or prae).",
+    "Line 3: what the marks over s and h stand for is not determined, so only q(uod) is expanded."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as ·c̄ū·",
+     "L2: read as [...3...]· et appellant p̄",
+     "L3: read as le s̄ q̄ h̄i"
+    ],
+    "items": [
+     "M1: attached to the last word of line 2 as the p with its long descender and abbreviation stroke, which runs down beside line 3"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "·c̄ū·",
+     "constrained": "·c̄ū·",
+     "second_seat": "cū.",
+     "why_it_differs": "Only the point before the word and the stroke over c differ. This is a small difference in marks."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "[...3...]·",
+     "constrained": "[...3...]·",
+     "second_seat": "κατ᾽",
+     "why_it_differs": "The second seat reads Greek letters. The ink shows Latin letters (E, then x or c, then t or c), so the Greek reading is not admitted. The span stays a 3-glyph gap."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "et appellant p̄",
+     "constrained": "et appellant p̄",
+     "second_seat": "⁹ͦ ἀπελθάνει πο",
+     "why_it_differs": "The second seat reads the Tironian 'et' as ⁹ͦ and the rest as Greek. The letters are Latin 'appellant' with a final stroke. Its last letter 'πο' matches my p with a mark."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "le s̄ q̄ h̄i",
+     "constrained": "le s̄ q̄ h̄i",
+     "second_seat": "le s̄ q̄ h̄i",
+     "why_it_differs": "No difference. The two readings agree, but what the marks over s and h stand for is still open."
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "blind": "line 2 written as one line",
+     "constrained": "line 2 written as one line",
+     "second_seat": "line 2 split into two lines ('κατ᾽' and '⁹ͦ ἀπελθάνει πο')",
+     "why_it_differs": "The two readers divide the lines differently. The checklist gives 3 lines, and line 2 (rows 84-109) holds both segments on one baseline."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "·c̄ū·",
+     "text": "·c̄ū·",
+     "evidence": "G",
+     "why": "In the crop there is a point before the word, then c, u, a long stroke over them, and a point after. 'cū.' leaves out the first point.",
+     "authority": null,
+     "rejected_rivals": [
+      "cū."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "[...3...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "Latin E-type letters with a mark above, so Greek is ruled out. The ink allows Ext, Exc or Extr; nothing chooses between them.",
+     "authority": null,
+     "rejected_rivals": [
+      "κατ᾽",
+      "Ext",
+      "Exc"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "et appellant p̄",
+     "text": "et appellant[...1...] p̄",
+     "evidence": "unresolved",
+     "why": "The et sign and the letters 'appellant' are clear Latin. The final loop or stroke after t has no clear meaning; the closing p has a mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁹ͦ ἀπελθάνει πο",
+      "appellatur",
+      "appellante"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "le s̄ q̄ h̄i",
+     "text": "le s̄ q̄ h̄i",
+     "evidence": "G",
+     "why": "The crop shows le, s with a mark, q with a mark, then h with a mark and i. Both readers agree; the ink alone decides.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 2,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Crop of line 2: both segments sit on one baseline, rows 84-109. It stays one line, not two.",
+     "authority": null,
+     "rejected_rivals": [
+      "line 2 split into two lines"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  4648,
+  3933,
+  9140
+ ],
+ "usd": 0.1009,
+ "protocol": "compact"
+}

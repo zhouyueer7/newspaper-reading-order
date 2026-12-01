@@ -1,0 +1,666 @@
+{
+ "leaf": "p_00064",
+ "region": "g0r00",
+ "unit": "g0r00_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r00 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b01: 8 line(s), 1 item(s).\n  L1: rows 0-64 of the image; 2 small stroke(s) just off the line\n  L2: rows 64-117 of the image; 4 small stroke(s) just off the line\n  L3: rows 117-158 of the image; 5 small stroke(s) just off the line\n  L4: rows 158-203 of the image; 4 small stroke(s) just off the line\n  L5: rows 203-245 of the image; 1 small stroke(s) just off the line\n  L6: rows 245-289 of the image; 4 small stroke(s) just off the line\n  L7: rows 289-332 of the image; 1 small stroke(s) just off the line\n  L8: rows 332-374 of the image; 2 small stroke(s) just off the line\n  M1: interlinear, at x 311-368, y 159-171 (33% across, 42% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  quod hoc recognoscant superius.\n  licam seruicio fidelioretn\n  sicrint.\n  Ino dominus terralis re\n  inſitus et admonitus. ab\n  ecceca terram ſuam puniare\n  nes lexit prauitate poſtan\n  num admonitionem elap\n  ſumer tramiſuam exponimus\n  catholicis occupandam qui\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_01UjryqPZQZjNdN52f8ZWDbo",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tp\\u0304alis\"}"
+     }
+    },
+    {
+     "id": "toolu_013Dx5Qo5AcDZr4kGCiQaxLk",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ecc'a\"}"
+     }
+    },
+    {
+     "id": "toolu_01Uif8Kaji8ejt5DVrN8yTXL",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u0169o\"}"
+     }
+    },
+    {
+     "id": "toolu_01GWzfKSvZVx6E6SXRS5e5cv",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"re[...]situs et admonitus\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UjryqPZQZjNdN52f8ZWDbo",
+   "content": "{\"query\": \"tp̄alis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013Dx5Qo5AcDZr4kGCiQaxLk",
+   "content": "{\"query\": \"ecc'a\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ecc[a]\", \"expansions\": [\"ecclesiam\"], \"mark_layer\": \"above:2|groundline:6|below:9\"}, {\"characters\": \"Ecc[a]\", \"expansions\": [\"Ecclesia\"], \"mark_layer\": \"above:3\"}, {\"characters\": \"ecca\", \"expansions\": [\"ecclesia\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Uif8Kaji8ejt5DVrN8yTXL",
+   "content": "{\"query\": \"ũo\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"u[o]\", \"expansions\": [\"quinto\", \"uno\", \"vero\", \"verso\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"u[o]\", \"expansions\": [\"quinto\", \"uno\", \"vero\", \"verso\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"uo\", \"expansions\": [\"vero\", \"uno\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GWzfKSvZVx6E6SXRS5e5cv",
+   "content": "{\"query\": \"re[...]situs et admonitus\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"metallariis et metallis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Metallariis et metallis et procuratoribus metallorum\"]}, {\"form\": \"metatis et epidemeticis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE METATIS ET EPIDEMETICIS\", \"Metatis et epidemeticis\"]}, {\"form\": \"et asceteriis et\", \"source\": \"title rubric\", \"in_rubrics\": [\"chotrophiis) et asceteriis et monachis et pride Dote praelegata\"]}, {\"form\": \"et epidemeticis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE METATIS ET EPIDEMETICIS\", \"Metatis et epidemeticis\"]}, {\"form\": \"et proprietatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Causa possessionis et proprietatis\"]}, {\"form\": \"metallariis et\", \"source\": \"title rubric\", \"in_rubrics\": [\"Metallariis et metallis et procuratoribus metallorum\"]}, {\"form\": \"et metallis et\", \"source\": \"title rubric\", \"in_rubrics\": [\"Metallariis et metallis et procuratoribus metallorum\"]}, {\"form\": \"veteranorum et\", \"source\": \"title rubric\", \"in_rubrics\": [\"Veteranorum et militum successione\"]}, {\"form\": \"et\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 49}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"aꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſıt\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 12}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"at\":\"'q' of the opening word of the top note\",\"mark\":\"stroke through or over the stem\"},{\"line\":1,\"at\":\"'ho'\",\"mark\":\"overline\"},{\"line\":1,\"at\":\"end of 'sup'\",\"mark\":\"superscript loop over the final letters (shape seen as 'suprior')\"},{\"line\":2,\"at\":\"'tn' at end of line\",\"mark\":\"overline over 'tn'\"},{\"line\":4,\"at\":\"'tp' of 'tpalis'\",\"mark\":\"bar through the descender of 'p'\"},{\"line\":5,\"at\":\"'ab' at end of line\",\"mark\":\"none seen\"},{\"line\":6,\"at\":\"'ecca'\",\"mark\":\"overline above 'cc'\"},{\"line\":8,\"at\":\"none\",\"mark\":\"no abbreviation mark seen\"}],\"blind\":[{\"line\":1,\"text\":\"[...9...]  q ho Recognoscant suprior\",\"unresolved_spans\":[\"left marginal note: about 9 glyphs, looks like 'h.ib3.loci' but the letters are not certain\"]},{\"line\":2,\"text\":\"licam seruicio fideliore tn\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"sicrint.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"rio dominus tpalis re\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"insitus et admonitus. ab\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ecca terram suam pu[...1...]are\",\"unresolved_spans\":[\"the 3rd letter of the last word: 'r' followed by g/n/t? Read as a single glyph, either 'rg' or 'nt'. Counted as 1 unresolved glyph after 'pu'.\"]},{\"line\":7,\"text\":\"neglexit prauitate post an\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"num admonitionis elap\",\"unresolved_spans\":[]}],\"context_named\":\"A canon-law passage on a temporal lord who has been asked and warned by the church to purge his land and has neglected to do so. The ink is read for this region only; no printed text was used.\",\"diplomatic\":[{\"line\":1,\"text\":\"[...9...]  q̄ hō Recognoscant suꝑior\",\"unresolved_spans\":[\"left marginal note, about 9 glyphs\"]},{\"line\":2,\"text\":\"licam seruicio fideliore tn̄\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"sicrint.\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"rio dominus tp̄alis re\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"insitus et admonitus. ab\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"ecc̄a terram ſuam pu[...1...]are\",\"unresolved_spans\":[\"1 glyph: rg / nt\"]},{\"line\":7,\"text\":\"neglexit prauitate post an\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"num admonitionis elap\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":4,\"form\":\"tp̄alis\",\"expansion\":\"[...unresolved...]\",\"note\":\"The abbreviation inventory does not contain 'tp̄alis', so the expansion is withheld.\"},{\"line\":6,\"form\":\"ecc̄a\",\"expansion\":\"ecclesia\",\"note\":\"Attested in the inventory ('ecca' = ecclesia) and admitted by the letters.\"},{\"line\":2,\"form\":\"tn̄\",\"expansion\":\"[...unresolved...]\",\"note\":\"No bank was checked for this form; left unexpanded.\"}],\"constrained_by_authority\":[{\"line\":6,\"form\":\"ecc̄a → ecclesia\",\"authority\":\"lookup_abbreviation\",\"rejected_rival\":\"ecclesiam: no case ending is visible after 'a'\"}],\"flags\":[\"L4 'tp̄alis': not in the abbreviation inventory, so the expansion is not given.\",\"L4 first word 'rio': the opening letter may be a painted-out or damaged capital. Read as the letters show; no correction from context.\",\"L5 'insitus': the letters read 'insitus'. The term-of-art bank returned nothing that fits, so no constrained reading is made.\",\"L1 is the top margin and holds marginal notes, not main text.\"],\"unclassified_marks\":[\"M1 (x 311-368, y 159-171): small curved/looped stroke between the lines, over the start of 'dominus' in L4. Not writing: possibly a correction or reference sign; I could not tell which.\",\"Right margin beside L3 (x≈700): short note 'Nut' / 'Nūt' — probably a 'nota'-type marginal note; not expanded.\",\"Left margin beside L6-L8: a large faint drawing (a pointing hand or leaf-like shape). Not writing.\",\"Faint blots near L2-L3 at x≈400-480: show-through or painted-out ink from another region. Not writing.\"],\"ink_checklist\":{\"lines\":[{\"line\":1,\"strokes_off_line\":2,\"answer\":\"read in line 1 as the left note '[...9...]' and the top note 'q̄ hō Recognoscant suꝑior'\"},{\"line\":2,\"strokes_off_line\":4,\"answer\":\"attached to 'fideliore' (ascenders) and to 'tn̄' as the overline; remaining strokes are not writing: show-through blots\"},{\"line\":3,\"strokes_off_line\":5,\"answer\":\"read in the right margin as 'Nūt'; the other strokes are not writing: smudge or show-through\"},{\"line\":4,\"strokes_off_line\":4,\"answer\":\"attached to 'tp̄alis' as the bar on the p; M1 sign; ascenders of 'd' and 'l'\"},{\"line\":5,\"strokes_off_line\":1,\"answer\":\"attached to 'ab' as the ascender of b\"},{\"line\":6,\"strokes_off_line\":4,\"answer\":\"attached to 'ecc̄a' as the overline; also the left-margin drawing (not writing)\"},{\"line\":7,\"strokes_off_line\":1,\"answer\":\"attached to 'post' (ascender or long s)\"},{\"line\":8,\"strokes_off_line\":2,\"answer\":\"attached to 'elap' (descender of p); tops of the next, cut-off line (not in this region's 8 lines)\"}],\"items\":[{\"id\":\"M1\",\"answer\":\"not writing: interlinear sign of unknown kind, see unclassified_marks\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"q ho Recognoscant suprior\",\"constrained\":\"q̄ hō Recognoscant suꝑior\",\"second_seat\":\"quod hoc recognoscant superius.\",\"why_it_differs\":\"The second seat expands the abbreviations and reads the ending as '-ius'. The ink ending looks like '-ior' (or '-iori').\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"rio dominus tpalis re\",\"constrained\":\"rio dominus tp̄alis re\",\"second_seat\":\"Ino dominus terralis re\",\"why_it_differs\":\"The first letter is 'r' versus 'I'; and the abbreviated 'tp̄' is expanded by the second seat as 'terr', which the bar-on-p mark does not obviously admit.\"},{\"id\":\"D3\",\"line\":6,\"blind\":\"ecca terram suam pu[...1...]are\",\"constrained\":\"ecc̄a terram ſuam pu[...1...]are\",\"second_seat\":\"ab ecceca terram ſuam puniare\",\"why_it_differs\":\"The second seat doubles 'ecceca' and reads 'puniare'. The ink shows a single 'ecc̄a', and the doubtful glyph is rg/nt, not 'ni'.\"},{\"id\":\"D4\",\"line\":7,\"blind\":\"neglexit prauitate post an\",\"constrained\":\"neglexit prauitate post an\",\"second_seat\":\"nes lexit prauitate poſtan\",\"why_it_differs\":\"The second seat reads 'nes lexit' with a space; the ink shows one word with 'g'. Word spacing in 'post an' also differs.\"},{\"id\":\"D5\",\"line\":8,\"blind\":\"num admonitionis elap\",\"constrained\":\"num admonitionis elap\",\"second_seat\":\"num admonitionem elap\",\"why_it_differs\":\"The ending '-is' versus '-em': the ink shows a minim group plus 's'.\"},{\"id\":\"D6\",\"line\":\"9-10\",\"blind\":\"(not in region)\",\"constrained\":\"(not in region)\",\"second_seat\":\"ſumer tramiſuam exponimus / catholicis occupandam qui\",\"why_it_differs\":\"The second seat gives two lines beyond the 8 lines on this checklist. Only the tops of the next line show in this image.\"},{\"id\":\"D7\",\"line\":2,\"blind\":\"fideliore tn\",\"constrained\":\"fideliore tn̄\",\"second_seat\":\"fidelioretn\",\"why_it_differs\":\"Word separation, and the overline over 'tn' is left out.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r00 of leaf p_00064 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r00_b01: 8 line(s), 1 item(s).\n  L1: rows 0-64 of the image; 2 small stroke(s) just off the line\n  L2: rows 64-117 of the image; 4 small stroke(s) just off the line\n  L3: rows 117-158 of the image; 5 small stroke(s) just off the line\n  L4: rows 158-203 of the image; 4 small stroke(s) just off the line\n  L5: rows 203-245 of the image; 1 small stroke(s) just off the line\n  L6: rows 245-289 of the image; 4 small stroke(s) just off the line\n  L7: rows 289-332 of the image; 1 small stroke(s) just off the line\n  L8: rows 332-374 of the image; 2 small stroke(s) just off the line\n  M1: interlinear, at x 311-368, y 159-171 (33% across, 42% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"q ho Recognoscant suprior\", \"constrained\": \"q̄ hō Recognoscant suꝑior\", \"second_seat\": \"quod hoc recognoscant superius.\", \"why_it_differs\": \"The second seat expands the abbreviations and reads the ending as '-ius'. The ink ending looks like '-ior' (or '-iori').\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"rio dominus tpalis re\", \"constrained\": \"rio dominus tp̄alis re\", \"second_seat\": \"Ino dominus terralis re\", \"why_it_differs\": \"The first letter is 'r' versus 'I'; and the abbreviated 'tp̄' is expanded by the second seat as 'terr', which the bar-on-p mark does not obviously admit.\"}, {\"id\": \"D3\", \"line\": 6, \"blind\": \"ecca terram suam pu[...1...]are\", \"constrained\": \"ecc̄a terram ſuam pu[...1...]are\", \"second_seat\": \"ab ecceca terram ſuam puniare\", \"why_it_differs\": \"The second seat doubles 'ecceca' and reads 'puniare'. The ink shows a single 'ecc̄a', and the doubtful glyph is rg/nt, not 'ni'.\"}, {\"id\": \"D4\", \"line\": 7, \"blind\": \"neglexit prauitate post an\", \"constrained\": \"neglexit prauitate post an\", \"second_seat\": \"nes lexit prauitate poſtan\", \"why_it_differs\": \"The second seat reads 'nes lexit' with a space; the ink shows one word with 'g'. Word spacing in 'post an' also differs.\"}, {\"id\": \"D5\", \"line\": 8, \"blind\": \"num admonitionis elap\", \"constrained\": \"num admonitionis elap\", \"second_seat\": \"num admonitionem elap\", \"why_it_differs\": \"The ending '-is' versus '-em': the ink shows a minim group plus 's'.\"}, {\"id\": \"D6\", \"line\": \"9-10\", \"blind\": \"(not in region)\", \"constrained\": \"(not in region)\", \"second_seat\": \"ſumer tramiſuam exponimus / catholicis occupandam qui\", \"why_it_differs\": \"The second seat gives two lines beyond the 8 lines on this checklist. Only the tops of the next line show in this image.\"}, {\"id\": \"D7\", \"line\": 2, \"blind\": \"fideliore tn\", \"constrained\": \"fideliore tn̄\", \"second_seat\": \"fidelioretn\", \"why_it_differs\": \"Word separation, and the overline over 'tn' is left out.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01R7UoJN9mz8znSJuSEWTdGV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01T3LYB6fbkDHiLvLuxo9X3c",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_019aKXJE2zKr6jW81mTXkk3D",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01W1BUQXP6Hiic9hJRfynE7n",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01Rqxh6XZqsemPkDFehmLRXQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01Ny3adrVE5JB2ThMVpvgv9W",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01R7UoJN9mz8znSJuSEWTdGV",
+   "content": "line 1: rows 0-72, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01T3LYB6fbkDHiLvLuxo9X3c",
+   "content": "line 2: rows 56-125, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019aKXJE2zKr6jW81mTXkk3D",
+   "content": "line 4: rows 150-211, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01W1BUQXP6Hiic9hJRfynE7n",
+   "content": "line 6: rows 237-297, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Rqxh6XZqsemPkDFehmLRXQ",
+   "content": "line 7: rows 281-340, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ny3adrVE5JB2ThMVpvgv9W",
+   "content": "line 8: rows 324-382, magnified x1.69; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00064/g0r00_b01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_0119Gv3c7rtFY2gurFXm8Jek",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"tp\\u0304alis\"}"
+     }
+    },
+    {
+     "id": "toolu_01Db4g6kGqzz6LdxM9YRSz4W",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"terram suam pu?are\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0119Gv3c7rtFY2gurFXm8Jek",
+   "content": "{\"query\": \"tp̄alis\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Db4g6kGqzz6LdxM9YRSz4W",
+   "content": "{\"query\": \"terram suam pu?are\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"praesumptionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Praesumptionibus\", \"Probationibus et praesumptionibus\"]}, {\"form\": \"fideicommissum\", \"source\": \"title rubric\", \"in_rubrics\": [\"ubi fideicommissum\"]}, {\"form\": \"testamentaria\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE TESTAMENTARIA MANUMISSIONE\", \"Testamentaria manumissione\", \"Testamentaria tutela\"]}, {\"form\": \"a parentibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"a parentibus in liberos\", \"et a parentibus\", \"et a parentibus in filios f actis\"]}, {\"form\": \"sumptionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"SUMPTIONIBUS\"]}, {\"form\": \"submoveatur\", \"source\": \"title rubric\", \"in_rubrics\": [\"SUBMOVEATUR\", \"rei dominicae vel templorum vindicatio temporis exceptione ( v = praescriptione) submoveatur\"]}, {\"form\": \"testamentum\", \"source\": \"title rubric\", \"in_rubrics\": [\"facere testamentum possunt vel non possunt\"]}, {\"form\": \"testamentis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Testamentis et ultimis voluntatibus\", \"Testamentis: quernadrnodum testarnenta ordinantur\"]}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"quam\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"ẽ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}, {\"form\": \"te\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}, {\"form\": \"am\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 3}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "These are the decisions for work items D1–D7. I zoomed lines 1, 2, 4, 6, 7 and 8 and looked at the ink for every item. Lines 9–10 were not zoomed because they fall outside this 8-line region.\n\n- **D2 (line 4):** I left the opening minims unresolved. The ink shows two minims before the \"o\", so it could be \"uo\", \"no\" or \"rio\", and nothing selects between them. The abbreviation bank has no entry for \"tp̄alis\", so I kept the mark as written without expanding it. \"terralis\" is ruled out because the ink clearly has a \"p\".\n- **D3 (line 6):** The doubtful letter in \"pu[...1...]are\" stays a one-glyph gap. The term-of-art bank returned nothing for this phrase. I may lean towards \"purgare\" from memory of the text, but that cannot be used as evidence.\n- **D4 (line 7):** The second seat put a space inside \"neglexit\"; my decision removes it. In the second seat's \"poſtan\" there is also a point between \"post\" and \"an\". My decision keeps the plain space, so that point is not recorded.\n\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"q̄ hō Recognoscant suꝑior\", \"text\": \"q̄ hō Recognoscant suꝑior\", \"evidence\": \"G\", \"why\": \"Ink ends in -ior after the p-bar mark; the '-ius' ending and the expansions are not in the ink.\", \"authority\": null, \"rejected_rivals\": [\"quod hoc recognoscant superius.\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 4, \"span\": \"rio dominus tp̄alis re\", \"text\": \"[...2...]o dominus tp̄alis re\", \"evidence\": \"unresolved\", \"why\": \"Two minims before o could be u, n or ri; tp̄ is not in the bank, so it is kept unexpanded.\", \"authority\": null, \"rejected_rivals\": [\"Ino dominus terralis re\", \"rio\"], \"glyph_count\": 2}, {\"id\": \"D3\", \"line\": 6, \"span\": \"ecc̄a terram ſuam pu[...1...]are\", \"text\": \"ecc̄a terram ſuam pu[...1...]are\", \"evidence\": \"unresolved\", \"why\": \"Single ecca, no 'ab' in the ink. The glyph after pu is a g/t-like form, not 'ni'; no bank selects it.\", \"authority\": null, \"rejected_rivals\": [\"ab ecceca terram ſuam puniare\"], \"glyph_count\": 1}, {\"id\": \"D4\", \"line\": 7, \"span\": \"neglexit prauitate post an\", \"text\": \"neglexit prauitate post an\", \"evidence\": \"G\", \"why\": \"One continuous word with a clear g; 'post' and 'an' are separate.\", \"authority\": null, \"rejected_rivals\": [\"nes lexit prauitate poſtan\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 8, \"span\": \"num admonitionis elap\", \"text\": \"num admonitionis elap\", \"evidence\": \"G\", \"why\": \"Minims then a clear s at the end; no 'e' or 'm' for '-em'.\", \"authority\": null, \"rejected_rivals\": [\"num admonitionem elap\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": \"9-10\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Only the tops of the next line show; lines 9-10 are outside this region's checklist.\", \"authority\": null, \"rejected_rivals\": [\"ſumer tramiſuam exponimus / catholicis occupandam qui\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 2, \"span\": \"fideliore tn̄\", \"text\": \"fideliore tn̄\", \"evidence\": \"G\", \"why\": \"The overline above tn is visible in the ink; there is a space before tn.\", \"authority\": null, \"rejected_rivals\": [\"fidelioretn\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "at": "'q' of the opening word of the top note",
+     "mark": "stroke through or over the stem"
+    },
+    {
+     "line": 1,
+     "at": "'ho'",
+     "mark": "overline"
+    },
+    {
+     "line": 1,
+     "at": "end of 'sup'",
+     "mark": "superscript loop over the final letters (shape seen as 'suprior')"
+    },
+    {
+     "line": 2,
+     "at": "'tn' at end of line",
+     "mark": "overline over 'tn'"
+    },
+    {
+     "line": 4,
+     "at": "'tp' of 'tpalis'",
+     "mark": "bar through the descender of 'p'"
+    },
+    {
+     "line": 5,
+     "at": "'ab' at end of line",
+     "mark": "none seen"
+    },
+    {
+     "line": 6,
+     "at": "'ecca'",
+     "mark": "overline above 'cc'"
+    },
+    {
+     "line": 8,
+     "at": "none",
+     "mark": "no abbreviation mark seen"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...9...]  q ho Recognoscant suprior",
+     "unresolved_spans": [
+      "left marginal note: about 9 glyphs, looks like 'h.ib3.loci' but the letters are not certain"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "licam seruicio fideliore tn",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "sicrint.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "rio dominus tpalis re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "insitus et admonitus. ab",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ecca terram suam pu[...1...]are",
+     "unresolved_spans": [
+      "the 3rd letter of the last word: 'r' followed by g/n/t? Read as a single glyph, either 'rg' or 'nt'. Counted as 1 unresolved glyph after 'pu'."
+     ]
+    },
+    {
+     "line": 7,
+     "text": "neglexit prauitate post an",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "num admonitionis elap",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A canon-law passage on a temporal lord who has been asked and warned by the church to purge his land and has neglected to do so. The ink is read for this region only; no printed text was used.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...9...]  q̄ hō Recognoscant suꝑior",
+     "unresolved_spans": [
+      "left marginal note, about 9 glyphs"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "licam seruicio fideliore tn̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "sicrint.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "rio dominus tp̄alis re",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "insitus et admonitus. ab",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ecc̄a terram ſuam pu[...1...]are",
+     "unresolved_spans": [
+      "1 glyph: rg / nt"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "neglexit prauitate post an",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "num admonitionis elap",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "form": "tp̄alis",
+     "expansion": "[...unresolved...]",
+     "note": "The abbreviation inventory does not contain 'tp̄alis', so the expansion is withheld."
+    },
+    {
+     "line": 6,
+     "form": "ecc̄a",
+     "expansion": "ecclesia",
+     "note": "Attested in the inventory ('ecca' = ecclesia) and admitted by the letters."
+    },
+    {
+     "line": 2,
+     "form": "tn̄",
+     "expansion": "[...unresolved...]",
+     "note": "No bank was checked for this form; left unexpanded."
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "line": 6,
+     "form": "ecc̄a → ecclesia",
+     "authority": "lookup_abbreviation",
+     "rejected_rival": "ecclesiam: no case ending is visible after 'a'"
+    }
+   ],
+   "flags": [
+    "L4 'tp̄alis': not in the abbreviation inventory, so the expansion is not given.",
+    "L4 first word 'rio': the opening letter may be a painted-out or damaged capital. Read as the letters show; no correction from context.",
+    "L5 'insitus': the letters read 'insitus'. The term-of-art bank returned nothing that fits, so no constrained reading is made.",
+    "L1 is the top margin and holds marginal notes, not main text."
+   ],
+   "unclassified_marks": [
+    "M1 (x 311-368, y 159-171): small curved/looped stroke between the lines, over the start of 'dominus' in L4. Not writing: possibly a correction or reference sign; I could not tell which.",
+    "Right margin beside L3 (x≈700): short note 'Nut' / 'Nūt' — probably a 'nota'-type marginal note; not expanded.",
+    "Left margin beside L6-L8: a large faint drawing (a pointing hand or leaf-like shape). Not writing.",
+    "Faint blots near L2-L3 at x≈400-480: show-through or painted-out ink from another region. Not writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "strokes_off_line": 2,
+      "answer": "read in line 1 as the left note '[...9...]' and the top note 'q̄ hō Recognoscant suꝑior'"
+     },
+     {
+      "line": 2,
+      "strokes_off_line": 4,
+      "answer": "attached to 'fideliore' (ascenders) and to 'tn̄' as the overline; remaining strokes are not writing: show-through blots"
+     },
+     {
+      "line": 3,
+      "strokes_off_line": 5,
+      "answer": "read in the right margin as 'Nūt'; the other strokes are not writing: smudge or show-through"
+     },
+     {
+      "line": 4,
+      "strokes_off_line": 4,
+      "answer": "attached to 'tp̄alis' as the bar on the p; M1 sign; ascenders of 'd' and 'l'"
+     },
+     {
+      "line": 5,
+      "strokes_off_line": 1,
+      "answer": "attached to 'ab' as the ascender of b"
+     },
+     {
+      "line": 6,
+      "strokes_off_line": 4,
+      "answer": "attached to 'ecc̄a' as the overline; also the left-margin drawing (not writing)"
+     },
+     {
+      "line": 7,
+      "strokes_off_line": 1,
+      "answer": "attached to 'post' (ascender or long s)"
+     },
+     {
+      "line": 8,
+      "strokes_off_line": 2,
+      "answer": "attached to 'elap' (descender of p); tops of the next, cut-off line (not in this region's 8 lines)"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: interlinear sign of unknown kind, see unclassified_marks"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "q ho Recognoscant suprior",
+     "constrained": "q̄ hō Recognoscant suꝑior",
+     "second_seat": "quod hoc recognoscant superius.",
+     "why_it_differs": "The second seat expands the abbreviations and reads the ending as '-ius'. The ink ending looks like '-ior' (or '-iori')."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "rio dominus tpalis re",
+     "constrained": "rio dominus tp̄alis re",
+     "second_seat": "Ino dominus terralis re",
+     "why_it_differs": "The first letter is 'r' versus 'I'; and the abbreviated 'tp̄' is expanded by the second seat as 'terr', which the bar-on-p mark does not obviously admit."
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "blind": "ecca terram suam pu[...1...]are",
+     "constrained": "ecc̄a terram ſuam pu[...1...]are",
+     "second_seat": "ab ecceca terram ſuam puniare",
+     "why_it_differs": "The second seat doubles 'ecceca' and reads 'puniare'. The ink shows a single 'ecc̄a', and the doubtful glyph is rg/nt, not 'ni'."
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "blind": "neglexit prauitate post an",
+     "constrained": "neglexit prauitate post an",
+     "second_seat": "nes lexit prauitate poſtan",
+     "why_it_differs": "The second seat reads 'nes lexit' with a space; the ink shows one word with 'g'. Word spacing in 'post an' also differs."
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "blind": "num admonitionis elap",
+     "constrained": "num admonitionis elap",
+     "second_seat": "num admonitionem elap",
+     "why_it_differs": "The ending '-is' versus '-em': the ink shows a minim group plus 's'."
+    },
+    {
+     "id": "D6",
+     "line": "9-10",
+     "blind": "(not in region)",
+     "constrained": "(not in region)",
+     "second_seat": "ſumer tramiſuam exponimus / catholicis occupandam qui",
+     "why_it_differs": "The second seat gives two lines beyond the 8 lines on this checklist. Only the tops of the next line show in this image."
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "blind": "fideliore tn",
+     "constrained": "fideliore tn̄",
+     "second_seat": "fidelioretn",
+     "why_it_differs": "Word separation, and the overline over 'tn' is left out."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "q̄ hō Recognoscant suꝑior",
+     "text": "q̄ hō Recognoscant suꝑior",
+     "evidence": "G",
+     "why": "Ink ends in -ior after the p-bar mark; the '-ius' ending and the expansions are not in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "quod hoc recognoscant superius."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "rio dominus tp̄alis re",
+     "text": "[...2...]o dominus tp̄alis re",
+     "evidence": "unresolved",
+     "why": "Two minims before o could be u, n or ri; tp̄ is not in the bank, so it is kept unexpanded.",
+     "authority": null,
+     "rejected_rivals": [
+      "Ino dominus terralis re",
+      "rio"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D3",
+     "line": 6,
+     "span": "ecc̄a terram ſuam pu[...1...]are",
+     "text": "ecc̄a terram ſuam pu[...1...]are",
+     "evidence": "unresolved",
+     "why": "Single ecca, no 'ab' in the ink. The glyph after pu is a g/t-like form, not 'ni'; no bank selects it.",
+     "authority": null,
+     "rejected_rivals": [
+      "ab ecceca terram ſuam puniare"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 7,
+     "span": "neglexit prauitate post an",
+     "text": "neglexit prauitate post an",
+     "evidence": "G",
+     "why": "One continuous word with a clear g; 'post' and 'an' are separate.",
+     "authority": null,
+     "rejected_rivals": [
+      "nes lexit prauitate poſtan"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 8,
+     "span": "num admonitionis elap",
+     "text": "num admonitionis elap",
+     "evidence": "G",
+     "why": "Minims then a clear s at the end; no 'e' or 'm' for '-em'.",
+     "authority": null,
+     "rejected_rivals": [
+      "num admonitionem elap"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": "9-10",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only the tops of the next line show; lines 9-10 are outside this region's checklist.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſumer tramiſuam exponimus / catholicis occupandam qui"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 2,
+     "span": "fideliore tn̄",
+     "text": "fideliore tn̄",
+     "evidence": "G",
+     "why": "The overline above tn is visible in the ink; there is a space before tn.",
+     "authority": null,
+     "rejected_rivals": [
+      "fidelioretn"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  20312,
+  11742,
+  29697
+ ],
+ "usd": 0.328,
+ "protocol": "compact-fresh-adj"
+}

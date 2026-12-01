@@ -1,0 +1,213 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r08",
+ "unit": "g1r08",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r08 of leaf p_00066 (role recorded: gloss-column).\nINK CHECKLIST for g1r08: 1 line(s), 0 item(s).\n  L1: rows 22-68 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Part I\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01WcVdmPCff6wS7forJ2VR67",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua75fen\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WcVdmPCff6wS7forJ2VR67",
+   "content": "{\"query\": \"ꝟen\", \"n_hits\": 1, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"EN\", \"expansions\": [\"enim\"], \"mark_layer\": \"groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"position\": \"glyph 1 (word-initial)\", \"mark\": \"There is a hook or stroke through or on the upper left of a v-shaped letter. It could be the ꝟ (v with a stroke) mark, or it could just be the entry stroke of a plain v or r. It is not expanded here.\", \"certainty\": \"low\"}, {\"line\": 1, \"position\": \"above glyphs 2-4\", \"mark\": \"No suspension bar or superscript mark can be seen above the rest of the word.\", \"certainty\": \"medium\"}], \"blind\": [{\"line\": 1, \"text\": \"[...1...]en\", \"unresolved_spans\": [{\"span\": \"[...1...]\", \"glyphs\": 1, \"note\": \"This is a v- or r-shaped letter with a hook on the left. It could be v, r or ꝟ. The last letter is most likely n, but u is also possible (n/u minims).\"}]}], \"context_named\": \"This is a short fragment, a single word, in a gloss column. The surrounding words have been painted out, so I can't tell what the sentence is about. Context cannot decide between v-, r- or ꝟ- at the start, or n or u at the end. Using lookup_abbreviation on 'ꝟen' returned only the entry 'EN' = enim. That entry does not cover the first letter, which is clearly visible, so the letters do not support it and I rejected it as a hit the letters do not admit.\", \"diplomatic\": [{\"line\": 1, \"text\": \"[...1...]en\", \"unresolved_spans\": [{\"span\": \"[...1...]\", \"glyphs\": 1, \"note\": \"This is a v- or r-shaped letter with a possible stroke (ꝟ?). It is left undetermined.\"}]}], \"expansion\": [{\"line\": 1, \"text\": \"[...3...]\", \"note\": \"I can't expand this. The word has about 3 glyphs, and the first one may be an abbreviation (ꝟ = ver/vir?). If it is, the word is abbreviated, and nothing visible tells me how to resolve it.\"}], \"constrained_by_authority\": [], \"flags\": [\"The bank lookup for 'ꝟen' returned only 'EN' = enim. The visible first letter rules that out, so I did not use it.\", \"The final letter could be n or u (minims). I chose n as more likely on the letter shapes, not with any help from the banks.\", \"It is uncertain whether the first glyph is ꝟ (an abbreviation) or a plain v or r.\"], \"unclassified_marks\": [\"There are faint specks scattered across the background. These are not writing: they are parchment flecks or the remains of painted-out ink.\"], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"rows\": \"22-68\", \"answer\": \"Read in line 1 as '[...1...]en' (a single word of about 3-4 glyphs).\"}], \"items\": []}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...1...]en\", \"constrained\": \"[...1...]en\", \"second_seat\": \"Part I\", \"why_it_differs\": \"The second seat's 'Part I' is not a reading of the ink. It looks like a section heading or an artifact, not a transcription. It does not match the letter count (about 3-4 glyphs against 6) or the shapes (no P, a, r, t or I can be seen). This needs a close look at the line: check the first glyph (v, r or ꝟ) and the last glyph (n or u).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013gq48R892uE2gDPgSMRFMk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013gq48R892uE2gDPgSMRFMk",
+   "content": "line 1: rows 14-76, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r08__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I couldn't settle this one from the zoomed line, so the first letter stays as a one-letter gap. The second reader's \"Part I\" is rejected: it doesn't match the ink.\n\nThe first letter is joined to a 2-shaped stroke. That shape fits a v with a stroke through it (ꝟ), an r written as a 2-shaped stroke (ꝛ), or a v or r with a lead-in stroke. None of the reference lists can choose between these, so it is left as a gap of one letter.\n\nThe zoom also shows that my second letter could be c rather than e, and the last letter could still be u rather than n. This decision doesn't change those letters, so they stay as \"en\" with that doubt noted.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Joined 2-shaped first letter could be ꝟ, ꝛ or a plain v/r; nothing chooses. 'Part I' doesn't match the ink.\", \"authority\": null, \"rejected_rivals\": [\"Part I\", \"enim (EN)\"], \"glyph_count\": 1}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "glyph 1 (word-initial)",
+     "mark": "There is a hook or stroke through or on the upper left of a v-shaped letter. It could be the ꝟ (v with a stroke) mark, or it could just be the entry stroke of a plain v or r. It is not expanded here.",
+     "certainty": "low"
+    },
+    {
+     "line": 1,
+     "position": "above glyphs 2-4",
+     "mark": "No suspension bar or superscript mark can be seen above the rest of the word.",
+     "certainty": "medium"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...1...]en",
+     "unresolved_spans": [
+      {
+       "span": "[...1...]",
+       "glyphs": 1,
+       "note": "This is a v- or r-shaped letter with a hook on the left. It could be v, r or ꝟ. The last letter is most likely n, but u is also possible (n/u minims)."
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a short fragment, a single word, in a gloss column. The surrounding words have been painted out, so I can't tell what the sentence is about. Context cannot decide between v-, r- or ꝟ- at the start, or n or u at the end. Using lookup_abbreviation on 'ꝟen' returned only the entry 'EN' = enim. That entry does not cover the first letter, which is clearly visible, so the letters do not support it and I rejected it as a hit the letters do not admit.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...1...]en",
+     "unresolved_spans": [
+      {
+       "span": "[...1...]",
+       "glyphs": 1,
+       "note": "This is a v- or r-shaped letter with a possible stroke (ꝟ?). It is left undetermined."
+      }
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "[...3...]",
+     "note": "I can't expand this. The word has about 3 glyphs, and the first one may be an abbreviation (ꝟ = ver/vir?). If it is, the word is abbreviated, and nothing visible tells me how to resolve it."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The bank lookup for 'ꝟen' returned only 'EN' = enim. The visible first letter rules that out, so I did not use it.",
+    "The final letter could be n or u (minims). I chose n as more likely on the letter shapes, not with any help from the banks.",
+    "It is uncertain whether the first glyph is ꝟ (an abbreviation) or a plain v or r."
+   ],
+   "unclassified_marks": [
+    "There are faint specks scattered across the background. These are not writing: they are parchment flecks or the remains of painted-out ink."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "22-68",
+      "answer": "Read in line 1 as '[...1...]en' (a single word of about 3-4 glyphs)."
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...1...]en",
+     "constrained": "[...1...]en",
+     "second_seat": "Part I",
+     "why_it_differs": "The second seat's 'Part I' is not a reading of the ink. It looks like a section heading or an artifact, not a transcription. It does not match the letter count (about 3-4 glyphs against 6) or the shapes (no P, a, r, t or I can be seen). This needs a close look at the line: check the first glyph (v, r or ꝟ) and the last glyph (n or u)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Joined 2-shaped first letter could be ꝟ, ꝛ or a plain v/r; nothing chooses. 'Part I' doesn't match the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "Part I",
+      "enim (EN)"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  5291,
+  2619,
+  7084
+ ],
+ "usd": 0.0764,
+ "protocol": "compact"
+}

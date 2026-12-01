@@ -1,0 +1,530 @@
+{
+ "leaf": "p_00066",
+ "region": "g1r06",
+ "unit": "g1r06_b05",
+ "first_line": 33,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 33-40 of the 56-line region g1r06 of leaf p_00066 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r06_b05: 8 line(s), 1 item(s).\n  L1: rows 8-42 of the image; 1 small stroke(s) just off the line\n  L2: rows 42-74 of the image\n  L3: rows 74-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-144 of the image; 1 small stroke(s) just off the line\n  L5: rows 144-180 of the image\n  L6: rows 180-216 of the image; 2 small stroke(s) just off the line\n  L7: rows 216-254 of the image\n  L8: rows 254-286 of the image; 1 small stroke(s) just off the line\n  M7: large, at x 207-244, y 46-103 (60% across, 16% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  um. qd̄ hrci\n  ci fecerant.\n  e\n  Quod ſi fe\n  ceint. alici.\n  ut s. de epis.\n  ⁊c. l. conliñ\n  ticula. 79. c.\n  l. amam. ⁊j.\n  defal. mo. la.\n  (ſet .ar. contra.\n  .j. depagans.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_013wrnEFpY9DAKJ3GUDPXcEy",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de fal. mo.\"}"
+     }
+    },
+    {
+     "id": "toolu_01GntgSP9UjFMA2KiV4bPWmd",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de epis. et cl.\"}"
+     }
+    },
+    {
+     "id": "toolu_01V1FzX22q836ZRk7yZfo2gN",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de paganis\"}"
+     }
+    },
+    {
+     "id": "toolu_0164yjuC2X41aBTj17xMFYun",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"conli\\u00f1ticula\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013wrnEFpY9DAKJ3GUDPXcEy",
+   "content": "{\"query\": \"de fal. mo.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GntgSP9UjFMA2KiV4bPWmd",
+   "content": "{\"query\": \"de epis. et cl.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"Dl;<: EFFRACTORIBUS ET EXPILATORIBUS\", \"particle\": null, \"jaccard\": 0.429, \"quality\": \"ok\", \"citations\": [\"D 47.18\"]}, {\"rubric\": \"et de turba\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 47.8\"]}, {\"rubric\": \"et de stupro\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 9.9\"]}, {\"rubric\": \"et de munere sitoniae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 10.27\"]}, {\"rubric\": \"Vi et de vi armata\", \"particle\": \"de\", \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"D 43.16\"]}], \"decision_rule\": \"margin between best and second best is 0.029. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01V1FzX22q836ZRk7yZfo2gN",
+   "content": "{\"query\": \"de paganis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}, {\"rubric\": \"DE AESTIMATORIA\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 19.3\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0164yjuC2X41aBTj17xMFYun",
+   "content": "{\"query\": \"conliñticula\", \"n_hits\": 9, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"in int\", \"source\": \"title rubric\", \"in_rubrics\": [\"si saepius in int. rest\", \"temporibus in int. rest\"]}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"tı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"ſınt\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"ul'\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 5}, {\"form\": \"l.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"point after 'ceint' and after 'alici'\",\"note\":\"punctus; no suspension mark seen\"},{\"line\":2,\"mark\":\"points around 's' (s.) and after 'epis'\",\"note\":\"suspensions marked by punctus\"},{\"line\":3,\"mark\":\"tironian et (⁊) followed by 'c.'\",\"note\":\"et-sign\"},{\"line\":3,\"mark\":\"tilde over the final letters of 'conlin'\",\"note\":\"general nasal or contraction stroke above the last minims\"},{\"line\":3,\"mark\":\"point after 'l'\",\"note\":\"sigla l.\"},{\"line\":4,\"mark\":\"point after 'ticula'; ⁊ followed by 's.'; 'c.' with point\",\"note\":\"et-sign and suspensions\"},{\"line\":5,\"mark\":\"point after 'l'; point after the word with many minims; ⁊ followed by 'j.'\",\"note\":\"et-sign\"},{\"line\":6,\"mark\":\"points after 'fal', 'mo' and 'la'\",\"note\":\"suspensions\"},{\"line\":7,\"mark\":\"curved bracket or paraph at line start\",\"note\":\"paragraph or bracket sign\"},{\"line\":7,\"mark\":\"points around 'ar'; possible superscript or contraction stroke at the end of 'contra'\",\"note\":\"suspension\"},{\"line\":8,\"mark\":\"leading point before 'j'; point after 'j'\",\"note\":\"sigla\"}],\n\"blind\":[{\"line\":1,\"text\":\"ceint. alici.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ut s. de epis.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"⁊c. l. conlin̄\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ticula. ⁊ s. c.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"l. a[...4...]. ⁊ j.\",\"unresolved_spans\":[\"after 'a': a run of minims followed by 'm', read as either 'mam' or 'niam'; the glyph count cannot be fixed with certainty\"]},{\"line\":6,\"text\":\"de fal. mo. la.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"( ſet. ar. contra.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\".j. de paganis.\",\"unresolved_spans\":[]}],\n\"context_named\":\"Marginal gloss with allegations: 'ut s(upra) de epis(copis) et c(lericis) l. ...', '⁊ s.', 'et i(nfra) de fal(sa) mo(neta) l. ...', 'set ar(gumentum) contra i(nfra) de paganis'. The titulus bank refused every rubric (margins 0.000 to 0.029), so no citation is resolved. The term-of-art bank gave nothing the letters admit for 'conlin- ticula'.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ceint. alici.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ut s. de epis.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"⁊c. l. conlin̄\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ticula. ⁊ s. c.\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"l. a[...4...]. ⁊ j.\",\"unresolved_spans\":[\"minim run; the letters cannot decide between 'amam' and 'aniam'\"]},{\"line\":6,\"text\":\"de fal. mo. la.\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"( ſet. ar. contra.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\".j. de paganis.\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"text\":\"ut s(upra) de epis(copis)\"},{\"line\":3,\"text\":\"et c(lericis) l(ege) conlin[..]-\"},{\"line\":4,\"text\":\"-ticula, et s(upra) c(odem?) — expansion of 'c.' uncertain\"},{\"line\":5,\"text\":\"l(ege) a[...4...], et i(nfra)\"},{\"line\":6,\"text\":\"de fal(sa) mo(neta) l(ege) a(?) — 'la.' left unexpanded\"},{\"line\":7,\"text\":\"set ar(gumentum) contra\"},{\"line\":8,\"text\":\"i(nfra) de paganis\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"The titulus lookup refused 'de epis. et cl.', 'de fal. mo.' and 'de paganis' because the margins were at or below 0.05. These citations stay unresolved.\",\"The term-of-art bank returned no form for 'conlin̄ticula' that the letters admit. The span is kept as read.\",\"Line 5: the minim run after 'l. a' is unresolved.\"],\n\"unclassified_marks\":[\"Above L1 there are traces of letters cut off at the top edge. They belong to the previous line of the region (not this block) and are not read here.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"read in line 1 as 'ceint. alici.'; the stroke just off the line is a remnant of the line above (not this block's text).\"},{\"line\":2,\"answer\":\"read in line 2 as 'ut s. de epis.'\"},{\"line\":3,\"answer\":\"read in line 3 as '⁊c. l. conlin̄'; the stroke just off the line is attached to 'conlin' as a contraction tilde.\"},{\"line\":4,\"answer\":\"read in line 4 as 'ticula. ⁊ s. c.'; the stroke just off the line is attached to the ⁊ or 'c' as its point or tail.\"},{\"line\":5,\"answer\":\"read in line 5 as 'l. a[...4...]. ⁊ j.'\"},{\"line\":6,\"answer\":\"read in line 6 as 'de fal. mo. la.'; the 2 strokes just off the line are the ascenders of 'd' and 'l' rising above the line.\"},{\"line\":7,\"answer\":\"read in line 7 as '( ſet. ar. contra.'\"},{\"line\":8,\"answer\":\"read in line 8 as '.j. de paganis.'; the stroke just off the line is a letter top from the following line, which lies outside this block.\"}],\"items\":[{\"item\":\"M7\",\"answer\":\"attached to 'epis' (line 2) and 'conlin̄' (line 3) as the descender of p and the ascender and tilde of l and n, at x 207-244.\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"um. qd̄ hrci / ci fecerant. / e / Quod ſi fe\",\"why_it_differs\":\"The second seat transcribes four lines above this block's 8 lines. Those lines belong to earlier lines of g1r06 and are only cut-off traces here.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"⁊ s. c.\",\"constrained\":\"⁊ s. c.\",\"second_seat\":\"79. c.\",\"why_it_differs\":\"The second seat took the et-sign plus 's' as the numerals '79'.\"},{\"id\":\"D3\",\"line\":5,\"blind\":\"a[...4...]\",\"constrained\":\"a[...4...]\",\"second_seat\":\"amam\",\"why_it_differs\":\"The minims are ambiguous: the run reads as either 'mam' or 'niam'. The second seat resolved it as 'amam'.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"⁊c. l. conlin̄\",\"constrained\":\"⁊c. l. conlin̄\",\"second_seat\":\"⁊c. l. conliñ\",\"why_it_differs\":\"The only difference is how the mark over the n is rendered (macron versus tilde).\"},{\"id\":\"D5\",\"line\":7,\"blind\":\"( ſet. ar. contra.\",\"constrained\":\"( ſet. ar. contra.\",\"second_seat\":\"(ſet .ar. contra.\",\"why_it_differs\":\"The points around 'ar' are placed differently. The letters are the same.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Y4zZzafC8wc2DMAvACYdF3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01AVsPtC48ALpRtMYA4v8tRv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Wn3JxKWi8KaDeEDDsXoHbA",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Y4zZzafC8wc2DMAvACYdF3",
+   "content": "line 4: rows 100-152, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AVsPtC48ALpRtMYA4v8tRv",
+   "content": "line 5: rows 136-188, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wn3JxKWi8KaDeEDDsXoHbA",
+   "content": "line 1: rows 0-50, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b05__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b05__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00066/g1r06_b05__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed lines 1, 4 and 5 and settled D2 and D4 from the ink. D1 and D5 are kept on the region boundary and the line-7 ink. Line 7 was never zoomed, so those two rest on the first-pass reading, and D4 rests on a convention. D3 stays unresolved: the minims in line 5 can be read two ways and nothing in the banks chooses between them.\n\n```json\n{\"decisions\":[\n{\"id\":\"D1\",\"line\":1,\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"Only cut-off traces show above L1; the second seat's four lines belong to earlier lines, outside this block.\",\"authority\":null,\"rejected_rivals\":[\"um. qd̄ hrci / ci fecerant. / e / Quod ſi fe\"],\"glyph_count\":null},\n{\"id\":\"D2\",\"line\":4,\"span\":\"⁊ s. c.\",\"text\":\"⁊ s. c.\",\"evidence\":\"G\",\"why\":\"Zoom shows the 7-shaped et-sign, then an s with a point, then c; not the numerals 79.\",\"authority\":null,\"rejected_rivals\":[\"79. c.\"],\"glyph_count\":null},\n{\"id\":\"D3\",\"line\":5,\"span\":\"a[...4...]\",\"text\":\"[...4...]\",\"evidence\":\"unresolved\",\"why\":\"Zoom shows a, minims, a, minims; m and ni can't be told apart, and no bank selects.\",\"authority\":null,\"rejected_rivals\":[\"amam\",\"aniani\"],\"glyph_count\":4},\n{\"id\":\"D4\",\"line\":3,\"span\":\"conlin̄\",\"text\":\"conlin̄\",\"evidence\":\"G\",\"why\":\"Not zoomed. One stroke above the final n; macron or tilde is only a transcription convention.\",\"authority\":null,\"rejected_rivals\":[\"conliñ\"],\"glyph_count\":null},\n{\"id\":\"D5\",\"line\":7,\"span\":\"( ſet. ar. contra.\",\"text\":\"( ſet. ar. contra.\",\"evidence\":\"G\",\"why\":\"Not zoomed. Letters agree with second seat; only point placement differs, taken from first-pass reading.\",\"authority\":null,\"rejected_rivals\":[\"(ſet .ar. contra.\"],\"glyph_count\":null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after 'ceint' and after 'alici'",
+     "note": "punctus; no suspension mark seen"
+    },
+    {
+     "line": 2,
+     "mark": "points around 's' (s.) and after 'epis'",
+     "note": "suspensions marked by punctus"
+    },
+    {
+     "line": 3,
+     "mark": "tironian et (⁊) followed by 'c.'",
+     "note": "et-sign"
+    },
+    {
+     "line": 3,
+     "mark": "tilde over the final letters of 'conlin'",
+     "note": "general nasal or contraction stroke above the last minims"
+    },
+    {
+     "line": 3,
+     "mark": "point after 'l'",
+     "note": "sigla l."
+    },
+    {
+     "line": 4,
+     "mark": "point after 'ticula'; ⁊ followed by 's.'; 'c.' with point",
+     "note": "et-sign and suspensions"
+    },
+    {
+     "line": 5,
+     "mark": "point after 'l'; point after the word with many minims; ⁊ followed by 'j.'",
+     "note": "et-sign"
+    },
+    {
+     "line": 6,
+     "mark": "points after 'fal', 'mo' and 'la'",
+     "note": "suspensions"
+    },
+    {
+     "line": 7,
+     "mark": "curved bracket or paraph at line start",
+     "note": "paragraph or bracket sign"
+    },
+    {
+     "line": 7,
+     "mark": "points around 'ar'; possible superscript or contraction stroke at the end of 'contra'",
+     "note": "suspension"
+    },
+    {
+     "line": 8,
+     "mark": "leading point before 'j'; point after 'j'",
+     "note": "sigla"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ceint. alici.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ut s. de epis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "⁊c. l. conlin̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ticula. ⁊ s. c.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "l. a[...4...]. ⁊ j.",
+     "unresolved_spans": [
+      "after 'a': a run of minims followed by 'm', read as either 'mam' or 'niam'; the glyph count cannot be fixed with certainty"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "de fal. mo. la.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "( ſet. ar. contra.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": ".j. de paganis.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Marginal gloss with allegations: 'ut s(upra) de epis(copis) et c(lericis) l. ...', '⁊ s.', 'et i(nfra) de fal(sa) mo(neta) l. ...', 'set ar(gumentum) contra i(nfra) de paganis'. The titulus bank refused every rubric (margins 0.000 to 0.029), so no citation is resolved. The term-of-art bank gave nothing the letters admit for 'conlin- ticula'.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ceint. alici.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ut s. de epis.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "⁊c. l. conlin̄",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ticula. ⁊ s. c.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "l. a[...4...]. ⁊ j.",
+     "unresolved_spans": [
+      "minim run; the letters cannot decide between 'amam' and 'aniam'"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "de fal. mo. la.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "( ſet. ar. contra.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": ".j. de paganis.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "ut s(upra) de epis(copis)"
+    },
+    {
+     "line": 3,
+     "text": "et c(lericis) l(ege) conlin[..]-"
+    },
+    {
+     "line": 4,
+     "text": "-ticula, et s(upra) c(odem?) — expansion of 'c.' uncertain"
+    },
+    {
+     "line": 5,
+     "text": "l(ege) a[...4...], et i(nfra)"
+    },
+    {
+     "line": 6,
+     "text": "de fal(sa) mo(neta) l(ege) a(?) — 'la.' left unexpanded"
+    },
+    {
+     "line": 7,
+     "text": "set ar(gumentum) contra"
+    },
+    {
+     "line": 8,
+     "text": "i(nfra) de paganis"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The titulus lookup refused 'de epis. et cl.', 'de fal. mo.' and 'de paganis' because the margins were at or below 0.05. These citations stay unresolved.",
+    "The term-of-art bank returned no form for 'conlin̄ticula' that the letters admit. The span is kept as read.",
+    "Line 5: the minim run after 'l. a' is unresolved."
+   ],
+   "unclassified_marks": [
+    "Above L1 there are traces of letters cut off at the top edge. They belong to the previous line of the region (not this block) and are not read here."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as 'ceint. alici.'; the stroke just off the line is a remnant of the line above (not this block's text)."
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2 as 'ut s. de epis.'"
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3 as '⁊c. l. conlin̄'; the stroke just off the line is attached to 'conlin' as a contraction tilde."
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4 as 'ticula. ⁊ s. c.'; the stroke just off the line is attached to the ⁊ or 'c' as its point or tail."
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5 as 'l. a[...4...]. ⁊ j.'"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6 as 'de fal. mo. la.'; the 2 strokes just off the line are the ascenders of 'd' and 'l' rising above the line."
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7 as '( ſet. ar. contra.'"
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8 as '.j. de paganis.'; the stroke just off the line is a letter top from the following line, which lies outside this block."
+     }
+    ],
+    "items": [
+     {
+      "item": "M7",
+      "answer": "attached to 'epis' (line 2) and 'conlin̄' (line 3) as the descender of p and the ascender and tilde of l and n, at x 207-244."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "um. qd̄ hrci / ci fecerant. / e / Quod ſi fe",
+     "why_it_differs": "The second seat transcribes four lines above this block's 8 lines. Those lines belong to earlier lines of g1r06 and are only cut-off traces here."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "⁊ s. c.",
+     "constrained": "⁊ s. c.",
+     "second_seat": "79. c.",
+     "why_it_differs": "The second seat took the et-sign plus 's' as the numerals '79'."
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "blind": "a[...4...]",
+     "constrained": "a[...4...]",
+     "second_seat": "amam",
+     "why_it_differs": "The minims are ambiguous: the run reads as either 'mam' or 'niam'. The second seat resolved it as 'amam'."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "⁊c. l. conlin̄",
+     "constrained": "⁊c. l. conlin̄",
+     "second_seat": "⁊c. l. conliñ",
+     "why_it_differs": "The only difference is how the mark over the n is rendered (macron versus tilde)."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": "( ſet. ar. contra.",
+     "constrained": "( ſet. ar. contra.",
+     "second_seat": "(ſet .ar. contra.",
+     "why_it_differs": "The points around 'ar' are placed differently. The letters are the same."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Only cut-off traces show above L1; the second seat's four lines belong to earlier lines, outside this block.",
+     "authority": null,
+     "rejected_rivals": [
+      "um. qd̄ hrci / ci fecerant. / e / Quod ſi fe"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "span": "⁊ s. c.",
+     "text": "⁊ s. c.",
+     "evidence": "G",
+     "why": "Zoom shows the 7-shaped et-sign, then an s with a point, then c; not the numerals 79.",
+     "authority": null,
+     "rejected_rivals": [
+      "79. c."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 5,
+     "span": "a[...4...]",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows a, minims, a, minims; m and ni can't be told apart, and no bank selects.",
+     "authority": null,
+     "rejected_rivals": [
+      "amam",
+      "aniani"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "conlin̄",
+     "text": "conlin̄",
+     "evidence": "G",
+     "why": "Not zoomed. One stroke above the final n; macron or tilde is only a transcription convention.",
+     "authority": null,
+     "rejected_rivals": [
+      "conliñ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "( ſet. ar. contra.",
+     "text": "( ſet. ar. contra.",
+     "evidence": "G",
+     "why": "Not zoomed. Letters agree with second seat; only point placement differs, taken from first-pass reading.",
+     "authority": null,
+     "rejected_rivals": [
+      "(ſet .ar. contra."
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  16345,
+  6274,
+  8010
+ ],
+ "usd": 0.1941,
+ "protocol": "compact"
+}

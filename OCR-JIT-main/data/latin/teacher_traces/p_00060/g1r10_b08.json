@@ -1,0 +1,732 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b08",
+ "first_line": 57,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b08: 8 line(s), 1 item(s).\n  L1: rows 8-50 of the image; 1 small stroke(s) just off the line\n  L2: rows 50-79 of the image; 1 small stroke(s) just off the line\n  L3: rows 79-117 of the image\n  L4: rows 117-153 of the image\n  L5: rows 153-183 of the image; 2 small stroke(s) just off the line\n  L6: rows 183-218 of the image; 1 small stroke(s) just off the line\n  L7: rows 218-252 of the image\n  L8: rows 252-285 of the image\n  M15: large, at x 235-345, y 17-155 (47% across, 6% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  1.\n  2.\n  e.\n  Prnoto\n  st̾ inti st̃.\n  desatꝰ t̾ tu\n  ꝯ. iꝰ cała\n  cit ⁊ mãte\n  3.\n  f.\n  Libꝰ. ag̾. la. sal\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 5,
+   "tool_calls": [
+    {
+     "id": "toolu_01W4263K7FzhJDh25zbYaLwo",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de pu. sub.\"}"
+     }
+    },
+    {
+     "id": "toolu_01HM6CMh3g75qZCKVTfasCJA",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de satisd. tu.\"}"
+     }
+    },
+    {
+     "id": "toolu_01ReuaGPo2yxyzMYZfWTHyhw",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"c\\u0101\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01W4263K7FzhJDh25zbYaLwo",
+   "content": "{\"query\": \"de pu. sub.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"SU:BSTITUTIONE\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"D 28.6\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}, {\"rubric\": \"DE RESIDUIS\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"running-head\", \"citations\": [\"D 48.13\"]}], \"decision_rule\": \"margin between best and second best is 0.150. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HM6CMh3g75qZCKVTfasCJA",
+   "content": "{\"query\": \"de satisd. tu.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"TE DEGUNT\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"C 10.40\"]}, {\"rubric\": \"tum petetur et de condictione\", \"particle\": null, \"jaccard\": 0.286, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 12.1\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.6\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"tur\", \"particle\": null, \"jaccard\": 0.25, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 34.9\"]}], \"decision_rule\": \"margin between best and second best is 0.114. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ReuaGPo2yxyzMYZfWTHyhw",
+   "content": "{\"query\": \"cā\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"c[a]\", \"expansions\": [\"centenara (centinaia)\"], \"mark_layer\": \"above:1|groundline:5\"}, {\"characters\": \"c[a]\", \"expansions\": [\"contra\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"c[a]\", \"expansions\": [\"caetera, -causa\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"c[a]\", \"expansions\": [\"circa\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"c[a]\", \"expansions\": [\"cinquantina\"], \"mark_layer\": \"above:1\"}, {\"characters\": \"c[a]\", \"expansions\": [\"creatura\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ca\", \"expansions\": [\"cura\"], \"mark_layer\": \"above:2\"}, {\"characters\": \"ca\", \"expansions\": [\"casus\"], \"mark_layer\": \"above:3\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"marks\":[\"tilde over e in 'pate'\",\"tironian et (⁊) between words\",\"'inst' ends in a suspension\"]},\n{\"line\":2,\"marks\":[\"point after 'pu'\",\"'sub' ends in a suspension\"]},\n{\"line\":3,\"marks\":[\"ff-sign (digest siglum) at line start, followed by a point\",\"macron over o in 'no'\",\"point after 'soli'\"]},\n{\"line\":4,\"marks\":[\"no abbreviation mark; large initial C (item M15) opens the line\"]},\n{\"line\":5,\"marks\":[\"stroke across the t of 'st' and a point\",\"tironian et (⁊)\",\"point after 'inst'\"]},\n{\"line\":6,\"marks\":[\"d with a crossed ascender or a loop in 'satd'\",\"point after it\",\"'tu' ends in a suspension\"]},\n{\"line\":7,\"marks\":[\"ff-sign and a point\",\"l with a point\",\"-us mark (ꝰ) on i\",\"macron over a in 'ca'\"]},\n{\"line\":8,\"marks\":[\"tironian et (⁊)\",\"tilde over a in 'mate'\"]}],\n\"blind\":[\n{\"line\":1,\"text\":\"patẽ ⁊ inst\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"de pu. sub\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ff. nō soli.\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"C y non\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"st̄. ⁊ inst.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"de satđ. tu\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"ff. l. iꝰ cā sa\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"cit ⁊ mãte\",\"unresolved_spans\":[]}],\n\"context_named\":\"A marginal allegation chain: 'ff.' is the Digest siglum, followed by abbreviated rubrics: 'de pu(pillari) sub(stitutione)' and 'de satisd(atione) tu(torum)'. The banks did not settle either rubric with a usable match. I checked each word against its letters and kept only what the letters allow.\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"patẽ ⁊ inst\",\"unresolved_spans\":[]},\n{\"line\":2,\"text\":\"de pu. sub\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"ff. nō soli.\",\"unresolved_spans\":[]},\n{\"line\":4,\"text\":\"C y non\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"st̄. ⁊ inst.\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"de satđ. tu\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"ff. l. iꝰ cā sa\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"cit ⁊ mãte\",\"unresolved_spans\":[]}],\n\"expansion\":[\n{\"line\":1,\"text\":\"pate(m?) et inst(itutis)\"},\n{\"line\":2,\"text\":\"de pu(pillari) sub(stitutione)\"},\n{\"line\":3,\"text\":\"ff. non soli(?)\"},\n{\"line\":4,\"text\":\"C y non\"},\n{\"line\":5,\"text\":\"st(?) et inst(itutis)\"},\n{\"line\":6,\"text\":\"de satisd(atione) tu(torum)\"},\n{\"line\":7,\"text\":\"ff. l(ex) i(?)us c[a?] sa\"},\n{\"line\":8,\"text\":\"cit et m(?)ate\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\n\"lookup_titulus 'de pu. sub.' gave only a running-head 'SUBSTITUTIONE' (D 28.6) at jaccard 0.4. It did not fit the rubric as read, so I did not adopt it and the citation stays unresolved.\",\n\"lookup_titulus 'de satisd. tu.' gave no title that the letters admit, so the citation stays unresolved.\",\n\"The bank gives several expansions for 'cā' (contra, causa, circa, etc.) and nothing in this line picks one, so it is left unexpanded.\",\n\"L4: the reading after the initial C is uncertain ('y non'). It may be part of a longer word.\"],\n\"unclassified_marks\":[\n\"Above L1 (rows 0-8): the cut-off foot of a line from the neighbouring part of the region. Not in this region's line count and not read.\",\n\"Right margin at x≈430, y≈40: a small 'a' letter with points around it. Not in the checklist; it seems to belong to another region's ink that was not painted out.\",\n\"Lower right, y≈250-285: scattered strokes, probably the 'f' and 'Libꝰ...' text that the second reader saw. They lie outside this column and are not part of this region's lines.\"],\n\"ink_checklist\":{\n\"lines\":[\n{\"line\":1,\"answer\":\"read as 'patẽ ⁊ inst'; the stroke just off the line is the suspension at the end of 'inst'.\"},\n{\"line\":2,\"answer\":\"read as 'de pu. sub'; the stroke just off the line is the suspension on 'sub'.\"},\n{\"line\":3,\"answer\":\"read as 'ff. nō soli.'\"},\n{\"line\":4,\"answer\":\"read as 'C y non', with the initial C being M15.\"},\n{\"line\":5,\"answer\":\"read as 'st̄. ⁊ inst.'; the 2 strokes just off the line are the crossbar stroke on 'st' and the final point.\"},\n{\"line\":6,\"answer\":\"read as 'de satđ. tu'; the stroke just off the line is the suspension on 'tu'.\"},\n{\"line\":7,\"answer\":\"read as 'ff. l. iꝰ cā sa'\"},\n{\"line\":8,\"answer\":\"read as 'cit ⁊ mãte'\"}],\n\"items\":[{\"item\":\"M15\",\"answer\":\"read in line 4 as the large initial 'C' (a littera notabilior) opening 'C y non'. Its box runs from y 17-155, but the pen-flourish above it is part of the same initial and not separate writing.\"}]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"patẽ ⁊ inst\",\"constrained\":\"patẽ ⁊ inst\",\"second_seat\":\"1. / 2. / e.\",\"why_it_differs\":\"The second reader's first lines are numbers and stray letters. The lines seem misaligned or taken from other ink; nothing of 'patẽ', 'de pu. sub' or 'ff. nō soli.' appears in their text.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"de pu. sub\",\"constrained\":\"de pu. sub\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second reader left out this line.\"},\n{\"id\":\"D3\",\"line\":3,\"blind\":\"ff. nō soli.\",\"constrained\":\"ff. nō soli.\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second reader left out this line.\"},\n{\"id\":\"D4\",\"line\":4,\"blind\":\"C y non\",\"constrained\":\"C y non\",\"second_seat\":\"Prnoto\",\"why_it_differs\":\"The second reader read the initial plus the following letters as one word. Zoom needed on the initial and the letter after it.\"},\n{\"id\":\"D5\",\"line\":5,\"blind\":\"st̄. ⁊ inst.\",\"constrained\":\"st̄. ⁊ inst.\",\"second_seat\":\"st̾ inti st̃.\",\"why_it_differs\":\"They read 'inti st̃' where I read '⁊ inst.', which may be a different word division of the same ink.\"},\n{\"id\":\"D6\",\"line\":6,\"blind\":\"de satđ. tu\",\"constrained\":\"de satđ. tu\",\"second_seat\":\"desatꝰ t̾ tu\",\"why_it_differs\":\"We read the mark after 'sat' differently: d with a crossed ascender versus ꝰ plus t̾.\"},\n{\"id\":\"D7\",\"line\":7,\"blind\":\"ff. l. iꝰ cā sa\",\"constrained\":\"ff. l. iꝰ cā sa\",\"second_seat\":\"ꝯ. iꝰ cała\",\"why_it_differs\":\"They read the opening sign as ꝯ where I read ff. plus l.; the final letters differ too ('ła' versus 'sa').\"},\n{\"id\":\"D8\",\"line\":8,\"blind\":\"cit ⁊ mãte\",\"constrained\":\"cit ⁊ mãte\",\"second_seat\":\"cit ⁊ mãte\",\"why_it_differs\":\"No difference.\"},\n{\"id\":\"D9\",\"line\":0,\"blind\":\"(not this region)\",\"constrained\":\"(not this region)\",\"second_seat\":\"3. / f. / Libꝰ. ag̾. la. sal\",\"why_it_differs\":\"The second reader transcribed ink outside the column, which I treat as another region's stray strokes (see unclassified_marks).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 57-64 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b08: 8 line(s), 1 item(s).\n  L1: rows 8-50 of the image; 1 small stroke(s) just off the line\n  L2: rows 50-79 of the image; 1 small stroke(s) just off the line\n  L3: rows 79-117 of the image\n  L4: rows 117-153 of the image\n  L5: rows 153-183 of the image; 2 small stroke(s) just off the line\n  L6: rows 183-218 of the image; 1 small stroke(s) just off the line\n  L7: rows 218-252 of the image\n  L8: rows 252-285 of the image\n  M15: large, at x 235-345, y 17-155 (47% across, 6% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"patẽ ⁊ inst\", \"constrained\": \"patẽ ⁊ inst\", \"second_seat\": \"1. / 2. / e.\", \"why_it_differs\": \"The second reader's first lines are numbers and stray letters. The lines seem misaligned or taken from other ink; nothing of 'patẽ', 'de pu. sub' or 'ff. nō soli.' appears in their text.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"de pu. sub\", \"constrained\": \"de pu. sub\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second reader left out this line.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"ff. nō soli.\", \"constrained\": \"ff. nō soli.\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second reader left out this line.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"C y non\", \"constrained\": \"C y non\", \"second_seat\": \"Prnoto\", \"why_it_differs\": \"The second reader read the initial plus the following letters as one word. Zoom needed on the initial and the letter after it.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"st̄. ⁊ inst.\", \"constrained\": \"st̄. ⁊ inst.\", \"second_seat\": \"st̾ inti st̃.\", \"why_it_differs\": \"They read 'inti st̃' where I read '⁊ inst.', which may be a different word division of the same ink.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"de satđ. tu\", \"constrained\": \"de satđ. tu\", \"second_seat\": \"desatꝰ t̾ tu\", \"why_it_differs\": \"We read the mark after 'sat' differently: d with a crossed ascender versus ꝰ plus t̾.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ff. l. iꝰ cā sa\", \"constrained\": \"ff. l. iꝰ cā sa\", \"second_seat\": \"ꝯ. iꝰ cała\", \"why_it_differs\": \"They read the opening sign as ꝯ where I read ff. plus l.; the final letters differ too ('ła' versus 'sa').\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"cit ⁊ mãte\", \"constrained\": \"cit ⁊ mãte\", \"second_seat\": \"cit ⁊ mãte\", \"why_it_differs\": \"No difference.\"}, {\"id\": \"D9\", \"line\": 0, \"blind\": \"(not this region)\", \"constrained\": \"(not this region)\", \"second_seat\": \"3. / f. / Libꝰ. ag̾. la. sal\", \"why_it_differs\": \"The second reader transcribed ink outside the column, which I treat as another region's stray strokes (see unclassified_marks).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_018M4Scvyj7khH5M8PDF7rDV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01SKMXx49oi7nB1uU8o6ksFz",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01VHjo73gzNf8wsgqmu79dLm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01975YP2ccifJGsrv8tPauLu",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01U1oXaKjjzu2ETaySmWqYNp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_016cxhbwRMXqZQAPnvPHLtrK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01UxBufAy8sZSxe4npmt44za",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_017q7PkJu3WHi8ks3QubwS95",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018M4Scvyj7khH5M8PDF7rDV",
+   "content": "line 1: rows 0-58, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SKMXx49oi7nB1uU8o6ksFz",
+   "content": "line 2: rows 42-87, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01VHjo73gzNf8wsgqmu79dLm",
+   "content": "line 3: rows 71-125, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01975YP2ccifJGsrv8tPauLu",
+   "content": "line 4: rows 109-161, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U1oXaKjjzu2ETaySmWqYNp",
+   "content": "line 5: rows 145-191, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016cxhbwRMXqZQAPnvPHLtrK",
+   "content": "line 6: rows 175-226, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UxBufAy8sZSxe4npmt44za",
+   "content": "line 7: rows 210-260, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017q7PkJu3WHi8ks3QubwS95",
+   "content": "line 8: rows 244-293, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom7.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b08__adj__zoom8.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I made one decision for each of the 9 work items after zooming on all 8 lines. Four items (D1–D3, D8) stand as they were. D9 stays out of this region. D4 and D7 are partly settled, D5 is unresolved and D6 is settled differently from both earlier readings.\n\n- **D4:** The large initial is **C**. A small guide letter \"c\" for the rubricator sits to its left and confirms it. I kept the \"y\" and the \"no\" as read. The last letter of the line could be n, a tall t, or tt, so I left it as a 1-glyph gap.\n- **D5:** I rejected \"⁊ inst.\" because there is no 7-shaped ⁊ here, unlike line 1. The letters show \"st.\" then two strokes like n/u and t, then \"ist\". I left the two strokes as a 2-glyph gap. The second reader's \"inti st̃\" doesn't fit the ink either.\n- **D6:** I rejected the second reader's \"ꝰ t̾\": the ink is a single letter, a round d with a curled stem, followed by a raised mark. Their reading may still be correct elsewhere, though: \"de satisd. tu\" would be the title on tutors giving security. I did not check this against the titles bank.\n- **D7:** The opening sign is shaped exactly like the \"ff.\" in line 3, so it is not ꝯ. Before \"sa\" there is a mark that could be ꝰ or ⁊, and I left it as written. The second-to-last letter has no cross-stroke, so it is not ł. But a long s and an f differ only by a small crossbar I can't make out, so that letter is a 1-glyph gap.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"patẽ ⁊ inst\", \"text\": \"patẽ ⁊ inst\", \"evidence\": \"G\", \"why\": \"Zoom shows pat with mark, clear 7-shaped ⁊, inst; second seat's numerals are off-column ink.\", \"authority\": null, \"rejected_rivals\": [\"1. / 2. / e.\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"de pu. sub\", \"text\": \"de pu. sub\", \"evidence\": \"G\", \"why\": \"Line plainly legible: de pu. sub; omission by second seat is not evidence.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"ff. nō soli.\", \"text\": \"ff. nō soli.\", \"evidence\": \"G\", \"why\": \"ff-sign with point, nō with macron, soli. with final point clearly visible.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"C\", \"text\": \"C\", \"evidence\": \"G\", \"why\": \"Large initial C, confirmed by the rubricator's guide letter c in the left margin; not P.\", \"authority\": null, \"rejected_rivals\": [\"Pr\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"non\", \"text\": \"no[...1...]\", \"evidence\": \"unresolved\", \"why\": \"n, o clear; the last glyph could be n, tall t or tt; ink does not decide.\", \"authority\": null, \"rejected_rivals\": [\"noto\", \"non\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"⁊ inst.\", \"text\": \"[...2...]ist.\", \"evidence\": \"unresolved\", \"why\": \"No 7-shaped ⁊; ink shows n/u-like stroke, t, then ist; minims ambiguous.\", \"authority\": null, \"rejected_rivals\": [\"⁊ inst.\", \"inti st̃.\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"satđ.\", \"text\": \"satđ.\", \"evidence\": \"G\", \"why\": \"After sat, one round d with curled stem and raised mark; not two signs ꝰ t̾.\", \"authority\": null, \"rejected_rivals\": [\"satꝰ t̾\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"ff. l.\", \"text\": \"ff. l.\", \"evidence\": \"G\", \"why\": \"Opening sign is the same shape as line 3's ff; then l with point; not ꝯ.\", \"authority\": null, \"rejected_rivals\": [\"ꝯ.\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 7, \"span\": \"sa\", \"text\": \"[...1...]a\", \"evidence\": \"unresolved\", \"why\": \"No ł cross-stroke; can't tell if a long s or an f, which differ only by a crossbar.\", \"authority\": null, \"rejected_rivals\": [\"ła\", \"sa\", \"fa\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 8, \"span\": \"cit ⁊ mãte\", \"text\": \"cit ⁊ mãte\", \"evidence\": \"G\", \"why\": \"Zoom confirms cit, 7-shaped ⁊, mãte with macron.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Marks right of the column are separate stray strokes, not this column's writing; see unclassified_marks.\", \"authority\": null, \"rejected_rivals\": [\"3. / f. / Libꝰ. ag̾. la. sal\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "marks": [
+      "tilde over e in 'pate'",
+      "tironian et (⁊) between words",
+      "'inst' ends in a suspension"
+     ]
+    },
+    {
+     "line": 2,
+     "marks": [
+      "point after 'pu'",
+      "'sub' ends in a suspension"
+     ]
+    },
+    {
+     "line": 3,
+     "marks": [
+      "ff-sign (digest siglum) at line start, followed by a point",
+      "macron over o in 'no'",
+      "point after 'soli'"
+     ]
+    },
+    {
+     "line": 4,
+     "marks": [
+      "no abbreviation mark; large initial C (item M15) opens the line"
+     ]
+    },
+    {
+     "line": 5,
+     "marks": [
+      "stroke across the t of 'st' and a point",
+      "tironian et (⁊)",
+      "point after 'inst'"
+     ]
+    },
+    {
+     "line": 6,
+     "marks": [
+      "d with a crossed ascender or a loop in 'satd'",
+      "point after it",
+      "'tu' ends in a suspension"
+     ]
+    },
+    {
+     "line": 7,
+     "marks": [
+      "ff-sign and a point",
+      "l with a point",
+      "-us mark (ꝰ) on i",
+      "macron over a in 'ca'"
+     ]
+    },
+    {
+     "line": 8,
+     "marks": [
+      "tironian et (⁊)",
+      "tilde over a in 'mate'"
+     ]
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "patẽ ⁊ inst",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "de pu. sub",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ff. nō soli.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "C y non",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "st̄. ⁊ inst.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "de satđ. tu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ff. l. iꝰ cā sa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cit ⁊ mãte",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A marginal allegation chain: 'ff.' is the Digest siglum, followed by abbreviated rubrics: 'de pu(pillari) sub(stitutione)' and 'de satisd(atione) tu(torum)'. The banks did not settle either rubric with a usable match. I checked each word against its letters and kept only what the letters allow.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "patẽ ⁊ inst",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "de pu. sub",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ff. nō soli.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "C y non",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "st̄. ⁊ inst.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "de satđ. tu",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ff. l. iꝰ cā sa",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "cit ⁊ mãte",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "pate(m?) et inst(itutis)"
+    },
+    {
+     "line": 2,
+     "text": "de pu(pillari) sub(stitutione)"
+    },
+    {
+     "line": 3,
+     "text": "ff. non soli(?)"
+    },
+    {
+     "line": 4,
+     "text": "C y non"
+    },
+    {
+     "line": 5,
+     "text": "st(?) et inst(itutis)"
+    },
+    {
+     "line": 6,
+     "text": "de satisd(atione) tu(torum)"
+    },
+    {
+     "line": 7,
+     "text": "ff. l(ex) i(?)us c[a?] sa"
+    },
+    {
+     "line": 8,
+     "text": "cit et m(?)ate"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_titulus 'de pu. sub.' gave only a running-head 'SUBSTITUTIONE' (D 28.6) at jaccard 0.4. It did not fit the rubric as read, so I did not adopt it and the citation stays unresolved.",
+    "lookup_titulus 'de satisd. tu.' gave no title that the letters admit, so the citation stays unresolved.",
+    "The bank gives several expansions for 'cā' (contra, causa, circa, etc.) and nothing in this line picks one, so it is left unexpanded.",
+    "L4: the reading after the initial C is uncertain ('y non'). It may be part of a longer word."
+   ],
+   "unclassified_marks": [
+    "Above L1 (rows 0-8): the cut-off foot of a line from the neighbouring part of the region. Not in this region's line count and not read.",
+    "Right margin at x≈430, y≈40: a small 'a' letter with points around it. Not in the checklist; it seems to belong to another region's ink that was not painted out.",
+    "Lower right, y≈250-285: scattered strokes, probably the 'f' and 'Libꝰ...' text that the second reader saw. They lie outside this column and are not part of this region's lines."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read as 'patẽ ⁊ inst'; the stroke just off the line is the suspension at the end of 'inst'."
+     },
+     {
+      "line": 2,
+      "answer": "read as 'de pu. sub'; the stroke just off the line is the suspension on 'sub'."
+     },
+     {
+      "line": 3,
+      "answer": "read as 'ff. nō soli.'"
+     },
+     {
+      "line": 4,
+      "answer": "read as 'C y non', with the initial C being M15."
+     },
+     {
+      "line": 5,
+      "answer": "read as 'st̄. ⁊ inst.'; the 2 strokes just off the line are the crossbar stroke on 'st' and the final point."
+     },
+     {
+      "line": 6,
+      "answer": "read as 'de satđ. tu'; the stroke just off the line is the suspension on 'tu'."
+     },
+     {
+      "line": 7,
+      "answer": "read as 'ff. l. iꝰ cā sa'"
+     },
+     {
+      "line": 8,
+      "answer": "read as 'cit ⁊ mãte'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M15",
+      "answer": "read in line 4 as the large initial 'C' (a littera notabilior) opening 'C y non'. Its box runs from y 17-155, but the pen-flourish above it is part of the same initial and not separate writing."
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "patẽ ⁊ inst",
+     "constrained": "patẽ ⁊ inst",
+     "second_seat": "1. / 2. / e.",
+     "why_it_differs": "The second reader's first lines are numbers and stray letters. The lines seem misaligned or taken from other ink; nothing of 'patẽ', 'de pu. sub' or 'ff. nō soli.' appears in their text."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "de pu. sub",
+     "constrained": "de pu. sub",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second reader left out this line."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "ff. nō soli.",
+     "constrained": "ff. nō soli.",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second reader left out this line."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "C y non",
+     "constrained": "C y non",
+     "second_seat": "Prnoto",
+     "why_it_differs": "The second reader read the initial plus the following letters as one word. Zoom needed on the initial and the letter after it."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "st̄. ⁊ inst.",
+     "constrained": "st̄. ⁊ inst.",
+     "second_seat": "st̾ inti st̃.",
+     "why_it_differs": "They read 'inti st̃' where I read '⁊ inst.', which may be a different word division of the same ink."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "de satđ. tu",
+     "constrained": "de satđ. tu",
+     "second_seat": "desatꝰ t̾ tu",
+     "why_it_differs": "We read the mark after 'sat' differently: d with a crossed ascender versus ꝰ plus t̾."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ff. l. iꝰ cā sa",
+     "constrained": "ff. l. iꝰ cā sa",
+     "second_seat": "ꝯ. iꝰ cała",
+     "why_it_differs": "They read the opening sign as ꝯ where I read ff. plus l.; the final letters differ too ('ła' versus 'sa')."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "cit ⁊ mãte",
+     "constrained": "cit ⁊ mãte",
+     "second_seat": "cit ⁊ mãte",
+     "why_it_differs": "No difference."
+    },
+    {
+     "id": "D9",
+     "line": 0,
+     "blind": "(not this region)",
+     "constrained": "(not this region)",
+     "second_seat": "3. / f. / Libꝰ. ag̾. la. sal",
+     "why_it_differs": "The second reader transcribed ink outside the column, which I treat as another region's stray strokes (see unclassified_marks)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "patẽ ⁊ inst",
+     "text": "patẽ ⁊ inst",
+     "evidence": "G",
+     "why": "Zoom shows pat with mark, clear 7-shaped ⁊, inst; second seat's numerals are off-column ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "1. / 2. / e."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "de pu. sub",
+     "text": "de pu. sub",
+     "evidence": "G",
+     "why": "Line plainly legible: de pu. sub; omission by second seat is not evidence.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "ff. nō soli.",
+     "text": "ff. nō soli.",
+     "evidence": "G",
+     "why": "ff-sign with point, nō with macron, soli. with final point clearly visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "C",
+     "text": "C",
+     "evidence": "G",
+     "why": "Large initial C, confirmed by the rubricator's guide letter c in the left margin; not P.",
+     "authority": null,
+     "rejected_rivals": [
+      "Pr"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "non",
+     "text": "no[...1...]",
+     "evidence": "unresolved",
+     "why": "n, o clear; the last glyph could be n, tall t or tt; ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [
+      "noto",
+      "non"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "⁊ inst.",
+     "text": "[...2...]ist.",
+     "evidence": "unresolved",
+     "why": "No 7-shaped ⁊; ink shows n/u-like stroke, t, then ist; minims ambiguous.",
+     "authority": null,
+     "rejected_rivals": [
+      "⁊ inst.",
+      "inti st̃."
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "satđ.",
+     "text": "satđ.",
+     "evidence": "G",
+     "why": "After sat, one round d with curled stem and raised mark; not two signs ꝰ t̾.",
+     "authority": null,
+     "rejected_rivals": [
+      "satꝰ t̾"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "ff. l.",
+     "text": "ff. l.",
+     "evidence": "G",
+     "why": "Opening sign is the same shape as line 3's ff; then l with point; not ꝯ.",
+     "authority": null,
+     "rejected_rivals": [
+      "ꝯ."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "span": "sa",
+     "text": "[...1...]a",
+     "evidence": "unresolved",
+     "why": "No ł cross-stroke; can't tell if a long s or an f, which differ only by a crossbar.",
+     "authority": null,
+     "rejected_rivals": [
+      "ła",
+      "sa",
+      "fa"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "span": "cit ⁊ mãte",
+     "text": "cit ⁊ mãte",
+     "evidence": "G",
+     "why": "Zoom confirms cit, 7-shaped ⁊, mãte with macron.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Marks right of the column are separate stray strokes, not this column's writing; see unclassified_marks.",
+     "authority": null,
+     "rejected_rivals": [
+      "3. / f. / Libꝰ. ag̾. la. sal"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14765,
+  14265,
+  34083
+ ],
+ "usd": 0.358,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,380 @@
+{
+ "leaf": "p_00059",
+ "region": "g0r01",
+ "unit": "g0r01_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r01 of leaf p_00059 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 5 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 2 small stroke(s) just off the line\n  L3: rows 96-140 of the image; 1 small stroke(s) just off the line\n  L4: rows 140-184 of the image; 1 small stroke(s) just off the line\n  L5: rows 184-229 of the image; 2 small stroke(s) just off the line\n  L6: rows 229-274 of the image; 2 small stroke(s) just off the line\n  L7: rows 274-317 of the image; 3 small stroke(s) just off the line\n  L8: rows 317-362 of the image; 2 small stroke(s) just off the line\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ciceīm. ad religioſiſſimum\n  antiſtitem eos intorem du\n  catur inūtus. Impr.\n  ſc̄a\n  do\n  ſc̄a\n  do\n  na uł\n  lib̄ar.\n  2. im\n  no pe\n  ce b̄\n  tu\n  Nēmo ul̄ in foro magistruꝰ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[\n{\"line\":1,\"mark\":\"looped stroke through the descender of the first p (p̄ / ꝑ form)\",\"on\":\"word 2\"},\n{\"line\":1,\"mark\":\"macron over ū\",\"on\":\"word 2, near the end\"},\n{\"line\":1,\"mark\":\"small hook or apostrophe after the final t\",\"on\":\"word 4\"},\n{\"line\":2,\"mark\":\"stroke over the i\",\"on\":\"word 2\"},\n{\"line\":2,\"mark\":\"ꝰ-type loop after b\",\"on\":\"word 3\"},\n{\"line\":3,\"mark\":\"ꝰ-type loop after b\",\"on\":\"word 1\"},\n{\"line\":3,\"mark\":\"macron over p\",\"on\":\"word 3\"},\n{\"line\":4,\"mark\":\"stroke over the i in h-i-mo\",\"on\":\"last word\"},\n{\"line\":5,\"mark\":\"stroke over c\",\"on\":\"ſc̄as\"},\n{\"line\":6,\"mark\":\"stroke through or over l\",\"on\":\"word 1\"},\n{\"line\":6,\"mark\":\"stroke over l\",\"on\":\"clōs\"},\n{\"line\":7,\"mark\":\"macron over e\",\"on\":\"word 1\"},\n{\"line\":8,\"mark\":\"stroke after the final t\",\"on\":\"word 1\"}],\n\"blind\":[\n{\"line\":1,\"text\":\"[...4...] p̄bitūum et ſacerdot'\",\"unresolved_spans\":[\"[...4...] first word; it looks like 'n.ayi' but the letters are not determined\"]},\n{\"line\":2,\"text\":\"et iudicas uolentibꝰ tam\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"actoribꝰ par[...3...]e ſp̄ale iudi\",\"unresolved_spans\":[\"[...3...] in the middle of word 2\"]},\n{\"line\":4,\"text\":\"cium. ac nullus qui hĩmo\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"di intendit in ſacro ſc̄as ec\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"cl̄ias uel predictos clōs ac\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"tioēm. ad religioſiſſimum\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"antiſtit' [...2...] [...6...] du\",\"unresolved_spans\":[\"[...2...] after antiſtit'\",\"[...6...] the word before du\"]}],\n\"context_named\":\"Codex, title on bishops and clergy: the passage is about suits against clergy, with the plaintiff sent to the bishop (ad religiosissimum antistitem)\",\n\"diplomatic\":[\n{\"line\":1,\"text\":\"[...4...] p̄bit'ūm et ſacerdot'\",\"unresolved_spans\":[\"[...4...]\"]},\n{\"line\":2,\"text\":\"et iudicas uolentibꝰ tam\",\"unresolved_spans\":[]},\n{\"line\":3,\"text\":\"actoribꝰ par[...3...]e ſp̄ale iudi\",\"unresolved_spans\":[\"[...3...]\"]},\n{\"line\":4,\"text\":\"cium. Ac nullus qui hĩmo\",\"unresolved_spans\":[]},\n{\"line\":5,\"text\":\"di intendit in ſacro ſc̄as ec\",\"unresolved_spans\":[]},\n{\"line\":6,\"text\":\"cl̄ias uel predictos cl̄os ac\",\"unresolved_spans\":[]},\n{\"line\":7,\"text\":\"tioēm. ad religioſiſſimum\",\"unresolved_spans\":[]},\n{\"line\":8,\"text\":\"antiſtitē [...2...] [...6...] du\",\"unresolved_spans\":[\"[...2...]\",\"[...6...]\"]}],\n\"expansion\":[\"p̄bit'ūm → presbyterorum\",\"ſacerdot' → sacerdotum\",\"uolentibꝰ → uolentibus\",\"actoribꝰ → actoribus\",\"ſp̄ale → speciale (uncertain)\",\"hĩmodi → huiusmodi\",\"ſacro ſc̄as → sacrosanctas\",\"ecl̄ias → ecclesias\",\"cl̄os → clericos\",\"actioēm → actionem\",\"antiſtitē → antistitem\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: the first word is not determined; nothing was supplied from context\",\"L3: 'ſp̄ale' as 'speciale' rests on letters plus context, and the word before it is only partly read\",\"L8: the two words after antiſtitē look like 'cos/eos' and 'intorem', but I left them unresolved\",\"No bank was called; no reading depends on a bank\"],\n\"unclassified_marks\":[\"L1: stroke residue at the top edge, from the line above, painted out\",\"L8: part of a large initial or descender below the line, near 'du'; not writing for this region\"],\n\"ink_checklist\":{\"lines\":[\n\"L1: 5 strokes off the line: 3 attached as abbreviation marks (p̄, ū, final t'); 2 not writing (residue from the line above)\",\n\"L2: 2 strokes: one attached to iudicas as a stroke over i; one is a flourish/hairline before uolentibus\",\n\"L3: 1 stroke: the macron on ſp̄ale\",\n\"L4: 1 stroke: the stroke over i in hĩmo\",\n\"L5: 2 strokes: the stroke over c in ſc̄as; one is the hairline on the final e of ec\",\n\"L6: 2 strokes: the stroke through l in ecl̄ias; the mark over l in cl̄os\",\n\"L7: 3 strokes: the macron in tioēm; the punctus after it; one hairline ascender, not writing\",\n\"L8: 2 strokes: the mark after antiſtit; one is the descender of an initial below, not writing\"],\n\"items\":[]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"[...4...] p̄bitūum et ſacerdot'\",\"constrained\":\"same\",\"second_seat\":\"(no line)\",\"why_it_differs\":\"The second seat leaves out lines 1-6 of this region.\"},\n{\"id\":\"D2\",\"line\":7,\"blind\":\"tioēm.\",\"constrained\":\"tioēm.\",\"second_seat\":\"ciceīm.\",\"why_it_differs\":\"The letter forms disagree: I read t-i-o where the second seat reads c-i-c-e; the mark is ē versus ī.\"},\n{\"id\":\"D3\",\"line\":8,\"blind\":\"antiſtit' [...2...] [...6...] du\",\"constrained\":\"antiſtitē [...2...] [...6...] du\",\"second_seat\":\"antiſtitem eos intorem du\",\"why_it_differs\":\"The second seat commits to 'eos intorem'; I left those words unresolved.\"},\n{\"id\":\"D4\",\"line\":0,\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"catur inūtus. Impr. / ſc̄a / do / ... / Nēmo ul̄ in foro magistruꝰ\",\"why_it_differs\":\"The second seat has text that is not in this region's ink: the next line and marginal glosses. It should not go in the reading.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 45-line region g0r01 of leaf p_00059 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b04: 8 line(s), 0 item(s).\n  L1: rows 8-54 of the image; 5 small stroke(s) just off the line\n  L2: rows 54-96 of the image; 2 small stroke(s) just off the line\n  L3: rows 96-140 of the image; 1 small stroke(s) just off the line\n  L4: rows 140-184 of the image; 1 small stroke(s) just off the line\n  L5: rows 184-229 of the image; 2 small stroke(s) just off the line\n  L6: rows 229-274 of the image; 2 small stroke(s) just off the line\n  L7: rows 274-317 of the image; 3 small stroke(s) just off the line\n  L8: rows 317-362 of the image; 2 small stroke(s) just off the line\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...4...] p̄bitūum et ſacerdot'\", \"constrained\": \"same\", \"second_seat\": \"(no line)\", \"why_it_differs\": \"The second seat leaves out lines 1-6 of this region.\"}, {\"id\": \"D2\", \"line\": 7, \"blind\": \"tioēm.\", \"constrained\": \"tioēm.\", \"second_seat\": \"ciceīm.\", \"why_it_differs\": \"The letter forms disagree: I read t-i-o where the second seat reads c-i-c-e; the mark is ē versus ī.\"}, {\"id\": \"D3\", \"line\": 8, \"blind\": \"antiſtit' [...2...] [...6...] du\", \"constrained\": \"antiſtitē [...2...] [...6...] du\", \"second_seat\": \"antiſtitem eos intorem du\", \"why_it_differs\": \"The second seat commits to 'eos intorem'; I left those words unresolved.\"}, {\"id\": \"D4\", \"line\": 0, \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"catur inūtus. Impr. / ſc̄a / do / ... / Nēmo ul̄ in foro magistruꝰ\", \"why_it_differs\": \"The second seat has text that is not in this region's ink: the next line and marginal glosses. It should not go in the reading.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_0117xZ5AumbQojnJfVhgB7Yx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_018j1bjWbsn1ZAg7we1qXVE6",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_017VD6p3Y9CzTetueCfYrabo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0117xZ5AumbQojnJfVhgB7Yx",
+   "content": "line 1: rows 0-62, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018j1bjWbsn1ZAg7we1qXVE6",
+   "content": "line 7: rows 266-325, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017VD6p3Y9CzTetueCfYrabo",
+   "content": "line 8: rows 309-370, magnified x1.78; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/g0r01_b04__adj__zoom3.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "looped stroke through the descender of the first p (p̄ / ꝑ form)",
+     "on": "word 2"
+    },
+    {
+     "line": 1,
+     "mark": "macron over ū",
+     "on": "word 2, near the end"
+    },
+    {
+     "line": 1,
+     "mark": "small hook or apostrophe after the final t",
+     "on": "word 4"
+    },
+    {
+     "line": 2,
+     "mark": "stroke over the i",
+     "on": "word 2"
+    },
+    {
+     "line": 2,
+     "mark": "ꝰ-type loop after b",
+     "on": "word 3"
+    },
+    {
+     "line": 3,
+     "mark": "ꝰ-type loop after b",
+     "on": "word 1"
+    },
+    {
+     "line": 3,
+     "mark": "macron over p",
+     "on": "word 3"
+    },
+    {
+     "line": 4,
+     "mark": "stroke over the i in h-i-mo",
+     "on": "last word"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over c",
+     "on": "ſc̄as"
+    },
+    {
+     "line": 6,
+     "mark": "stroke through or over l",
+     "on": "word 1"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over l",
+     "on": "clōs"
+    },
+    {
+     "line": 7,
+     "mark": "macron over e",
+     "on": "word 1"
+    },
+    {
+     "line": 8,
+     "mark": "stroke after the final t",
+     "on": "word 1"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...4...] p̄bitūum et ſacerdot'",
+     "unresolved_spans": [
+      "[...4...] first word; it looks like 'n.ayi' but the letters are not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "et iudicas uolentibꝰ tam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "actoribꝰ par[...3...]e ſp̄ale iudi",
+     "unresolved_spans": [
+      "[...3...] in the middle of word 2"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "cium. ac nullus qui hĩmo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "di intendit in ſacro ſc̄as ec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "cl̄ias uel predictos clōs ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tioēm. ad religioſiſſimum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "antiſtit' [...2...] [...6...] du",
+     "unresolved_spans": [
+      "[...2...] after antiſtit'",
+      "[...6...] the word before du"
+     ]
+    }
+   ],
+   "context_named": "Codex, title on bishops and clergy: the passage is about suits against clergy, with the plaintiff sent to the bishop (ad religiosissimum antistitem)",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...4...] p̄bit'ūm et ſacerdot'",
+     "unresolved_spans": [
+      "[...4...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "et iudicas uolentibꝰ tam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "actoribꝰ par[...3...]e ſp̄ale iudi",
+     "unresolved_spans": [
+      "[...3...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "cium. Ac nullus qui hĩmo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "di intendit in ſacro ſc̄as ec",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "cl̄ias uel predictos cl̄os ac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tioēm. ad religioſiſſimum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "antiſtitē [...2...] [...6...] du",
+     "unresolved_spans": [
+      "[...2...]",
+      "[...6...]"
+     ]
+    }
+   ],
+   "expansion": [
+    "p̄bit'ūm → presbyterorum",
+    "ſacerdot' → sacerdotum",
+    "uolentibꝰ → uolentibus",
+    "actoribꝰ → actoribus",
+    "ſp̄ale → speciale (uncertain)",
+    "hĩmodi → huiusmodi",
+    "ſacro ſc̄as → sacrosanctas",
+    "ecl̄ias → ecclesias",
+    "cl̄os → clericos",
+    "actioēm → actionem",
+    "antiſtitē → antistitem"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the first word is not determined; nothing was supplied from context",
+    "L3: 'ſp̄ale' as 'speciale' rests on letters plus context, and the word before it is only partly read",
+    "L8: the two words after antiſtitē look like 'cos/eos' and 'intorem', but I left them unresolved",
+    "No bank was called; no reading depends on a bank"
+   ],
+   "unclassified_marks": [
+    "L1: stroke residue at the top edge, from the line above, painted out",
+    "L8: part of a large initial or descender below the line, near 'du'; not writing for this region"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: 5 strokes off the line: 3 attached as abbreviation marks (p̄, ū, final t'); 2 not writing (residue from the line above)",
+     "L2: 2 strokes: one attached to iudicas as a stroke over i; one is a flourish/hairline before uolentibus",
+     "L3: 1 stroke: the macron on ſp̄ale",
+     "L4: 1 stroke: the stroke over i in hĩmo",
+     "L5: 2 strokes: the stroke over c in ſc̄as; one is the hairline on the final e of ec",
+     "L6: 2 strokes: the stroke through l in ecl̄ias; the mark over l in cl̄os",
+     "L7: 3 strokes: the macron in tioēm; the punctus after it; one hairline ascender, not writing",
+     "L8: 2 strokes: the mark after antiſtit; one is the descender of an initial below, not writing"
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...4...] p̄bitūum et ſacerdot'",
+     "constrained": "same",
+     "second_seat": "(no line)",
+     "why_it_differs": "The second seat leaves out lines 1-6 of this region."
+    },
+    {
+     "id": "D2",
+     "line": 7,
+     "blind": "tioēm.",
+     "constrained": "tioēm.",
+     "second_seat": "ciceīm.",
+     "why_it_differs": "The letter forms disagree: I read t-i-o where the second seat reads c-i-c-e; the mark is ē versus ī."
+    },
+    {
+     "id": "D3",
+     "line": 8,
+     "blind": "antiſtit' [...2...] [...6...] du",
+     "constrained": "antiſtitē [...2...] [...6...] du",
+     "second_seat": "antiſtitem eos intorem du",
+     "why_it_differs": "The second seat commits to 'eos intorem'; I left those words unresolved."
+    },
+    {
+     "id": "D4",
+     "line": 0,
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "catur inūtus. Impr. / ſc̄a / do / ... / Nēmo ul̄ in foro magistruꝰ",
+     "why_it_differs": "The second seat has text that is not in this region's ink: the next line and marginal glosses. It should not go in the reading."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  16272,
+  9473,
+  37756
+ ],
+ "usd": 0.2697,
+ "protocol": "compact-fresh-adj"
+}

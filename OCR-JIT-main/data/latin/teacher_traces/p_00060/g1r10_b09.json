@@ -1,0 +1,610 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r10",
+ "unit": "g1r10_b09",
+ "first_line": 65,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 65-69 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b09: 5 line(s), 6 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-78 of the image; 1 small stroke(s) just off the line\n  L3: rows 78-110 of the image\n  L4: rows 110-171 of the image; 13 small stroke(s) just off the line\n  L5: rows 171-228 of the image; 3 small stroke(s) just off the line\n  M16: large, at x 190-310, y 17-109 (38% across, 7% down)\n  M17: interlinear, at x 174-252, y 153-169 (35% across, 65% down)\n  M18: interlinear, at x 260-266, y 155-162 (52% across, 66% down)\n  M19: interlinear, at x 187-192, y 156-166 (37% across, 66% down)\n  M20: interlinear, at x 158-174, y 158-169 (32% across, 67% down)\n  M21: interlinear, at x 347-352, y 177-182 (69% across, 75% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  f.\n  Libꝰ. ag̾. la. sal\n  ci genet dono.\n  i. ful. p. ⁊ ff. den\n  4.\n  c.\n  Patibꝰ. forte ccc̃s\n  eo ꝟ igͦ in̾ te: at̾ s̾ d̾ ag̾\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"word\":1,\"mark\":\"the last letter of lib- may be a -is or -us sign (ꝭ/ꝰ); the shape is not decided\",\"position\":\"end of word\"},{\"line\":1,\"word\":2,\"mark\":\"a short stroke above or after g in 'ag'\",\"position\":\"superscript\"},{\"line\":1,\"words\":\"all\",\"mark\":\"a punctus after each short group (ag. la. -. ul)\",\"position\":\"baseline\"},{\"line\":3,\"word\":\"p\",\"mark\":\"a punctus after a single letter; may be a suspension\",\"position\":\"baseline\"},{\"line\":3,\"word\":\"⁊\",\"mark\":\"a Tironian et (7-shape)\",\"position\":\"in line\"},{\"line\":3,\"word\":\"ff\",\"mark\":\"a double f with a crossing stroke (the sign for the Digest?)\",\"position\":\"in line\"},{\"line\":3,\"word\":\"last\",\"mark\":\"the last letter of de- ends in a flourish or tilde\",\"position\":\"end of word\"},{\"line\":4,\"word\":0,\"mark\":\"a large thick C-shaped sign before 'patib'; could be a paraph/capitulum or an initial\",\"position\":\"left edge\"},{\"line\":4,\"word\":1,\"mark\":\"a mark after b in 'patib'\",\"position\":\"end of word\"},{\"line\":4,\"word\":3,\"mark\":\"a stroke over the 'ccc' group\",\"position\":\"superscript\"},{\"line\":4,\"interlinear\":true,\"mark\":\"a run of small interlinear signs under the line (M17-M20): pointed groups, one small c (M19), one dot-like mark (M18)\",\"position\":\"below main line\"},{\"line\":5,\"word\":2,\"mark\":\"a cross-shaped sign (ꝟ or a plus sign)\",\"position\":\"in line\"},{\"line\":5,\"word\":3,\"mark\":\"a superscript o over g\",\"position\":\"superscript\"},{\"line\":5,\"word\":4,\"mark\":\"a tilde or stroke over 'in'\",\"position\":\"superscript\"},{\"line\":5,\"word\":\"te\",\"mark\":\"a colon-like sign after te\",\"position\":\"baseline\"},{\"line\":5,\"word\":\"d\",\"mark\":\"an apostrophe-like superscript stroke on d (M21)\",\"position\":\"superscript\"}],\n\"blind\":[{\"line\":1,\"text\":\"lib[...1...]. ag. la. [...1...]. ul\",\"unresolved_spans\":[\"lib+1: the ending sign could be -is or -us\",\"the letter between la. and ul: f or long s\"]},{\"line\":2,\"text\":\"ci gene[...1...] dono.\",\"unresolved_spans\":[\"the final letter of gene-: c, t or r\"]},{\"line\":3,\"text\":\"l. ful. l. p. ⁊ ff. de[...1...]\",\"unresolved_spans\":[\"the final letter with a flourish: n or y\"]},{\"line\":4,\"text\":\"[C-sign] patib[...1...]. forte ccc[...2...] / interlinear: [...4...].[...1...].[...3...].[...2...] [...7...]\",\"unresolved_spans\":[\"the suffix sign after patib\",\"the end of ccc-: could be -is or -es\",\"the interlinear line, about 17 glyphs, not legible\"]},{\"line\":5,\"text\":\"eo [...1...] ig° in te: at [...2...] d' ag[...1...]\",\"unresolved_spans\":[\"the cross-shaped sign\",\"the double letter after at: ff or s̾\",\"the last letter, i or a mark\"]}],\n\"context_named\":\"A marginal legal gloss in short Romanist citation style: abbreviated rubric words, l. and ff. sigla, and dono, forte and patib- as glimpses of running text. No bank lookup was used because no span had candidate readings that could be narrowed against a closed form.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"lib[...1...]. ag. la. [...1...]. ul\",\"unresolved_spans\":[\"ending of lib-\",\"f/ſ\"]},{\"line\":2,\"text\":\"ci gene[...1...] dono.\",\"unresolved_spans\":[\"c/t/r\"]},{\"line\":3,\"text\":\"l. ful. l. p. ⁊ ff. de[...1...]\",\"unresolved_spans\":[\"n/y\"]},{\"line\":4,\"text\":\"[C-sign] patib[...1...]. forte ccc[...2...]\",\"unresolved_spans\":[\"suffix\",\"ending of ccc-\"]},{\"line\":5,\"text\":\"eo [...1...] igͦ in̾ te: at [...2...] d' ag[...1...]\",\"unresolved_spans\":[\"cross sign\",\"ff/s̾\",\"final letter\"]}],\n\"expansion\":[{\"line\":3,\"form\":\"ff.\",\"expansion\":\"Digesta (siglum), provisional\"},{\"line\":3,\"form\":\"l.\",\"expansion\":\"lex/lege, provisional\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"No reading here comes from a bank; the banks were not called.\",\"The interlinear run under L4 (M17-M20) is left as a declared gap.\",\"The C-shaped sign at the start of L4 could be a paraph or an initial C; this is not decided.\"],\n\"unclassified_marks\":[\"At the right edge (x about 420-460) there is ink outside this region's checklist: 'faß'-like strokes at the top right, a tilde at about y 100 and a 'c' at about y 128. This seems to be the adjacent column showing through or not fully painted out. It is not read as part of g1r10_b09.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'lib-. ag. la. -. ul'; the small stroke off the line is attached to 'ag' as a superscript mark\",\"L2: read as 'ci gene- dono.'; the small stroke is attached to the last letter of gene- or the punctus\",\"L3: read as 'l. ful. l. p. ⁊ ff. de-'\",\"L4: read as '[C-sign] patib-. forte ccc-'; the 13 small strokes are the interlinear run (M17-M20), not legible, declared as a gap\",\"L5: read as 'eo - igͦ in̾ te: at -- d' ag-'; the 3 small strokes are the superscripts over g and in and the apostrophe on d\"],\"items\":[\"M16: not a separate sign; the merged ink of the central text of lines 1-3, read in L1-L3\",\"M17: read in line 4 as part of the interlinear run, unresolved [...12...]\",\"M18: attached to the interlinear run as a dot or punctus\",\"M19: read in line 4 as a small interlinear c\",\"M20: read in line 4 as the start of the interlinear run, unresolved [...2...]\",\"M21: attached to d in line 5 as an apostrophe-like abbreviation stroke\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"lib[...1...]\",\"constrained\":\"lib[...1...]\",\"second_seat\":\"Libꝰ\",\"why_it_differs\":\"The second seat chose -us; the ending sign is ambiguous between -is and -us.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"la. [...1...]. ul\",\"constrained\":\"la. [...1...]. ul\",\"second_seat\":\"la. sal\",\"why_it_differs\":\"The second seat joins the letters into 'sal' with no punctus; I see a punctus between a single f/ſ and 'ul'.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"gene[...1...]\",\"constrained\":\"gene[...1...]\",\"second_seat\":\"genet\",\"why_it_differs\":\"The final letter could be c, t or r.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"l. ful. l. p.\",\"constrained\":\"l. ful. l. p.\",\"second_seat\":\"i. ful. p.\",\"why_it_differs\":\"The first letter is read as i rather than l, and the second seat leaves out the 'l.' before 'p.'.\"},{\"id\":\"D5\",\"line\":3,\"blind\":\"de[...1...]\",\"constrained\":\"de[...1...]\",\"second_seat\":\"den\",\"why_it_differs\":\"The final letter with its flourish could be n or y.\"},{\"id\":\"D6\",\"line\":\"extra\",\"blind\":\"(none)\",\"constrained\":\"(none)\",\"second_seat\":\"f. / 4. / c.\",\"why_it_differs\":\"The second seat has three lines this reading does not: 'f.' and 'c.' seem to come from the right-edge ink I left out (unclassified_marks), and '4.' may be the C-sign or interlinear ink. These need to be checked against the region boundary.\"},{\"id\":\"D7\",\"line\":4,\"blind\":\"[C-sign] patib[...1...]\",\"constrained\":\"[C-sign] patib[...1...]\",\"second_seat\":\"Patibꝰ\",\"why_it_differs\":\"The second seat treats the C-sign as an initial for 'P' or leaves it out, and it decided the suffix as -us.\"},{\"id\":\"D8\",\"line\":4,\"blind\":\"ccc[...2...]\",\"constrained\":\"ccc[...2...]\",\"second_seat\":\"ccc̃s\",\"why_it_differs\":\"The ending of the abbreviated word is uncertain.\"},{\"id\":\"D9\",\"line\":4,\"blind\":\"interlinear [...17...]\",\"constrained\":\"interlinear [...17...]\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat did not transcribe the interlinear run M17-M20 at all.\"},{\"id\":\"D10\",\"line\":5,\"blind\":\"eo [...1...] igͦ in te: at [...2...] d' ag[...1...]\",\"constrained\":\"eo [...1...] igͦ in̾ te: at [...2...] d' ag[...1...]\",\"second_seat\":\"eo ꝟ igͦ in̾ te: at̾ s̾ d̾ ag̾\",\"why_it_differs\":\"The second seat decided the cross as ꝟ, put marks on at, s and d, and read 'ag̾' where I see ag plus a letter. The ff/s̾ choice is also unsettled.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 65-69 of the 69-line region g1r10 of leaf p_00060 (role recorded: marginal-note), numbered here from 1.\nINK CHECKLIST for g1r10_b09: 5 line(s), 6 item(s).\n  L1: rows 8-45 of the image; 1 small stroke(s) just off the line\n  L2: rows 45-78 of the image; 1 small stroke(s) just off the line\n  L3: rows 78-110 of the image\n  L4: rows 110-171 of the image; 13 small stroke(s) just off the line\n  L5: rows 171-228 of the image; 3 small stroke(s) just off the line\n  M16: large, at x 190-310, y 17-109 (38% across, 7% down)\n  M17: interlinear, at x 174-252, y 153-169 (35% across, 65% down)\n  M18: interlinear, at x 260-266, y 155-162 (52% across, 66% down)\n  M19: interlinear, at x 187-192, y 156-166 (37% across, 66% down)\n  M20: interlinear, at x 158-174, y 158-169 (32% across, 67% down)\n  M21: interlinear, at x 347-352, y 177-182 (69% across, 75% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"lib[...1...]\", \"constrained\": \"lib[...1...]\", \"second_seat\": \"Libꝰ\", \"why_it_differs\": \"The second seat chose -us; the ending sign is ambiguous between -is and -us.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"la. [...1...]. ul\", \"constrained\": \"la. [...1...]. ul\", \"second_seat\": \"la. sal\", \"why_it_differs\": \"The second seat joins the letters into 'sal' with no punctus; I see a punctus between a single f/ſ and 'ul'.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"gene[...1...]\", \"constrained\": \"gene[...1...]\", \"second_seat\": \"genet\", \"why_it_differs\": \"The final letter could be c, t or r.\"}, {\"id\": \"D4\", \"line\": 3, \"blind\": \"l. ful. l. p.\", \"constrained\": \"l. ful. l. p.\", \"second_seat\": \"i. ful. p.\", \"why_it_differs\": \"The first letter is read as i rather than l, and the second seat leaves out the 'l.' before 'p.'.\"}, {\"id\": \"D5\", \"line\": 3, \"blind\": \"de[...1...]\", \"constrained\": \"de[...1...]\", \"second_seat\": \"den\", \"why_it_differs\": \"The final letter with its flourish could be n or y.\"}, {\"id\": \"D6\", \"line\": \"extra\", \"blind\": \"(none)\", \"constrained\": \"(none)\", \"second_seat\": \"f. / 4. / c.\", \"why_it_differs\": \"The second seat has three lines this reading does not: 'f.' and 'c.' seem to come from the right-edge ink I left out (unclassified_marks), and '4.' may be the C-sign or interlinear ink. These need to be checked against the region boundary.\"}, {\"id\": \"D7\", \"line\": 4, \"blind\": \"[C-sign] patib[...1...]\", \"constrained\": \"[C-sign] patib[...1...]\", \"second_seat\": \"Patibꝰ\", \"why_it_differs\": \"The second seat treats the C-sign as an initial for 'P' or leaves it out, and it decided the suffix as -us.\"}, {\"id\": \"D8\", \"line\": 4, \"blind\": \"ccc[...2...]\", \"constrained\": \"ccc[...2...]\", \"second_seat\": \"ccc̃s\", \"why_it_differs\": \"The ending of the abbreviated word is uncertain.\"}, {\"id\": \"D9\", \"line\": 4, \"blind\": \"interlinear [...17...]\", \"constrained\": \"interlinear [...17...]\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat did not transcribe the interlinear run M17-M20 at all.\"}, {\"id\": \"D10\", \"line\": 5, \"blind\": \"eo [...1...] igͦ in te: at [...2...] d' ag[...1...]\", \"constrained\": \"eo [...1...] igͦ in̾ te: at [...2...] d' ag[...1...]\", \"second_seat\": \"eo ꝟ igͦ in̾ te: at̾ s̾ d̾ ag̾\", \"why_it_differs\": \"The second seat decided the cross as ꝟ, put marks on at, s and d, and read 'ag̾' where I see ag plus a letter. The ff/s̾ choice is also unsettled.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Xc1C4ddUHoZ1j6u2cuFN4u",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_014jEJbRYXXQzXmeRJmnKnBj",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01LZDxSwS48u44ctbdbRvw1S",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_0164FBrn2ouPHY7fR5aMTfsg",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01UYxLQo4kgPVY9Ta2tT4pxC",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Xc1C4ddUHoZ1j6u2cuFN4u",
+   "content": "line 1: rows 0-53, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014jEJbRYXXQzXmeRJmnKnBj",
+   "content": "line 2: rows 37-86, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LZDxSwS48u44ctbdbRvw1S",
+   "content": "line 3: rows 70-118, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0164FBrn2ouPHY7fR5aMTfsg",
+   "content": "line 4: rows 102-179, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UYxLQo4kgPVY9Ta2tT4pxC",
+   "content": "line 5: rows 163-236, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r10_b09__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked all ten items against the zoomed lines. I settled one letter and one word-count question from the ink alone. Everything else stays as declared gaps: the letter shapes allow more than one reading and no reference list could choose between them. I didn't call any reference lists, so nothing below rests on outside authority.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"lib[...1...]\", \"text\": \"lib[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Ending sign after 'lib' could be -is or -us; the ink doesn't separate them.\", \"authority\": null, \"rejected_rivals\": [\"Libꝰ\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"la. [...1...]. ul\", \"text\": \"la. [...1...]. ul\", \"evidence\": \"unresolved\", \"why\": \"Dot after the f/ſ is visible, so 'sal' fails; the f/ſ letter stays open.\", \"authority\": null, \"rejected_rivals\": [\"la. sal\"], \"glyph_count\": 1},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"gene[...1...]\", \"text\": \"gene[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Last letter has an abbreviation stroke; in this hand c and t look alike.\", \"authority\": null, \"rejected_rivals\": [\"genet\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 3, \"span\": \"l. ful. l. p.\", \"text\": \"[...1...]. ful. l. p.\", \"evidence\": \"unresolved\", \"why\": \"'l.' before 'p.' is clearly there. First stroke is shorter than that l: could be i or l.\", \"authority\": null, \"rejected_rivals\": [\"i. ful. p.\"], \"glyph_count\": 1},\n{\"id\": \"D5\", \"line\": 3, \"span\": \"de[...1...]\", \"text\": \"de[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Last letter with its flourish could be n, m or y.\", \"authority\": null, \"rejected_rivals\": [\"den\"], \"glyph_count\": 1},\n{\"id\": \"D6\", \"line\": \"extra\", \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"'f.' and 'c.' are past the gutter and not on the checklist. '4.' is the C-sign, read in line 4.\", \"authority\": null, \"rejected_rivals\": [\"f. / 4. / c.\"], \"glyph_count\": null},\n{\"id\": \"D7\", \"line\": 4, \"span\": \"[C-sign] patib[...1...]\", \"text\": \"[C-sign] patib[...1...]\", \"evidence\": \"unresolved\", \"why\": \"C-sign is a paragraph mark, not an initial P. The suffix after 'b' could be -is or -us.\", \"authority\": null, \"rejected_rivals\": [\"Patibꝰ\"], \"glyph_count\": 1},\n{\"id\": \"D8\", \"line\": 4, \"span\": \"ccc[...2...]\", \"text\": \"ccc[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two letters after 'ccc' have a stroke through them; the ink doesn't decide 's' with a mark.\", \"authority\": null, \"rejected_rivals\": [\"ccc̃s\"], \"glyph_count\": 2},\n{\"id\": \"D9\", \"line\": 4, \"span\": \"interlinear [...17...]\", \"text\": \"interlinear [...17...]\", \"evidence\": \"unresolved\", \"why\": \"Interlinear ink (M17-M20) is clearly writing, so leaving it out is wrong. The cursive letters can't be read.\", \"authority\": null, \"rejected_rivals\": [\"(omitted)\"], \"glyph_count\": 17},\n{\"id\": \"D10\", \"line\": 5, \"span\": \"ag[...1...]\", \"text\": \"agi\", \"evidence\": \"G\", \"why\": \"After 'ag' there is one short stroke, so i. Cross and ff/s̾ stay open.\", \"authority\": null, \"rejected_rivals\": [\"ag̾\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 5
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "word": 1,
+     "mark": "the last letter of lib- may be a -is or -us sign (ꝭ/ꝰ); the shape is not decided",
+     "position": "end of word"
+    },
+    {
+     "line": 1,
+     "word": 2,
+     "mark": "a short stroke above or after g in 'ag'",
+     "position": "superscript"
+    },
+    {
+     "line": 1,
+     "words": "all",
+     "mark": "a punctus after each short group (ag. la. -. ul)",
+     "position": "baseline"
+    },
+    {
+     "line": 3,
+     "word": "p",
+     "mark": "a punctus after a single letter; may be a suspension",
+     "position": "baseline"
+    },
+    {
+     "line": 3,
+     "word": "⁊",
+     "mark": "a Tironian et (7-shape)",
+     "position": "in line"
+    },
+    {
+     "line": 3,
+     "word": "ff",
+     "mark": "a double f with a crossing stroke (the sign for the Digest?)",
+     "position": "in line"
+    },
+    {
+     "line": 3,
+     "word": "last",
+     "mark": "the last letter of de- ends in a flourish or tilde",
+     "position": "end of word"
+    },
+    {
+     "line": 4,
+     "word": 0,
+     "mark": "a large thick C-shaped sign before 'patib'; could be a paraph/capitulum or an initial",
+     "position": "left edge"
+    },
+    {
+     "line": 4,
+     "word": 1,
+     "mark": "a mark after b in 'patib'",
+     "position": "end of word"
+    },
+    {
+     "line": 4,
+     "word": 3,
+     "mark": "a stroke over the 'ccc' group",
+     "position": "superscript"
+    },
+    {
+     "line": 4,
+     "interlinear": true,
+     "mark": "a run of small interlinear signs under the line (M17-M20): pointed groups, one small c (M19), one dot-like mark (M18)",
+     "position": "below main line"
+    },
+    {
+     "line": 5,
+     "word": 2,
+     "mark": "a cross-shaped sign (ꝟ or a plus sign)",
+     "position": "in line"
+    },
+    {
+     "line": 5,
+     "word": 3,
+     "mark": "a superscript o over g",
+     "position": "superscript"
+    },
+    {
+     "line": 5,
+     "word": 4,
+     "mark": "a tilde or stroke over 'in'",
+     "position": "superscript"
+    },
+    {
+     "line": 5,
+     "word": "te",
+     "mark": "a colon-like sign after te",
+     "position": "baseline"
+    },
+    {
+     "line": 5,
+     "word": "d",
+     "mark": "an apostrophe-like superscript stroke on d (M21)",
+     "position": "superscript"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "lib[...1...]. ag. la. [...1...]. ul",
+     "unresolved_spans": [
+      "lib+1: the ending sign could be -is or -us",
+      "the letter between la. and ul: f or long s"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ci gene[...1...] dono.",
+     "unresolved_spans": [
+      "the final letter of gene-: c, t or r"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "l. ful. l. p. ⁊ ff. de[...1...]",
+     "unresolved_spans": [
+      "the final letter with a flourish: n or y"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "[C-sign] patib[...1...]. forte ccc[...2...] / interlinear: [...4...].[...1...].[...3...].[...2...] [...7...]",
+     "unresolved_spans": [
+      "the suffix sign after patib",
+      "the end of ccc-: could be -is or -es",
+      "the interlinear line, about 17 glyphs, not legible"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "eo [...1...] ig° in te: at [...2...] d' ag[...1...]",
+     "unresolved_spans": [
+      "the cross-shaped sign",
+      "the double letter after at: ff or s̾",
+      "the last letter, i or a mark"
+     ]
+    }
+   ],
+   "context_named": "A marginal legal gloss in short Romanist citation style: abbreviated rubric words, l. and ff. sigla, and dono, forte and patib- as glimpses of running text. No bank lookup was used because no span had candidate readings that could be narrowed against a closed form.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "lib[...1...]. ag. la. [...1...]. ul",
+     "unresolved_spans": [
+      "ending of lib-",
+      "f/ſ"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ci gene[...1...] dono.",
+     "unresolved_spans": [
+      "c/t/r"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "l. ful. l. p. ⁊ ff. de[...1...]",
+     "unresolved_spans": [
+      "n/y"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "[C-sign] patib[...1...]. forte ccc[...2...]",
+     "unresolved_spans": [
+      "suffix",
+      "ending of ccc-"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "eo [...1...] igͦ in̾ te: at [...2...] d' ag[...1...]",
+     "unresolved_spans": [
+      "cross sign",
+      "ff/s̾",
+      "final letter"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "form": "ff.",
+     "expansion": "Digesta (siglum), provisional"
+    },
+    {
+     "line": 3,
+     "form": "l.",
+     "expansion": "lex/lege, provisional"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "No reading here comes from a bank; the banks were not called.",
+    "The interlinear run under L4 (M17-M20) is left as a declared gap.",
+    "The C-shaped sign at the start of L4 could be a paraph or an initial C; this is not decided."
+   ],
+   "unclassified_marks": [
+    "At the right edge (x about 420-460) there is ink outside this region's checklist: 'faß'-like strokes at the top right, a tilde at about y 100 and a 'c' at about y 128. This seems to be the adjacent column showing through or not fully painted out. It is not read as part of g1r10_b09."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'lib-. ag. la. -. ul'; the small stroke off the line is attached to 'ag' as a superscript mark",
+     "L2: read as 'ci gene- dono.'; the small stroke is attached to the last letter of gene- or the punctus",
+     "L3: read as 'l. ful. l. p. ⁊ ff. de-'",
+     "L4: read as '[C-sign] patib-. forte ccc-'; the 13 small strokes are the interlinear run (M17-M20), not legible, declared as a gap",
+     "L5: read as 'eo - igͦ in̾ te: at -- d' ag-'; the 3 small strokes are the superscripts over g and in and the apostrophe on d"
+    ],
+    "items": [
+     "M16: not a separate sign; the merged ink of the central text of lines 1-3, read in L1-L3",
+     "M17: read in line 4 as part of the interlinear run, unresolved [...12...]",
+     "M18: attached to the interlinear run as a dot or punctus",
+     "M19: read in line 4 as a small interlinear c",
+     "M20: read in line 4 as the start of the interlinear run, unresolved [...2...]",
+     "M21: attached to d in line 5 as an apostrophe-like abbreviation stroke"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "lib[...1...]",
+     "constrained": "lib[...1...]",
+     "second_seat": "Libꝰ",
+     "why_it_differs": "The second seat chose -us; the ending sign is ambiguous between -is and -us."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "la. [...1...]. ul",
+     "constrained": "la. [...1...]. ul",
+     "second_seat": "la. sal",
+     "why_it_differs": "The second seat joins the letters into 'sal' with no punctus; I see a punctus between a single f/ſ and 'ul'."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "gene[...1...]",
+     "constrained": "gene[...1...]",
+     "second_seat": "genet",
+     "why_it_differs": "The final letter could be c, t or r."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "l. ful. l. p.",
+     "constrained": "l. ful. l. p.",
+     "second_seat": "i. ful. p.",
+     "why_it_differs": "The first letter is read as i rather than l, and the second seat leaves out the 'l.' before 'p.'."
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "blind": "de[...1...]",
+     "constrained": "de[...1...]",
+     "second_seat": "den",
+     "why_it_differs": "The final letter with its flourish could be n or y."
+    },
+    {
+     "id": "D6",
+     "line": "extra",
+     "blind": "(none)",
+     "constrained": "(none)",
+     "second_seat": "f. / 4. / c.",
+     "why_it_differs": "The second seat has three lines this reading does not: 'f.' and 'c.' seem to come from the right-edge ink I left out (unclassified_marks), and '4.' may be the C-sign or interlinear ink. These need to be checked against the region boundary."
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "blind": "[C-sign] patib[...1...]",
+     "constrained": "[C-sign] patib[...1...]",
+     "second_seat": "Patibꝰ",
+     "why_it_differs": "The second seat treats the C-sign as an initial for 'P' or leaves it out, and it decided the suffix as -us."
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "blind": "ccc[...2...]",
+     "constrained": "ccc[...2...]",
+     "second_seat": "ccc̃s",
+     "why_it_differs": "The ending of the abbreviated word is uncertain."
+    },
+    {
+     "id": "D9",
+     "line": 4,
+     "blind": "interlinear [...17...]",
+     "constrained": "interlinear [...17...]",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat did not transcribe the interlinear run M17-M20 at all."
+    },
+    {
+     "id": "D10",
+     "line": 5,
+     "blind": "eo [...1...] igͦ in te: at [...2...] d' ag[...1...]",
+     "constrained": "eo [...1...] igͦ in̾ te: at [...2...] d' ag[...1...]",
+     "second_seat": "eo ꝟ igͦ in̾ te: at̾ s̾ d̾ ag̾",
+     "why_it_differs": "The second seat decided the cross as ꝟ, put marks on at, s and d, and read 'ag̾' where I see ag plus a letter. The ff/s̾ choice is also unsettled."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "lib[...1...]",
+     "text": "lib[...1...]",
+     "evidence": "unresolved",
+     "why": "Ending sign after 'lib' could be -is or -us; the ink doesn't separate them.",
+     "authority": null,
+     "rejected_rivals": [
+      "Libꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "la. [...1...]. ul",
+     "text": "la. [...1...]. ul",
+     "evidence": "unresolved",
+     "why": "Dot after the f/ſ is visible, so 'sal' fails; the f/ſ letter stays open.",
+     "authority": null,
+     "rejected_rivals": [
+      "la. sal"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "gene[...1...]",
+     "text": "gene[...1...]",
+     "evidence": "unresolved",
+     "why": "Last letter has an abbreviation stroke; in this hand c and t look alike.",
+     "authority": null,
+     "rejected_rivals": [
+      "genet"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "l. ful. l. p.",
+     "text": "[...1...]. ful. l. p.",
+     "evidence": "unresolved",
+     "why": "'l.' before 'p.' is clearly there. First stroke is shorter than that l: could be i or l.",
+     "authority": null,
+     "rejected_rivals": [
+      "i. ful. p."
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D5",
+     "line": 3,
+     "span": "de[...1...]",
+     "text": "de[...1...]",
+     "evidence": "unresolved",
+     "why": "Last letter with its flourish could be n, m or y.",
+     "authority": null,
+     "rejected_rivals": [
+      "den"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D6",
+     "line": "extra",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "'f.' and 'c.' are past the gutter and not on the checklist. '4.' is the C-sign, read in line 4.",
+     "authority": null,
+     "rejected_rivals": [
+      "f. / 4. / c."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 4,
+     "span": "[C-sign] patib[...1...]",
+     "text": "[C-sign] patib[...1...]",
+     "evidence": "unresolved",
+     "why": "C-sign is a paragraph mark, not an initial P. The suffix after 'b' could be -is or -us.",
+     "authority": null,
+     "rejected_rivals": [
+      "Patibꝰ"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D8",
+     "line": 4,
+     "span": "ccc[...2...]",
+     "text": "ccc[...2...]",
+     "evidence": "unresolved",
+     "why": "Two letters after 'ccc' have a stroke through them; the ink doesn't decide 's' with a mark.",
+     "authority": null,
+     "rejected_rivals": [
+      "ccc̃s"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D9",
+     "line": 4,
+     "span": "interlinear [...17...]",
+     "text": "interlinear [...17...]",
+     "evidence": "unresolved",
+     "why": "Interlinear ink (M17-M20) is clearly writing, so leaving it out is wrong. The cursive letters can't be read.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": 17
+    },
+    {
+     "id": "D10",
+     "line": 5,
+     "span": "ag[...1...]",
+     "text": "agi",
+     "evidence": "G",
+     "why": "After 'ag' there is one short stroke, so i. Cross and ff/s̾ stay open.",
+     "authority": null,
+     "rejected_rivals": [
+      "ag̾"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  11993,
+  13140,
+  27125
+ ],
+ "usd": 0.3216,
+ "protocol": "compact-fresh-adj"
+}

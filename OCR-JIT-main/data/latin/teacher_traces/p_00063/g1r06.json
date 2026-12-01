@@ -1,0 +1,234 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r06",
+ "unit": "g1r06",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r06: 1 line(s), 0 item(s).\n  L1: rows 44-71 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  1700\n  04-21\n  3-10 p.m.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [],\n\"blind\": [{\"line\": 1, \"text\": \"[...3...]o4-21 · 3-10 p.m.\", \"unresolved_spans\": [\"[...3...] at the start of the line: faint, broken strokes that could be digits or letters; the ink does not determine them\"]}],\n\"context_named\": \"This is not medieval writing. The ink is a thin, even pencil-like or ballpoint-like line. The shapes are modern Arabic numerals, with modern hyphens between them and a lower-case 'p.m.' that has full stops. It has no ductus of a 13th-14th century glossing hand and no notae. It reads as a modern date-and-time note, perhaps from a library, conservation or photography session, that was put in this margin. So no word can be checked against what a gloss would say, and the abbreviation, titulus and term-of-art inventories do not apply: none of these glyphs is an abbreviation, rubric or term of art. Following the standing order, the reading of medieval writing is EMPTY and the marks are recorded under unclassified_marks. The very faint grey traces above the line, around rows 5-30, have no letter structure I can make out. They look like residue from the painted-out neighbouring regions or show-through, not writing.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"\", \"unresolved_spans\": []}],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\"Region role is recorded as 'marginal-note', but the only legible ink is a modern note (numerals plus 'p.m.'), not a medieval gloss. The role assignment should be reviewed.\", \"No authority bank was consulted because there are no medieval letters to filter.\"],\n\"unclassified_marks\": [\"L1 (rows 44-71): a modern note reading '[...3...]o4-21 · 3-10 p.m.'. It is probably a date and time. It is not medieval writing, so it is left out of the diplomatic reading.\", \"L1, start: about 3 faint glyphs before 'o4-21'. They are illegible to me; possibly digits.\", \"Above L1 (about rows 5-30): faint grey traces with no letter forms. They are not writing; probably residue from the painting-out or show-through.\"],\n\"ink_checklist\": {\"lines\": [\"L1 (rows 44-71): read as the modern note '[...3...]o4-21 · 3-10 p.m.'. It is not medieval writing, so the diplomatic reading is empty and the note goes to unclassified_marks.\"], \"items\": []},\n\"disagreements\": [\n{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...3...] (faint start of line)\", \"constrained\": \"(empty: not medieval)\", \"second_seat\": \"1700\", \"why_it_differs\": \"The second reader gives four definite digits as a separate line. I see only about 3 faint glyphs on the same baseline as 'o4-21' and cannot determine them. This needs a close look at the line: the glyph count and whether it is a separate line.\"},\n{\"id\": \"D2\", \"line\": 1, \"blind\": \"o4-21\", \"constrained\": \"(empty)\", \"second_seat\": \"04-21\", \"why_it_differs\": \"The first glyph could be a letter 'o' or the digit '0'. In a numeric note '0' is more likely, but I read the shape without context. The two readings also split the line differently: the second reader gives three lines where the checklist records one.\"},\n{\"id\": \"D3\", \"line\": 1, \"blind\": \"· 3-10 p.m.\", \"constrained\": \"(empty)\", \"second_seat\": \"3-10 p.m.\", \"why_it_differs\": \"The second reader leaves out the raised dot between the groups, which I see as a separator mark.\"},\n{\"id\": \"D4\", \"line\": 1, \"blind\": \"(letters recorded)\", \"constrained\": \"empty reading; marks moved to unclassified_marks\", \"second_seat\": \"a three-line transcription treated as content\", \"why_it_differs\": \"Under the standing order, a region with no medieval writing gets an empty reading. The second reader treats the modern note as the text of the region.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00063 (role recorded: marginal-note).\nINK CHECKLIST for g1r06: 1 line(s), 0 item(s).\n  L1: rows 44-71 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...3...] (faint start of line)\", \"constrained\": \"(empty: not medieval)\", \"second_seat\": \"1700\", \"why_it_differs\": \"The second reader gives four definite digits as a separate line. I see only about 3 faint glyphs on the same baseline as 'o4-21' and cannot determine them. This needs a close look at the line: the glyph count and whether it is a separate line.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"o4-21\", \"constrained\": \"(empty)\", \"second_seat\": \"04-21\", \"why_it_differs\": \"The first glyph could be a letter 'o' or the digit '0'. In a numeric note '0' is more likely, but I read the shape without context. The two readings also split the line differently: the second reader gives three lines where the checklist records one.\"}, {\"id\": \"D3\", \"line\": 1, \"blind\": \"· 3-10 p.m.\", \"constrained\": \"(empty)\", \"second_seat\": \"3-10 p.m.\", \"why_it_differs\": \"The second reader leaves out the raised dot between the groups, which I see as a separator mark.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"(letters recorded)\", \"constrained\": \"empty reading; marks moved to unclassified_marks\", \"second_seat\": \"a three-line transcription treated as content\", \"why_it_differs\": \"Under the standing order, a region with no medieval writing gets an empty reading. The second reader treats the modern note as the text of the region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01UA8jfbAoxoz6YmVpNR7o5Z",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UA8jfbAoxoz6YmVpNR7o5Z",
+   "content": "line 1: rows 36-79, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r06__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at the magnified crop of line 1. The ink settles only one of the four items (D3). It does not settle the letters of D1 or D2, or whether D4's note is medieval or modern. None of the banks hold numerals or modern abbreviations, so I didn't use them to choose between readings.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...3...]\", \"text\": \"[...3...]\", \"evidence\": \"unresolved\", \"why\": \"About three very faint strokes on the same baseline as the rest; they belong to line 1. Letters cannot be made out.\", \"authority\": null, \"rejected_rivals\": [\"1700\", \"separate line\"], \"glyph_count\": 3},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"o4-21\", \"text\": \"[...5...]\", \"evidence\": \"unresolved\", \"why\": \"The first glyph could be o or 0, and the second is not clearly 4. No authority bank can choose.\", \"authority\": null, \"rejected_rivals\": [\"o4-21\", \"04-21\"], \"glyph_count\": 5},\n{\"id\": \"D3\", \"line\": 1, \"span\": \"· 3-10 p.m.\", \"text\": \"· 3-10 p.m.\", \"evidence\": \"G\", \"why\": \"The zoom clearly shows the raised dot separating the groups, so it stays.\", \"authority\": null, \"rejected_rivals\": [\"3-10 p.m.\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Ink is present, but its date cannot be shown from the ink, so I can't declare the region non-medieval. The line is not emptied.\", \"authority\": null, \"rejected_rivals\": [\"empty reading\", \"three-line transcription\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...3...]o4-21 · 3-10 p.m.",
+     "unresolved_spans": [
+      "[...3...] at the start of the line: faint, broken strokes that could be digits or letters; the ink does not determine them"
+     ]
+    }
+   ],
+   "context_named": "This is not medieval writing. The ink is a thin, even pencil-like or ballpoint-like line. The shapes are modern Arabic numerals, with modern hyphens between them and a lower-case 'p.m.' that has full stops. It has no ductus of a 13th-14th century glossing hand and no notae. It reads as a modern date-and-time note, perhaps from a library, conservation or photography session, that was put in this margin. So no word can be checked against what a gloss would say, and the abbreviation, titulus and term-of-art inventories do not apply: none of these glyphs is an abbreviation, rubric or term of art. Following the standing order, the reading of medieval writing is EMPTY and the marks are recorded under unclassified_marks. The very faint grey traces above the line, around rows 5-30, have no letter structure I can make out. They look like residue from the painted-out neighbouring regions or show-through, not writing.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "Region role is recorded as 'marginal-note', but the only legible ink is a modern note (numerals plus 'p.m.'), not a medieval gloss. The role assignment should be reviewed.",
+    "No authority bank was consulted because there are no medieval letters to filter."
+   ],
+   "unclassified_marks": [
+    "L1 (rows 44-71): a modern note reading '[...3...]o4-21 · 3-10 p.m.'. It is probably a date and time. It is not medieval writing, so it is left out of the diplomatic reading.",
+    "L1, start: about 3 faint glyphs before 'o4-21'. They are illegible to me; possibly digits.",
+    "Above L1 (about rows 5-30): faint grey traces with no letter forms. They are not writing; probably residue from the painting-out or show-through."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 (rows 44-71): read as the modern note '[...3...]o4-21 · 3-10 p.m.'. It is not medieval writing, so the diplomatic reading is empty and the note goes to unclassified_marks."
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...3...] (faint start of line)",
+     "constrained": "(empty: not medieval)",
+     "second_seat": "1700",
+     "why_it_differs": "The second reader gives four definite digits as a separate line. I see only about 3 faint glyphs on the same baseline as 'o4-21' and cannot determine them. This needs a close look at the line: the glyph count and whether it is a separate line."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "o4-21",
+     "constrained": "(empty)",
+     "second_seat": "04-21",
+     "why_it_differs": "The first glyph could be a letter 'o' or the digit '0'. In a numeric note '0' is more likely, but I read the shape without context. The two readings also split the line differently: the second reader gives three lines where the checklist records one."
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "blind": "· 3-10 p.m.",
+     "constrained": "(empty)",
+     "second_seat": "3-10 p.m.",
+     "why_it_differs": "The second reader leaves out the raised dot between the groups, which I see as a separator mark."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "(letters recorded)",
+     "constrained": "empty reading; marks moved to unclassified_marks",
+     "second_seat": "a three-line transcription treated as content",
+     "why_it_differs": "Under the standing order, a region with no medieval writing gets an empty reading. The second reader treats the modern note as the text of the region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...3...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "About three very faint strokes on the same baseline as the rest; they belong to line 1. Letters cannot be made out.",
+     "authority": null,
+     "rejected_rivals": [
+      "1700",
+      "separate line"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "o4-21",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "The first glyph could be o or 0, and the second is not clearly 4. No authority bank can choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "o4-21",
+      "04-21"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D3",
+     "line": 1,
+     "span": "· 3-10 p.m.",
+     "text": "· 3-10 p.m.",
+     "evidence": "G",
+     "why": "The zoom clearly shows the raised dot separating the groups, so it stays.",
+     "authority": null,
+     "rejected_rivals": [
+      "3-10 p.m."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Ink is present, but its date cannot be shown from the ink, so I can't declare the region non-medieval. The line is not emptied.",
+     "authority": null,
+     "rejected_rivals": [
+      "empty reading",
+      "three-line transcription"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  1984,
+  3116,
+  5386
+ ],
+ "usd": 0.0724,
+ "protocol": "compact-fresh-adj"
+}

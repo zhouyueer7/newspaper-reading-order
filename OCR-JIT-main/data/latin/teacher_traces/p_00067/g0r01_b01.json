@@ -1,0 +1,760 @@
+{
+ "leaf": "p_00067",
+ "region": "g0r01",
+ "unit": "g0r01_b01",
+ "first_line": 1,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00067 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 1 item(s).\n  L1: rows 8-80 of the image; 17 small stroke(s) just off the line\n  L2: rows 80-134 of the image; 3 small stroke(s) just off the line\n  L3: rows 134-177 of the image; 1 small stroke(s) just off the line\n  L4: rows 177-216 of the image\n  L5: rows 216-260 of the image\n  L6: rows 260-303 of the image; 1 small stroke(s) just off the line\n  L7: rows 303-346 of the image; 1 small stroke(s) just off the line\n  L8: rows 346-390 of the image\n  M1: isolated, at x 722-733, y 5-24 (69% across, 1% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  obulimna i\n  namqƺ ẽ ut inmanissima i\n  sacilegia par pene magni\n  do peellat scientibꝰ modē ā\n  toribꝰ punciarum eorum\n  qƺ apparicionibꝰ defen sōibꝰ\n  etiam cuntacum q̄ sic a que\n  les is huimodi religio si ssiā\n  scīonę custodiendar decūmu\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 3,
+   "tool_calls": [
+    {
+     "id": "toolu_01WeCfsC7GeiypaoViSBAVhx",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\ua751pellat\"}"
+     }
+    },
+    {
+     "id": "toolu_014WGvtRtE6MfJRSti19ztiB",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"q\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_014eo6fmq8M8wux6cKfGKmCA",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"defens\\u014dib\\ua770\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WeCfsC7GeiypaoViSBAVhx",
+   "content": "{\"query\": \"ꝑpellat\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014WGvtRtE6MfJRSti19ztiB",
+   "content": "{\"query\": \"q̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"Q\", \"expansions\": [\"Quintus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"Q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quem\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": null}, {\"characters\": \"q\", \"expansions\": [\"quae\", \"quaestio\", \"quatenus\", \"quondam\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"q\", \"expansions\": [\"...que\"], \"mark_layer\": \"above:1|groundline:5\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014eo6fmq8M8wux6cKfGKmCA",
+   "content": "{\"query\": \"defensōibꝰ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":2,\"word\":\"namq3\",\"mark\":\"3-shaped sign (ƺ) after q\",\"position\":\"on the line, after the last letter\"},{\"line\":2,\"word\":\"ẽ\",\"mark\":\"horizontal stroke over e\",\"position\":\"above\"},{\"line\":3,\"word\":\"sacilegia\",\"mark\":\"small strokes between 'a' and 'ci' (possible interlinear r)\",\"position\":\"above, between lines 2 and 3\"},{\"line\":3,\"word\":\"par\",\"mark\":\"possible stroke on the r\",\"position\":\"above/attached; uncertain\"},{\"line\":4,\"word\":\"ꝑpellat\",\"mark\":\"bar through the descender of the first p (per)\",\"position\":\"through the descender\"},{\"line\":4,\"word\":\"scientibꝰ\",\"mark\":\"9-shaped sign (ꝰ) after b\",\"position\":\"raised, after the last letter\"},{\"line\":4,\"word\":\"mod[ ]a\",\"mark\":\"stroke over the final letters\",\"position\":\"above\"},{\"line\":5,\"word\":\"toribꝰ\",\"mark\":\"ꝰ after b\",\"position\":\"raised\"},{\"line\":5,\"word\":\"puinciarum\",\"mark\":\"possible stroke on the p\",\"position\":\"uncertain\"},{\"line\":6,\"word\":\"q3\",\"mark\":\"3-shaped sign after q\",\"position\":\"on the line\"},{\"line\":6,\"word\":\"apparitionibꝰ\",\"mark\":\"ꝰ after b\",\"position\":\"raised\"},{\"line\":6,\"word\":\"defen soibꝰ\",\"mark\":\"stroke over o; ꝰ after b\",\"position\":\"above; raised\"},{\"line\":7,\"word\":\"q̄\",\"mark\":\"stroke over q\",\"position\":\"above\"},{\"line\":8,\"word\":\"huimodi\",\"mark\":\"possible stroke over 'hui' (missing 'us')\",\"position\":\"above; faint\"}],\n\"blind\":[{\"line\":1,\"text\":\"[...9...] [...4...] [...6...] [...8...] [...7...] [...4...]\",\"unresolved_spans\":[\"small, faint two-tier interlinear gloss; the upper tier looks roughly like 'obul i vlna i … re i M ie', but its letters are not fixed\"]},{\"line\":2,\"text\":\"namq3 ẽ ut hmanissima i\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"sacilegia par pene magniai\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"do ꝑpellat. Scientibꝰ moca ī\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"toribꝰ puinciarum eorum\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"q3 appariuonibꝰ defen soibꝰ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"etiam ciuitatum q̄ sicaque\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"legis huimodi religiosissia\",\"unresolved_spans\":[]}],\n\"context_named\":\"A legal text in Latin with a gloss in the upper margin. It is a constitution about sacrilegia, provincial governors, their officials, defensores of cities, and the custody of law. I did not identify which title of the Corpus it comes from and did not consult any printed edition.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"[...9...] [...4...] [...6...] [...8...] [...7...] [...4...]\",\"unresolved_spans\":[\"gloss block, letters not determined\"]},{\"line\":2,\"text\":\"namqƺ ẽ ut i[...1...]manissima i\",\"unresolved_spans\":[\"the second letter of 'i?manissima' is not determined: the ink admits h or in / im\"]},{\"line\":3,\"text\":\"sacilegia par pene magniai\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"do ꝑpellat. Scientibꝰ mod[...1...]ā\",\"unresolved_spans\":[\"the letter after 'mod' is not determined (c or e)\"]},{\"line\":5,\"text\":\"toribꝰ puinciarum eorum\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"qƺ apparitionibꝰ defen sōibꝰ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"etiam ciuitatum q̄ sicaque\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"legis huimodi religiosissi[...1...]\",\"unresolved_spans\":[\"the last letter is a; it may carry a stroke (ā), which I cannot confirm\"]}],\n\"expansion\":[{\"line\":2,\"form\":\"namqƺ\",\"expanded\":\"namque\"},{\"line\":2,\"form\":\"ẽ\",\"expanded\":\"est\"},{\"line\":4,\"form\":\"ꝑpellat\",\"expanded\":\"perpellat\"},{\"line\":4,\"form\":\"Scientibꝰ\",\"expanded\":\"scientibus\"},{\"line\":5,\"form\":\"toribꝰ\",\"expanded\":\"toribus (end of mod-…-toribus, split across lines 4-5)\"},{\"line\":6,\"form\":\"qƺ\",\"expanded\":\"que\"},{\"line\":6,\"form\":\"apparitionibꝰ\",\"expanded\":\"apparitionibus\"},{\"line\":6,\"form\":\"defen sōibꝰ\",\"expanded\":\"defensoribus? (the ō stands for the missing r; the letters are not fully certain)\"},{\"line\":7,\"form\":\"q̄\",\"expanded\":\"[ambiguous: que / quae / quem; left unexpanded]\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"lookup_abbreviation: the whole word 'ꝑpellat' is not in the inventory; I relied only on the letter shapes for the 'per' p, so this is a FLAG\",\"lookup_abbreviation: 'defensōibꝰ' is not in the inventory; the expansion to defensoribus is NOT confirmed\",\"q̄ admits que / quae / quem in the inventory; I left it unexpanded\",\"line 3 'sacilegia': there are strokes above it that may be an interlinear r correction (sacrilegia), but I did not adopt it\",\"line 5 'puinciarum': the context expects 'prouinciarum', but I see no abbreviation mark on the p in the ink\"],\n\"unclassified_marks\":[\"Right margin beside line 2: a curled 'c~'-like stroke, possibly a nota or paragraph sign; not read as text\",\"Right margin beside line 3: three short strokes ('=' and ';'); not read as text\",\"M1 (x 722-733, y 5-24): a small figure shaped like an 8, possibly a later foliation numeral; not classified as text\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"read in line 1 as an undetermined two-tier gloss; the 17 small strokes belong to the gloss letters\"},{\"line\":2,\"answer\":\"read in line 2; nothing just off the line beyond the marginal sign noted in unclassified_marks\"},{\"line\":3,\"answer\":\"3 small strokes: attached to 'sacilegia' as possible interlinear r strokes above it (the marginal strokes are listed separately)\"},{\"line\":4,\"answer\":\"1 small stroke: attached to 'mod_ā' as an abbreviation stroke\"},{\"line\":5,\"answer\":\"read in line 5\"},{\"line\":6,\"answer\":\"read in line 6\"},{\"line\":7,\"answer\":\"1 small stroke: attached to 'q' as q̄\"},{\"line\":8,\"answer\":\"1 small stroke: attached to 'huimodi' or to the final a as a possible abbreviation stroke\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"not writing: probably a later foliation numeral or similar mark, shaped like an 8\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":2,\"blind\":\"hmanissima\",\"constrained\":\"i[...1...]manissima\",\"second_seat\":\"inmanissima\",\"why_it_differs\":\"The first strokes are ambiguous between h and in/im.\"},{\"id\":\"D2\",\"line\":4,\"blind\":\"do ꝑpellat\",\"constrained\":\"do ꝑpellat\",\"second_seat\":\"do peellat\",\"why_it_differs\":\"I read a 'per' bar through the first p; the second seat reads 'pe'.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"moca ī\",\"constrained\":\"mod[...1...]ā\",\"second_seat\":\"modē ā\",\"why_it_differs\":\"The letters after 'mo' and the stroke placement are ambiguous.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"puinciarum\",\"constrained\":\"puinciarum\",\"second_seat\":\"punciarum\",\"why_it_differs\":\"The two readers count the minims after p differently (ui vs u).\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"appariuonibꝰ\",\"constrained\":\"apparitionibꝰ\",\"second_seat\":\"apparicionibꝰ\",\"why_it_differs\":\"The ti / c / u letter forms are ambiguous.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"defen soibꝰ\",\"constrained\":\"defen sōibꝰ\",\"second_seat\":\"defen sōibꝰ\",\"why_it_differs\":\"In the blind pass I did not record the stroke over the o.\"},{\"id\":\"D7\",\"line\":7,\"blind\":\"ciuitatum q̄ sicaque\",\"constrained\":\"ciuitatum q̄ sicaque\",\"second_seat\":\"cuntacum q̄ sic a que\",\"why_it_differs\":\"The two readers split the minims differently (ciuit- vs cunt-) and disagree on word division.\"},{\"id\":\"D8\",\"line\":8,\"blind\":\"legis huimodi religiosissia\",\"constrained\":\"legis huimodi religiosissi[...1...]\",\"second_seat\":\"les is huimodi religio si ssiā\",\"why_it_differs\":\"The readers disagree on the g in 'legis', on word division, and on whether the final a carries a stroke.\"},{\"id\":\"D9\",\"line\":1,\"blind\":\"undetermined gloss\",\"constrained\":\"undetermined gloss\",\"second_seat\":\"obulimna i\",\"why_it_differs\":\"The second seat committed to a reading of the faint gloss; I declared it a gap.\"},{\"id\":\"D10\",\"line\":9,\"blind\":\"(no line)\",\"constrained\":\"(no line)\",\"second_seat\":\"scīonę custodiendar decūmu\",\"why_it_differs\":\"The checklist has 8 lines; the second seat's line 9 is not in this image region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 3
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 1-8 of the 45-line region g0r01 of leaf p_00067 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r01_b01: 8 line(s), 1 item(s).\n  L1: rows 8-80 of the image; 17 small stroke(s) just off the line\n  L2: rows 80-134 of the image; 3 small stroke(s) just off the line\n  L3: rows 134-177 of the image; 1 small stroke(s) just off the line\n  L4: rows 177-216 of the image\n  L5: rows 216-260 of the image\n  L6: rows 260-303 of the image; 1 small stroke(s) just off the line\n  L7: rows 303-346 of the image; 1 small stroke(s) just off the line\n  L8: rows 346-390 of the image\n  M1: isolated, at x 722-733, y 5-24 (69% across, 1% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 2, \"blind\": \"hmanissima\", \"constrained\": \"i[...1...]manissima\", \"second_seat\": \"inmanissima\", \"why_it_differs\": \"The first strokes are ambiguous between h and in/im.\"}, {\"id\": \"D2\", \"line\": 4, \"blind\": \"do ꝑpellat\", \"constrained\": \"do ꝑpellat\", \"second_seat\": \"do peellat\", \"why_it_differs\": \"I read a 'per' bar through the first p; the second seat reads 'pe'.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"moca ī\", \"constrained\": \"mod[...1...]ā\", \"second_seat\": \"modē ā\", \"why_it_differs\": \"The letters after 'mo' and the stroke placement are ambiguous.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"puinciarum\", \"constrained\": \"puinciarum\", \"second_seat\": \"punciarum\", \"why_it_differs\": \"The two readers count the minims after p differently (ui vs u).\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"appariuonibꝰ\", \"constrained\": \"apparitionibꝰ\", \"second_seat\": \"apparicionibꝰ\", \"why_it_differs\": \"The ti / c / u letter forms are ambiguous.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"defen soibꝰ\", \"constrained\": \"defen sōibꝰ\", \"second_seat\": \"defen sōibꝰ\", \"why_it_differs\": \"In the blind pass I did not record the stroke over the o.\"}, {\"id\": \"D7\", \"line\": 7, \"blind\": \"ciuitatum q̄ sicaque\", \"constrained\": \"ciuitatum q̄ sicaque\", \"second_seat\": \"cuntacum q̄ sic a que\", \"why_it_differs\": \"The two readers split the minims differently (ciuit- vs cunt-) and disagree on word division.\"}, {\"id\": \"D8\", \"line\": 8, \"blind\": \"legis huimodi religiosissia\", \"constrained\": \"legis huimodi religiosissi[...1...]\", \"second_seat\": \"les is huimodi religio si ssiā\", \"why_it_differs\": \"The readers disagree on the g in 'legis', on word division, and on whether the final a carries a stroke.\"}, {\"id\": \"D9\", \"line\": 1, \"blind\": \"undetermined gloss\", \"constrained\": \"undetermined gloss\", \"second_seat\": \"obulimna i\", \"why_it_differs\": \"The second seat committed to a reading of the faint gloss; I declared it a gap.\"}, {\"id\": \"D10\", \"line\": 9, \"blind\": \"(no line)\", \"constrained\": \"(no line)\", \"second_seat\": \"scīonę custodiendar decūmu\", \"why_it_differs\": \"The checklist has 8 lines; the second seat's line 9 is not in this image region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Qb59sjzFrGSP7zmisy8K5F",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_016rpwTL7VJwPcboxSVTXY5p",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_019PLWoP11DWXNFCvrcJaDeV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01QiL1eBEABZJxeXtwBsLu9h",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_014P8ArK48SvzgJnP7PzjoKQ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01LziykwvkMkCcFssNMtKry3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    },
+    {
+     "id": "toolu_01BjkccoK5dvhxG9DJdNoLWM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Qb59sjzFrGSP7zmisy8K5F",
+   "content": "line 2: rows 72-142, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016rpwTL7VJwPcboxSVTXY5p",
+   "content": "line 4: rows 169-224, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019PLWoP11DWXNFCvrcJaDeV",
+   "content": "line 5: rows 208-268, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QiL1eBEABZJxeXtwBsLu9h",
+   "content": "line 6: rows 252-311, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014P8ArK48SvzgJnP7PzjoKQ",
+   "content": "line 7: rows 295-354, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LziykwvkMkCcFssNMtKry3",
+   "content": "line 8: rows 338-398, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BjkccoK5dvhxG9DJdNoLWM",
+   "content": "line 1: rows 0-88, magnified x1.53; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom6.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00067/g0r01_b01__adj__zoom7.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"i[...1...]manissima\", \"text\": \"hmanissima\", \"evidence\": \"G\", \"why\": \"The first stroke after 'ut' has an ascender that rises above x-height and curls, which fits h, not i/n.\", \"authority\": null, \"rejected_rivals\": [\"inmanissima\"], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 3, \"span\": \"do ꝑpellat\", \"text\": \"do ꝑpellat\", \"evidence\": \"G\", \"why\": \"The second letter has a descender, so it is p, not e. A bar crosses the first p's descender.\", \"authority\": null, \"rejected_rivals\": [\"do peellat\"], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 3, \"span\": \"mod[...1...]ā\", \"text\": \"mo[...3...]\", \"evidence\": \"unresolved\", \"why\": \"The letters after 'mo' could be c/d, and the stroke could be over i or a. The ink settles neither.\", \"authority\": null, \"rejected_rivals\": [\"moca ī\", \"modē ā\"], \"glyph_count\": 3}, {\"id\": \"D4\", \"line\": 4, \"span\": \"puinciarum\", \"text\": \"puinciarum\", \"evidence\": \"G\", \"why\": \"There are five minims after p before c, which gives u+i+n. 'pun' would have only four.\", \"authority\": null, \"rejected_rivals\": [\"punciarum\"], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 5, \"span\": \"apparitionibꝰ\", \"text\": \"appari[...2...]onibꝰ\", \"evidence\": \"unresolved\", \"why\": \"Here t and c have the same shape. Both ti and ci are valid spellings, so the ink cannot choose.\", \"authority\": null, \"rejected_rivals\": [\"apparitionibꝰ\", \"apparicionibꝰ\", \"appariuonibꝰ\"], \"glyph_count\": 2}, {\"id\": \"D6\", \"line\": 5, \"span\": \"defen sōibꝰ\", \"text\": \"defen sōibꝰ\", \"evidence\": \"G\", \"why\": \"A clear stroke over the o shows in the magnified view.\", \"authority\": null, \"rejected_rivals\": [\"defen soibꝰ\"], \"glyph_count\": null}, {\"id\": \"D7\", \"line\": 6, \"span\": \"ciuitatum\", \"text\": \"[...9...]\", \"evidence\": \"unresolved\", \"why\": \"The minim count fits both ciuit- and cunt-, and the t/c shapes cannot be told apart. The letters stay joined as 'sicaque'.\", \"authority\": null, \"rejected_rivals\": [\"ciuitatum\", \"cuntacum\"], \"glyph_count\": 9}, {\"id\": \"D8\", \"line\": 7, \"span\": \"legis huimodi religiosissi[...1...]\", \"text\": \"legis huimodi religiosissi[...1...]\", \"evidence\": \"G\", \"why\": \"The g in 'legis' is the same shape as the g in 'religio-'. The final letter has no clear stroke, so it stays a one-glyph gap.\", \"authority\": null, \"rejected_rivals\": [\"les is\", \"religio si ssiā\"], \"glyph_count\": 1}, {\"id\": \"D9\", \"line\": 1, \"span\": \"undetermined gloss\", \"text\": \"[...9...]\", \"evidence\": \"unresolved\", \"why\": \"The interlinear gloss is faint and partly erased. Its letters cannot be read reliably.\", \"authority\": null, \"rejected_rivals\": [\"obulimna i\"], \"glyph_count\": 9}, {\"id\": \"D10\", \"line\": 8, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The region has only eight lines. Nothing below line 8 belongs to this image.\", \"authority\": null, \"rejected_rivals\": [\"scīonę custodiendar decūmu\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "word": "namq3",
+     "mark": "3-shaped sign (ƺ) after q",
+     "position": "on the line, after the last letter"
+    },
+    {
+     "line": 2,
+     "word": "ẽ",
+     "mark": "horizontal stroke over e",
+     "position": "above"
+    },
+    {
+     "line": 3,
+     "word": "sacilegia",
+     "mark": "small strokes between 'a' and 'ci' (possible interlinear r)",
+     "position": "above, between lines 2 and 3"
+    },
+    {
+     "line": 3,
+     "word": "par",
+     "mark": "possible stroke on the r",
+     "position": "above/attached; uncertain"
+    },
+    {
+     "line": 4,
+     "word": "ꝑpellat",
+     "mark": "bar through the descender of the first p (per)",
+     "position": "through the descender"
+    },
+    {
+     "line": 4,
+     "word": "scientibꝰ",
+     "mark": "9-shaped sign (ꝰ) after b",
+     "position": "raised, after the last letter"
+    },
+    {
+     "line": 4,
+     "word": "mod[ ]a",
+     "mark": "stroke over the final letters",
+     "position": "above"
+    },
+    {
+     "line": 5,
+     "word": "toribꝰ",
+     "mark": "ꝰ after b",
+     "position": "raised"
+    },
+    {
+     "line": 5,
+     "word": "puinciarum",
+     "mark": "possible stroke on the p",
+     "position": "uncertain"
+    },
+    {
+     "line": 6,
+     "word": "q3",
+     "mark": "3-shaped sign after q",
+     "position": "on the line"
+    },
+    {
+     "line": 6,
+     "word": "apparitionibꝰ",
+     "mark": "ꝰ after b",
+     "position": "raised"
+    },
+    {
+     "line": 6,
+     "word": "defen soibꝰ",
+     "mark": "stroke over o; ꝰ after b",
+     "position": "above; raised"
+    },
+    {
+     "line": 7,
+     "word": "q̄",
+     "mark": "stroke over q",
+     "position": "above"
+    },
+    {
+     "line": 8,
+     "word": "huimodi",
+     "mark": "possible stroke over 'hui' (missing 'us')",
+     "position": "above; faint"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...9...] [...4...] [...6...] [...8...] [...7...] [...4...]",
+     "unresolved_spans": [
+      "small, faint two-tier interlinear gloss; the upper tier looks roughly like 'obul i vlna i … re i M ie', but its letters are not fixed"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "namq3 ẽ ut hmanissima i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "sacilegia par pene magniai",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "do ꝑpellat. Scientibꝰ moca ī",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "toribꝰ puinciarum eorum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "q3 appariuonibꝰ defen soibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "etiam ciuitatum q̄ sicaque",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "legis huimodi religiosissia",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A legal text in Latin with a gloss in the upper margin. It is a constitution about sacrilegia, provincial governors, their officials, defensores of cities, and the custody of law. I did not identify which title of the Corpus it comes from and did not consult any printed edition.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...9...] [...4...] [...6...] [...8...] [...7...] [...4...]",
+     "unresolved_spans": [
+      "gloss block, letters not determined"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "namqƺ ẽ ut i[...1...]manissima i",
+     "unresolved_spans": [
+      "the second letter of 'i?manissima' is not determined: the ink admits h or in / im"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "sacilegia par pene magniai",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "do ꝑpellat. Scientibꝰ mod[...1...]ā",
+     "unresolved_spans": [
+      "the letter after 'mod' is not determined (c or e)"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "toribꝰ puinciarum eorum",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "qƺ apparitionibꝰ defen sōibꝰ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "etiam ciuitatum q̄ sicaque",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "legis huimodi religiosissi[...1...]",
+     "unresolved_spans": [
+      "the last letter is a; it may carry a stroke (ā), which I cannot confirm"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "namqƺ",
+     "expanded": "namque"
+    },
+    {
+     "line": 2,
+     "form": "ẽ",
+     "expanded": "est"
+    },
+    {
+     "line": 4,
+     "form": "ꝑpellat",
+     "expanded": "perpellat"
+    },
+    {
+     "line": 4,
+     "form": "Scientibꝰ",
+     "expanded": "scientibus"
+    },
+    {
+     "line": 5,
+     "form": "toribꝰ",
+     "expanded": "toribus (end of mod-…-toribus, split across lines 4-5)"
+    },
+    {
+     "line": 6,
+     "form": "qƺ",
+     "expanded": "que"
+    },
+    {
+     "line": 6,
+     "form": "apparitionibꝰ",
+     "expanded": "apparitionibus"
+    },
+    {
+     "line": 6,
+     "form": "defen sōibꝰ",
+     "expanded": "defensoribus? (the ō stands for the missing r; the letters are not fully certain)"
+    },
+    {
+     "line": 7,
+     "form": "q̄",
+     "expanded": "[ambiguous: que / quae / quem; left unexpanded]"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation: the whole word 'ꝑpellat' is not in the inventory; I relied only on the letter shapes for the 'per' p, so this is a FLAG",
+    "lookup_abbreviation: 'defensōibꝰ' is not in the inventory; the expansion to defensoribus is NOT confirmed",
+    "q̄ admits que / quae / quem in the inventory; I left it unexpanded",
+    "line 3 'sacilegia': there are strokes above it that may be an interlinear r correction (sacrilegia), but I did not adopt it",
+    "line 5 'puinciarum': the context expects 'prouinciarum', but I see no abbreviation mark on the p in the ink"
+   ],
+   "unclassified_marks": [
+    "Right margin beside line 2: a curled 'c~'-like stroke, possibly a nota or paragraph sign; not read as text",
+    "Right margin beside line 3: three short strokes ('=' and ';'); not read as text",
+    "M1 (x 722-733, y 5-24): a small figure shaped like an 8, possibly a later foliation numeral; not classified as text"
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1 as an undetermined two-tier gloss; the 17 small strokes belong to the gloss letters"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2; nothing just off the line beyond the marginal sign noted in unclassified_marks"
+     },
+     {
+      "line": 3,
+      "answer": "3 small strokes: attached to 'sacilegia' as possible interlinear r strokes above it (the marginal strokes are listed separately)"
+     },
+     {
+      "line": 4,
+      "answer": "1 small stroke: attached to 'mod_ā' as an abbreviation stroke"
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6"
+     },
+     {
+      "line": 7,
+      "answer": "1 small stroke: attached to 'q' as q̄"
+     },
+     {
+      "line": 8,
+      "answer": "1 small stroke: attached to 'huimodi' or to the final a as a possible abbreviation stroke"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: probably a later foliation numeral or similar mark, shaped like an 8"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 2,
+     "blind": "hmanissima",
+     "constrained": "i[...1...]manissima",
+     "second_seat": "inmanissima",
+     "why_it_differs": "The first strokes are ambiguous between h and in/im."
+    },
+    {
+     "id": "D2",
+     "line": 4,
+     "blind": "do ꝑpellat",
+     "constrained": "do ꝑpellat",
+     "second_seat": "do peellat",
+     "why_it_differs": "I read a 'per' bar through the first p; the second seat reads 'pe'."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "moca ī",
+     "constrained": "mod[...1...]ā",
+     "second_seat": "modē ā",
+     "why_it_differs": "The letters after 'mo' and the stroke placement are ambiguous."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "puinciarum",
+     "constrained": "puinciarum",
+     "second_seat": "punciarum",
+     "why_it_differs": "The two readers count the minims after p differently (ui vs u)."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "appariuonibꝰ",
+     "constrained": "apparitionibꝰ",
+     "second_seat": "apparicionibꝰ",
+     "why_it_differs": "The ti / c / u letter forms are ambiguous."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "defen soibꝰ",
+     "constrained": "defen sōibꝰ",
+     "second_seat": "defen sōibꝰ",
+     "why_it_differs": "In the blind pass I did not record the stroke over the o."
+    },
+    {
+     "id": "D7",
+     "line": 7,
+     "blind": "ciuitatum q̄ sicaque",
+     "constrained": "ciuitatum q̄ sicaque",
+     "second_seat": "cuntacum q̄ sic a que",
+     "why_it_differs": "The two readers split the minims differently (ciuit- vs cunt-) and disagree on word division."
+    },
+    {
+     "id": "D8",
+     "line": 8,
+     "blind": "legis huimodi religiosissia",
+     "constrained": "legis huimodi religiosissi[...1...]",
+     "second_seat": "les is huimodi religio si ssiā",
+     "why_it_differs": "The readers disagree on the g in 'legis', on word division, and on whether the final a carries a stroke."
+    },
+    {
+     "id": "D9",
+     "line": 1,
+     "blind": "undetermined gloss",
+     "constrained": "undetermined gloss",
+     "second_seat": "obulimna i",
+     "why_it_differs": "The second seat committed to a reading of the faint gloss; I declared it a gap."
+    },
+    {
+     "id": "D10",
+     "line": 9,
+     "blind": "(no line)",
+     "constrained": "(no line)",
+     "second_seat": "scīonę custodiendar decūmu",
+     "why_it_differs": "The checklist has 8 lines; the second seat's line 9 is not in this image region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "i[...1...]manissima",
+     "text": "hmanissima",
+     "evidence": "G",
+     "why": "The first stroke after 'ut' has an ascender that rises above x-height and curls, which fits h, not i/n.",
+     "authority": null,
+     "rejected_rivals": [
+      "inmanissima"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 3,
+     "span": "do ꝑpellat",
+     "text": "do ꝑpellat",
+     "evidence": "G",
+     "why": "The second letter has a descender, so it is p, not e. A bar crosses the first p's descender.",
+     "authority": null,
+     "rejected_rivals": [
+      "do peellat"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "mod[...1...]ā",
+     "text": "mo[...3...]",
+     "evidence": "unresolved",
+     "why": "The letters after 'mo' could be c/d, and the stroke could be over i or a. The ink settles neither.",
+     "authority": null,
+     "rejected_rivals": [
+      "moca ī",
+      "modē ā"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "puinciarum",
+     "text": "puinciarum",
+     "evidence": "G",
+     "why": "There are five minims after p before c, which gives u+i+n. 'pun' would have only four.",
+     "authority": null,
+     "rejected_rivals": [
+      "punciarum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "apparitionibꝰ",
+     "text": "appari[...2...]onibꝰ",
+     "evidence": "unresolved",
+     "why": "Here t and c have the same shape. Both ti and ci are valid spellings, so the ink cannot choose.",
+     "authority": null,
+     "rejected_rivals": [
+      "apparitionibꝰ",
+      "apparicionibꝰ",
+      "appariuonibꝰ"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 5,
+     "span": "defen sōibꝰ",
+     "text": "defen sōibꝰ",
+     "evidence": "G",
+     "why": "A clear stroke over the o shows in the magnified view.",
+     "authority": null,
+     "rejected_rivals": [
+      "defen soibꝰ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "ciuitatum",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "The minim count fits both ciuit- and cunt-, and the t/c shapes cannot be told apart. The letters stay joined as 'sicaque'.",
+     "authority": null,
+     "rejected_rivals": [
+      "ciuitatum",
+      "cuntacum"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "span": "legis huimodi religiosissi[...1...]",
+     "text": "legis huimodi religiosissi[...1...]",
+     "evidence": "G",
+     "why": "The g in 'legis' is the same shape as the g in 'religio-'. The final letter has no clear stroke, so it stays a one-glyph gap.",
+     "authority": null,
+     "rejected_rivals": [
+      "les is",
+      "religio si ssiā"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D9",
+     "line": 1,
+     "span": "undetermined gloss",
+     "text": "[...9...]",
+     "evidence": "unresolved",
+     "why": "The interlinear gloss is faint and partly erased. Its letters cannot be read reliably.",
+     "authority": null,
+     "rejected_rivals": [
+      "obulimna i"
+     ],
+     "glyph_count": 9
+    },
+    {
+     "id": "D10",
+     "line": 8,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The region has only eight lines. Nothing below line 8 belongs to this image.",
+     "authority": null,
+     "rejected_rivals": [
+      "scīonę custodiendar decūmu"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  11011,
+  18274,
+  27418
+ ],
+ "usd": 0.4205,
+ "protocol": "compact-fresh-adj"
+}

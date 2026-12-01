@@ -1,0 +1,556 @@
+{
+ "leaf": "p_00062",
+ "region": "g1r06",
+ "unit": "g1r06_b07",
+ "first_line": 49,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 0 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image\n  L4: rows 111-146 of the image\n  L5: rows 146-179 of the image\n  L6: rows 179-211 of the image; 2 small stroke(s) just off the line\n  L7: rows 211-246 of the image\n  L8: rows 246-288 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ut in quātū\n  facere poſſit\n  dem prentur.\n  Jtem ubi ta\n  cite ſtipula\n  ta docem ſibet\n  rector intelli\n  gant. ut .c. de\n  riture. act̃ la.\n  inprim. acc.\n  off\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_012ET5dMbB47A5Um6ttM44uo",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de rei ux. act.\"}"
+     }
+    },
+    {
+     "id": "toolu_016ct7UEo14gQD1cfrXYSCeg",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pnetur\"}"
+     }
+    },
+    {
+     "id": "toolu_01Xsh5jfH32qh92HYCbeMF29",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"tacite stipulata dotem sibi reddi\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012ET5dMbB47A5Um6ttM44uo",
+   "content": "{\"query\": \"de rei ux. act.\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE REI VINDICATIONE\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"D 6.1\"]}, {\"rubric\": \"DE REI VINDICATIONE\", \"particle\": null, \"jaccard\": 0.4, \"quality\": \"running-head\", \"citations\": [\"C 3.32\"]}, {\"rubric\": \"iussu aut de in rem verso\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"C 4.26\"]}, {\"rubric\": \"Re iudicata\", \"particle\": \"de\", \"jaccard\": 0.333, \"quality\": \"ok\", \"citations\": [\"C 7.52\"]}, {\"rubric\": \"re iudicata\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 42.1\"]}], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ct7UEo14gQD1cfrXYSCeg",
+   "content": "{\"query\": \"pnetur\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Xsh5jfH32qh92HYCbeMF29",
+   "content": "{\"query\": \"tacite stipulata dotem sibi reddi\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"heredibus creditoris\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI UNUS EX PLURIBUS HEREDIBUS CREDITORIS VEL DEBITORIS PARTEM SUAM DEBIT! SOLVERIT VEL ACCEPERIT\", \"Si unus ex pluribus heredibus creditoris vel debitoris partem suam debiti solverit vel acceperit\"]}, {\"form\": \"stipulationibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE STIPULATIONIBUS PRAETORIIS\", \"Stipulationibus praetoriis\", \"inutilibus stipulationibus\"]}, {\"form\": \"fabricensibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE FABRICENSIBUS\", \"Fabricensibus\"]}, {\"form\": \"hereditatibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"hereditatibus\", \"hereditatibus quae\"]}, {\"form\": \"hereditariis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Actionibus hereditariis\"]}, {\"form\": \"adquisitione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Adquisitione per adrogationem\"]}, {\"form\": \"redhibitione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Aedilicio edicto et redhibitione et quanti minoris\"]}, {\"form\": \"thracensibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"Colonis thracensibus\"]}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}, {\"form\": \"ꝺ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 9}, {\"form\": \"ſıbı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}, {\"form\": \"ꝺı.\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 8}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible stroke on the 'p' of 'pnetur' (pro/per/prae type). I can't tell which type from the shape.\",\"position\":\"word 2, first letter\"},{\"line\":1,\"mark\":\"punctus after 'pnetur'\",\"position\":\"line end\"},{\"line\":4,\"mark\":\"possible abbreviation stroke on the final 'b' of 'sib'\",\"position\":\"line end\"},{\"line\":6,\"mark\":\"punctus after 'gant', puncti on both sides of 'C'\",\"position\":\"mid and end of line\"},{\"line\":6,\"mark\":\"stroke over or through 'C' (siglum for Codex)\",\"position\":\"word 3\"},{\"line\":7,\"mark\":\"punctus before 'rei'\",\"position\":\"line start\"},{\"line\":7,\"mark\":\"suspension stroke on 'ux'\",\"position\":\"word 2\"},{\"line\":7,\"mark\":\"suspension stroke on 'act'\",\"position\":\"word 3\"},{\"line\":7,\"mark\":\"'l.' and 'a.' as suspensions marked with puncti\",\"position\":\"line end\"},{\"line\":8,\"mark\":\"suspension on 'prim' with a punctus\",\"position\":\"word 2\"},{\"line\":8,\"mark\":\"suspension on 'acc' with a punctus\",\"position\":\"line end\"}],\n\"blind\":[{\"line\":1,\"text\":\"tam pnetur.\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"Jtem ubi ta\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"cite stipula\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ta dotem sib\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"reddi intelli\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"gant. ut .C. de\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\".rei ux. act. l. a.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"in prim. acc.\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss on a tacit stipulation for the return of the dowry, with a cross-reference to a Codex title on the dowry action, read as 'de rei ux(oriae) act(ione)'. The title bank refused to resolve this citation, so it stays unresolved. Line 1, 'tam pnetur', is not attested in the abbreviation inventory and is not expanded.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"tam [...6...]\",\"unresolved_spans\":[\"pnetur. (6 glyphs plus a punctus; the abbreviation is not attested)\"]},{\"line\":2,\"text\":\"Jtem ubi ta\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"cite ſtipula\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"ta dotem ſib\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"reddi intelli\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"gant. ut .C. de\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\".rei ux̄. act̄. l. a.\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"in prim. acc.\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":2,\"text\":\"Item ubi ta-\"},{\"line\":3,\"text\":\"cite stipula-\"},{\"line\":4,\"text\":\"ta dotem sib(i)\"},{\"line\":5,\"text\":\"reddi intelli-\"},{\"line\":6,\"text\":\"gant, ut C. de\"},{\"line\":7,\"text\":\"rei ux(oriae) act(ione) l. a.\"},{\"line\":8,\"text\":\"in prim(o)? acc(ursius)?\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1 'pnetur' is not in the abbreviation inventory and is left unresolved.\",\"L7 title lookup refused (margin 0.000). The rubric is reported as read, 'de rei ux. act.', with no citation.\",\"L8 expansions 'prim(o)' and 'acc(ursius)' are tentative.\",\"L4 'sib' may be 'sib(i)' with a mark, or a word broken across the line end. I did not check this with a bank.\"],\n\"unclassified_marks\":[\"L1: a small stroke right of the line, like '.''' (possibly a signe de renvoi). Not read as text.\",\"L2: a small mark right of the line, shaped like 'ꝑ' or a cross (possibly a signe de renvoi). Not read as text.\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'tam [...6...]'. The off-line stroke is a reference-type mark (see unclassified_marks).\",\"L2 read as 'Jtem ubi ta'. The off-line stroke is a marginal sign (see unclassified_marks).\",\"L3 read as 'cite ſtipula'.\",\"L4 read as 'ta dotem ſib'.\",\"L5 read as 'reddi intelli'.\",\"L6 read as 'gant. ut .C. de'. The 2 off-line strokes are taken as puncti, attached to 'gant' and 'C' / the start of L7. This is likely but not confirmed.\",\"L7 read as '.rei ux̄. act̄. l. a.'.\",\"L8 read as 'in prim. acc.'.\"],\"items\":[]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"ut in quātū / facere poſſit\",\"why_it_differs\":\"The second seat reads two lines above my L1. This region shows no ink there, only a cropped, painted-out band. Those lines are probably from the region above.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"tam pnetur.\",\"constrained\":\"tam [...6...]\",\"second_seat\":\"dem prentur.\",\"why_it_differs\":\"Two questions: whether the first word is 't-a-m' or 'd-e-m', and whether the second word is 'pnetur' or 'prentur' (the second seat adds an r). The second-word form is not attested in the inventory.\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"ta dotem sib\",\"constrained\":\"ta dotem ſib\",\"second_seat\":\"ta docem ſibet\",\"why_it_differs\":\"'dotem' against 'docem' turns on t versus c. The second seat also has an extra 'et' after 'sib', which I do not see in the ink.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"reddi intelli\",\"constrained\":\"reddi intelli\",\"second_seat\":\"rector intelli\",\"why_it_differs\":\"The first word is read differently: 'reddi' against 'rector'. The question is whether the letters are dd-i or ct-o-r.\"},{\"id\":\"D5\",\"line\":7,\"blind\":\".rei ux. act. l. a.\",\"constrained\":\".rei ux̄. act̄. l. a.\",\"second_seat\":\"riture. act̃ la.\",\"why_it_differs\":\"'rei ux.' against 'riture.' differs in the division of the minims and the punctus. 'l. a.' against 'la.' differs on whether there is a punctus between l and a.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"in prim. acc.\",\"constrained\":\"in prim. acc.\",\"second_seat\":\"inprim. acc. / off\",\"why_it_differs\":\"The second seat joins 'in prim' and adds a line 'off' that has no ink in this region.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 69-line region g1r06 of leaf p_00062 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r06_b07: 8 line(s), 0 item(s).\n  L1: rows 8-43 of the image; 1 small stroke(s) just off the line\n  L2: rows 43-77 of the image; 1 small stroke(s) just off the line\n  L3: rows 77-111 of the image\n  L4: rows 111-146 of the image\n  L5: rows 146-179 of the image\n  L6: rows 179-211 of the image; 2 small stroke(s) just off the line\n  L7: rows 211-246 of the image\n  L8: rows 246-288 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"ut in quātū / facere poſſit\", \"why_it_differs\": \"The second seat reads two lines above my L1. This region shows no ink there, only a cropped, painted-out band. Those lines are probably from the region above.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"tam pnetur.\", \"constrained\": \"tam [...6...]\", \"second_seat\": \"dem prentur.\", \"why_it_differs\": \"Two questions: whether the first word is 't-a-m' or 'd-e-m', and whether the second word is 'pnetur' or 'prentur' (the second seat adds an r). The second-word form is not attested in the inventory.\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"ta dotem sib\", \"constrained\": \"ta dotem ſib\", \"second_seat\": \"ta docem ſibet\", \"why_it_differs\": \"'dotem' against 'docem' turns on t versus c. The second seat also has an extra 'et' after 'sib', which I do not see in the ink.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"reddi intelli\", \"constrained\": \"reddi intelli\", \"second_seat\": \"rector intelli\", \"why_it_differs\": \"The first word is read differently: 'reddi' against 'rector'. The question is whether the letters are dd-i or ct-o-r.\"}, {\"id\": \"D5\", \"line\": 7, \"blind\": \".rei ux. act. l. a.\", \"constrained\": \".rei ux̄. act̄. l. a.\", \"second_seat\": \"riture. act̃ la.\", \"why_it_differs\": \"'rei ux.' against 'riture.' differs in the division of the minims and the punctus. 'l. a.' against 'la.' differs on whether there is a punctus between l and a.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"in prim. acc.\", \"constrained\": \"in prim. acc.\", \"second_seat\": \"inprim. acc. / off\", \"why_it_differs\": \"The second seat joins 'in prim' and adds a line 'off' that has no ink in this region.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016ZwsLBENHgowm3ehW4ePJo",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01LVUKZdECg7knJdcfyfUMZw",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01JV71VJPgDLXNbovGvh57pm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Wa6HuJU1GS2A2y6WkSwJGT",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01BuiU7L5Z5kxpUboFL2VBKV",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016ZwsLBENHgowm3ehW4ePJo",
+   "content": "line 1: rows 0-51, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LVUKZdECg7knJdcfyfUMZw",
+   "content": "line 4: rows 103-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JV71VJPgDLXNbovGvh57pm",
+   "content": "line 5: rows 138-187, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wa6HuJU1GS2A2y6WkSwJGT",
+   "content": "line 7: rows 203-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BuiU7L5Z5kxpUboFL2VBKV",
+   "content": "line 8: rows 238-296, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/g1r06_b07__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked lines 1, 4, 5, 7 and 8 under magnification and settled all six work items from the ink alone, without using the reference banks. D1 needed no zoom: the band above line 1 has been painted out and holds no ink. Five items keep the existing reading or add nothing. Two change the text: line 7 has no punctus between l and a (\"la.\"), and line 8 shows no gap between \"in\" and \"prim\". One flag: the inventory does not attest \"pnetur\", the form I take in D2, so it has not been checked against the abbreviation code.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"No ink above L1 in this region; painted-out band belongs to the region above. Nothing inserted.\", \"authority\": null, \"rejected_rivals\": [\"ut in quātū / facere poſſit\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"[...6...]\", \"text\": \"pnetur.\", \"evidence\": \"G\", \"why\": \"First letter is t with crossbar, not d. Second word reads p-n-e-t-ur with no r after p. Inventory does not attest this form.\", \"authority\": null, \"rejected_rivals\": [\"dem\", \"prentur\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"ta dotem ſib\", \"text\": \"ta dotem ſib\", \"evidence\": \"G\", \"why\": \"Third letter has a crossbar standing above the line, so t not c. Line ends at 'ſib' with no 'et'.\", \"authority\": null, \"rejected_rivals\": [\"docem\", \"ſibet\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"reddi\", \"text\": \"reddi\", \"evidence\": \"G\", \"why\": \"r-e-d, then a round uncial d, then a final minim i. No t and no final r.\", \"authority\": null, \"rejected_rivals\": [\"rector\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 7, \"span\": \"l. a.\", \"text\": \"la.\", \"evidence\": \"G\", \"why\": \"A gap separates 'rei' from 'ux'. No punctus between l and a; only a final punctus.\", \"authority\": null, \"rejected_rivals\": [\"riture.\", \"l. a.\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"in prim.\", \"text\": \"inprim.\", \"evidence\": \"G\", \"why\": \"No gap between 'in' and 'prim' in the ink. No 'off' line in this region.\", \"authority\": null, \"rejected_rivals\": [\"in prim.\", \"off\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible stroke on the 'p' of 'pnetur' (pro/per/prae type). I can't tell which type from the shape.",
+     "position": "word 2, first letter"
+    },
+    {
+     "line": 1,
+     "mark": "punctus after 'pnetur'",
+     "position": "line end"
+    },
+    {
+     "line": 4,
+     "mark": "possible abbreviation stroke on the final 'b' of 'sib'",
+     "position": "line end"
+    },
+    {
+     "line": 6,
+     "mark": "punctus after 'gant', puncti on both sides of 'C'",
+     "position": "mid and end of line"
+    },
+    {
+     "line": 6,
+     "mark": "stroke over or through 'C' (siglum for Codex)",
+     "position": "word 3"
+    },
+    {
+     "line": 7,
+     "mark": "punctus before 'rei'",
+     "position": "line start"
+    },
+    {
+     "line": 7,
+     "mark": "suspension stroke on 'ux'",
+     "position": "word 2"
+    },
+    {
+     "line": 7,
+     "mark": "suspension stroke on 'act'",
+     "position": "word 3"
+    },
+    {
+     "line": 7,
+     "mark": "'l.' and 'a.' as suspensions marked with puncti",
+     "position": "line end"
+    },
+    {
+     "line": 8,
+     "mark": "suspension on 'prim' with a punctus",
+     "position": "word 2"
+    },
+    {
+     "line": 8,
+     "mark": "suspension on 'acc' with a punctus",
+     "position": "line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "tam pnetur.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "Jtem ubi ta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cite stipula",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ta dotem sib",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "reddi intelli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "gant. ut .C. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": ".rei ux. act. l. a.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "in prim. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss on a tacit stipulation for the return of the dowry, with a cross-reference to a Codex title on the dowry action, read as 'de rei ux(oriae) act(ione)'. The title bank refused to resolve this citation, so it stays unresolved. Line 1, 'tam pnetur', is not attested in the abbreviation inventory and is not expanded.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "tam [...6...]",
+     "unresolved_spans": [
+      "pnetur. (6 glyphs plus a punctus; the abbreviation is not attested)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "Jtem ubi ta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "cite ſtipula",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "ta dotem ſib",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "reddi intelli",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "gant. ut .C. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": ".rei ux̄. act̄. l. a.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "in prim. acc.",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "text": "Item ubi ta-"
+    },
+    {
+     "line": 3,
+     "text": "cite stipula-"
+    },
+    {
+     "line": 4,
+     "text": "ta dotem sib(i)"
+    },
+    {
+     "line": 5,
+     "text": "reddi intelli-"
+    },
+    {
+     "line": 6,
+     "text": "gant, ut C. de"
+    },
+    {
+     "line": 7,
+     "text": "rei ux(oriae) act(ione) l. a."
+    },
+    {
+     "line": 8,
+     "text": "in prim(o)? acc(ursius)?"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 'pnetur' is not in the abbreviation inventory and is left unresolved.",
+    "L7 title lookup refused (margin 0.000). The rubric is reported as read, 'de rei ux. act.', with no citation.",
+    "L8 expansions 'prim(o)' and 'acc(ursius)' are tentative.",
+    "L4 'sib' may be 'sib(i)' with a mark, or a word broken across the line end. I did not check this with a bank."
+   ],
+   "unclassified_marks": [
+    "L1: a small stroke right of the line, like '.''' (possibly a signe de renvoi). Not read as text.",
+    "L2: a small mark right of the line, shaped like 'ꝑ' or a cross (possibly a signe de renvoi). Not read as text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'tam [...6...]'. The off-line stroke is a reference-type mark (see unclassified_marks).",
+     "L2 read as 'Jtem ubi ta'. The off-line stroke is a marginal sign (see unclassified_marks).",
+     "L3 read as 'cite ſtipula'.",
+     "L4 read as 'ta dotem ſib'.",
+     "L5 read as 'reddi intelli'.",
+     "L6 read as 'gant. ut .C. de'. The 2 off-line strokes are taken as puncti, attached to 'gant' and 'C' / the start of L7. This is likely but not confirmed.",
+     "L7 read as '.rei ux̄. act̄. l. a.'.",
+     "L8 read as 'in prim. acc.'."
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "ut in quātū / facere poſſit",
+     "why_it_differs": "The second seat reads two lines above my L1. This region shows no ink there, only a cropped, painted-out band. Those lines are probably from the region above."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "tam pnetur.",
+     "constrained": "tam [...6...]",
+     "second_seat": "dem prentur.",
+     "why_it_differs": "Two questions: whether the first word is 't-a-m' or 'd-e-m', and whether the second word is 'pnetur' or 'prentur' (the second seat adds an r). The second-word form is not attested in the inventory."
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "ta dotem sib",
+     "constrained": "ta dotem ſib",
+     "second_seat": "ta docem ſibet",
+     "why_it_differs": "'dotem' against 'docem' turns on t versus c. The second seat also has an extra 'et' after 'sib', which I do not see in the ink."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "reddi intelli",
+     "constrained": "reddi intelli",
+     "second_seat": "rector intelli",
+     "why_it_differs": "The first word is read differently: 'reddi' against 'rector'. The question is whether the letters are dd-i or ct-o-r."
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "blind": ".rei ux. act. l. a.",
+     "constrained": ".rei ux̄. act̄. l. a.",
+     "second_seat": "riture. act̃ la.",
+     "why_it_differs": "'rei ux.' against 'riture.' differs in the division of the minims and the punctus. 'l. a.' against 'la.' differs on whether there is a punctus between l and a."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "in prim. acc.",
+     "constrained": "in prim. acc.",
+     "second_seat": "inprim. acc. / off",
+     "why_it_differs": "The second seat joins 'in prim' and adds a line 'off' that has no ink in this region."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "No ink above L1 in this region; painted-out band belongs to the region above. Nothing inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "ut in quātū / facere poſſit"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...6...]",
+     "text": "pnetur.",
+     "evidence": "G",
+     "why": "First letter is t with crossbar, not d. Second word reads p-n-e-t-ur with no r after p. Inventory does not attest this form.",
+     "authority": null,
+     "rejected_rivals": [
+      "dem",
+      "prentur"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "ta dotem ſib",
+     "text": "ta dotem ſib",
+     "evidence": "G",
+     "why": "Third letter has a crossbar standing above the line, so t not c. Line ends at 'ſib' with no 'et'.",
+     "authority": null,
+     "rejected_rivals": [
+      "docem",
+      "ſibet"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "reddi",
+     "text": "reddi",
+     "evidence": "G",
+     "why": "r-e-d, then a round uncial d, then a final minim i. No t and no final r.",
+     "authority": null,
+     "rejected_rivals": [
+      "rector"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 7,
+     "span": "l. a.",
+     "text": "la.",
+     "evidence": "G",
+     "why": "A gap separates 'rei' from 'ux'. No punctus between l and a; only a final punctus.",
+     "authority": null,
+     "rejected_rivals": [
+      "riture.",
+      "l. a."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "in prim.",
+     "text": "inprim.",
+     "evidence": "G",
+     "why": "No gap between 'in' and 'prim' in the ink. No 'off' line in this region.",
+     "authority": null,
+     "rejected_rivals": [
+      "in prim.",
+      "off"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  8227,
+  7318,
+  11754
+ ],
+ "usd": 0.184,
+ "protocol": "compact-fresh-adj"
+}

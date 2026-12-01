@@ -1,0 +1,391 @@
+{
+ "leaf": "p_00060",
+ "region": "g1r06",
+ "unit": "g1r06",
+ "first_line": 1,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 2 line(s), 8 item(s).\n  L1: rows 17-103 of the image\n  L2: rows 165-194 of the image\n  M1: large, at x 88-205, y 32-100 (31% across, 11% down)\n  M2: isolated, at x 68-76, y 89-96 (24% across, 30% down)\n  M3: isolated, at x 88-105, y 106-127 (31% across, 36% down)\n  M4: isolated, at x 90-114, y 130-162 (32% across, 44% down)\n  M5: isolated, at x 83-106, y 198-221 (30% across, 67% down)\n  M6: isolated, at x 93-102, y 221-245 (33% across, 75% down)\n  M7: isolated, at x 94-103, y 246-264 (34% across, 83% down)\n  M8: isolated, at x 100-115, y 253-264 (36% across, 86% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  f. p\n  fi\n  ~oo p\n  ~ fi p\n  ~ fi p\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 1,
+   "tool_calls": [
+    {
+     "id": "toolu_012K8aYbWYJEzoxnr6ZLexvZ",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"p\\u0304\"}"
+     }
+    },
+    {
+     "id": "toolu_01MyzwxBcHmvcZu5buWHaeTy",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff\"}"
+     }
+    },
+    {
+     "id": "toolu_01Ssm1yp95jCVXjTyZd1UEoR",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"pe\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012K8aYbWYJEzoxnr6ZLexvZ",
+   "content": "{\"query\": \"p̄\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"p\", \"expansions\": [\"pupilla\"], \"mark_layer\": null}, {\"characters\": \"P\", \"expansions\": [\"Pater\", \"Praesidi\", \"Ponto\", \"Pandectae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Principe\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Placentinus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"Aqua pluvialis\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"p\", \"expansions\": [\"Solutio\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"publicus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"P\", \"expansions\": [\"Psalmus\"], \"mark_layer\": \"groundline:4,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MyzwxBcHmvcZu5buWHaeTy",
+   "content": "{\"query\": \"ff\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Ssm1yp95jCVXjTyZd1UEoR",
+   "content": "{\"query\": \"pe\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"ͻpe\", \"expansions\": [\"comparere\"], \"mark_layer\": \"above:2|groundline:4|below:8\"}, {\"characters\": \"pe\", \"expansions\": [\"pare\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"PE\", \"expansions\": [\"Praefatae Excellentiae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"pe\", \"expansions\": [\"poenae\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"pe\", \"expansions\": [\"praeest\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"pe&\", \"expansions\": [\"praeesset\"], \"mark_layer\": \"above:1,2,3|groundline:6\"}, {\"characters\": \"Pe\", \"expansions\": [\"Petrus, -poenitentia, -penultimo\"], \"mark_layer\": null}, {\"characters\": \"p[e]\", \"expansions\": [\"primae\", \"parte\", \"pace\"], \"mark_layer\": \"above:2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"id\":\"m1\",\"where\":\"M1, top of the column (x≈95-110, y≈32-55)\",\"mark\":\"a horizontal bar above a minuscule p (p̄)\"},{\"id\":\"m2\",\"where\":\"M2 (x 68-76, y 89-96)\",\"mark\":\"a point to the right of the letter f at the left (f.)\"},{\"id\":\"m3\",\"where\":\"Line L2 / flourish at x≈30-90, y≈175-185\",\"mark\":\"a wavy stroke with three or four small loops (~ooo). It may be a reference mark rather than an abbreviation; it is not on the item list\"},{\"id\":\"m4\",\"where\":\"M6 (y 221-245)\",\"mark\":\"a horizontal stroke across the bowl or stem of a b-like letter (ƀ)\"},{\"id\":\"m5\",\"where\":\"M1 extension (x≈110-205, y≈60-100)\",\"mark\":\"a thick, smeared horizontal band running right from the stem of p. It does not have the shape of an abbreviation mark\"}],\n\"blind\":[{\"line\":1,\"text\":\"f. p̄ [...1...] ı fi\",\"unresolved_spans\":[\"[...1...] = the heavy smeared block under p̄ (M1 lower part): I cannot see a letter shape\"]},{\"line\":2,\"text\":\"~ooo [...1...] ƀ ıı Pe\",\"unresolved_spans\":[\"[...1...] = M5, a letter like an angular d or 'ꝺ' that I cannot identify\"]}],\n\"context_named\":\"This is a narrow vertical stack of single letters or sigla in the gloss column, mostly one glyph per row. It does not read as running gloss text. A medieval writer could plausibly use this kind of shape for a column of signes de renvoi or allegation sigla (p̄, ff/fi, Pe). The banks do not settle which word, title or sign is meant: 'ff' could be Digestum, but the letters look more like 'fi' with a dotless i than a double f. 'Pe' has many possible expansions (Petrus, poenitentia, penultimo…), and the letters alone do not decide between them. I am not expanding anything.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"f. p̄ [...1...] ı fi\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":2,\"text\":\"~ooo [...1...] ƀ ıı Pe\",\"unresolved_spans\":[\"[...1...]\"]}],\n\"expansion\":[{\"line\":1,\"text\":\"f. p̄ [...1...] ı fi\",\"note\":\"not expanded: the context gives no grounds for choosing among the bank's expansions of p̄ (pupilla, publicus, Pandectae, …)\"},{\"line\":2,\"text\":\"~ooo [...1...] ƀ ıı Pe\",\"note\":\"not expanded: 'Pe' could be Petrus, poenitentia or penultimo, and nothing here decides\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"The ink checklist does not match the visible ink. The left 'f' has no item (only its point, M2), and the looped flourish at x≈30-90, y≈175-185 lies inside L2's rows but no item M1-M8 covers it. The y values for M5-M8 also seem shifted compared with where I see the letters (ƀ ≈ y 225-245, ıı ≈ y 250-262, Pe ≈ y 268-288). I cannot be sure which item each glyph belongs to.\",\"I did not use lookup_titulus: no rubric can be read.\",\"I treat the column as sigla or reference signs, not continuous text. This is an interpretation and is flagged.\",\"'fi' and 'ff' are both possible for M4. I keep 'fi' because the second stroke has no crossbar or ascender like the first. I did not take 'ff = Digestum' from the bank because the letters do not clearly allow it.\"],\n\"unclassified_marks\":[\"The thick horizontal smear to the right of p̄ (part of M1, x≈110-205) may be leftover painting-out or offset, not writing.\",\"The looped flourish ~ooo (L2) could be a signe de renvoi or a pen flourish.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":\"L1\",\"answer\":\"read as 'f. p̄ [...1...] ı fi' (rows 17-162 in practice; the item spans run past the given L1 rows)\"},{\"line\":\"L2\",\"answer\":\"read as '~ooo …' (flourish at rows ~175-185), followed in the column by ƀ, ıı, Pe\"}],\n\"items\":[{\"id\":\"M1\",\"answer\":\"read in line 1 as p̄ with a heavy block under and to the right; the block's rightward extension is not writing: smear or painting-out residue\"},{\"id\":\"M2\",\"answer\":\"attached to f as the point 'f.'\"},{\"id\":\"M3\",\"answer\":\"read in line 1 as a short minim 'ı' (could also be a small z or r; uncertain)\"},{\"id\":\"M4\",\"answer\":\"read in line 1 as 'fi' (alternative: ff)\"},{\"id\":\"M5\",\"answer\":\"read in line 2 as [...1...], a letter I cannot identify (d-like)\"},{\"id\":\"M6\",\"answer\":\"read in line 2 as ƀ (b with a bar)\"},{\"id\":\"M7\",\"answer\":\"read in line 2 as 'ıı' (two minims)\"},{\"id\":\"M8\",\"answer\":\"read in line 2 as the 'e' of 'Pe', or possibly part of 'ıı'; the coordinates do not settle it\"}]},\n\"disagreements\":[\n{\"id\":\"D1\",\"line\":1,\"blind\":\"f. p̄ [...1...] ı fi\",\"constrained\":\"f. p̄ [...1...] ı fi\",\"second_seat\":\"f. p / fi\",\"why_it_differs\":\"The second seat leaves out the bar over p, the unclear block (M1 lower part) and the minim M3 (ı). It also splits fi onto a separate line.\"},\n{\"id\":\"D2\",\"line\":2,\"blind\":\"~ooo [...1...] ƀ ıı Pe\",\"constrained\":\"~ooo [...1...] ƀ ıı Pe\",\"second_seat\":\"~oo p / ~ fi p / ~ fi p\",\"why_it_differs\":\"The second seat counts two loops where I see three or four. It reads the lower column as two repeated groups '~ fi p', while I see four separate glyphs: an unclear letter (M5), ƀ, ıı and Pe. It has nothing matching ƀ or 'Pe' and repeats material I do not see repeated.\"},\n{\"id\":\"D3\",\"line\":2,\"blind\":\"Pe\",\"constrained\":\"Pe\",\"second_seat\":\"p\",\"why_it_differs\":\"The second seat reads the last glyph as plain p. I see P followed by a separate e.\"},\n{\"id\":\"D4\",\"line\":1,\"blind\":\"fi\",\"constrained\":\"fi\",\"second_seat\":\"fi\",\"why_it_differs\":\"No difference. Both readers chose fi, but ff is still possible (the bank's 'ff = Digestum' was not used).\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r06__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r06 of leaf p_00060 (role recorded: gloss-column).\nINK CHECKLIST for g1r06: 2 line(s), 8 item(s).\n  L1: rows 17-103 of the image\n  L2: rows 165-194 of the image\n  M1: large, at x 88-205, y 32-100 (31% across, 11% down)\n  M2: isolated, at x 68-76, y 89-96 (24% across, 30% down)\n  M3: isolated, at x 88-105, y 106-127 (31% across, 36% down)\n  M4: isolated, at x 90-114, y 130-162 (32% across, 44% down)\n  M5: isolated, at x 83-106, y 198-221 (30% across, 67% down)\n  M6: isolated, at x 93-102, y 221-245 (33% across, 75% down)\n  M7: isolated, at x 94-103, y 246-264 (34% across, 83% down)\n  M8: isolated, at x 100-115, y 253-264 (36% across, 86% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"f. p̄ [...1...] ı fi\", \"constrained\": \"f. p̄ [...1...] ı fi\", \"second_seat\": \"f. p / fi\", \"why_it_differs\": \"The second seat leaves out the bar over p, the unclear block (M1 lower part) and the minim M3 (ı). It also splits fi onto a separate line.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"~ooo [...1...] ƀ ıı Pe\", \"constrained\": \"~ooo [...1...] ƀ ıı Pe\", \"second_seat\": \"~oo p / ~ fi p / ~ fi p\", \"why_it_differs\": \"The second seat counts two loops where I see three or four. It reads the lower column as two repeated groups '~ fi p', while I see four separate glyphs: an unclear letter (M5), ƀ, ıı and Pe. It has nothing matching ƀ or 'Pe' and repeats material I do not see repeated.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"Pe\", \"constrained\": \"Pe\", \"second_seat\": \"p\", \"why_it_differs\": \"The second seat reads the last glyph as plain p. I see P followed by a separate e.\"}, {\"id\": \"D4\", \"line\": 1, \"blind\": \"fi\", \"constrained\": \"fi\", \"second_seat\": \"fi\", \"why_it_differs\": \"No difference. Both readers chose fi, but ff is still possible (the bank's 'ff = Digestum' was not used).\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Wk3zHU4mkQ2WDEpPkCxzCv",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01BpFTkzF5RaWe5ViGMqQdV2",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Wk3zHU4mkQ2WDEpPkCxzCv",
+   "content": "line 1: rows 9-111, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BpFTkzF5RaWe5ViGMqQdV2",
+   "content": "line 2: rows 157-202, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r06__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/g1r06__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I zoomed both lines. Line 1's crop covers only rows 9–111 and line 2's only rows 157–202. That leaves out \"fi\" (M4), ƀ, ıı and \"Pe\" (M6–M8). M3 (the minim ı) is only partly in view. For anything outside a crop I could check only the low-resolution full image, so no zoom evidence supports it.\n\n- **D1:** The f. is clear. The p has a stroke curving over it, which can be read as the abbreviation bar, so p̄ stays. The dark block under the p trails a long horizontal smear into the column. It may be a blot or paint-out residue, but the ink doesn't say which, so it stays unresolved at 1 glyph. \"fi\" sits below this line's rows, so the second seat's split is possible but can't be tested from this crop.\n- **D2:** The crop shows a tail stroke and three loops, not two, so I keep \"~ooo\". The glyph right after the loops is unclear and stays [...1...]. I don't see the second seat's repeated \"~ fi p\" groups anywhere.\n- **D3:** In the full image the last mark is two glyphs. The capital P is clear, but the second letter could be e or c, so only that letter stays open.\n- **D4:** In the full image the first letter is clearly f. The second could be i, l or f. The bank's \"ff = Digestum\" may not choose a reading the letters don't clearly allow, so it stays unresolved.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Dark block under p trails a long smear; may be a blot or paint-out residue; no letters can be identified.\", \"authority\": null, \"rejected_rivals\": [\"omission (second seat)\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"~ooo [...1...]\", \"text\": \"~ooo [...1...]\", \"evidence\": \"G\", \"why\": \"Zoom shows a tail stroke and three loops; the following glyph is unclear; no repeated '~ fi p' groups visible.\", \"authority\": null, \"rejected_rivals\": [\"~oo p / ~ fi p / ~ fi p\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"Pe\", \"text\": \"P[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Outside the zoom rows; P is clear; the separate second letter could be e or c.\", \"authority\": null, \"rejected_rivals\": [\"p (second seat)\"], \"glyph_count\": 1},\n{\"id\": \"D4\", \"line\": 1, \"span\": \"fi\", \"text\": \"f[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Outside the zoom rows; f is clear; second letter could be i, l or f; no bank choice allowed.\", \"authority\": null, \"rejected_rivals\": [\"ff (Digestum)\", \"fi\"], \"glyph_count\": 1}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "m1",
+     "where": "M1, top of the column (x≈95-110, y≈32-55)",
+     "mark": "a horizontal bar above a minuscule p (p̄)"
+    },
+    {
+     "id": "m2",
+     "where": "M2 (x 68-76, y 89-96)",
+     "mark": "a point to the right of the letter f at the left (f.)"
+    },
+    {
+     "id": "m3",
+     "where": "Line L2 / flourish at x≈30-90, y≈175-185",
+     "mark": "a wavy stroke with three or four small loops (~ooo). It may be a reference mark rather than an abbreviation; it is not on the item list"
+    },
+    {
+     "id": "m4",
+     "where": "M6 (y 221-245)",
+     "mark": "a horizontal stroke across the bowl or stem of a b-like letter (ƀ)"
+    },
+    {
+     "id": "m5",
+     "where": "M1 extension (x≈110-205, y≈60-100)",
+     "mark": "a thick, smeared horizontal band running right from the stem of p. It does not have the shape of an abbreviation mark"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "f. p̄ [...1...] ı fi",
+     "unresolved_spans": [
+      "[...1...] = the heavy smeared block under p̄ (M1 lower part): I cannot see a letter shape"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "~ooo [...1...] ƀ ıı Pe",
+     "unresolved_spans": [
+      "[...1...] = M5, a letter like an angular d or 'ꝺ' that I cannot identify"
+     ]
+    }
+   ],
+   "context_named": "This is a narrow vertical stack of single letters or sigla in the gloss column, mostly one glyph per row. It does not read as running gloss text. A medieval writer could plausibly use this kind of shape for a column of signes de renvoi or allegation sigla (p̄, ff/fi, Pe). The banks do not settle which word, title or sign is meant: 'ff' could be Digestum, but the letters look more like 'fi' with a dotless i than a double f. 'Pe' has many possible expansions (Petrus, poenitentia, penultimo…), and the letters alone do not decide between them. I am not expanding anything.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "f. p̄ [...1...] ı fi",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "~ooo [...1...] ƀ ıı Pe",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "f. p̄ [...1...] ı fi",
+     "note": "not expanded: the context gives no grounds for choosing among the bank's expansions of p̄ (pupilla, publicus, Pandectae, …)"
+    },
+    {
+     "line": 2,
+     "text": "~ooo [...1...] ƀ ıı Pe",
+     "note": "not expanded: 'Pe' could be Petrus, poenitentia or penultimo, and nothing here decides"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "The ink checklist does not match the visible ink. The left 'f' has no item (only its point, M2), and the looped flourish at x≈30-90, y≈175-185 lies inside L2's rows but no item M1-M8 covers it. The y values for M5-M8 also seem shifted compared with where I see the letters (ƀ ≈ y 225-245, ıı ≈ y 250-262, Pe ≈ y 268-288). I cannot be sure which item each glyph belongs to.",
+    "I did not use lookup_titulus: no rubric can be read.",
+    "I treat the column as sigla or reference signs, not continuous text. This is an interpretation and is flagged.",
+    "'fi' and 'ff' are both possible for M4. I keep 'fi' because the second stroke has no crossbar or ascender like the first. I did not take 'ff = Digestum' from the bank because the letters do not clearly allow it."
+   ],
+   "unclassified_marks": [
+    "The thick horizontal smear to the right of p̄ (part of M1, x≈110-205) may be leftover painting-out or offset, not writing.",
+    "The looped flourish ~ooo (L2) could be a signe de renvoi or a pen flourish."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read as 'f. p̄ [...1...] ı fi' (rows 17-162 in practice; the item spans run past the given L1 rows)"
+     },
+     {
+      "line": "L2",
+      "answer": "read as '~ooo …' (flourish at rows ~175-185), followed in the column by ƀ, ıı, Pe"
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "read in line 1 as p̄ with a heavy block under and to the right; the block's rightward extension is not writing: smear or painting-out residue"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to f as the point 'f.'"
+     },
+     {
+      "id": "M3",
+      "answer": "read in line 1 as a short minim 'ı' (could also be a small z or r; uncertain)"
+     },
+     {
+      "id": "M4",
+      "answer": "read in line 1 as 'fi' (alternative: ff)"
+     },
+     {
+      "id": "M5",
+      "answer": "read in line 2 as [...1...], a letter I cannot identify (d-like)"
+     },
+     {
+      "id": "M6",
+      "answer": "read in line 2 as ƀ (b with a bar)"
+     },
+     {
+      "id": "M7",
+      "answer": "read in line 2 as 'ıı' (two minims)"
+     },
+     {
+      "id": "M8",
+      "answer": "read in line 2 as the 'e' of 'Pe', or possibly part of 'ıı'; the coordinates do not settle it"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "f. p̄ [...1...] ı fi",
+     "constrained": "f. p̄ [...1...] ı fi",
+     "second_seat": "f. p / fi",
+     "why_it_differs": "The second seat leaves out the bar over p, the unclear block (M1 lower part) and the minim M3 (ı). It also splits fi onto a separate line."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "~ooo [...1...] ƀ ıı Pe",
+     "constrained": "~ooo [...1...] ƀ ıı Pe",
+     "second_seat": "~oo p / ~ fi p / ~ fi p",
+     "why_it_differs": "The second seat counts two loops where I see three or four. It reads the lower column as two repeated groups '~ fi p', while I see four separate glyphs: an unclear letter (M5), ƀ, ıı and Pe. It has nothing matching ƀ or 'Pe' and repeats material I do not see repeated."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "Pe",
+     "constrained": "Pe",
+     "second_seat": "p",
+     "why_it_differs": "The second seat reads the last glyph as plain p. I see P followed by a separate e."
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "blind": "fi",
+     "constrained": "fi",
+     "second_seat": "fi",
+     "why_it_differs": "No difference. Both readers chose fi, but ff is still possible (the bank's 'ff = Digestum' was not used)."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Dark block under p trails a long smear; may be a blot or paint-out residue; no letters can be identified.",
+     "authority": null,
+     "rejected_rivals": [
+      "omission (second seat)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "~ooo [...1...]",
+     "text": "~ooo [...1...]",
+     "evidence": "G",
+     "why": "Zoom shows a tail stroke and three loops; the following glyph is unclear; no repeated '~ fi p' groups visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "~oo p / ~ fi p / ~ fi p"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "Pe",
+     "text": "P[...1...]",
+     "evidence": "unresolved",
+     "why": "Outside the zoom rows; P is clear; the separate second letter could be e or c.",
+     "authority": null,
+     "rejected_rivals": [
+      "p (second seat)"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4",
+     "line": 1,
+     "span": "fi",
+     "text": "f[...1...]",
+     "evidence": "unresolved",
+     "why": "Outside the zoom rows; f is clear; second letter could be i, l or f; no bank choice allowed.",
+     "authority": null,
+     "rejected_rivals": [
+      "ff (Digestum)",
+      "fi"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  4680,
+  6309,
+  10618
+ ],
+ "usd": 0.1491,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,615 @@
+{
+ "leaf": "p_00062",
+ "region": "i01",
+ "unit": "i01",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i01 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i01: 8 line(s), 3 item(s).\n  L1: rows 154-215 of the image; 1 small stroke(s) just off the line\n  L2: rows 260-292 of the image\n  L3: rows 292-331 of the image\n  L4: rows 331-435 of the image\n  L5: rows 435-469 of the image\n  L6: rows 469-519 of the image\n  L7: rows 519-587 of the image; 11 small stroke(s) just off the line\n  L8: rows 587-743 of the image\n  M1: large, at x 120-501, y 166-724 (19% across, 22% down)\n  M2: isolated, at x 130-141, y 238-246 (21% across, 32% down)\n  M3: isolated, at x 480-487, y 244-253 (77% across, 33% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſeruac\n  int\n  iam\n  rent\n  S\n  tato\n  c bo\n  itos\n  Braços no\n  debet legis\n  ne huius men\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":4,\"position\":\"left column, after the capital S\",\"mark\":\"a z-shaped sign after S, possibly the 3/ꝫ-type sign for -et/-us/sed; a short dash and a punctus come before the S\",\"expanded\":false},{\"line\":6,\"position\":\"right of the initial, the word read as racos\",\"mark\":\"the final glyph may be the os ligature or a round s; it is not clearly an abbreviation\",\"expanded\":false},{\"line\":6,\"position\":\"interlinear gloss, first gloss line\",\"mark\":\"suspension points after T and after l (T. l.)\",\"expanded\":false},{\"line\":7,\"position\":\"gloss, second line, the word after ne\",\"mark\":\"h with a superscript apostrophe-type stroke (h')\",\"expanded\":false},{\"line\":7,\"position\":\"gloss, second line, the next word\",\"mark\":\"dt with a superscript apostrophe-type stroke (dt')\",\"expanded\":false},{\"line\":7,\"position\":\"gloss, second line, the last word\",\"mark\":\"aut with a possible stroke above\",\"expanded\":false}],\"blind\":[{\"line\":1,\"text\":\"int | ſeru[...1...]t | i\",\"unresolved_spans\":[\"ſeru[...1...]t: one glyph before the final t, either e+c or a; the stroke count is unclear\"]},{\"line\":2,\"text\":\"iam\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"rent\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"-·Sz | tato\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"c bo\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"itos | [...1...]racos no | T. l. pul\",\"unresolved_spans\":[\"[...1...]: first glyph after the initial, either b or h\"]},{\"line\":7,\"text\":\"ube | pagno debet legis | ne h' dt' en aut\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"\",\"unresolved_spans\":[]}],\"context_named\":\"This is a display region. Text column fragments are cut off at the left margin, the main text resumes beside a large decorated initial (P/D form), and a small interlinear gloss of two to three lines sits under the initial's line. The fragments are too short to identify the passage. No bank was called, because no rubric or term of art can be read with confidence, and a lookup would be generating a reading, not filtering one.\",\"diplomatic\":[{\"line\":1,\"text\":\"int | ſeru[...1...]t | i\",\"unresolved_spans\":[\"ſeru[...1...]t\"]},{\"line\":2,\"text\":\"iam\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"rent\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"·Sz | tato\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"c bo\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"itos | [...1...]racos no | T. l. pul\",\"unresolved_spans\":[\"[...1...]racos\"]},{\"line\":7,\"text\":\"ube | pagno debet legis | ne h' dt' en aut\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":4,\"form\":\"Sz\",\"expansion\":\"unexpanded; the S plus z-sign could be s(ed) or s(cilicet), and the ink does not decide\"},{\"line\":7,\"form\":\"h'\",\"expansion\":\"unexpanded; h(uius) is possible but not determined\"},{\"line\":7,\"form\":\"dt'\",\"expansion\":\"unexpanded\"}],\"constrained_by_authority\":[],\"flags\":[\"Line 1 ſeru[...1...]t: one glyph left unresolved rather than choosing between ſeruet and ſeruat.\",\"Line 6 [...1...]racos: the first glyph after the initial is b or h and is not decided.\",\"Line 6 T. l. pul: reading of a very small, faint gloss; low confidence.\",\"Line 7 pagno: the first letter is p but could also be read as u/n; low confidence.\",\"Line 7 ne h' dt' en aut: low confidence; the abbreviations are not expanded.\"],\"unclassified_marks\":[\"L8 (rows 587-743): no writing. This band holds only the tail and flourish of the decorated initial M1.\"],\"ink_checklist\":{\"lines\":[{\"line\":\"L1\",\"answer\":\"read in line 1 as 'int', 'ſeru[...1...]t'; the small stroke just off the line is read as 'i' at the right edge (x~487)\"},{\"line\":\"L2\",\"answer\":\"read in line 2 as 'iam'\"},{\"line\":\"L3\",\"answer\":\"read in line 3 as 'rent'\"},{\"line\":\"L4\",\"answer\":\"read in line 4 as '·Sz' and 'tato'\"},{\"line\":\"L5\",\"answer\":\"read in line 5 as 'c bo'\"},{\"line\":\"L6\",\"answer\":\"read in line 6 as 'itos', '[...1...]racos no' and the gloss 'T. l. pul'\"},{\"line\":\"L7\",\"answer\":\"read in line 7 as 'ube' and the gloss 'pagno debet legis' / 'ne h' dt' en aut'; the 11 small strokes are gloss letters and abbreviation marks, plus one flourish stroke to the right of the gloss that is not writing\"},{\"line\":\"L8\",\"answer\":\"not writing: tail of the decorated initial\"}],\"items\":[{\"item\":\"M1\",\"answer\":\"not writing as text: the large decorated display initial (P/D form with dragon/foliate tail) that begins '[...1...]racos no'\"},{\"item\":\"M2\",\"answer\":\"attached to 'iam' (line 2) as a punctus above/before it\"},{\"item\":\"M3\",\"answer\":\"not writing: a decorative dot at the top-right corner of the initial's frame\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"ſeru[...1...]t\",\"constrained\":\"ſeru[...1...]t\",\"second_seat\":\"ſeruac\",\"why_it_differs\":\"The second seat chooses a and drops the final t; I leave one glyph unresolved.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"i (right edge)\",\"constrained\":\"i\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat omits the small stroke at x~487.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"iam (with punctus M2)\",\"constrained\":\"·iam\",\"second_seat\":\"iam\",\"why_it_differs\":\"The second seat does not record the punctus.\"},{\"id\":\"D4\",\"line\":4,\"blind\":\"-·Sz\",\"constrained\":\"·Sz\",\"second_seat\":\"S\",\"why_it_differs\":\"The second seat drops the z-shaped sign after S and the leading punctus.\"},{\"id\":\"D5\",\"line\":5,\"blind\":\"c bo\",\"constrained\":\"c bo\",\"second_seat\":\"c bo\",\"why_it_differs\":\"No difference; this line is listed only because the second seat's lines run in a different order.\"},{\"id\":\"D6\",\"line\":6,\"blind\":\"[...1...]racos no\",\"constrained\":\"[...1...]racos no\",\"second_seat\":\"Braços no\",\"why_it_differs\":\"The second seat settles the first glyph as B and adds a cedilla (ç) that I do not see.\"},{\"id\":\"D7\",\"line\":6,\"blind\":\"T. l. pul\",\"constrained\":\"T. l. pul\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat omits the first gloss line.\"},{\"id\":\"D8\",\"line\":7,\"blind\":\"pagno debet legis\",\"constrained\":\"pagno debet legis\",\"second_seat\":\"debet legis\",\"why_it_differs\":\"The second seat omits the first word.\"},{\"id\":\"D9\",\"line\":7,\"blind\":\"ne h' dt' en aut\",\"constrained\":\"ne h' dt' en aut\",\"second_seat\":\"ne huius men\",\"why_it_differs\":\"The second seat expands h' as huius, merges or drops dt' and en into 'men', and omits aut.\"},{\"id\":\"D10\",\"line\":7,\"blind\":\"ube\",\"constrained\":\"ube\",\"second_seat\":\"(absent)\",\"why_it_differs\":\"The second seat omits the left-margin fragment 'ube'.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i01 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i01: 8 line(s), 3 item(s).\n  L1: rows 154-215 of the image; 1 small stroke(s) just off the line\n  L2: rows 260-292 of the image\n  L3: rows 292-331 of the image\n  L4: rows 331-435 of the image\n  L5: rows 435-469 of the image\n  L6: rows 469-519 of the image\n  L7: rows 519-587 of the image; 11 small stroke(s) just off the line\n  L8: rows 587-743 of the image\n  M1: large, at x 120-501, y 166-724 (19% across, 22% down)\n  M2: isolated, at x 130-141, y 238-246 (21% across, 32% down)\n  M3: isolated, at x 480-487, y 244-253 (77% across, 33% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſeru[...1...]t\", \"constrained\": \"ſeru[...1...]t\", \"second_seat\": \"ſeruac\", \"why_it_differs\": \"The second seat chooses a and drops the final t; I leave one glyph unresolved.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"i (right edge)\", \"constrained\": \"i\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat omits the small stroke at x~487.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"iam (with punctus M2)\", \"constrained\": \"·iam\", \"second_seat\": \"iam\", \"why_it_differs\": \"The second seat does not record the punctus.\"}, {\"id\": \"D4\", \"line\": 4, \"blind\": \"-·Sz\", \"constrained\": \"·Sz\", \"second_seat\": \"S\", \"why_it_differs\": \"The second seat drops the z-shaped sign after S and the leading punctus.\"}, {\"id\": \"D5\", \"line\": 5, \"blind\": \"c bo\", \"constrained\": \"c bo\", \"second_seat\": \"c bo\", \"why_it_differs\": \"No difference; this line is listed only because the second seat's lines run in a different order.\"}, {\"id\": \"D6\", \"line\": 6, \"blind\": \"[...1...]racos no\", \"constrained\": \"[...1...]racos no\", \"second_seat\": \"Braços no\", \"why_it_differs\": \"The second seat settles the first glyph as B and adds a cedilla (ç) that I do not see.\"}, {\"id\": \"D7\", \"line\": 6, \"blind\": \"T. l. pul\", \"constrained\": \"T. l. pul\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat omits the first gloss line.\"}, {\"id\": \"D8\", \"line\": 7, \"blind\": \"pagno debet legis\", \"constrained\": \"pagno debet legis\", \"second_seat\": \"debet legis\", \"why_it_differs\": \"The second seat omits the first word.\"}, {\"id\": \"D9\", \"line\": 7, \"blind\": \"ne h' dt' en aut\", \"constrained\": \"ne h' dt' en aut\", \"second_seat\": \"ne huius men\", \"why_it_differs\": \"The second seat expands h' as huius, merges or drops dt' and en into 'men', and omits aut.\"}, {\"id\": \"D10\", \"line\": 7, \"blind\": \"ube\", \"constrained\": \"ube\", \"second_seat\": \"(absent)\", \"why_it_differs\": \"The second seat omits the left-margin fragment 'ube'.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01M4WeYw9hsmmt1JZj5rnDWn",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01Mu5ByJhJLNRdDz7jkQ5CsR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01QnhewKTGjpSUFS4xugTY2m",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_01WcrpC3M9AapBcbU7DAKbJm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_015xiEFFS16AwDPQVK3s8GaX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01WutccHB4ETnWDb3VwEUPgx",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01M4WeYw9hsmmt1JZj5rnDWn",
+   "content": "line 1: rows 146-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Mu5ByJhJLNRdDz7jkQ5CsR",
+   "content": "line 2: rows 252-300, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QnhewKTGjpSUFS4xugTY2m",
+   "content": "line 4: rows 323-443, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WcrpC3M9AapBcbU7DAKbJm",
+   "content": "line 5: rows 427-477, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015xiEFFS16AwDPQVK3s8GaX",
+   "content": "line 6: rows 461-527, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WutccHB4ETnWDb3VwEUPgx",
+   "content": "line 7: rows 511-595, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom5.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i01__adj__zoom6.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I looked at each line under zoom. Seven items are settled by the ink alone. D1 and D6 each have one letter the ink cannot decide, so they stay as gaps. D4 changes the constrained text: the zoom shows a short dash before the punctus.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"ſeru[...1...]t\", \"text\": \"ſeru[...1...]t\", \"evidence\": \"unresolved\", \"why\": \"Final t with flourish is clearly inked, so 'ſeruac' is wrong; the glyph before it could be c or t.\", \"authority\": null, \"rejected_rivals\": [\"ſeruac\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"i\", \"text\": \"i\", \"evidence\": \"G\", \"why\": \"A single upright minim at the right edge is clearly inked; leaving it out ignores the ink.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"·iam\", \"text\": \"·iam\", \"evidence\": \"G\", \"why\": \"Punctus M2 is real ink sitting just above and before the word; it is kept with this line.\", \"authority\": null, \"rejected_rivals\": [\"iam\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 4, \"span\": \"·Sz\", \"text\": \"-·Sz\", \"evidence\": \"G\", \"why\": \"Zoom shows a short dash, a punctus, S, then a z-shaped sign; all four are inked.\", \"authority\": null, \"rejected_rivals\": [\"S\", \"·Sz\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 5, \"span\": \"c bo\", \"text\": \"c bo\", \"evidence\": \"G\", \"why\": \"No real difference; the ink agrees with the current reading.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 6, \"span\": \"[...1...]racos no\", \"text\": \"[...1...]racos no\", \"evidence\": \"unresolved\", \"why\": \"The first letter is hidden by the initial's stem and could be h or B; no cedilla is visible.\", \"authority\": null, \"rejected_rivals\": [\"Braços no\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 6, \"span\": \"T. l. pul\", \"text\": \"T. l. pul\", \"evidence\": \"G\", \"why\": \"A small gloss line is clearly inked above line 7's gloss; leaving it out ignores the ink.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null},\n{\"id\": \"D8\", \"line\": 7, \"span\": \"pagno debet legis\", \"text\": \"pagno debet legis\", \"evidence\": \"G\", \"why\": \"A word ending in a punctus is clearly inked before 'debet'.\", \"authority\": null, \"rejected_rivals\": [\"debet legis\"], \"glyph_count\": null},\n{\"id\": \"D9\", \"line\": 7, \"span\": \"ne h' dt' en aut\", \"text\": \"ne h' dt' en aut\", \"evidence\": \"G\", \"why\": \"The zoom shows five separate letter groups, so 'huius men' merges and drops ink.\", \"authority\": null, \"rejected_rivals\": [\"ne huius men\"], \"glyph_count\": null},\n{\"id\": \"D10\", \"line\": 7, \"span\": \"ube\", \"text\": \"ube\", \"evidence\": \"G\", \"why\": \"The fragment 'ube' in the left margin is clearly inked.\", \"authority\": null, \"rejected_rivals\": [\"(absent)\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 4
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 4,
+     "position": "left column, after the capital S",
+     "mark": "a z-shaped sign after S, possibly the 3/ꝫ-type sign for -et/-us/sed; a short dash and a punctus come before the S",
+     "expanded": false
+    },
+    {
+     "line": 6,
+     "position": "right of the initial, the word read as racos",
+     "mark": "the final glyph may be the os ligature or a round s; it is not clearly an abbreviation",
+     "expanded": false
+    },
+    {
+     "line": 6,
+     "position": "interlinear gloss, first gloss line",
+     "mark": "suspension points after T and after l (T. l.)",
+     "expanded": false
+    },
+    {
+     "line": 7,
+     "position": "gloss, second line, the word after ne",
+     "mark": "h with a superscript apostrophe-type stroke (h')",
+     "expanded": false
+    },
+    {
+     "line": 7,
+     "position": "gloss, second line, the next word",
+     "mark": "dt with a superscript apostrophe-type stroke (dt')",
+     "expanded": false
+    },
+    {
+     "line": 7,
+     "position": "gloss, second line, the last word",
+     "mark": "aut with a possible stroke above",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "int | ſeru[...1...]t | i",
+     "unresolved_spans": [
+      "ſeru[...1...]t: one glyph before the final t, either e+c or a; the stroke count is unclear"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "iam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "rent",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "-·Sz | tato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "c bo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "itos | [...1...]racos no | T. l. pul",
+     "unresolved_spans": [
+      "[...1...]: first glyph after the initial, either b or h"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ube | pagno debet legis | ne h' dt' en aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "This is a display region. Text column fragments are cut off at the left margin, the main text resumes beside a large decorated initial (P/D form), and a small interlinear gloss of two to three lines sits under the initial's line. The fragments are too short to identify the passage. No bank was called, because no rubric or term of art can be read with confidence, and a lookup would be generating a reading, not filtering one.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "int | ſeru[...1...]t | i",
+     "unresolved_spans": [
+      "ſeru[...1...]t"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "iam",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "rent",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "·Sz | tato",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "c bo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "itos | [...1...]racos no | T. l. pul",
+     "unresolved_spans": [
+      "[...1...]racos"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "ube | pagno debet legis | ne h' dt' en aut",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 4,
+     "form": "Sz",
+     "expansion": "unexpanded; the S plus z-sign could be s(ed) or s(cilicet), and the ink does not decide"
+    },
+    {
+     "line": 7,
+     "form": "h'",
+     "expansion": "unexpanded; h(uius) is possible but not determined"
+    },
+    {
+     "line": 7,
+     "form": "dt'",
+     "expansion": "unexpanded"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 1 ſeru[...1...]t: one glyph left unresolved rather than choosing between ſeruet and ſeruat.",
+    "Line 6 [...1...]racos: the first glyph after the initial is b or h and is not decided.",
+    "Line 6 T. l. pul: reading of a very small, faint gloss; low confidence.",
+    "Line 7 pagno: the first letter is p but could also be read as u/n; low confidence.",
+    "Line 7 ne h' dt' en aut: low confidence; the abbreviations are not expanded."
+   ],
+   "unclassified_marks": [
+    "L8 (rows 587-743): no writing. This band holds only the tail and flourish of the decorated initial M1."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as 'int', 'ſeru[...1...]t'; the small stroke just off the line is read as 'i' at the right edge (x~487)"
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as 'iam'"
+     },
+     {
+      "line": "L3",
+      "answer": "read in line 3 as 'rent'"
+     },
+     {
+      "line": "L4",
+      "answer": "read in line 4 as '·Sz' and 'tato'"
+     },
+     {
+      "line": "L5",
+      "answer": "read in line 5 as 'c bo'"
+     },
+     {
+      "line": "L6",
+      "answer": "read in line 6 as 'itos', '[...1...]racos no' and the gloss 'T. l. pul'"
+     },
+     {
+      "line": "L7",
+      "answer": "read in line 7 as 'ube' and the gloss 'pagno debet legis' / 'ne h' dt' en aut'; the 11 small strokes are gloss letters and abbreviation marks, plus one flourish stroke to the right of the gloss that is not writing"
+     },
+     {
+      "line": "L8",
+      "answer": "not writing: tail of the decorated initial"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing as text: the large decorated display initial (P/D form with dragon/foliate tail) that begins '[...1...]racos no'"
+     },
+     {
+      "item": "M2",
+      "answer": "attached to 'iam' (line 2) as a punctus above/before it"
+     },
+     {
+      "item": "M3",
+      "answer": "not writing: a decorative dot at the top-right corner of the initial's frame"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ſeru[...1...]t",
+     "constrained": "ſeru[...1...]t",
+     "second_seat": "ſeruac",
+     "why_it_differs": "The second seat chooses a and drops the final t; I leave one glyph unresolved."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "i (right edge)",
+     "constrained": "i",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat omits the small stroke at x~487."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "iam (with punctus M2)",
+     "constrained": "·iam",
+     "second_seat": "iam",
+     "why_it_differs": "The second seat does not record the punctus."
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "blind": "-·Sz",
+     "constrained": "·Sz",
+     "second_seat": "S",
+     "why_it_differs": "The second seat drops the z-shaped sign after S and the leading punctus."
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "blind": "c bo",
+     "constrained": "c bo",
+     "second_seat": "c bo",
+     "why_it_differs": "No difference; this line is listed only because the second seat's lines run in a different order."
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "blind": "[...1...]racos no",
+     "constrained": "[...1...]racos no",
+     "second_seat": "Braços no",
+     "why_it_differs": "The second seat settles the first glyph as B and adds a cedilla (ç) that I do not see."
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "blind": "T. l. pul",
+     "constrained": "T. l. pul",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat omits the first gloss line."
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "blind": "pagno debet legis",
+     "constrained": "pagno debet legis",
+     "second_seat": "debet legis",
+     "why_it_differs": "The second seat omits the first word."
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "blind": "ne h' dt' en aut",
+     "constrained": "ne h' dt' en aut",
+     "second_seat": "ne huius men",
+     "why_it_differs": "The second seat expands h' as huius, merges or drops dt' and en into 'men', and omits aut."
+    },
+    {
+     "id": "D10",
+     "line": 7,
+     "blind": "ube",
+     "constrained": "ube",
+     "second_seat": "(absent)",
+     "why_it_differs": "The second seat omits the left-margin fragment 'ube'."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ſeru[...1...]t",
+     "text": "ſeru[...1...]t",
+     "evidence": "unresolved",
+     "why": "Final t with flourish is clearly inked, so 'ſeruac' is wrong; the glyph before it could be c or t.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſeruac"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "i",
+     "text": "i",
+     "evidence": "G",
+     "why": "A single upright minim at the right edge is clearly inked; leaving it out ignores the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "·iam",
+     "text": "·iam",
+     "evidence": "G",
+     "why": "Punctus M2 is real ink sitting just above and before the word; it is kept with this line.",
+     "authority": null,
+     "rejected_rivals": [
+      "iam"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 4,
+     "span": "·Sz",
+     "text": "-·Sz",
+     "evidence": "G",
+     "why": "Zoom shows a short dash, a punctus, S, then a z-shaped sign; all four are inked.",
+     "authority": null,
+     "rejected_rivals": [
+      "S",
+      "·Sz"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 5,
+     "span": "c bo",
+     "text": "c bo",
+     "evidence": "G",
+     "why": "No real difference; the ink agrees with the current reading.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 6,
+     "span": "[...1...]racos no",
+     "text": "[...1...]racos no",
+     "evidence": "unresolved",
+     "why": "The first letter is hidden by the initial's stem and could be h or B; no cedilla is visible.",
+     "authority": null,
+     "rejected_rivals": [
+      "Braços no"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 6,
+     "span": "T. l. pul",
+     "text": "T. l. pul",
+     "evidence": "G",
+     "why": "A small gloss line is clearly inked above line 7's gloss; leaving it out ignores the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D8",
+     "line": 7,
+     "span": "pagno debet legis",
+     "text": "pagno debet legis",
+     "evidence": "G",
+     "why": "A word ending in a punctus is clearly inked before 'debet'.",
+     "authority": null,
+     "rejected_rivals": [
+      "debet legis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D9",
+     "line": 7,
+     "span": "ne h' dt' en aut",
+     "text": "ne h' dt' en aut",
+     "evidence": "G",
+     "why": "The zoom shows five separate letter groups, so 'huius men' merges and drops ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "ne huius men"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D10",
+     "line": 7,
+     "span": "ube",
+     "text": "ube",
+     "evidence": "G",
+     "why": "The fragment 'ube' in the left margin is clearly inked.",
+     "authority": null,
+     "rejected_rivals": [
+      "(absent)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  14768,
+  10554,
+  32897
+ ],
+ "usd": 0.2833,
+ "protocol": "compact-fresh-adj"
+}

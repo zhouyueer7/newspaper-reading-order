@@ -1,0 +1,164 @@
+{
+ "leaf": "p_00062",
+ "region": "i03",
+ "unit": "i03",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i03 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i03: 0 line(s), 3 item(s).\n  M1: isolated, at x 74-100, y 56-86 (42% across, 53% down)\n  M2: isolated, at x 94-100, y 75-79 (54% across, 71% down)\n  M3: isolated, at x 78-82, y 82-85 (45% across, 77% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  王\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [], \"blind\": [], \"context_named\": \"No context can be named. The region is recorded as 'display' and has 0 text lines. It holds one compact ink figure (M1) and two small specks next to it (M2, M3). The figure is not a word and not a run of letters I can read, so no rubric, legal title or term of art applies. I did not call the reference banks: with no letters read, a lookup would be suggesting a reading rather than checking one.\", \"diplomatic\": [], \"expansion\": [], \"constrained_by_authority\": [], \"flags\": [\"M1 is a real ink figure, but I cannot place it as a letter, an abbreviation mark or a sign. It has a short upright stroke at the upper left and a crossed, z-like body below it. It could be a reference or 'nota' sign or a lone letter with an abbreviation mark; the ink does not decide which. I have not recorded it as text, so no glyph count is given.\", \"The checklist gives 0 lines for this region, which fits a mark standing on its own rather than running text.\"], \"unclassified_marks\": [{\"item\": \"M1\", \"bbox\": \"x74-100, y56-86\", \"description\": \"One isolated ink figure: a short upright stroke over a crossed, z-like body ending in a tail to the right. It may be a reference or nota sign, or a single letter with an abbreviation mark; undetermined. Not read as text.\"}, {\"item\": \"M2\", \"bbox\": \"x94-100, y75-79\", \"description\": \"A small speck at the right end of M1's body. It is most likely the end of M1's own tail stroke and is not a separate letter.\"}, {\"item\": \"M3\", \"bbox\": \"x78-82, y82-85\", \"description\": \"A small dot just below M1's lower left. It could be a pen dot belonging to M1 or a blemish on the parchment; it is not a letter.\"}], \"ink_checklist\": {\"lines\": [], \"items\": [{\"id\": \"M1\", \"answer\": \"not writing I can read: a single unresolved figure, possibly a sign; recorded in unclassified_marks\"}, {\"id\": \"M2\", \"answer\": \"attached to M1 as the likely end of its tail stroke; not a separate letter\"}, {\"id\": \"M3\", \"answer\": \"not writing: a pen dot or blemish below M1\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty: no letters read; M1 left unresolved)\", \"constrained\": \"(empty)\", \"second_seat\": \"王\", \"why_it_differs\": \"The second reader returned a Chinese character, which is not a possible reading in a 13th-14th century Latin legal manuscript. Its likely source is that M1's crossed strokes look roughly like that character. It still needs to be decided in pass 5 by zooming in: is M1 a recognisable sign or letter-plus-mark, or should it stay unresolved?\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00062/i03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i03 of leaf p_00062 (role recorded: display).\nINK CHECKLIST for i03: 0 line(s), 3 item(s).\n  M1: isolated, at x 74-100, y 56-86 (42% across, 53% down)\n  M2: isolated, at x 94-100, y 75-79 (54% across, 71% down)\n  M3: isolated, at x 78-82, y 82-85 (45% across, 77% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(empty: no letters read; M1 left unresolved)\", \"constrained\": \"(empty)\", \"second_seat\": \"王\", \"why_it_differs\": \"The second reader returned a Chinese character, which is not a possible reading in a 13th-14th century Latin legal manuscript. Its likely source is that M1's crossed strokes look roughly like that character. It still needs to be decided in pass 5 by zooming in: is M1 a recognisable sign or letter-plus-mark, or should it stay unresolved?\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01FW5Rg4q2UPzchyiZ7mjA9Q",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 0}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FW5Rg4q2UPzchyiZ7mjA9Q",
+   "content": "no checklist line 0; the region has lines 1-0"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 0, \"span\": \"\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom refused because the region has no lines. The thumbnail shows only a crossed mark, so no letter or sign can be fixed.\", \"authority\": null, \"rejected_rivals\": [\"王 (second seat; not a possible Latin manuscript reading)\"], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [],
+   "blind": [],
+   "context_named": "No context can be named. The region is recorded as 'display' and has 0 text lines. It holds one compact ink figure (M1) and two small specks next to it (M2, M3). The figure is not a word and not a run of letters I can read, so no rubric, legal title or term of art applies. I did not call the reference banks: with no letters read, a lookup would be suggesting a reading rather than checking one.",
+   "diplomatic": [],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "M1 is a real ink figure, but I cannot place it as a letter, an abbreviation mark or a sign. It has a short upright stroke at the upper left and a crossed, z-like body below it. It could be a reference or 'nota' sign or a lone letter with an abbreviation mark; the ink does not decide which. I have not recorded it as text, so no glyph count is given.",
+    "The checklist gives 0 lines for this region, which fits a mark standing on its own rather than running text."
+   ],
+   "unclassified_marks": [
+    {
+     "item": "M1",
+     "bbox": "x74-100, y56-86",
+     "description": "One isolated ink figure: a short upright stroke over a crossed, z-like body ending in a tail to the right. It may be a reference or nota sign, or a single letter with an abbreviation mark; undetermined. Not read as text."
+    },
+    {
+     "item": "M2",
+     "bbox": "x94-100, y75-79",
+     "description": "A small speck at the right end of M1's body. It is most likely the end of M1's own tail stroke and is not a separate letter."
+    },
+    {
+     "item": "M3",
+     "bbox": "x78-82, y82-85",
+     "description": "A small dot just below M1's lower left. It could be a pen dot belonging to M1 or a blemish on the parchment; it is not a letter."
+    }
+   ],
+   "ink_checklist": {
+    "lines": [],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing I can read: a single unresolved figure, possibly a sign; recorded in unclassified_marks"
+     },
+     {
+      "id": "M2",
+      "answer": "attached to M1 as the likely end of its tail stroke; not a separate letter"
+     },
+     {
+      "id": "M3",
+      "answer": "not writing: a pen dot or blemish below M1"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(empty: no letters read; M1 left unresolved)",
+     "constrained": "(empty)",
+     "second_seat": "王",
+     "why_it_differs": "The second reader returned a Chinese character, which is not a possible reading in a 13th-14th century Latin legal manuscript. Its likely source is that M1's crossed strokes look roughly like that character. It still needs to be decided in pass 5 by zooming in: is M1 a recognisable sign or letter-plus-mark, or should it stay unresolved?"
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 0,
+     "span": "",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom refused because the region has no lines. The thumbnail shows only a crossed mark, so no letter or sign can be fixed.",
+     "authority": null,
+     "rejected_rivals": [
+      "王 (second seat; not a possible Latin manuscript reading)"
+     ],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  1675,
+  1947,
+  5138
+ ],
+ "usd": 0.0477,
+ "protocol": "compact-fresh-adj"
+}

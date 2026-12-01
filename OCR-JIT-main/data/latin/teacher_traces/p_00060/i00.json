@@ -1,0 +1,279 @@
+{
+ "leaf": "p_00060",
+ "region": "i00",
+ "unit": "i00",
+ "first_line": 1,
+ "role": "display",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/i00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i00 of leaf p_00060 (role recorded: display).\nINK CHECKLIST for i00: 1 line(s), 4 item(s).\n  L1: rows 25-126 of the image\n  M1: isolated, at x 91-95, y 16-20 (63% across, 9% down)\n  M2: isolated, at x 100-105, y 18-21 (69% across, 10% down)\n  M3: large, at x 14-130, y 42-122 (10% across, 23% down)\n  M4: isolated, at x 91-106, y 150-157 (63% across, 84% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  P\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01NmBuYYgCUbh6KQsN4ZdyQE",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff (crossed)\"}"
+     }
+    },
+    {
+     "id": "toolu_01A8DUf4bFKExNsGiU5xg8eX",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"P\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NmBuYYgCUbh6KQsN4ZdyQE",
+   "content": "{\"query\": \"ff (crossed)\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01A8DUf4bFKExNsGiU5xg8eX",
+   "content": "{\"query\": \"P\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"p\", \"expansions\": [\"pupilla\"], \"mark_layer\": null}, {\"characters\": \"P\", \"expansions\": [\"Pater\", \"Praesidi\", \"Ponto\", \"Pandectae\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Principe\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"P\", \"expansions\": [\"Placentinus\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"Aqua pluvialis\"], \"mark_layer\": \"below:7\"}, {\"characters\": \"p\", \"expansions\": [\"Solutio\"], \"mark_layer\": \"groundline:5\"}, {\"characters\": \"p\", \"expansions\": [\"publicus\"], \"mark_layer\": \"groundline:4,5\"}, {\"characters\": \"P\", \"expansions\": [\"Psalmus\"], \"mark_layer\": \"groundline:4,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"item\": \"M3\", \"position\": \"x 14-130, y 42-122\", \"description\": \"Two long horizontal strokes (upper about y 42, lower about y 90) cross the whole region. A glyph group sits between them: a short left stem and a bowl or hook at the top joining a longer right stem, which drops below the lower horizontal to about y 122. I cannot tell whether the horizontals are ruling or abbreviation bars, so nothing is expanded.\"},\n  {\"item\": \"M1\", \"position\": \"x 91-95, y 16-20\", \"description\": \"small isolated dot above the upper horizontal, not attached to any letter\"},\n  {\"item\": \"M2\", \"position\": \"x 100-105, y 18-21\", \"description\": \"small isolated dot next to M1, not attached to any letter\"},\n  {\"item\": \"M4\", \"position\": \"x 91-106, y 150-157\", \"description\": \"short, slanted dash-like mark well below the glyph group, not attached to any letter\"}\n],\n\"blind\": [{\"line\": 1, \"text\": \"[...2...]\", \"unresolved_spans\": [{\"span\": \"[...2...]\", \"glyph_count\": 2, \"note\": \"Two stems joined at the top. The shape fits 'P' followed by a long-descender letter, or a crossed 'ff'-type form, or a single 'P' with a long tail. The ink does not decide which. The glyph count of 2 is itself uncertain (it could be 1).\"}]}],\n\"context_named\": \"This is a display region, possibly a heading or a siglum between ruled lines. In this tradition, display sigla often stand for the corpus divisions (for example a crossed ff for the Digest/Pandectae, or a P). The bank has no entry for a crossed ff, which is a flag. 'P' is attested, but with several rival expansions (Pater, Praesidi, Ponto, Pandectae, Principe, Placentinus, Psalmus...), and nothing on the page chooses between them. The letters alone also don't settle 'P' versus 'ff'. So the context doesn't settle a reading.\",\n\"diplomatic\": [{\"line\": 1, \"text\": \"[...2...]\", \"unresolved_spans\": [{\"span\": \"[...2...]\", \"glyph_count\": 2, \"note\": \"same as the blind reading; no reading is forced\"}]}],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"lookup_abbreviation 'ff (crossed)': no hits in the closed inventory, so the crossed-ff reading is not attested and is not adopted\",\n  \"lookup_abbreviation 'P': 8 rival expansions, none chosen by context, and the shape is not clearly a bare P because the second, long-descender stem is unexplained\",\n  \"The glyph count is uncertain (1 or 2)\"\n],\n\"unclassified_marks\": [\n  \"M1: small dot above the upper horizontal; not writing (a speck or stain)\",\n  \"M2: small dot next to M1; not writing (a speck or stain)\",\n  \"M4: short dash well below the line; not writing (a stray mark or offset)\",\n  \"The upper and lower horizontals in M3: probably ruling or frame lines, though they may be abbreviation bars\"\n],\n\"ink_checklist\": {\n  \"lines\": [{\"line\": 1, \"rows\": \"25-126\", \"status\": \"read in line 1 as [...2...], unresolved\"}],\n  \"items\": [\n    {\"item\": \"M1\", \"answer\": \"not writing: speck above the upper horizontal\"},\n    {\"item\": \"M2\", \"answer\": \"not writing: speck next to M1\"},\n    {\"item\": \"M3\", \"answer\": \"read in line 1 as [...2...]: an unresolved glyph group between two horizontals (probably ruling), with a descender crossing the lower horizontal\"},\n    {\"item\": \"M4\", \"answer\": \"not writing: stray dash below the line\"}\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"P\", \"why_it_differs\": \"The second seat reads one letter, P, which accounts for the bowl and left stem. It leaves the long right stem unexplained, and that stem drops below the lower horizontal. My readings leave two glyphs unresolved because the shape also fits a crossed ff-type siglum, which the inventory does not attest. Decide by zooming in: does the bowl end at the left stem or carry on into the right stem?\"},\n  {\"id\": \"D2\", \"line\": 1, \"blind\": \"glyph count 2 (uncertain)\", \"constrained\": \"glyph count 2 (uncertain)\", \"second_seat\": \"1 glyph\", \"why_it_differs\": \"We disagree on whether the right stem is a separate letter or the tail of the P. Zoom in on the place where the two stems meet at the top, around rows 42-60.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/i00__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region i00 of leaf p_00060 (role recorded: display).\nINK CHECKLIST for i00: 1 line(s), 4 item(s).\n  L1: rows 25-126 of the image\n  M1: isolated, at x 91-95, y 16-20 (63% across, 9% down)\n  M2: isolated, at x 100-105, y 18-21 (69% across, 10% down)\n  M3: large, at x 14-130, y 42-122 (10% across, 23% down)\n  M4: isolated, at x 91-106, y 150-157 (63% across, 84% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...]\", \"constrained\": \"[...2...]\", \"second_seat\": \"P\", \"why_it_differs\": \"The second seat reads one letter, P, which accounts for the bowl and left stem. It leaves the long right stem unexplained, and that stem drops below the lower horizontal. My readings leave two glyphs unresolved because the shape also fits a crossed ff-type siglum, which the inventory does not attest. Decide by zooming in: does the bowl end at the left stem or carry on into the right stem?\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"glyph count 2 (uncertain)\", \"constrained\": \"glyph count 2 (uncertain)\", \"second_seat\": \"1 glyph\", \"why_it_differs\": \"We disagree on whether the right stem is a separate letter or the tail of the P. Zoom in on the place where the two stems meet at the top, around rows 42-60.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014Nc2cCn1ACqmpznELkTNRk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014Nc2cCn1ACqmpznELkTNRk",
+   "content": "line 1: rows 17-134, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00060/i00__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I couldn't confirm the letters in this region, so both items stay unresolved at 2 glyphs: `[...2...]`.\n\nWhat the magnified crop of line 1 shows:\n- **D1:** The diagonal \"bowl\" starts high on the right and comes down to meet the thick left stem at about mid-height. It stops there and does not run into the right stem. That makes it look like an open stroke rather than a closed P bowl. Nothing in the ink tells P apart from a crossed siglum, and I didn't run a bank lookup, so it stays unresolved.\n- **D2:** At the top, the right stem doesn't touch the bowl. It begins lower down with a small hook to the left of its own, then runs below the lower ruled line. So there are two separate strokes, which goes against reading it as the tail of a single P. The strokes still don't show whether the right stem is a letter or a flourish, so the count is my best estimate: 2 glyphs, uncertain.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Bowl diagonal stops at left stem mid-height, not reaching right stem; ink admits neither P nor siglum securely.\", \"authority\": null, \"rejected_rivals\": [\"P\", \"crossed ff-type siglum\"], \"glyph_count\": 2}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Right stem begins separately below the bowl with its own hook; stroke count favours two, identity undetermined.\", \"authority\": null, \"rejected_rivals\": [\"P (single glyph)\"], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "item": "M3",
+     "position": "x 14-130, y 42-122",
+     "description": "Two long horizontal strokes (upper about y 42, lower about y 90) cross the whole region. A glyph group sits between them: a short left stem and a bowl or hook at the top joining a longer right stem, which drops below the lower horizontal to about y 122. I cannot tell whether the horizontals are ruling or abbreviation bars, so nothing is expanded."
+    },
+    {
+     "item": "M1",
+     "position": "x 91-95, y 16-20",
+     "description": "small isolated dot above the upper horizontal, not attached to any letter"
+    },
+    {
+     "item": "M2",
+     "position": "x 100-105, y 18-21",
+     "description": "small isolated dot next to M1, not attached to any letter"
+    },
+    {
+     "item": "M4",
+     "position": "x 91-106, y 150-157",
+     "description": "short, slanted dash-like mark well below the glyph group, not attached to any letter"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...2...]",
+     "unresolved_spans": [
+      {
+       "span": "[...2...]",
+       "glyph_count": 2,
+       "note": "Two stems joined at the top. The shape fits 'P' followed by a long-descender letter, or a crossed 'ff'-type form, or a single 'P' with a long tail. The ink does not decide which. The glyph count of 2 is itself uncertain (it could be 1)."
+      }
+     ]
+    }
+   ],
+   "context_named": "This is a display region, possibly a heading or a siglum between ruled lines. In this tradition, display sigla often stand for the corpus divisions (for example a crossed ff for the Digest/Pandectae, or a P). The bank has no entry for a crossed ff, which is a flag. 'P' is attested, but with several rival expansions (Pater, Praesidi, Ponto, Pandectae, Principe, Placentinus, Psalmus...), and nothing on the page chooses between them. The letters alone also don't settle 'P' versus 'ff'. So the context doesn't settle a reading.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...2...]",
+     "unresolved_spans": [
+      {
+       "span": "[...2...]",
+       "glyph_count": 2,
+       "note": "same as the blind reading; no reading is forced"
+      }
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "lookup_abbreviation 'ff (crossed)': no hits in the closed inventory, so the crossed-ff reading is not attested and is not adopted",
+    "lookup_abbreviation 'P': 8 rival expansions, none chosen by context, and the shape is not clearly a bare P because the second, long-descender stem is unexplained",
+    "The glyph count is uncertain (1 or 2)"
+   ],
+   "unclassified_marks": [
+    "M1: small dot above the upper horizontal; not writing (a speck or stain)",
+    "M2: small dot next to M1; not writing (a speck or stain)",
+    "M4: short dash well below the line; not writing (a stray mark or offset)",
+    "The upper and lower horizontals in M3: probably ruling or frame lines, though they may be abbreviation bars"
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "25-126",
+      "status": "read in line 1 as [...2...], unresolved"
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "not writing: speck above the upper horizontal"
+     },
+     {
+      "item": "M2",
+      "answer": "not writing: speck next to M1"
+     },
+     {
+      "item": "M3",
+      "answer": "read in line 1 as [...2...]: an unresolved glyph group between two horizontals (probably ruling), with a descender crossing the lower horizontal"
+     },
+     {
+      "item": "M4",
+      "answer": "not writing: stray dash below the line"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...2...]",
+     "constrained": "[...2...]",
+     "second_seat": "P",
+     "why_it_differs": "The second seat reads one letter, P, which accounts for the bowl and left stem. It leaves the long right stem unexplained, and that stem drops below the lower horizontal. My readings leave two glyphs unresolved because the shape also fits a crossed ff-type siglum, which the inventory does not attest. Decide by zooming in: does the bowl end at the left stem or carry on into the right stem?"
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "glyph count 2 (uncertain)",
+     "constrained": "glyph count 2 (uncertain)",
+     "second_seat": "1 glyph",
+     "why_it_differs": "We disagree on whether the right stem is a separate letter or the tail of the P. Zoom in on the place where the two stems meet at the top, around rows 42-60."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Bowl diagonal stops at left stem mid-height, not reaching right stem; ink admits neither P nor siglum securely.",
+     "authority": null,
+     "rejected_rivals": [
+      "P",
+      "crossed ff-type siglum"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Right stem begins separately below the bowl with its own hook; stroke count favours two, identity undetermined.",
+     "authority": null,
+     "rejected_rivals": [
+      "P (single glyph)"
+     ],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  2922,
+  3752,
+  7518
+ ],
+ "usd": 0.0897,
+ "protocol": "compact-fresh-adj"
+}

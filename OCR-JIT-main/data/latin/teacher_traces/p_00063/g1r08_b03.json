@@ -1,0 +1,640 @@
+{
+ "leaf": "p_00063",
+ "region": "g1r08",
+ "unit": "g1r08_b03",
+ "first_line": 15,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 15-21 of the 21-line region g1r08 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b03: 7 line(s), 1 item(s).\n  L1: rows 8-44 of the image\n  L2: rows 44-77 of the image\n  L3: rows 77-113 of the image\n  L4: rows 113-146 of the image; 1 small stroke(s) just off the line\n  L5: rows 146-185 of the image; 1 small stroke(s) just off the line\n  L6: rows 185-215 of the image; 2 small stroke(s) just off the line\n  L7: rows 215-261 of the image; 1 small stroke(s) just off the line\n  M5: interlinear, at x 30-57, y 10-14 (7% across, 4% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  inꝑoīt\n  renā ꝓbōt\n  pnn̄.l.\n  alp nllō\n  infilſie.⁊mapo\n  ſtatis.uc.j.deapo\n  ſtatis.l.apoſta\n  tinum infi.⁊hoc\n  usqꝛ.adquic\n  nūm forte ino\n  mibꝰ predeſi\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"punctus after 'fi'\",\"position\":\"after 'infi'\",\"type\":\"suspension point\"},{\"line\":1,\"mark\":\"tironian et (⁊)\",\"position\":\"between 'ſic' and 'ma'\",\"type\":\"tironian note\"},{\"line\":2,\"mark\":\"punctus after 'ſtatis'\",\"position\":\"after 'ſtatis'\",\"type\":\"punctuation\"},{\"line\":2,\"mark\":\"punctus after 'uc' and stroke 'j.'\",\"position\":\"mid-line\",\"type\":\"suspension points\"},{\"line\":3,\"mark\":\"punctus around 'l'\",\"position\":\"'.l.'\",\"type\":\"suspension of lex\"},{\"line\":4,\"mark\":\"punctus after 'fi'\",\"position\":\"after 'infi'\",\"type\":\"suspension point\"},{\"line\":4,\"mark\":\"tironian et (⁊)\",\"position\":\"before 'hoc'\",\"type\":\"tironian note\"},{\"line\":5,\"mark\":\"ꝫ/ꝛ-shaped -que sign after 'usq'\",\"position\":\"end of 'usq'\",\"type\":\"-que abbreviation\"},{\"line\":5,\"mark\":\"punctus after 'usqꝫ'\",\"position\":\"after 'usqꝫ'\",\"type\":\"punctuation\"},{\"line\":5,\"mark\":\"stroke over final 'e'\",\"position\":\"'quiquē'\",\"type\":\"nasal / suspension stroke\"},{\"line\":6,\"mark\":\"stroke off the line, read as part of the word-final 'm' / 'nium'\",\"position\":\"above 'nium'\",\"type\":\"possible nasal stroke\"},{\"line\":7,\"mark\":\"ꝰ / ꝫ after 'mib'\",\"position\":\"'mibꝰ'\",\"type\":\"-us ending\"},{\"line\":7,\"mark\":\"possible stroke on 'p' of 'pre-'\",\"position\":\"start of 'precetisi'\",\"type\":\"possible pre/per mark, not confirmed\"},{\"line\":\"margin\",\"mark\":\"several superscript strokes in the 4-line marginal note (ꝑ, ꝓ, macrons)\",\"position\":\"left margin, rows ~5-95\",\"type\":\"various, unexpanded\"}],\n\"blind\":[{\"line\":1,\"text\":\"infi.ſic⁊mapo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſtatis.uc.j.deapo\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſtatis.l.apoſta\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tarum infi.⁊hoc\",\"unresolved_spans\":[\"'tarum' could also be 'tanim' / 'tinum' from the minims\"]},{\"line\":5,\"text\":\"uſqꝫ.adquiquē\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nuum forte ino\",\"unresolved_spans\":[\"'nuum' is minims: 'nium' or 'nuum'\"]},{\"line\":7,\"text\":\"mibꝫ pre[...5...]\",\"unresolved_spans\":[\"[...5...] after 'pre': the ink looks like 'cetisi' / 'decisi', not settled\"]},{\"line\":\"margin-a\",\"text\":\"[...6...]\",\"unresolved_spans\":[\"looks like 'inꝑoit' but is not certain\"]},{\"line\":\"margin-b\",\"text\":\"[...4...] [...5...]\",\"unresolved_spans\":[\"all of it\"]},{\"line\":\"margin-c\",\"text\":\"[...4...].l.\",\"unresolved_spans\":[\"first word\"]},{\"line\":\"margin-d\",\"text\":\"[...3...] [...4...]\",\"unresolved_spans\":[\"all of it\"]}],\n\"context_named\":\"A gloss citing Codex 1.7 (De apostatis), lex 'Apostatarum' in fine, on the rule about apostates. 'usque ad quinquennium' points to the five-year time limit. In each word below I check that the letters themselves allow the reading, and I have not used any edited text.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"in fi. ſic ⁊ in apo\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"ſtatis. ut C. j. de apo\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"ſtatis. l. apoſta\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"tarum in fi. ⁊ hoc\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"uſqꝫ. ad quīquē\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nium forte in o\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"mnibꝫ pre[...5...]\",\"unresolved_spans\":[\"[...5...]: 'predecessoribus' would fit the context, but the letters show only about 5 glyphs and no clear abbreviation, so I have left it unresolved\"]}],\n\"expansion\":[\"in fine. sic et in apo-\",\"statis, ut C. [1?] de apo-\",\"statis l. Apostatarum in fine, et hoc\",\"usque ad quinquen-\",\"nium forte in o-\",\"mnibus pre[...5...]\"],\n\"constrained_by_authority\":[],\n\"flags\":[\"L2 'uc' is read as 'ut C.' (c with a suspension point). The letters allow this, but it is still a reading choice, and the rival 'uc' is kept in blind.\",\"L1 'ma' is read as 'in a': the minims allow 'in' as well as 'm'.\",\"L4 'tarum' over 'tinum': the context (apostatarum) and the letter count agree.\",\"L7 the end of the line is left unresolved. 'predecessoribus' is not admitted from the ink.\",\"I did not call any authority bank. No reading here is constrained by doctrine.\"],\n\"unclassified_marks\":[\"Left margin, a 4-line note in a smaller and different hand (rows ~5-95, x ~20-110). I can't read it reliably and give it only as gaps; the second seat reads it as 'inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō'.\",\"Small strokes just off L4-L7 are taken as abbreviation and punctuation strokes on the words next to them (see ink_checklist).\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'in fi. ſic ⁊ in apo'\",\"L2 read as 'ſtatis. ut C. j. de apo'\",\"L3 read as 'ſtatis. l. apoſta'\",\"L4 read as 'tarum in fi. ⁊ hoc'; stroke off the line attached to 'fi' as a suspension point\",\"L5 read as 'uſqꝫ. ad quīquē'; stroke off the line attached to 'quiquē' as a macron\",\"L6 read as 'nium forte in o'; 2 strokes off the line: one attached to 'nium' as a possible nasal stroke, the other attached to 'o' as the end of a stroke (not a letter)\",\"L7 read as 'mnibꝫ pre[...5...]'; stroke off the line attached to 'mibꝫ' as the -us sign\"],\"items\":[\"M5 (interlinear, x 30-57, y 10-14): the top of the left-margin note, first line, read as '[...6...]' (perhaps 'inꝑoit')\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"infi.ſic⁊mapo\",\"constrained\":\"in fi. ſic ⁊ in apo\",\"second_seat\":\"infilſie.⁊mapo\",\"why_it_differs\":\"The second seat reads 'l' plus 'ſie' where I read punctus plus 'ſic', and 'ma' where I read 'in a' from the minims.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"uc\",\"constrained\":\"ut C.\",\"second_seat\":\"uc\",\"why_it_differs\":\"Whether 'uc' is a suspension of 'ut C.'\"},{\"id\":\"D3\",\"line\":4,\"blind\":\"tarum\",\"constrained\":\"tarum\",\"second_seat\":\"tinum\",\"why_it_differs\":\"How the minims in the first letters are divided.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"adquiquē\",\"constrained\":\"ad quīquē\",\"second_seat\":\"adquic\",\"why_it_differs\":\"The second seat drops the final 'quē' and reads 'c'.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"nuum\",\"constrained\":\"nium\",\"second_seat\":\"nūm\",\"why_it_differs\":\"How the minims are counted, and whether there is a nasal macron.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"mibꝫ pre[...5...]\",\"constrained\":\"mnibꝫ pre[...5...]\",\"second_seat\":\"mibꝰ predeſi\",\"why_it_differs\":\"Whether there is an 'n' in 'm(n)ib'; how the -us sign is shaped; and the end of the line, which I leave unresolved while the second seat reads 'deſi'.\"},{\"id\":\"D7\",\"line\":\"margin\",\"blind\":\"gaps\",\"constrained\":\"gaps\",\"second_seat\":\"inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō\",\"why_it_differs\":\"The second seat commits to a reading of the marginal note that I do not consider determined.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 15-21 of the 21-line region g1r08 of leaf p_00063 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b03: 7 line(s), 1 item(s).\n  L1: rows 8-44 of the image\n  L2: rows 44-77 of the image\n  L3: rows 77-113 of the image\n  L4: rows 113-146 of the image; 1 small stroke(s) just off the line\n  L5: rows 146-185 of the image; 1 small stroke(s) just off the line\n  L6: rows 185-215 of the image; 2 small stroke(s) just off the line\n  L7: rows 215-261 of the image; 1 small stroke(s) just off the line\n  M5: interlinear, at x 30-57, y 10-14 (7% across, 4% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"infi.ſic⁊mapo\", \"constrained\": \"in fi. ſic ⁊ in apo\", \"second_seat\": \"infilſie.⁊mapo\", \"why_it_differs\": \"The second seat reads 'l' plus 'ſie' where I read punctus plus 'ſic', and 'ma' where I read 'in a' from the minims.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"uc\", \"constrained\": \"ut C.\", \"second_seat\": \"uc\", \"why_it_differs\": \"Whether 'uc' is a suspension of 'ut C.'\"}, {\"id\": \"D3\", \"line\": 4, \"blind\": \"tarum\", \"constrained\": \"tarum\", \"second_seat\": \"tinum\", \"why_it_differs\": \"How the minims in the first letters are divided.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"adquiquē\", \"constrained\": \"ad quīquē\", \"second_seat\": \"adquic\", \"why_it_differs\": \"The second seat drops the final 'quē' and reads 'c'.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"nuum\", \"constrained\": \"nium\", \"second_seat\": \"nūm\", \"why_it_differs\": \"How the minims are counted, and whether there is a nasal macron.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"mibꝫ pre[...5...]\", \"constrained\": \"mnibꝫ pre[...5...]\", \"second_seat\": \"mibꝰ predeſi\", \"why_it_differs\": \"Whether there is an 'n' in 'm(n)ib'; how the -us sign is shaped; and the end of the line, which I leave unresolved while the second seat reads 'deſi'.\"}, {\"id\": \"D7\", \"line\": \"margin\", \"blind\": \"gaps\", \"constrained\": \"gaps\", \"second_seat\": \"inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō\", \"why_it_differs\": \"The second seat commits to a reading of the marginal note that I do not consider determined.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_012bgEUx9vcNwSey35k8byhU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01WUSscTRwDfKXfb7XrMfbYK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01FHNCkWBqZ9A4QV1MbJKQaG",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    },
+    {
+     "id": "toolu_015JXWqvmNr61dox9Y2LVDCc",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01ThRuTUKomxQ3a3N2bS5x74",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01EkhdTYfA4pwo3YDuaSv9sK",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012bgEUx9vcNwSey35k8byhU",
+   "content": "line 1: rows 0-52, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WUSscTRwDfKXfb7XrMfbYK",
+   "content": "line 2: rows 36-85, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FHNCkWBqZ9A4QV1MbJKQaG",
+   "content": "line 4: rows 105-154, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015JXWqvmNr61dox9Y2LVDCc",
+   "content": "line 5: rows 138-193, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01ThRuTUKomxQ3a3N2bS5x74",
+   "content": "line 6: rows 177-223, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EkhdTYfA4pwo3YDuaSv9sK",
+   "content": "line 7: rows 207-269, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g1r08_b03__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 2,
+   "tool_calls": [
+    {
+     "id": "toolu_012k3JtwnM7oEu47mVtjjCiH",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"de apostatis\"}"
+     }
+    },
+    {
+     "id": "toolu_01YAQBxag4kMgzszrVS5EXBY",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"uc\"}"
+     }
+    },
+    {
+     "id": "toolu_0141ft8zKPMSok5ur8PJdSfQ",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"quiqu\\u0113 nium\"}"
+     }
+    },
+    {
+     "id": "toolu_01AysSTB5FZsuP9TicPTmxm4",
+     "type": "function",
+     "function": {
+      "name": "lookup_term_of_art",
+      "arguments": "{\"phrase\": \"sic et [3 minims]a apostatis\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012k3JtwnM7oEu47mVtjjCiH",
+   "content": "{\"query\": \"de apostatis\", \"n_hits\": 5, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [{\"rubric\": \"DE APOSTATIS\", \"particle\": null, \"jaccard\": 1.0, \"quality\": \"running-head\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"Apostatis\", \"particle\": \"de\", \"jaccard\": 0.5, \"quality\": \"ok\", \"citations\": [\"C 1.7\"]}, {\"rubric\": \"dae\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"suspect-wrap-tail\", \"citations\": [\"D 39.3\"]}, {\"rubric\": \"DE MANDATO\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"I 3.26\"]}, {\"rubric\": \"DE ABIGEIS\", \"particle\": null, \"jaccard\": 0.333, \"quality\": \"running-head\", \"citations\": [\"D 47.14\"]}], \"decision_rule\": \"margin between best and second best is 0.500. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01YAQBxag4kMgzszrVS5EXBY",
+   "content": "{\"query\": \"uc\", \"n_hits\": 3, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"UC\", \"expansions\": [\"vir clarus\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"UC\", \"expansions\": [\"vir clarissimus, usus capio\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"UC\", \"expansions\": [\"Urbis conditae\"], \"mark_layer\": \"groundline:5,6\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0141ft8zKPMSok5ur8PJdSfQ",
+   "content": "{\"query\": \"quiquē nium\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"officialium militarium qui\", \"source\": \"title rubric\", \"in_rubrics\": [\"Filiis officialium militarium qui in bello moriuntur\"]}, {\"form\": \"officialium militarium\", \"source\": \"title rubric\", \"in_rubrics\": [\"Filiis officialium militarium qui in bello moriuntur\"]}, {\"form\": \"concilium manumissione\", \"source\": \"title rubric\", \"in_rubrics\": [\"Vindicta libertate et apud consilium (v=concilium) manumissione\"]}, {\"form\": \"consilium manumissione\", \"source\": \"title rubric\", \"in_rubrics\": [\"APUD CONSILIUM MANUMISSIONE\"]}, {\"form\": \"christianum mancipium\", \"source\": \"title rubric\", \"in_rubrics\": [\"christianum mancipium\"]}, {\"form\": \"manumissionibus\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE MANUMISSIONIBUS\", \"Manumissionibus\", \"manumissionibus\"]}, {\"form\": \"sanctimonialium\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE RAPTU VIRGINUM SEU VIDUARUM NEC NON SANCTIMONIALIUM\", \"Raptu virginum seu viduarum nec non sanctimonialium\"]}, {\"form\": \"quis manumissus\", \"source\": \"title rubric\", \"in_rubrics\": [\"SI A PARENTE QUIS MANUMISSUS SIT\"]}, {\"form\": \"quı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 27}, {\"form\": \"ꝗ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"que\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"q̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 7}, {\"form\": \"n̄\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 6}, {\"form\": \"e\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 4}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AysSTB5FZsuP9TicPTmxm4",
+   "content": "{\"query\": \"sic et [3 minims]a apostatis\", \"n_hits\": 16, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"terms\": [{\"form\": \"metallariis et metallis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Metallariis et metallis et procuratoribus metallorum\"]}, {\"form\": \"metatis et epidemeticis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE METATIS ET EPIDEMETICIS\", \"Metatis et epidemeticis\"]}, {\"form\": \"latis retractandis\", \"source\": \"title rubric\", \"in_rubrics\": [\"FISCUM LATIS RETRACTANDIS\"]}, {\"form\": \"tis et deportatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"TIS ET DEPORTATIS\"]}, {\"form\": \"et asceteriis et\", \"source\": \"title rubric\", \"in_rubrics\": [\"chotrophiis) et asceteriis et monachis et pride Dote praelegata\"]}, {\"form\": \"et epidemeticis\", \"source\": \"title rubric\", \"in_rubrics\": [\"DE METATIS ET EPIDEMETICIS\", \"Metatis et epidemeticis\"]}, {\"form\": \"et proprietatis\", \"source\": \"title rubric\", \"in_rubrics\": [\"Causa possessionis et proprietatis\"]}, {\"form\": \"metallariis et\", \"source\": \"title rubric\", \"in_rubrics\": [\"Metallariis et metallis et procuratoribus metallorum\"]}, {\"form\": \"et\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 49}, {\"form\": \"ın\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 46}, {\"form\": \"ſı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 39}, {\"form\": \"ē\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 20}, {\"form\": \"ı\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 14}, {\"form\": \"a\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 13}, {\"form\": \"ſıc\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 12}, {\"form\": \"ſ\", \"source\": \"verified against the ink on another leaf of this manuscript\", \"times\": 11}], \"MANDATORY_DECLARATION\": \"Any reading selected with the help of this bank is a CONSTRAINED reading, not a graphic one. It MUST be emitted with @evidence=\\\"external\\\", this bank named as the source, the supplied letters in brackets, and the rejected rival recorded in the apparatus.\", \"excluded_leaf\": null, \"note\": \"\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"infi.ſic⁊mapo\", \"text\": \"infi.ſic⁊[...2...]apo\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows 'ſic' and the same comma-punctus as L4. The minims before 'a' could be 'in' or 'm'.\", \"authority\": null, \"rejected_rivals\": [\"infilſie.⁊mapo\", \"in fi. ſic ⁊ in apo\"], \"glyph_count\": 2},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"uc\", \"text\": \"uc\", \"evidence\": \"G\", \"why\": \"Two letters with no punctus and no ascender for 't'. The 'ut C.' expansion is not on the page.\", \"authority\": null, \"rejected_rivals\": [\"ut C.\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 4, \"span\": \"tarum\", \"text\": \"tarum\", \"evidence\": \"G\", \"why\": \"Zoom shows a closed 'a' bowl after 't', which rules out 'ti'. The minims divide as r-u-m.\", \"authority\": null, \"rejected_rivals\": [\"tinum\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"adquiquē\", \"text\": \"adquiquē\", \"evidence\": \"G\", \"why\": \"The final 'que' is clear, with a macron (the stroke off the line). There is no macron over the first 'i'.\", \"authority\": null, \"rejected_rivals\": [\"adquic\", \"ad quīquē\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"nuum\", \"text\": \"n[...2...]m\", \"evidence\": \"unresolved\", \"why\": \"I can't count the minims reliably and see no i-stroke. There is no macron, so 'nūm' is out.\", \"authority\": null, \"rejected_rivals\": [\"nium\", \"nūm\"], \"glyph_count\": 2},\n{\"id\": \"D6\", \"line\": 7, \"span\": \"mibꝫ pre[...5...]\", \"text\": \"[...3...]bꝫ pre[...5...]\", \"evidence\": \"unresolved\", \"why\": \"The minims before 'b' admit 'mi' or 'mni'. The letters after 'pre' are unclear, and 'deſi' isn't supported.\", \"authority\": null, \"rejected_rivals\": [\"mnibꝫ\", \"mibꝰ predeſi\"], \"glyph_count\": 3},\n{\"id\": \"D7\", \"line\": \"margin\", \"span\": \"\", \"text\": \"\", \"evidence\": \"unresolved\", \"why\": \"Faint, small cursive in a later hand. The letter shapes don't settle the second seat's readings, so it stays as gaps.\", \"authority\": null, \"rejected_rivals\": [\"inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "punctus after 'fi'",
+     "position": "after 'infi'",
+     "type": "suspension point"
+    },
+    {
+     "line": 1,
+     "mark": "tironian et (⁊)",
+     "position": "between 'ſic' and 'ma'",
+     "type": "tironian note"
+    },
+    {
+     "line": 2,
+     "mark": "punctus after 'ſtatis'",
+     "position": "after 'ſtatis'",
+     "type": "punctuation"
+    },
+    {
+     "line": 2,
+     "mark": "punctus after 'uc' and stroke 'j.'",
+     "position": "mid-line",
+     "type": "suspension points"
+    },
+    {
+     "line": 3,
+     "mark": "punctus around 'l'",
+     "position": "'.l.'",
+     "type": "suspension of lex"
+    },
+    {
+     "line": 4,
+     "mark": "punctus after 'fi'",
+     "position": "after 'infi'",
+     "type": "suspension point"
+    },
+    {
+     "line": 4,
+     "mark": "tironian et (⁊)",
+     "position": "before 'hoc'",
+     "type": "tironian note"
+    },
+    {
+     "line": 5,
+     "mark": "ꝫ/ꝛ-shaped -que sign after 'usq'",
+     "position": "end of 'usq'",
+     "type": "-que abbreviation"
+    },
+    {
+     "line": 5,
+     "mark": "punctus after 'usqꝫ'",
+     "position": "after 'usqꝫ'",
+     "type": "punctuation"
+    },
+    {
+     "line": 5,
+     "mark": "stroke over final 'e'",
+     "position": "'quiquē'",
+     "type": "nasal / suspension stroke"
+    },
+    {
+     "line": 6,
+     "mark": "stroke off the line, read as part of the word-final 'm' / 'nium'",
+     "position": "above 'nium'",
+     "type": "possible nasal stroke"
+    },
+    {
+     "line": 7,
+     "mark": "ꝰ / ꝫ after 'mib'",
+     "position": "'mibꝰ'",
+     "type": "-us ending"
+    },
+    {
+     "line": 7,
+     "mark": "possible stroke on 'p' of 'pre-'",
+     "position": "start of 'precetisi'",
+     "type": "possible pre/per mark, not confirmed"
+    },
+    {
+     "line": "margin",
+     "mark": "several superscript strokes in the 4-line marginal note (ꝑ, ꝓ, macrons)",
+     "position": "left margin, rows ~5-95",
+     "type": "various, unexpanded"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "infi.ſic⁊mapo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſtatis.uc.j.deapo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſtatis.l.apoſta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tarum infi.⁊hoc",
+     "unresolved_spans": [
+      "'tarum' could also be 'tanim' / 'tinum' from the minims"
+     ]
+    },
+    {
+     "line": 5,
+     "text": "uſqꝫ.adquiquē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nuum forte ino",
+     "unresolved_spans": [
+      "'nuum' is minims: 'nium' or 'nuum'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "mibꝫ pre[...5...]",
+     "unresolved_spans": [
+      "[...5...] after 'pre': the ink looks like 'cetisi' / 'decisi', not settled"
+     ]
+    },
+    {
+     "line": "margin-a",
+     "text": "[...6...]",
+     "unresolved_spans": [
+      "looks like 'inꝑoit' but is not certain"
+     ]
+    },
+    {
+     "line": "margin-b",
+     "text": "[...4...] [...5...]",
+     "unresolved_spans": [
+      "all of it"
+     ]
+    },
+    {
+     "line": "margin-c",
+     "text": "[...4...].l.",
+     "unresolved_spans": [
+      "first word"
+     ]
+    },
+    {
+     "line": "margin-d",
+     "text": "[...3...] [...4...]",
+     "unresolved_spans": [
+      "all of it"
+     ]
+    }
+   ],
+   "context_named": "A gloss citing Codex 1.7 (De apostatis), lex 'Apostatarum' in fine, on the rule about apostates. 'usque ad quinquennium' points to the five-year time limit. In each word below I check that the letters themselves allow the reading, and I have not used any edited text.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "in fi. ſic ⁊ in apo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ſtatis. ut C. j. de apo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "ſtatis. l. apoſta",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "tarum in fi. ⁊ hoc",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "uſqꝫ. ad quīquē",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nium forte in o",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "mnibꝫ pre[...5...]",
+     "unresolved_spans": [
+      "[...5...]: 'predecessoribus' would fit the context, but the letters show only about 5 glyphs and no clear abbreviation, so I have left it unresolved"
+     ]
+    }
+   ],
+   "expansion": [
+    "in fine. sic et in apo-",
+    "statis, ut C. [1?] de apo-",
+    "statis l. Apostatarum in fine, et hoc",
+    "usque ad quinquen-",
+    "nium forte in o-",
+    "mnibus pre[...5...]"
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L2 'uc' is read as 'ut C.' (c with a suspension point). The letters allow this, but it is still a reading choice, and the rival 'uc' is kept in blind.",
+    "L1 'ma' is read as 'in a': the minims allow 'in' as well as 'm'.",
+    "L4 'tarum' over 'tinum': the context (apostatarum) and the letter count agree.",
+    "L7 the end of the line is left unresolved. 'predecessoribus' is not admitted from the ink.",
+    "I did not call any authority bank. No reading here is constrained by doctrine."
+   ],
+   "unclassified_marks": [
+    "Left margin, a 4-line note in a smaller and different hand (rows ~5-95, x ~20-110). I can't read it reliably and give it only as gaps; the second seat reads it as 'inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō'.",
+    "Small strokes just off L4-L7 are taken as abbreviation and punctuation strokes on the words next to them (see ink_checklist)."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'in fi. ſic ⁊ in apo'",
+     "L2 read as 'ſtatis. ut C. j. de apo'",
+     "L3 read as 'ſtatis. l. apoſta'",
+     "L4 read as 'tarum in fi. ⁊ hoc'; stroke off the line attached to 'fi' as a suspension point",
+     "L5 read as 'uſqꝫ. ad quīquē'; stroke off the line attached to 'quiquē' as a macron",
+     "L6 read as 'nium forte in o'; 2 strokes off the line: one attached to 'nium' as a possible nasal stroke, the other attached to 'o' as the end of a stroke (not a letter)",
+     "L7 read as 'mnibꝫ pre[...5...]'; stroke off the line attached to 'mibꝫ' as the -us sign"
+    ],
+    "items": [
+     "M5 (interlinear, x 30-57, y 10-14): the top of the left-margin note, first line, read as '[...6...]' (perhaps 'inꝑoit')"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "infi.ſic⁊mapo",
+     "constrained": "in fi. ſic ⁊ in apo",
+     "second_seat": "infilſie.⁊mapo",
+     "why_it_differs": "The second seat reads 'l' plus 'ſie' where I read punctus plus 'ſic', and 'ma' where I read 'in a' from the minims."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "uc",
+     "constrained": "ut C.",
+     "second_seat": "uc",
+     "why_it_differs": "Whether 'uc' is a suspension of 'ut C.'"
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "blind": "tarum",
+     "constrained": "tarum",
+     "second_seat": "tinum",
+     "why_it_differs": "How the minims in the first letters are divided."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "adquiquē",
+     "constrained": "ad quīquē",
+     "second_seat": "adquic",
+     "why_it_differs": "The second seat drops the final 'quē' and reads 'c'."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "nuum",
+     "constrained": "nium",
+     "second_seat": "nūm",
+     "why_it_differs": "How the minims are counted, and whether there is a nasal macron."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "mibꝫ pre[...5...]",
+     "constrained": "mnibꝫ pre[...5...]",
+     "second_seat": "mibꝰ predeſi",
+     "why_it_differs": "Whether there is an 'n' in 'm(n)ib'; how the -us sign is shaped; and the end of the line, which I leave unresolved while the second seat reads 'deſi'."
+    },
+    {
+     "id": "D7",
+     "line": "margin",
+     "blind": "gaps",
+     "constrained": "gaps",
+     "second_seat": "inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō",
+     "why_it_differs": "The second seat commits to a reading of the marginal note that I do not consider determined."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "infi.ſic⁊mapo",
+     "text": "infi.ſic⁊[...2...]apo",
+     "evidence": "unresolved",
+     "why": "Zoom shows 'ſic' and the same comma-punctus as L4. The minims before 'a' could be 'in' or 'm'.",
+     "authority": null,
+     "rejected_rivals": [
+      "infilſie.⁊mapo",
+      "in fi. ſic ⁊ in apo"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "uc",
+     "text": "uc",
+     "evidence": "G",
+     "why": "Two letters with no punctus and no ascender for 't'. The 'ut C.' expansion is not on the page.",
+     "authority": null,
+     "rejected_rivals": [
+      "ut C."
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 4,
+     "span": "tarum",
+     "text": "tarum",
+     "evidence": "G",
+     "why": "Zoom shows a closed 'a' bowl after 't', which rules out 'ti'. The minims divide as r-u-m.",
+     "authority": null,
+     "rejected_rivals": [
+      "tinum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "adquiquē",
+     "text": "adquiquē",
+     "evidence": "G",
+     "why": "The final 'que' is clear, with a macron (the stroke off the line). There is no macron over the first 'i'.",
+     "authority": null,
+     "rejected_rivals": [
+      "adquic",
+      "ad quīquē"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "nuum",
+     "text": "n[...2...]m",
+     "evidence": "unresolved",
+     "why": "I can't count the minims reliably and see no i-stroke. There is no macron, so 'nūm' is out.",
+     "authority": null,
+     "rejected_rivals": [
+      "nium",
+      "nūm"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "span": "mibꝫ pre[...5...]",
+     "text": "[...3...]bꝫ pre[...5...]",
+     "evidence": "unresolved",
+     "why": "The minims before 'b' admit 'mi' or 'mni'. The letters after 'pre' are unclear, and 'deſi' isn't supported.",
+     "authority": null,
+     "rejected_rivals": [
+      "mnibꝫ",
+      "mibꝰ predeſi"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D7",
+     "line": "margin",
+     "span": "",
+     "text": "",
+     "evidence": "unresolved",
+     "why": "Faint, small cursive in a later hand. The letter shapes don't settle the second seat's readings, so it stays as gaps.",
+     "authority": null,
+     "rejected_rivals": [
+      "inꝑoīt / renā ꝓbōt / pnn̄.l. / alp nllō"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  17350,
+  8224,
+  26771
+ ],
+ "usd": 0.5509,
+ "protocol": "compact-fresh-adj"
+}

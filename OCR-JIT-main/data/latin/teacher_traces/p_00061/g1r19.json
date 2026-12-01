@@ -1,0 +1,221 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r19",
+ "unit": "g1r19",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r19__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r19 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r19: 1 line(s), 0 item(s).\n  L1: rows 44-85 of the image\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  民國史\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 1, \"position\": \"last glyph of the word (right end)\", \"mark\": \"a z-shaped or 3-shaped stroke crossed by a horizontal bar; it may be a final-syllable abbreviation sign (ꝫ type) or a crossbar over the preceding letter\", \"expanded\": false}, {\"line\": 1, \"position\": \"middle of the word, after 'Ba'\", \"mark\": \"possible horizontal stroke over the minim or t-like strokes; unclear whether it is a separate abbreviation bar or part of a t/r crossbar\", \"expanded\": false}], \"blind\": [{\"line\": 1, \"text\": \"Ba[...2...][...1...]\", \"unresolved_spans\": [\"[...2...] after 'Ba': two upright strokes that look like t or r with a shared crossbar; I cannot tell them apart\", \"[...1...] final glyph: z- or 3-shaped with a crossbar, either an abbreviation sign or a letter\"]}], \"context_named\": \"This is a single word in the margin of a glossed legal manuscript, off to one side. Marginal one-word notes like this are often the name of a jurist (for example 'Bar(tolus)') or a reader's cue word. The opening 'Ba' plus t- or r-like strokes fits that kind of name-tag, but the letters do not decide between 'Bart-', 'Batt-', 'Barr-' or others. I did not consult the banks: there are no named letters to filter, and using a bank to produce a reading is not allowed.\", \"diplomatic\": [{\"line\": 1, \"text\": \"Ba[...2...][...1...]\", \"unresolved_spans\": [\"[...2...] two t/r-like strokes\", \"[...1...] final crossed z/3-shaped sign\"]}], \"expansion\": [{\"line\": 1, \"text\": \"Ba[...2...][...1...]\", \"note\": \"Not expanded. The final sign cannot be confidently identified as an abbreviation, so no expansion is offered. 'Bart(olus)' is a possibility I name here but do not adopt.\"}], \"constrained_by_authority\": [], \"flags\": [\"L1: the reading is incomplete. Only 'B' and 'a' are reasonably secure.\", \"L1: the final crossed sign is undetermined. It could be an abbreviation sign or a letter, and there was no bank check because no candidate letters were fixed.\", \"The suggestion that this is a jurist's name tag (e.g. Bartolus) is a guess from context only and was not adopted.\"], \"unclassified_marks\": [{\"line\": 1, \"position\": \"left of the word, roughly mid-height of the line\", \"description\": \"A single small dot. It could be a punctus or reference mark, or a speck or blemish in the parchment or scan. It is not read as a letter.\"}, {\"position\": \"whole field\", \"description\": \"Light speckling of the background throughout. Not writing: surface texture or scanning noise.\"}], \"ink_checklist\": {\"lines\": [{\"line\": 1, \"rows\": \"44-85\", \"answer\": \"Read in line 1 as 'Ba[...2...][...1...]': one short word at the right of the region.\"}], \"items\": []}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"Ba[...2...][...1...]\", \"constrained\": \"Ba[...2...][...1...]\", \"second_seat\": \"民國史\", \"why_it_differs\": \"The second reader's output is three modern Chinese characters ('history of the Republic of China'). That cannot be a reading of Latin script in a 13th–14th-century Italian manuscript; it looks like a misrecognition or a hallucination. It matches nothing in the ink: neither the letter count nor the shapes (a capital B, then a, then upright strokes, then a crossed final sign). Pass 5 should reject it and check the two middle strokes and the final sign at higher zoom.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...] final sign\", \"constrained\": \"[...1...] final sign, not expanded\", \"second_seat\": \"(no counterpart)\", \"why_it_differs\": \"I still need to decide whether the crossed z/3-shaped final is an abbreviation sign or a letter. To settle in pass 5 by zooming on the line.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r19__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r19 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r19: 1 line(s), 0 item(s).\n  L1: rows 44-85 of the image\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"Ba[...2...][...1...]\", \"constrained\": \"Ba[...2...][...1...]\", \"second_seat\": \"民國史\", \"why_it_differs\": \"The second reader's output is three modern Chinese characters ('history of the Republic of China'). That cannot be a reading of Latin script in a 13th–14th-century Italian manuscript; it looks like a misrecognition or a hallucination. It matches nothing in the ink: neither the letter count nor the shapes (a capital B, then a, then upright strokes, then a crossed final sign). Pass 5 should reject it and check the two middle strokes and the final sign at higher zoom.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...] final sign\", \"constrained\": \"[...1...] final sign, not expanded\", \"second_seat\": \"(no counterpart)\", \"why_it_differs\": \"I still need to decide whether the crossed z/3-shaped final is an abbreviation sign or a letter. To settle in pass 5 by zooming on the line.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01JLWA5BuGSYDyZ93vXV3ezU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JLWA5BuGSYDyZ93vXV3ezU",
+   "content": "line 1: rows 36-93, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r19__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"Ba[...2...]\", \"text\": \"Ba[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom confirms Latin B and a. The two upright middle strokes still cannot be read. The Chinese reading has no basis in the ink.\", \"authority\": null, \"rejected_rivals\": [\"民國史\"], \"glyph_count\": 2}, {\"id\": \"D2\", \"line\": 1, \"span\": \"[...1...]\", \"text\": \"[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The ink does not show whether the crossed z/3 shape is a letter or an abbreviation sign. Left unexpanded.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 1}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "last glyph of the word (right end)",
+     "mark": "a z-shaped or 3-shaped stroke crossed by a horizontal bar; it may be a final-syllable abbreviation sign (ꝫ type) or a crossbar over the preceding letter",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "position": "middle of the word, after 'Ba'",
+     "mark": "possible horizontal stroke over the minim or t-like strokes; unclear whether it is a separate abbreviation bar or part of a t/r crossbar",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "Ba[...2...][...1...]",
+     "unresolved_spans": [
+      "[...2...] after 'Ba': two upright strokes that look like t or r with a shared crossbar; I cannot tell them apart",
+      "[...1...] final glyph: z- or 3-shaped with a crossbar, either an abbreviation sign or a letter"
+     ]
+    }
+   ],
+   "context_named": "This is a single word in the margin of a glossed legal manuscript, off to one side. Marginal one-word notes like this are often the name of a jurist (for example 'Bar(tolus)') or a reader's cue word. The opening 'Ba' plus t- or r-like strokes fits that kind of name-tag, but the letters do not decide between 'Bart-', 'Batt-', 'Barr-' or others. I did not consult the banks: there are no named letters to filter, and using a bank to produce a reading is not allowed.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Ba[...2...][...1...]",
+     "unresolved_spans": [
+      "[...2...] two t/r-like strokes",
+      "[...1...] final crossed z/3-shaped sign"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "Ba[...2...][...1...]",
+     "note": "Not expanded. The final sign cannot be confidently identified as an abbreviation, so no expansion is offered. 'Bart(olus)' is a possibility I name here but do not adopt."
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the reading is incomplete. Only 'B' and 'a' are reasonably secure.",
+    "L1: the final crossed sign is undetermined. It could be an abbreviation sign or a letter, and there was no bank check because no candidate letters were fixed.",
+    "The suggestion that this is a jurist's name tag (e.g. Bartolus) is a guess from context only and was not adopted."
+   ],
+   "unclassified_marks": [
+    {
+     "line": 1,
+     "position": "left of the word, roughly mid-height of the line",
+     "description": "A single small dot. It could be a punctus or reference mark, or a speck or blemish in the parchment or scan. It is not read as a letter."
+    },
+    {
+     "position": "whole field",
+     "description": "Light speckling of the background throughout. Not writing: surface texture or scanning noise."
+    }
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "44-85",
+      "answer": "Read in line 1 as 'Ba[...2...][...1...]': one short word at the right of the region."
+     }
+    ],
+    "items": []
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "Ba[...2...][...1...]",
+     "constrained": "Ba[...2...][...1...]",
+     "second_seat": "民國史",
+     "why_it_differs": "The second reader's output is three modern Chinese characters ('history of the Republic of China'). That cannot be a reading of Latin script in a 13th–14th-century Italian manuscript; it looks like a misrecognition or a hallucination. It matches nothing in the ink: neither the letter count nor the shapes (a capital B, then a, then upright strokes, then a crossed final sign). Pass 5 should reject it and check the two middle strokes and the final sign at higher zoom."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...1...] final sign",
+     "constrained": "[...1...] final sign, not expanded",
+     "second_seat": "(no counterpart)",
+     "why_it_differs": "I still need to decide whether the crossed z/3-shaped final is an abbreviation sign or a letter. To settle in pass 5 by zooming on the line."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "Ba[...2...]",
+     "text": "Ba[...2...]",
+     "evidence": "unresolved",
+     "why": "Zoom confirms Latin B and a. The two upright middle strokes still cannot be read. The Chinese reading has no basis in the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "民國史"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...1...]",
+     "text": "[...1...]",
+     "evidence": "unresolved",
+     "why": "The ink does not show whether the crossed z/3 shape is a letter or an abbreviation sign. Left unexpanded.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 1
+    }
+   ]
+  }
+ },
+ "usage": [
+  1888,
+  2525,
+  5260
+ ],
+ "usd": 0.0602,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,342 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r15",
+ "unit": "g1r15",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r15__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r15 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r15: 2 line(s), 1 item(s).\n  L1: rows 28-51 of the image; 1 small stroke(s) just off the line\n  L2: rows 51-99 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 158-167, y 87-97 (54% across, 71% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ۷۰\n  متحف الفنون الجميلة ١١٠\n  ١١٢-١٦١-١٥٠.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EAvf4jaEgbWDZGbsREwtb1",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"ff\"}"
+     }
+    },
+    {
+     "id": "toolu_01C9tqUjQDYNhP6ZTy33vKYy",
+     "type": "function",
+     "function": {
+      "name": "lookup_titulus",
+      "arguments": "{\"rubric\": \"ascripti\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EAvf4jaEgbWDZGbsREwtb1",
+   "content": "{\"query\": \"ff\", \"n_hits\": 8, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [{\"characters\": \"FF\", \"expansions\": [\"filius familias\", \"fundaverunt\", \"fecerunt\"], \"mark_layer\": \"above:1,2|groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}, {\"characters\": \"ff\", \"expansions\": [\"Pandectae\", \"Digestum\"], \"mark_layer\": null}, {\"characters\": \"ff\", \"expansions\": [\"Digestum\", \"Pandectae\"], \"mark_layer\": \"groundline:4,5|below:8\"}, {\"characters\": \"ff\", \"expansions\": [\"fiorini\"], \"mark_layer\": \"groundline:6|below:9\"}, {\"characters\": \"ff\", \"expansions\": [\"fines\"], \"mark_layer\": \"groundline:4,5|below:7\"}, {\"characters\": \"ff\", \"expansions\": [\"facente funzione\"], \"mark_layer\": \"groundline:6\"}, {\"characters\": \"ff\", \"expansions\": [\"fratres\"], \"mark_layer\": \"above:1,2\"}], \"note\": \"Every entry is @evidence=external: the authority is the linked page image, not this table.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C9tqUjQDYNhP6ZTy33vKYy",
+   "content": "{\"query\": \"ascripti\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"matches\": [], \"decision_rule\": \"margin between best and second best is 0.000. A margin at or below 0.05 is REFUSED: two titles fit the rubric equally and the choice would be arbitrary. Report the rubric as read and leave the citation unresolved.\", \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [{\"line\": 2, \"row\": \"upper (y≈60-75)\", \"position\": \"the first group, x≈75-90\", \"mark\": \"a doubled letter with a crossbar, read as ff (closed ff, the Digest sign) with a stroke above\", \"expanded\": false}, {\"line\": 2, \"row\": \"upper\", \"position\": \"word 3, x≈115-150\", \"mark\": \"possible suspension stroke over the final letters\", \"expanded\": false}, {\"line\": 2, \"row\": \"lower (y≈78-97)\", \"position\": \"after each of the three groups\", \"mark\": \"three punctus points (·) used as separators\", \"expanded\": false}, {\"line\": 1, \"row\": \"y≈35-45\", \"position\": \"x≈30-50\", \"mark\": \"a stroke after T, possibly ⁊ or a suspension; I cannot say which\", \"expanded\": false}], \"blind\": [{\"line\": 1, \"text\": \"T[...1...]\", \"unresolved_spans\": [\"the second glyph after T (x≈40-50): ⁊, x or a flourish, I cannot tell which\"]}, {\"line\": 2, \"text\": \"ff [...3...] [...8...] [...2...] / [...2...]· [...3...]· [...3...]·\", \"unresolved_spans\": [\"upper row word 2, about 3 glyphs (e-i-s?)\", \"upper row word 3, about 8 glyphs (a/o-s-c-r-i-p-s/f-i?)\", \"upper row final group, 2 glyphs (n-o? or a number)\", \"lower row group 1, 2 glyphs (u/ii plus a superscript)\", \"lower row group 2, 3 glyphs (l-b-i or a number)\", \"lower row group 3, 3 glyphs (i-l-o or 1-1-0)\"]}], \"context_named\": \"This looks like a marginal cross-reference to the Digest: ff, then a rubric, then what may be a law or paragraph number. The rubric as I read it ('eis ascripsi...') returned no match from lookup_titulus, so I resolved nothing.\", \"diplomatic\": [{\"line\": 1, \"text\": \"T[...1...]\", \"unresolved_spans\": [\"1 glyph after T\"]}, {\"line\": 2, \"text\": \"ff [...3...] [...8...] [...2...] / [...2...]· [...3...]· [...3...]·\", \"unresolved_spans\": [\"3\", \"8\", \"2\", \"2\", \"3\", \"3\"]}], \"expansion\": [{\"line\": 2, \"form\": \"ff\", \"expansion\": \"Digestum (Pandectae)\", \"basis\": \"the letters admit ff and the inventory has the entry; the cross-reference function fits\"}], \"constrained_by_authority\": [{\"span\": \"ff\", \"authority\": \"lookup_abbreviation 'ff'\", \"chosen\": \"Digestum\", \"rejected_rival\": \"fratres; fiorini\"}], \"flags\": [\"The ff → Digestum expansion depends on the inventory. I rejected the rivals 'fratres' and 'fiorini' because this is a legal cross-reference.\", \"The rubric 'ascripti' is absent from the titulus index, so the citation stays unresolved.\", \"The lower-row groups may be numbers (for example 110) and not words. I left them unresolved.\"], \"unclassified_marks\": [], \"ink_checklist\": {\"lines\": [{\"line\": \"L1\", \"answer\": \"read in line 1 as T[...1...]. The small stroke just off the line is the stroke after T and is part of that glyph group.\"}, {\"line\": \"L2\", \"answer\": \"read in line 2 as two rows (ff ... / ...·...·...·). The stroke just off the line is the mark above ff.\"}], \"items\": [{\"item\": \"M1\", \"answer\": \"attached to the last group of the lower row in line 2 as its closing punctus (·) / the final stroke of 110·\"}]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"T[...1...]\", \"constrained\": \"T[...1...]\", \"second_seat\": \"۷۰\", \"why_it_differs\": \"The second seat reads Arabic-Indic numerals (70). This is a Latin-script Italian manuscript, so the second seat's script assignment is wrong. The ink shows T plus one more stroke.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ff [...3...] [...8...] [...2...]\", \"constrained\": \"ff [...3...] [...8...] [...2...]\", \"second_seat\": \"متحف الفنون الجميلة ١١٠\", \"why_it_differs\": \"The second seat gives an Arabic phrase ('Museum of Fine Arts') that does not fit this manuscript. It is a misreading, not ink evidence. The only agreement is a possible number 110 at the end.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"[...2...]· [...3...]· [...3...]·\", \"constrained\": \"[...2...]· [...3...]· [...3...]·\", \"second_seat\": \"١١٢-١٦١-١٥٠.\", \"why_it_differs\": \"Both readings find three groups separated by points. The second seat reads them as Arabic-Indic numerals 112, 161, 150. If these are Roman or Arabic numbers in a Latin hand, the values are still undetermined. Check this with zoom_line in pass 5.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 1
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r15__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r15 of leaf p_00061 (role recorded: marginal-note).\nINK CHECKLIST for g1r15: 2 line(s), 1 item(s).\n  L1: rows 28-51 of the image; 1 small stroke(s) just off the line\n  L2: rows 51-99 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 158-167, y 87-97 (54% across, 71% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"T[...1...]\", \"constrained\": \"T[...1...]\", \"second_seat\": \"۷۰\", \"why_it_differs\": \"The second seat reads Arabic-Indic numerals (70). This is a Latin-script Italian manuscript, so the second seat's script assignment is wrong. The ink shows T plus one more stroke.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"ff [...3...] [...8...] [...2...]\", \"constrained\": \"ff [...3...] [...8...] [...2...]\", \"second_seat\": \"متحف الفنون الجميلة ١١٠\", \"why_it_differs\": \"The second seat gives an Arabic phrase ('Museum of Fine Arts') that does not fit this manuscript. It is a misreading, not ink evidence. The only agreement is a possible number 110 at the end.\"}, {\"id\": \"D3\", \"line\": 2, \"blind\": \"[...2...]· [...3...]· [...3...]·\", \"constrained\": \"[...2...]· [...3...]· [...3...]·\", \"second_seat\": \"١١٢-١٦١-١٥٠.\", \"why_it_differs\": \"Both readings find three groups separated by points. The second seat reads them as Arabic-Indic numerals 112, 161, 150. If these are Roman or Arabic numbers in a Latin hand, the values are still undetermined. Check this with zoom_line in pass 5.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_014yDGXoFpJ1rXNarNJeFhTp",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_019f2zjKDRN1FPB7W9A4FaiN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014yDGXoFpJ1rXNarNJeFhTp",
+   "content": "line 1: rows 20-59, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019f2zjKDRN1FPB7W9A4FaiN",
+   "content": "line 2: rows 43-107, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r15__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r15__adj__zoom2.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I left all three disputed spans unresolved: the zoomed ink did not pin down the letters, so I made no changes to the text.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"T[...1...]\", \"text\": \"T[...1...]\", \"evidence\": \"unresolved\", \"why\": \"Zoom shows Latin T and one curled letter. The ink fits a or r and does not choose. No numerals.\", \"authority\": null, \"rejected_rivals\": [\"۷۰\", \"Ta\", \"Tr\"], \"glyph_count\": 1},\n{\"id\": \"D2\", \"line\": 2, \"span\": \"ff [...3...] [...8...] [...2...]\", \"text\": \"ff [...3...] [...8...] [...2...]\", \"evidence\": \"unresolved\", \"why\": \"Digest sign ff is clear. The next groups are Latin minims I cannot read for certain. The final pair fits uo, no or 110.\", \"authority\": null, \"rejected_rivals\": [\"متحف الفنون الجميلة ١١٠\"], \"glyph_count\": 13},\n{\"id\": \"D3\", \"line\": 2, \"span\": \"[...2...]· [...3...]· [...3...]·\", \"text\": \"[...2...]· [...3...]· [...3...]·\", \"evidence\": \"unresolved\", \"why\": \"Three Latin groups with points between them, roughly ll·lbl·llo. Neither the numeral values nor the letters are determined.\", \"authority\": null, \"rejected_rivals\": [\"١١٢-١٦١-١٥٠.\"], \"glyph_count\": 8}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 2,
+     "row": "upper (y≈60-75)",
+     "position": "the first group, x≈75-90",
+     "mark": "a doubled letter with a crossbar, read as ff (closed ff, the Digest sign) with a stroke above",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "row": "upper",
+     "position": "word 3, x≈115-150",
+     "mark": "possible suspension stroke over the final letters",
+     "expanded": false
+    },
+    {
+     "line": 2,
+     "row": "lower (y≈78-97)",
+     "position": "after each of the three groups",
+     "mark": "three punctus points (·) used as separators",
+     "expanded": false
+    },
+    {
+     "line": 1,
+     "row": "y≈35-45",
+     "position": "x≈30-50",
+     "mark": "a stroke after T, possibly ⁊ or a suspension; I cannot say which",
+     "expanded": false
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "T[...1...]",
+     "unresolved_spans": [
+      "the second glyph after T (x≈40-50): ⁊, x or a flourish, I cannot tell which"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ff [...3...] [...8...] [...2...] / [...2...]· [...3...]· [...3...]·",
+     "unresolved_spans": [
+      "upper row word 2, about 3 glyphs (e-i-s?)",
+      "upper row word 3, about 8 glyphs (a/o-s-c-r-i-p-s/f-i?)",
+      "upper row final group, 2 glyphs (n-o? or a number)",
+      "lower row group 1, 2 glyphs (u/ii plus a superscript)",
+      "lower row group 2, 3 glyphs (l-b-i or a number)",
+      "lower row group 3, 3 glyphs (i-l-o or 1-1-0)"
+     ]
+    }
+   ],
+   "context_named": "This looks like a marginal cross-reference to the Digest: ff, then a rubric, then what may be a law or paragraph number. The rubric as I read it ('eis ascripsi...') returned no match from lookup_titulus, so I resolved nothing.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "T[...1...]",
+     "unresolved_spans": [
+      "1 glyph after T"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "ff [...3...] [...8...] [...2...] / [...2...]· [...3...]· [...3...]·",
+     "unresolved_spans": [
+      "3",
+      "8",
+      "2",
+      "2",
+      "3",
+      "3"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 2,
+     "form": "ff",
+     "expansion": "Digestum (Pandectae)",
+     "basis": "the letters admit ff and the inventory has the entry; the cross-reference function fits"
+    }
+   ],
+   "constrained_by_authority": [
+    {
+     "span": "ff",
+     "authority": "lookup_abbreviation 'ff'",
+     "chosen": "Digestum",
+     "rejected_rival": "fratres; fiorini"
+    }
+   ],
+   "flags": [
+    "The ff → Digestum expansion depends on the inventory. I rejected the rivals 'fratres' and 'fiorini' because this is a legal cross-reference.",
+    "The rubric 'ascripti' is absent from the titulus index, so the citation stays unresolved.",
+    "The lower-row groups may be numbers (for example 110) and not words. I left them unresolved."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": "L1",
+      "answer": "read in line 1 as T[...1...]. The small stroke just off the line is the stroke after T and is part of that glyph group."
+     },
+     {
+      "line": "L2",
+      "answer": "read in line 2 as two rows (ff ... / ...·...·...·). The stroke just off the line is the mark above ff."
+     }
+    ],
+    "items": [
+     {
+      "item": "M1",
+      "answer": "attached to the last group of the lower row in line 2 as its closing punctus (·) / the final stroke of 110·"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "T[...1...]",
+     "constrained": "T[...1...]",
+     "second_seat": "۷۰",
+     "why_it_differs": "The second seat reads Arabic-Indic numerals (70). This is a Latin-script Italian manuscript, so the second seat's script assignment is wrong. The ink shows T plus one more stroke."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "ff [...3...] [...8...] [...2...]",
+     "constrained": "ff [...3...] [...8...] [...2...]",
+     "second_seat": "متحف الفنون الجميلة ١١٠",
+     "why_it_differs": "The second seat gives an Arabic phrase ('Museum of Fine Arts') that does not fit this manuscript. It is a misreading, not ink evidence. The only agreement is a possible number 110 at the end."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "[...2...]· [...3...]· [...3...]·",
+     "constrained": "[...2...]· [...3...]· [...3...]·",
+     "second_seat": "١١٢-١٦١-١٥٠.",
+     "why_it_differs": "Both readings find three groups separated by points. The second seat reads them as Arabic-Indic numerals 112, 161, 150. If these are Roman or Arabic numbers in a Latin hand, the values are still undetermined. Check this with zoom_line in pass 5."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "T[...1...]",
+     "text": "T[...1...]",
+     "evidence": "unresolved",
+     "why": "Zoom shows Latin T and one curled letter. The ink fits a or r and does not choose. No numerals.",
+     "authority": null,
+     "rejected_rivals": [
+      "۷۰",
+      "Ta",
+      "Tr"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "ff [...3...] [...8...] [...2...]",
+     "text": "ff [...3...] [...8...] [...2...]",
+     "evidence": "unresolved",
+     "why": "Digest sign ff is clear. The next groups are Latin minims I cannot read for certain. The final pair fits uo, no or 110.",
+     "authority": null,
+     "rejected_rivals": [
+      "متحف الفنون الجميلة ١١٠"
+     ],
+     "glyph_count": 13
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "[...2...]· [...3...]· [...3...]·",
+     "text": "[...2...]· [...3...]· [...3...]·",
+     "evidence": "unresolved",
+     "why": "Three Latin groups with points between them, roughly ll·lbl·llo. Neither the numeral values nor the letters are determined.",
+     "authority": null,
+     "rejected_rivals": [
+      "١١٢-١٦١-١٥٠."
+     ],
+     "glyph_count": 8
+    }
+   ]
+  }
+ },
+ "usage": [
+  5828,
+  5005,
+  8395
+ ],
+ "usd": 0.1268,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,535 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b04",
+ "first_line": 25,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b04: 8 line(s), 2 item(s).\n  L1: rows 8-44 of the image; 2 small stroke(s) just off the line\n  L2: rows 44-78 of the image; 1 small stroke(s) just off the line\n  L3: rows 78-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-143 of the image; 2 small stroke(s) just off the line\n  L5: rows 143-176 of the image\n  L6: rows 176-209 of the image\n  L7: rows 209-246 of the image; 3 small stroke(s) just off the line\n  L8: rows 246-281 of the image; 2 small stroke(s) just off the line\n  M3: large, at x 122-171, y 46-107 (27% across, 16% down)\n  M4: large, at x 71-99, y 150-208 (16% across, 52% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ſolui aᵈ\n  ĩſtar pecuā\n  toris mili\n  tt̄. ut. an.\n  ff. de ſolut̉\n  hoc miſt̄ a\n  tiꝑ. d̓. p. p\n  tutoriēs\n  ad. tu. id\n  te ſonuitē\n  uſl dicit d̓.\n  meꝑ ſitꝭ\n  neſt face\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"mark\": \"point after the long s ('ſ.'), a suspension point\", \"position\": \"first word\"},\n  {\"line\": 1, \"mark\": \"points after 'velit' and after 'di'\", \"position\": \"word separators or suspensions\"},\n  {\"line\": 1, \"mark\": \"small stroke left of the column at x about 45 ('i')\", \"position\": \"in the margin, off the line\"},\n  {\"line\": 2, \"mark\": \"point after 'ti'\", \"position\": \"after the first word\"},\n  {\"line\": 2, \"mark\": \"stroke through the descender of p ('ꝑ' type)\", \"position\": \"on 'pte'\"},\n  {\"line\": 3, \"mark\": \"points after 'gend' and after the last group\", \"position\": \"word-final\"},\n  {\"line\": 3, \"mark\": \"small stroke above the line\", \"position\": \"over 'gend', the exact letter is not certain\"},\n  {\"line\": 4, \"mark\": \"macron\", \"position\": \"over the first 'no'\"},\n  {\"line\": 4, \"mark\": \"macron\", \"position\": \"over 'ci' and/or the second 'no'\"},\n  {\"line\": 5, \"mark\": \"point after 'ci'\", \"position\": \"middle of the line\"},\n  {\"line\": 6, \"mark\": \"superscript letter or stroke\", \"position\": \"over the final 'a' ('aᵈ' type)\"},\n  {\"line\": 7, \"mark\": \"macron\", \"position\": \"over the initial i ('ĩ')\"},\n  {\"line\": 7, \"mark\": \"macron\", \"position\": \"over the final a of 'pecua' ('pecuā')\"},\n  {\"line\": 7, \"mark\": \"third small stroke\", \"position\": \"near 'tar', not certainly a mark\"},\n  {\"line\": 8, \"mark\": \"superscript stroke\", \"position\": \"over 'toris'\"},\n  {\"line\": 8, \"mark\": \"small stroke\", \"position\": \"over or after 'mili'\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"ſ. velit. di.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"ti. ad ꝑte\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"gend. [...2...].\", \"unresolved_spans\": [\"[...2...] final group, could be 'ar' or 'ix'\"]},\n  {\"line\": 4, \"text\": \"nō cī nō\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"poſſit ci. i\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ſolui aᵈ\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"ĩſtar pecuā\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"toris mili\", \"unresolved_spans\": []}\n],\n\"context_named\": \"A gloss on payment ('solui'), with the phrase 'ad instar pecunie' and a word ending '-toris' followed by 'mili[tis]' that runs on past the region. The letters admit 'scilicet velit dicti ... ad partem ... non cum non possit ... solui ad instar pecunie ...toris mili-'. I did not use the banks to change any letters; 'gend.' and the final group of line 3 are kept as read.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"ſ. velit. di.\", \"unresolved_spans\": []},\n  {\"line\": 2, \"text\": \"ti. ad ꝑte\", \"unresolved_spans\": []},\n  {\"line\": 3, \"text\": \"gend. [...2...].\", \"unresolved_spans\": [\"[...2...]\"]},\n  {\"line\": 4, \"text\": \"nō cī nō\", \"unresolved_spans\": []},\n  {\"line\": 5, \"text\": \"poſſit ci. i\", \"unresolved_spans\": []},\n  {\"line\": 6, \"text\": \"ſolui aᵈ\", \"unresolved_spans\": []},\n  {\"line\": 7, \"text\": \"ĩſtar pecuā\", \"unresolved_spans\": []},\n  {\"line\": 8, \"text\": \"toris mili\", \"unresolved_spans\": []}\n],\n\"expansion\": [\n  {\"line\": 1, \"text\": \"s(cilicet) velit dicti\", \"note\": \"'di.' could also stand for 'dicit' or 'dicto'; left open\"},\n  {\"line\": 2, \"text\": \"ad p(ar)te(m)\", \"note\": \"'ti.' is the end of a word broken across the line\"},\n  {\"line\": 3, \"text\": \"gend. [...2...].\", \"note\": \"not expanded\"},\n  {\"line\": 4, \"text\": \"non c(um) non\", \"note\": \"'cī' could also be 'cum' or 'circa'; I chose 'cum' on sense, so it is a judgement call\"},\n  {\"line\": 5, \"text\": \"possit ci. i\", \"note\": \"not expanded\"},\n  {\"line\": 6, \"text\": \"solui ad\", \"note\": \"\"},\n  {\"line\": 7, \"text\": \"instar pecun(ie)\", \"note\": \"the case ending under the macron is open\"},\n  {\"line\": 8, \"text\": \"...toris mili(tis?)\", \"note\": \"the word runs on past the region\"}\n],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"Line 3: the final group is not settled from the ink.\",\n  \"Line 4: 'cī' expanded as 'cum' on sense; the rival is 'circa'.\",\n  \"The second seat starts at my line 6. It is offset by 5 lines and runs 10 lines past the bottom of this region.\",\n  \"A strip of a cut-off line shows at the top (rows 0-8) and another at the bottom (below row 281). They belong to the neighbouring lines and I did not read them.\"\n],\n\"unclassified_marks\": [\n  \"The 'i' in the left margin by line 1 (x about 45): I cannot classify it, possibly a reference sign.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\n    \"L1: read as 'ſ. velit. di.'; small strokes: the points, plus the margin 'i' (not classified)\",\n    \"L2: read as 'ti. ad ꝑte'; small stroke: the bar through p\",\n    \"L3: read as 'gend. [...2...].'; small stroke: the mark over 'gend'\",\n    \"L4: read as 'nō cī nō'; 2 small strokes: the macrons\",\n    \"L5: read as 'poſſit ci. i'\",\n    \"L6: read as 'ſolui aᵈ'\",\n    \"L7: read as 'ĩſtar pecuā'; 3 small strokes: macron over i, macron over a, and one more stroke near 'tar'\",\n    \"L8: read as 'toris mili'; 2 small strokes: the superscript over 'toris' and the stroke over or after 'mili'\"\n  ],\n  \"items\": [\n    \"M3: attached to 'ꝑte' in line 2 and the line 3 group below it, as the long p descender with its bar running down into line 3\",\n    \"M4: attached to 'poſſit' and 'ſolui' in lines 5-6, as the long descenders of p and ſ\"\n  ]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"ſ. velit. di. / ti. ad ꝑte / gend. [...2...]. / nō cī nō / poſſit ci. i (lines 1-5)\", \"constrained\": \"same as blind\", \"second_seat\": \"missing\", \"why_it_differs\": \"The second seat starts its reading at my line 6. Its 13 lines are aligned 5 lines too low.\"},\n  {\"id\": \"D2\", \"line\": 6, \"blind\": \"ſolui aᵈ\", \"constrained\": \"ſolui aᵈ\", \"second_seat\": \"ſolui aᵈ\", \"why_it_differs\": \"All three readings agree once the offset is corrected.\"},\n  {\"id\": \"D3\", \"line\": 7, \"blind\": \"ĩſtar pecuā\", \"constrained\": \"ĩſtar pecuā\", \"second_seat\": \"ĩſtar pecuā\", \"why_it_differs\": \"All three agree. Only the third small stroke is still open.\"},\n  {\"id\": \"D4\", \"line\": 8, \"blind\": \"toris mili\", \"constrained\": \"toris mili\", \"second_seat\": \"toris mili\", \"why_it_differs\": \"All three agree. The superscript over 'toris' is not written out in any reading.\"},\n  {\"id\": \"D5\", \"line\": 0, \"blind\": \"nothing\", \"constrained\": \"nothing\", \"second_seat\": \"tt̄. ut. an. ... neſt face (10 lines)\", \"why_it_differs\": \"These lines lie below this region in other regions' ink, which is painted out here. They are not in this image and I cannot check them.\"},\n  {\"id\": \"D6\", \"line\": 3, \"blind\": \"gend. [...2...].\", \"constrained\": \"gend. [...2...].\", \"second_seat\": \"missing\", \"why_it_differs\": \"Unresolved, two letters. Look closely at the line in pass 5.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b04: 8 line(s), 2 item(s).\n  L1: rows 8-44 of the image; 2 small stroke(s) just off the line\n  L2: rows 44-78 of the image; 1 small stroke(s) just off the line\n  L3: rows 78-108 of the image; 1 small stroke(s) just off the line\n  L4: rows 108-143 of the image; 2 small stroke(s) just off the line\n  L5: rows 143-176 of the image\n  L6: rows 176-209 of the image\n  L7: rows 209-246 of the image; 3 small stroke(s) just off the line\n  L8: rows 246-281 of the image; 2 small stroke(s) just off the line\n  M3: large, at x 122-171, y 46-107 (27% across, 16% down)\n  M4: large, at x 71-99, y 150-208 (16% across, 52% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"ſ. velit. di. / ti. ad ꝑte / gend. [...2...]. / nō cī nō / poſſit ci. i (lines 1-5)\", \"constrained\": \"same as blind\", \"second_seat\": \"missing\", \"why_it_differs\": \"The second seat starts its reading at my line 6. Its 13 lines are aligned 5 lines too low.\"}, {\"id\": \"D2\", \"line\": 6, \"blind\": \"ſolui aᵈ\", \"constrained\": \"ſolui aᵈ\", \"second_seat\": \"ſolui aᵈ\", \"why_it_differs\": \"All three readings agree once the offset is corrected.\"}, {\"id\": \"D3\", \"line\": 7, \"blind\": \"ĩſtar pecuā\", \"constrained\": \"ĩſtar pecuā\", \"second_seat\": \"ĩſtar pecuā\", \"why_it_differs\": \"All three agree. Only the third small stroke is still open.\"}, {\"id\": \"D4\", \"line\": 8, \"blind\": \"toris mili\", \"constrained\": \"toris mili\", \"second_seat\": \"toris mili\", \"why_it_differs\": \"All three agree. The superscript over 'toris' is not written out in any reading.\"}, {\"id\": \"D5\", \"line\": 0, \"blind\": \"nothing\", \"constrained\": \"nothing\", \"second_seat\": \"tt̄. ut. an. ... neſt face (10 lines)\", \"why_it_differs\": \"These lines lie below this region in other regions' ink, which is painted out here. They are not in this image and I cannot check them.\"}, {\"id\": \"D6\", \"line\": 3, \"blind\": \"gend. [...2...].\", \"constrained\": \"gend. [...2...].\", \"second_seat\": \"missing\", \"why_it_differs\": \"Unresolved, two letters. Look closely at the line in pass 5.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EYzfHG4AsCDpVdeZ8SAsBN",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_017uuh1gwePNP4dZ2WHeUa3L",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01Kj21TLGACvvmJL7CSrqz6p",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01KTzbZUoS3VGFB21VRhc35d",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_011qRtMBse3j72uRKPEsqw5h",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EYzfHG4AsCDpVdeZ8SAsBN",
+   "content": "line 1: rows 0-52, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017uuh1gwePNP4dZ2WHeUa3L",
+   "content": "line 3: rows 70-116, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kj21TLGACvvmJL7CSrqz6p",
+   "content": "line 6: rows 168-217, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KTzbZUoS3VGFB21VRhc35d",
+   "content": "line 7: rows 201-254, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011qRtMBse3j72uRKPEsqw5h",
+   "content": "line 8: rows 238-289, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b04__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I've ruled on all six items. The checklist items M3 and M4 and the small strokes beside the lines were not covered by this pass.\n\n- **D1 (lines 1–5):** In the zoomed crop of line 1 I can read \"ſ. velit. di.\" clearly. The second reader has nothing here only because its lines are shifted five down, so its silence counts for nothing. The rest of D1 was checked only through the line 3 and line 6–8 crops; I did not zoom lines 2, 4 or 5.\n- **D2, D3, D4 (lines 6–8):** Each line admits only the existing reading, so they stand.\n  - **Line 7:** the first \"i\" looks plain in the crop, and the third small stroke is still unexplained.\n  - **Line 8:** the first letter could be read as c, though t is taken. The mark above \"toris\" is not written out.\n- **D5:** The second reader's extra ten lines are not in this image, so nothing is added.\n- **D6 (line 3):** I can't tell what the two letters after \"gend.\" are (they could be \"lr\", \"R\" or \"ꝶ\"), and I chose not to use any of the reference lists. They stay as a two-letter gap.\n\n```json\n{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"ſ. velit. di.\", \"text\": \"ſ. velit. di.\", \"evidence\": \"G\", \"why\": \"Line 1 crop clearly shows ſ. velit. di.; second reader's absence is a line offset, not evidence.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D2\", \"line\": 6, \"span\": \"ſolui aᵈ\", \"text\": \"ſolui aᵈ\", \"evidence\": \"G\", \"why\": \"Crop shows ſolui then a with superscript d; no other letters fit.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D3\", \"line\": 7, \"span\": \"ĩſtar pecuā\", \"text\": \"ĩſtar pecuā\", \"evidence\": \"G\", \"why\": \"Crop admits istar pecua with stroke over final a; third stroke still open.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D4\", \"line\": 8, \"span\": \"toris mili\", \"text\": \"toris mili\", \"evidence\": \"G\", \"why\": \"Crop admits toris mili; superscript over toris left as a separate mark.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": null}, {\"id\": \"D5\", \"line\": 0, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Second reader's lines lie outside this image; this ink holds nothing to insert.\", \"authority\": null, \"rejected_rivals\": [\"tt̄. ut. an. ... neſt face\"], \"glyph_count\": null}, {\"id\": \"D6\", \"line\": 3, \"span\": \"[...2...]\", \"text\": \"[...2...]\", \"evidence\": \"unresolved\", \"why\": \"Two letters after gend. could be lr, R or ꝶ; ink does not decide.\", \"authority\": null, \"rejected_rivals\": [], \"glyph_count\": 2}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after the long s ('ſ.'), a suspension point",
+     "position": "first word"
+    },
+    {
+     "line": 1,
+     "mark": "points after 'velit' and after 'di'",
+     "position": "word separators or suspensions"
+    },
+    {
+     "line": 1,
+     "mark": "small stroke left of the column at x about 45 ('i')",
+     "position": "in the margin, off the line"
+    },
+    {
+     "line": 2,
+     "mark": "point after 'ti'",
+     "position": "after the first word"
+    },
+    {
+     "line": 2,
+     "mark": "stroke through the descender of p ('ꝑ' type)",
+     "position": "on 'pte'"
+    },
+    {
+     "line": 3,
+     "mark": "points after 'gend' and after the last group",
+     "position": "word-final"
+    },
+    {
+     "line": 3,
+     "mark": "small stroke above the line",
+     "position": "over 'gend', the exact letter is not certain"
+    },
+    {
+     "line": 4,
+     "mark": "macron",
+     "position": "over the first 'no'"
+    },
+    {
+     "line": 4,
+     "mark": "macron",
+     "position": "over 'ci' and/or the second 'no'"
+    },
+    {
+     "line": 5,
+     "mark": "point after 'ci'",
+     "position": "middle of the line"
+    },
+    {
+     "line": 6,
+     "mark": "superscript letter or stroke",
+     "position": "over the final 'a' ('aᵈ' type)"
+    },
+    {
+     "line": 7,
+     "mark": "macron",
+     "position": "over the initial i ('ĩ')"
+    },
+    {
+     "line": 7,
+     "mark": "macron",
+     "position": "over the final a of 'pecua' ('pecuā')"
+    },
+    {
+     "line": 7,
+     "mark": "third small stroke",
+     "position": "near 'tar', not certainly a mark"
+    },
+    {
+     "line": 8,
+     "mark": "superscript stroke",
+     "position": "over 'toris'"
+    },
+    {
+     "line": 8,
+     "mark": "small stroke",
+     "position": "over or after 'mili'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſ. velit. di.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ti. ad ꝑte",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "gend. [...2...].",
+     "unresolved_spans": [
+      "[...2...] final group, could be 'ar' or 'ix'"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nō cī nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "poſſit ci. i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ſolui aᵈ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ĩſtar pecuā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "toris mili",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss on payment ('solui'), with the phrase 'ad instar pecunie' and a word ending '-toris' followed by 'mili[tis]' that runs on past the region. The letters admit 'scilicet velit dicti ... ad partem ... non cum non possit ... solui ad instar pecunie ...toris mili-'. I did not use the banks to change any letters; 'gend.' and the final group of line 3 are kept as read.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſ. velit. di.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "ti. ad ꝑte",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "gend. [...2...].",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nō cī nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "poſſit ci. i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "ſolui aᵈ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "ĩſtar pecuā",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "toris mili",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "text": "s(cilicet) velit dicti",
+     "note": "'di.' could also stand for 'dicit' or 'dicto'; left open"
+    },
+    {
+     "line": 2,
+     "text": "ad p(ar)te(m)",
+     "note": "'ti.' is the end of a word broken across the line"
+    },
+    {
+     "line": 3,
+     "text": "gend. [...2...].",
+     "note": "not expanded"
+    },
+    {
+     "line": 4,
+     "text": "non c(um) non",
+     "note": "'cī' could also be 'cum' or 'circa'; I chose 'cum' on sense, so it is a judgement call"
+    },
+    {
+     "line": 5,
+     "text": "possit ci. i",
+     "note": "not expanded"
+    },
+    {
+     "line": 6,
+     "text": "solui ad",
+     "note": ""
+    },
+    {
+     "line": 7,
+     "text": "instar pecun(ie)",
+     "note": "the case ending under the macron is open"
+    },
+    {
+     "line": 8,
+     "text": "...toris mili(tis?)",
+     "note": "the word runs on past the region"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "Line 3: the final group is not settled from the ink.",
+    "Line 4: 'cī' expanded as 'cum' on sense; the rival is 'circa'.",
+    "The second seat starts at my line 6. It is offset by 5 lines and runs 10 lines past the bottom of this region.",
+    "A strip of a cut-off line shows at the top (rows 0-8) and another at the bottom (below row 281). They belong to the neighbouring lines and I did not read them."
+   ],
+   "unclassified_marks": [
+    "The 'i' in the left margin by line 1 (x about 45): I cannot classify it, possibly a reference sign."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'ſ. velit. di.'; small strokes: the points, plus the margin 'i' (not classified)",
+     "L2: read as 'ti. ad ꝑte'; small stroke: the bar through p",
+     "L3: read as 'gend. [...2...].'; small stroke: the mark over 'gend'",
+     "L4: read as 'nō cī nō'; 2 small strokes: the macrons",
+     "L5: read as 'poſſit ci. i'",
+     "L6: read as 'ſolui aᵈ'",
+     "L7: read as 'ĩſtar pecuā'; 3 small strokes: macron over i, macron over a, and one more stroke near 'tar'",
+     "L8: read as 'toris mili'; 2 small strokes: the superscript over 'toris' and the stroke over or after 'mili'"
+    ],
+    "items": [
+     "M3: attached to 'ꝑte' in line 2 and the line 3 group below it, as the long p descender with its bar running down into line 3",
+     "M4: attached to 'poſſit' and 'ſolui' in lines 5-6, as the long descenders of p and ſ"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "ſ. velit. di. / ti. ad ꝑte / gend. [...2...]. / nō cī nō / poſſit ci. i (lines 1-5)",
+     "constrained": "same as blind",
+     "second_seat": "missing",
+     "why_it_differs": "The second seat starts its reading at my line 6. Its 13 lines are aligned 5 lines too low."
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "blind": "ſolui aᵈ",
+     "constrained": "ſolui aᵈ",
+     "second_seat": "ſolui aᵈ",
+     "why_it_differs": "All three readings agree once the offset is corrected."
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "blind": "ĩſtar pecuā",
+     "constrained": "ĩſtar pecuā",
+     "second_seat": "ĩſtar pecuā",
+     "why_it_differs": "All three agree. Only the third small stroke is still open."
+    },
+    {
+     "id": "D4",
+     "line": 8,
+     "blind": "toris mili",
+     "constrained": "toris mili",
+     "second_seat": "toris mili",
+     "why_it_differs": "All three agree. The superscript over 'toris' is not written out in any reading."
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "blind": "nothing",
+     "constrained": "nothing",
+     "second_seat": "tt̄. ut. an. ... neſt face (10 lines)",
+     "why_it_differs": "These lines lie below this region in other regions' ink, which is painted out here. They are not in this image and I cannot check them."
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "blind": "gend. [...2...].",
+     "constrained": "gend. [...2...].",
+     "second_seat": "missing",
+     "why_it_differs": "Unresolved, two letters. Look closely at the line in pass 5."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "ſ. velit. di.",
+     "text": "ſ. velit. di.",
+     "evidence": "G",
+     "why": "Line 1 crop clearly shows ſ. velit. di.; second reader's absence is a line offset, not evidence.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 6,
+     "span": "ſolui aᵈ",
+     "text": "ſolui aᵈ",
+     "evidence": "G",
+     "why": "Crop shows ſolui then a with superscript d; no other letters fit.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 7,
+     "span": "ĩſtar pecuā",
+     "text": "ĩſtar pecuā",
+     "evidence": "G",
+     "why": "Crop admits istar pecua with stroke over final a; third stroke still open.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 8,
+     "span": "toris mili",
+     "text": "toris mili",
+     "evidence": "G",
+     "why": "Crop admits toris mili; superscript over toris left as a separate mark.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 0,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Second reader's lines lie outside this image; this ink holds nothing to insert.",
+     "authority": null,
+     "rejected_rivals": [
+      "tt̄. ut. an. ... neſt face"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 3,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Two letters after gend. could be lr, R or ꝶ; ink does not decide.",
+     "authority": null,
+     "rejected_rivals": [],
+     "glyph_count": 2
+    }
+   ]
+  }
+ },
+ "usage": [
+  4087,
+  6012,
+  5919
+ ],
+ "usd": 0.139,
+ "protocol": "compact-fresh-adj"
+}

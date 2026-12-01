@@ -1,0 +1,537 @@
+{
+ "leaf": "p_00058",
+ "region": "g1r08",
+ "unit": "g1r08_b02",
+ "first_line": 9,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b02: 8 line(s), 3 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-79 of the image\n  L3: rows 79-112 of the image\n  L4: rows 112-147 of the image\n  L5: rows 147-180 of the image\n  L6: rows 180-214 of the image\n  L7: rows 214-247 of the image\n  L8: rows 247-282 of the image\n  M11: large, at x 863-882, y -23-35 (76% across, -8% down)\n  M12: large, at x 927-958, y 14-77 (82% across, 5% down)\n  M13: large, at x 919-976, y 145-216 (81% across, 50% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  deap. p.\n  foqꝛ pil\n  lā. nō ap\n  pilatim a\n  ſm̄a epiꝑ\n  hanc ſic.\n  tur dic nō\n  corngi qꝛ\n  hic cōdno\n  nit nec dr\n  Dmanus\n  int̃ ſuos\n  ſublitis\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"possible stroke or dot between 'epi' and the final 'p' (could be a punctus or a bar through the descender, ꝑ); unconfirmed\",\"word\":\"epi.p\"},{\"line\":1,\"mark\":\"no clear macron over 'ſma' (the second reader has m̄)\",\"word\":\"ſma\"},{\"line\":3,\"mark\":\"macron over o\",\"word\":\"nō\"},{\"line\":4,\"mark\":\"ꝛ-shaped mark after q\",\"word\":\"qꝛ\"},{\"line\":5,\"mark\":\"macron over o\",\"word\":\"cōgno\"},{\"line\":6,\"mark\":\"ꝛ-shaped mark after d\",\"word\":\"dꝛ\"},{\"line\":8,\"mark\":\"tilde over t\",\"word\":\"int̃\"},{\"line\":8,\"mark\":\"final glyph shaped like ꝫ or ʒ after 'ſuo'\",\"word\":\"ſuo?\"}],\n\"blind\":[{\"line\":1,\"text\":\"ſma epi.p\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"hanc ſic.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"tu dic nō\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"corngi qꝛ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"hic cōgno\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nit nec dꝛ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"Dmanus\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"int̃ ſuo[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph after ſuo: shaped like ꝫ or ʒ, not clearly s\"]}],\n\"context_named\":\"A gloss on an appeal from an episcopal judgment (a ſententia episcopi). The lines continue into a remark that the judgment is not to be corrected because the bishop had heard the case (cognovit) here, and a comment on his standing 'inter suos'. I did not consult any authority bank, and no rubric is cited in these lines.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"ſma epi.p\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"hanc ſic.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"tu dic nō\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"corngi qꝛ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"hic cōgno\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"nit nec dꝛ\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"Dmanus\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"int̃ ſuo[...1...]\",\"unresolved_spans\":[\"[...1...] final glyph of ſuo-\"]}],\n\"expansion\":[{\"line\":3,\"from\":\"nō\",\"to\":\"non\"},{\"line\":4,\"from\":\"qꝛ\",\"to\":\"quia\"},{\"line\":5,\"from\":\"cōgno\",\"to\":\"cogno(vit) (continues into line 6 'nit' → cognovit)\"},{\"line\":6,\"from\":\"dꝛ\",\"to\":\"dicitur\"},{\"line\":8,\"from\":\"int̃\",\"to\":\"inter\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1 ſma: no macron seen; whether this is the second half of a word split across lines (sententia?) is not settled\",\"L1 epi.p: the second reader has epiꝑ; I could not confirm a bar through the p\",\"L4 corngi: a non-word letter for letter (expected 'corrigi'); kept as written\",\"L7 Dmanus: a non-word kept as written; the glyphs read D-m-a-n-u-s\",\"L8: the final glyph is not clearly s, so it is left unresolved\"],\n\"unclassified_marks\":[\"Rows 0-8: fragments of the line above (painted-out region border or descenders). Not writing of this region\",\"L3: a vertical stroke at the left edge before 'tu' (x≈860). Possibly a paragraph or bracket mark, or the tail of a letter from the line above; not read as a letter\",\"Below row 282: tops of letters ('ſublit…') from the following line, outside the 8 lines in the checklist\"],\n\"ink_checklist\":{\"lines\":[\"L1 read as 'ſma epi.p'; the small stroke just off the line is not writing: a fragment of the line above\",\"L2 read as 'hanc ſic.'\",\"L3 read as 'tu dic nō'\",\"L4 read as 'corngi qꝛ'\",\"L5 read as 'hic cōgno'\",\"L6 read as 'nit nec dꝛ'\",\"L7 read as 'Dmanus'\",\"L8 read as 'int̃ ſuo[...1...]'\"],\"items\":[\"M11: attached to 'ſma' (L1) as the tall shaft of the initial long ſ, rising above the line\",\"M12: attached to 'epi' (L1) as the descender of p, reaching into L2\",\"M13: attached to 'cōgno' (L5) as the g with its descender and the macron, reaching toward L6\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"deap. p. / foqꝛ pil / lā. nō ap / pilatim a\",\"why_it_differs\":\"The second reader transcribes four lines before L1. They lie outside this region's rows 8-282, and here they are painted out.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"ſma epi.p\",\"constrained\":\"ſma epi.p\",\"second_seat\":\"ſm̄a epiꝑ\",\"why_it_differs\":\"Whether there is a macron over m and a bar through p (ꝑ), or a punctus. Needs a zoom.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"tu dic\",\"constrained\":\"tu dic\",\"second_seat\":\"tur dic\",\"why_it_differs\":\"The second reader sees an r after 'tu'. It may be reading the left vertical stroke, or the join from u into d, as a letter.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"cōgno\",\"constrained\":\"cōgno\",\"second_seat\":\"cōdno\",\"why_it_differs\":\"g versus d for the letter with the descender (M13).\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"dꝛ\",\"constrained\":\"dꝛ\",\"second_seat\":\"dr\",\"why_it_differs\":\"Whether the mark after d is ꝛ or a plain r. Either way it expands to dicitur.\"},{\"id\":\"D6\",\"line\":8,\"blind\":\"ſuo[...1...]\",\"constrained\":\"ſuo[...1...]\",\"second_seat\":\"ſuos\",\"why_it_differs\":\"The final glyph looks like ꝫ or ʒ; the second reader takes it as s.\"},{\"id\":\"D7\",\"line\":9,\"blind\":\"(absent)\",\"constrained\":\"(absent)\",\"second_seat\":\"ſublitis\",\"why_it_differs\":\"This line falls below row 282, outside the checklist. Only the tops of its letters show in the image.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 9-16 of the 79-line region g1r08 of leaf p_00058 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r08_b02: 8 line(s), 3 item(s).\n  L1: rows 8-41 of the image; 1 small stroke(s) just off the line\n  L2: rows 41-79 of the image\n  L3: rows 79-112 of the image\n  L4: rows 112-147 of the image\n  L5: rows 147-180 of the image\n  L6: rows 180-214 of the image\n  L7: rows 214-247 of the image\n  L8: rows 247-282 of the image\n  M11: large, at x 863-882, y -23-35 (76% across, -8% down)\n  M12: large, at x 927-958, y 14-77 (82% across, 5% down)\n  M13: large, at x 919-976, y 145-216 (81% across, 50% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"deap. p. / foqꝛ pil / lā. nō ap / pilatim a\", \"why_it_differs\": \"The second reader transcribes four lines before L1. They lie outside this region's rows 8-282, and here they are painted out.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"ſma epi.p\", \"constrained\": \"ſma epi.p\", \"second_seat\": \"ſm̄a epiꝑ\", \"why_it_differs\": \"Whether there is a macron over m and a bar through p (ꝑ), or a punctus. Needs a zoom.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"tu dic\", \"constrained\": \"tu dic\", \"second_seat\": \"tur dic\", \"why_it_differs\": \"The second reader sees an r after 'tu'. It may be reading the left vertical stroke, or the join from u into d, as a letter.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"cōgno\", \"constrained\": \"cōgno\", \"second_seat\": \"cōdno\", \"why_it_differs\": \"g versus d for the letter with the descender (M13).\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"dꝛ\", \"constrained\": \"dꝛ\", \"second_seat\": \"dr\", \"why_it_differs\": \"Whether the mark after d is ꝛ or a plain r. Either way it expands to dicitur.\"}, {\"id\": \"D6\", \"line\": 8, \"blind\": \"ſuo[...1...]\", \"constrained\": \"ſuo[...1...]\", \"second_seat\": \"ſuos\", \"why_it_differs\": \"The final glyph looks like ꝫ or ʒ; the second reader takes it as s.\"}, {\"id\": \"D7\", \"line\": 9, \"blind\": \"(absent)\", \"constrained\": \"(absent)\", \"second_seat\": \"ſublitis\", \"why_it_differs\": \"This line falls below row 282, outside the checklist. Only the tops of its letters show in the image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01UxNNFTbFUJ8qAraTc825YR",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_013FsktTQcfxeqozTZoAUrux",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01NDPtkoXgJ6oWZjZVwYwBvX",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01Kki7aEniibfFPFRSzzLgBm",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01XoF6bKz561Uxabea8zPU9N",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UxNNFTbFUJ8qAraTc825YR",
+   "content": "line 1: rows 0-49, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013FsktTQcfxeqozTZoAUrux",
+   "content": "line 3: rows 71-120, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01NDPtkoXgJ6oWZjZVwYwBvX",
+   "content": "line 5: rows 139-188, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Kki7aEniibfFPFRSzzLgBm",
+   "content": "line 6: rows 172-222, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XoF6bKz561Uxabea8zPU9N",
+   "content": "line 8: rows 239-290, magnified x1.42; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__adj__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__adj__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__adj__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__adj__zoom4.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00058/g1r08_b02__adj__zoom5.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01EHq5U9arra3wRVrBMStzaf",
+     "type": "function",
+     "function": {
+      "name": "lookup_abbreviation",
+      "arguments": "{\"mark\": \"\\u017fuo\\ua76b\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EHq5U9arra3wRVrBMStzaf",
+   "content": "{\"query\": \"ſuoꝫ\", \"n_hits\": 0, \"how_to_use\": \"Use this to FILTER candidate readings the letter shapes already admit. NEVER use it to generate a reading the letters do not support. If the letters do not admit any entry here, the entry list is not the answer - the span is unresolved.\", \"entries\": [], \"note\": \"ABSENT FROM THE INVENTORY. This is a FLAG, not a licence: the inventory is closed for this tradition, so a form it does not attest is either a reading error or a genuinely new abbreviation. Declare the span unresolved with its glyph count. DO NOT INVENT an expansion.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I checked lines 1, 3, 5, 6 and 8 by zoom. The five work items on those lines stay as the blind reading had them. D1 and D7 are outside this region's ink, so the text gets nothing from them. The ending in D6 is still unresolved, because the abbreviation bank has no entry for that form.\n\n```json\n{\"decisions\": [\n{\"id\": \"D1\", \"line\": 1, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"The four lines lie above row 8, outside this region. That ink is painted out, so nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"deap. p. / foqꝛ pil / lā. nō ap / pilatim a\"], \"glyph_count\": null},\n{\"id\": \"D2\", \"line\": 1, \"span\": \"ſma epi.p\", \"text\": \"ſma epi.p\", \"evidence\": \"G\", \"why\": \"Zoom: no macron over m and no bar through p's descender. A punctus sits between i and p.\", \"authority\": null, \"rejected_rivals\": [\"ſm̄a epiꝑ\"], \"glyph_count\": null},\n{\"id\": \"D3\", \"line\": 3, \"span\": \"tu dic\", \"text\": \"tu dic\", \"evidence\": \"G\", \"why\": \"The left vertical is a bracket or frame stroke before t, and u joins d directly. There is no r.\", \"authority\": null, \"rejected_rivals\": [\"tur dic\"], \"glyph_count\": null},\n{\"id\": \"D4\", \"line\": 5, \"span\": \"cōgno\", \"text\": \"cōgno\", \"evidence\": \"G\", \"why\": \"Zoom: the letter has a closed bowl and a hooked descender, so it is g. It has no ascender, so it cannot be d.\", \"authority\": null, \"rejected_rivals\": [\"cōdno\"], \"glyph_count\": null},\n{\"id\": \"D5\", \"line\": 6, \"span\": \"dꝛ\", \"text\": \"dꝛ\", \"evidence\": \"G\", \"why\": \"The mark after d is the 2-shaped ꝛ, not a plain r.\", \"authority\": null, \"rejected_rivals\": [\"dr\"], \"glyph_count\": null},\n{\"id\": \"D6\", \"line\": 8, \"span\": \"ſuo[...1...]\", \"text\": \"ſuo[...1...]\", \"evidence\": \"unresolved\", \"why\": \"The final glyph is z-shaped (ꝫ/ʒ), so it cannot be s. The bank has no entry for ſuoꝫ, so the ending is unknown.\", \"authority\": null, \"rejected_rivals\": [\"ſuos\"], \"glyph_count\": 1},\n{\"id\": \"D7\", \"line\": 9, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"This line is below row 282, outside the checklist. Only the tops of its letters show, so nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"ſublitis\"], \"glyph_count\": null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "possible stroke or dot between 'epi' and the final 'p' (could be a punctus or a bar through the descender, ꝑ); unconfirmed",
+     "word": "epi.p"
+    },
+    {
+     "line": 1,
+     "mark": "no clear macron over 'ſma' (the second reader has m̄)",
+     "word": "ſma"
+    },
+    {
+     "line": 3,
+     "mark": "macron over o",
+     "word": "nō"
+    },
+    {
+     "line": 4,
+     "mark": "ꝛ-shaped mark after q",
+     "word": "qꝛ"
+    },
+    {
+     "line": 5,
+     "mark": "macron over o",
+     "word": "cōgno"
+    },
+    {
+     "line": 6,
+     "mark": "ꝛ-shaped mark after d",
+     "word": "dꝛ"
+    },
+    {
+     "line": 8,
+     "mark": "tilde over t",
+     "word": "int̃"
+    },
+    {
+     "line": 8,
+     "mark": "final glyph shaped like ꝫ or ʒ after 'ſuo'",
+     "word": "ſuo?"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "ſma epi.p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "hanc ſic.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tu dic nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "corngi qꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "hic cōgno",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nit nec dꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "Dmanus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "int̃ ſuo[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph after ſuo: shaped like ꝫ or ʒ, not clearly s"
+     ]
+    }
+   ],
+   "context_named": "A gloss on an appeal from an episcopal judgment (a ſententia episcopi). The lines continue into a remark that the judgment is not to be corrected because the bishop had heard the case (cognovit) here, and a comment on his standing 'inter suos'. I did not consult any authority bank, and no rubric is cited in these lines.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "ſma epi.p",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "hanc ſic.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "tu dic nō",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "corngi qꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "hic cōgno",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "nit nec dꝛ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "Dmanus",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "int̃ ſuo[...1...]",
+     "unresolved_spans": [
+      "[...1...] final glyph of ſuo-"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "from": "nō",
+     "to": "non"
+    },
+    {
+     "line": 4,
+     "from": "qꝛ",
+     "to": "quia"
+    },
+    {
+     "line": 5,
+     "from": "cōgno",
+     "to": "cogno(vit) (continues into line 6 'nit' → cognovit)"
+    },
+    {
+     "line": 6,
+     "from": "dꝛ",
+     "to": "dicitur"
+    },
+    {
+     "line": 8,
+     "from": "int̃",
+     "to": "inter"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1 ſma: no macron seen; whether this is the second half of a word split across lines (sententia?) is not settled",
+    "L1 epi.p: the second reader has epiꝑ; I could not confirm a bar through the p",
+    "L4 corngi: a non-word letter for letter (expected 'corrigi'); kept as written",
+    "L7 Dmanus: a non-word kept as written; the glyphs read D-m-a-n-u-s",
+    "L8: the final glyph is not clearly s, so it is left unresolved"
+   ],
+   "unclassified_marks": [
+    "Rows 0-8: fragments of the line above (painted-out region border or descenders). Not writing of this region",
+    "L3: a vertical stroke at the left edge before 'tu' (x≈860). Possibly a paragraph or bracket mark, or the tail of a letter from the line above; not read as a letter",
+    "Below row 282: tops of letters ('ſublit…') from the following line, outside the 8 lines in the checklist"
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1 read as 'ſma epi.p'; the small stroke just off the line is not writing: a fragment of the line above",
+     "L2 read as 'hanc ſic.'",
+     "L3 read as 'tu dic nō'",
+     "L4 read as 'corngi qꝛ'",
+     "L5 read as 'hic cōgno'",
+     "L6 read as 'nit nec dꝛ'",
+     "L7 read as 'Dmanus'",
+     "L8 read as 'int̃ ſuo[...1...]'"
+    ],
+    "items": [
+     "M11: attached to 'ſma' (L1) as the tall shaft of the initial long ſ, rising above the line",
+     "M12: attached to 'epi' (L1) as the descender of p, reaching into L2",
+     "M13: attached to 'cōgno' (L5) as the g with its descender and the macron, reaching toward L6"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "deap. p. / foqꝛ pil / lā. nō ap / pilatim a",
+     "why_it_differs": "The second reader transcribes four lines before L1. They lie outside this region's rows 8-282, and here they are painted out."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "ſma epi.p",
+     "constrained": "ſma epi.p",
+     "second_seat": "ſm̄a epiꝑ",
+     "why_it_differs": "Whether there is a macron over m and a bar through p (ꝑ), or a punctus. Needs a zoom."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "tu dic",
+     "constrained": "tu dic",
+     "second_seat": "tur dic",
+     "why_it_differs": "The second reader sees an r after 'tu'. It may be reading the left vertical stroke, or the join from u into d, as a letter."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "cōgno",
+     "constrained": "cōgno",
+     "second_seat": "cōdno",
+     "why_it_differs": "g versus d for the letter with the descender (M13)."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "dꝛ",
+     "constrained": "dꝛ",
+     "second_seat": "dr",
+     "why_it_differs": "Whether the mark after d is ꝛ or a plain r. Either way it expands to dicitur."
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "blind": "ſuo[...1...]",
+     "constrained": "ſuo[...1...]",
+     "second_seat": "ſuos",
+     "why_it_differs": "The final glyph looks like ꝫ or ʒ; the second reader takes it as s."
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "blind": "(absent)",
+     "constrained": "(absent)",
+     "second_seat": "ſublitis",
+     "why_it_differs": "This line falls below row 282, outside the checklist. Only the tops of its letters show in the image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The four lines lie above row 8, outside this region. That ink is painted out, so nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "deap. p. / foqꝛ pil / lā. nō ap / pilatim a"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "ſma epi.p",
+     "text": "ſma epi.p",
+     "evidence": "G",
+     "why": "Zoom: no macron over m and no bar through p's descender. A punctus sits between i and p.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſm̄a epiꝑ"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "span": "tu dic",
+     "text": "tu dic",
+     "evidence": "G",
+     "why": "The left vertical is a bracket or frame stroke before t, and u joins d directly. There is no r.",
+     "authority": null,
+     "rejected_rivals": [
+      "tur dic"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "span": "cōgno",
+     "text": "cōgno",
+     "evidence": "G",
+     "why": "Zoom: the letter has a closed bowl and a hooked descender, so it is g. It has no ascender, so it cannot be d.",
+     "authority": null,
+     "rejected_rivals": [
+      "cōdno"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "span": "dꝛ",
+     "text": "dꝛ",
+     "evidence": "G",
+     "why": "The mark after d is the 2-shaped ꝛ, not a plain r.",
+     "authority": null,
+     "rejected_rivals": [
+      "dr"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": 8,
+     "span": "ſuo[...1...]",
+     "text": "ſuo[...1...]",
+     "evidence": "unresolved",
+     "why": "The final glyph is z-shaped (ꝫ/ʒ), so it cannot be s. The bank has no entry for ſuoꝫ, so the ending is unknown.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſuos"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D7",
+     "line": 9,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "This line is below row 282, outside the checklist. Only the tops of its letters show, so nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "ſublitis"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  6530,
+  6387,
+  9584
+ ],
+ "usd": 0.1577,
+ "protocol": "compact-fresh-adj"
+}

@@ -1,0 +1,657 @@
+{
+ "leaf": "p_00068",
+ "region": "g1r05",
+ "unit": "g1r05",
+ "first_line": 1,
+ "role": "marginal-note",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r05__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region g1r05 of leaf p_00068 (role recorded: marginal-note).\nINK CHECKLIST for g1r05: 4 line(s), 9 item(s).\n  L1: rows 249-301 of the image; 4 small stroke(s) just off the line\n  L2: rows 301-318 of the image; 1 small stroke(s) just off the line\n  L3: rows 318-343 of the image\n  L4: rows 343-380 of the image; 1 small stroke(s) just off the line\n  M1: isolated, at x 450-453, y 136-139 (77% across, 33% down)\n  M2: isolated, at x 439-443, y 137-141 (75% across, 33% down)\n  M3: isolated, at x 415-439, y 226-233 (71% across, 55% down)\n  M4: isolated, at x 417-422, y 236-246 (72% across, 58% down)\n  M5: isolated, at x 431-437, y 237-241 (74% across, 58% down)\n  M6: isolated, at x 424-434, y 240-247 (73% across, 59% down)\n  M7: interlinear, at x 422-456, y 258-271 (73% across, 63% down)\n  M8: large, at x 278-301, y 296-365 (48% across, 72% down)\n  M9: interlinear, at x 138-153, y 297-301 (24% across, 72% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  ffid au\n  reunens\n  que hoc\n  ad .i.\n  addes\n  lius puer et in successorue per\n  antem utriuscou perpetuam talis\n  concessourat adotere seruit perene adun\n  cter qui fermanetur habedur quiarum.\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"id\":\"A1\",\"line\":1,\"position\":\"after 'i' (word 4)\",\"form\":\"the letter 'i' standing alone, possibly with a stroke over it\",\"note\":\"may be a suspension; not expanded here\"},{\"id\":\"A2\",\"line\":1,\"position\":\"end of line, raised above it\",\"form\":\"a superscript letter shaped like p\",\"note\":\"may be a suspension of the next word or a reference sign\"},{\"id\":\"A3\",\"line\":2,\"position\":\"over the 2nd word ('re..'), x 138-153\",\"form\":\"a short horizontal stroke between the lines (M9)\",\"note\":\"probably a nasal or suspension bar\"},{\"id\":\"A4\",\"line\":2,\"position\":\"in 'perpat'\",\"form\":\"p with a stroke through its descender, followed by a shortened ending\",\"note\":\"per/pro type mark plus a suspension\"},{\"id\":\"A5\",\"line\":2,\"position\":\"end, 'ali'\",\"form\":\"the word stops short with no visible mark\",\"note\":\"may be a truncation\"},{\"id\":\"A6\",\"line\":3,\"position\":\"word 1 'conce.'\",\"form\":\"ending in an apostrophe-like hook\",\"note\":\"suspension\"},{\"id\":\"A7\",\"line\":3,\"position\":\"word 3\",\"form\":\"a letter like k or an 'est'-type sign\",\"note\":\"undetermined\"},{\"id\":\"A8\",\"line\":4,\"position\":\"word 2 'qfirmat'\",\"form\":\"a 9-shaped con- sign at the start of the word\",\"note\":\"con-\"},{\"id\":\"A9\",\"line\":4,\"position\":\"'h;'\",\"form\":\"h followed by a semicolon-like sign\",\"note\":\"suspension\"},{\"id\":\"A10\",\"line\":4,\"position\":\"'d;'\",\"form\":\"d with a semicolon-like sign or a bar\",\"note\":\"suspension\"},{\"id\":\"A11\",\"line\":4,\"position\":\"final 'Jac'\",\"form\":\"Jac with a flourish\",\"note\":\"possibly a name abbreviated as a siglum\"},{\"id\":\"A12\",\"line\":\"above L1\",\"position\":\"x 415-439, y 226-233 (M3)\",\"form\":\"an overbar above the figures '10'\",\"note\":\"a numeral or reference mark\"},{\"id\":\"A13\",\"line\":\"above L1, right\",\"position\":\"x 422-456, y 258-271 (M7)\",\"form\":\"9-shaped sign with a trailing dash\",\"note\":\"could be the con- sign or a reference sign; not expanded\"}],\n\"blind\":[{\"line\":1,\"text\":\"[...2...] ub pulset i succe sore p\",\"unresolved_spans\":[\"[...2...] at the start of the line: the first letters could be h/si/fi\"]},{\"line\":2,\"text\":\"a re[...1...] bitent f perpat ali\",\"unresolved_spans\":[\"[...1...] after 're': m or u\"]},{\"line\":3,\"text\":\"conce[...1...] adotek e pene adu\",\"unresolved_spans\":[\"[...1...] after 'conce': a d or a hook\"]},{\"line\":4,\"text\":\"nite qfirmat h; d; jac\",\"unresolved_spans\":[]}],\n\"context_named\":\"A gloss about bringing an action (pulset) against a successor. It goes on to something made perpetual, a grant, a penalty and confirmation, and it ends with what may be a gloss-writer's siglum 'Jac.' (perhaps Jacobus). The context is too thin to drive the reading of the unclear spans, so they stay unresolved.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"[...2...] ub pulset i succe sore p\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":2,\"text\":\"a re[...1...] bitent f perpat ali\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":3,\"text\":\"conce[...1...] adotek e pene adu\",\"unresolved_spans\":[\"[...1...]\"]},{\"line\":4,\"text\":\"nite qfirmat h; d; jac\",\"unresolved_spans\":[]}],\n\"expansion\":[{\"line\":1,\"diplomatic\":\"i\",\"expanded\":\"in\",\"confidence\":\"medium\"},{\"line\":2,\"diplomatic\":\"perpat\",\"expanded\":\"perpetuat (tentative)\",\"confidence\":\"low\"},{\"line\":4,\"diplomatic\":\"qfirmat\",\"expanded\":\"confirmat\",\"confidence\":\"medium\"},{\"line\":4,\"diplomatic\":\"h;\",\"expanded\":\"hoc (tentative)\",\"confidence\":\"low\"},{\"line\":4,\"diplomatic\":\"d;\",\"expanded\":\"dicit (tentative)\",\"confidence\":\"low\"},{\"line\":4,\"diplomatic\":\"jac\",\"expanded\":\"Jac(obus)? (tentative siglum)\",\"confidence\":\"low\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"I did not use any of the reference banks. Every expansion rests only on the letter shapes, and all of them except 'in' and 'confirmat' are tentative.\",\"Line 1 'succe sore': there is a gap inside what looks like one word ('successore'?). I wrote it as I saw it and did not join the two parts.\",\"Line 3 'adotek': this may hide 'ad' plus an 'est'-type sign; it is left as seen.\"],\n\"unclassified_marks\":[\"The faint block at the upper right (x about 415-530, y about 60-165) and the faint column at the far right edge belong to other regions; their ink is painted out. M1 and M2 sit inside that faint block and are specks, not this region's writing.\",\"'10' with an overbar (M3-M6) above the right end of line 1: a numeral or reference mark, not part of the running text.\"],\n\"ink_checklist\":{\"lines\":[{\"line\":1,\"rows\":\"249-301\",\"answer\":\"read as '[...2...] ub pulset i succe sore p'. The 4 small strokes just off the line are the raised p at the end of the line, the M7 sign, and the '10' figures above.\"},{\"line\":2,\"rows\":\"301-318\",\"answer\":\"read as 'a re[...1...] bitent f perpat ali'. The small stroke just off the line is the M9 bar.\"},{\"line\":3,\"rows\":\"318-343\",\"answer\":\"read as 'conce[...1...] adotek e pene adu'\"},{\"line\":4,\"rows\":\"343-380\",\"answer\":\"read as 'nite qfirmat h; d; jac'. The small stroke just off the line is the flourish on 'jac'.\"}],\"items\":[{\"id\":\"M1\",\"answer\":\"not writing: a speck inside the painted-out faint block of a neighbouring region\"},{\"id\":\"M2\",\"answer\":\"not writing: a speck inside the same faint neighbouring block\"},{\"id\":\"M3\",\"answer\":\"read above line 1 as the overbar over '10'\"},{\"id\":\"M4\",\"answer\":\"read above line 1 as the figure '1' of '10'\"},{\"id\":\"M5\",\"answer\":\"read above line 1 as the upper part of the '0' of '10'\"},{\"id\":\"M6\",\"answer\":\"read above line 1 as the lower part of the '0' of '10'\"},{\"id\":\"M7\",\"answer\":\"read between the lines over the end of line 1: a 9-shaped sign with a dash (con- or a reference sign), not expanded\"},{\"id\":\"M8\",\"answer\":\"attached to the p of 'perpat' (line 2) and the p of 'pene' (line 3) as their long descenders running down through lines 2-4\"},{\"id\":\"M9\",\"answer\":\"attached to 're[...1...]' in line 2 as a stroke written above it (abbreviation bar)\"}]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":\"faint block\",\"blind\":\"(not read: other region)\",\"constrained\":\"(not read)\",\"second_seat\":\"ffid au / reunens / que hoc / ad .i. / addes\",\"why_it_differs\":\"The second seat transcribed the faint neighbouring region (its ink is painted out). It is not g1r05 writing.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"[...2...] ub pulset i succe sore p\",\"constrained\":\"[...2...] ub pulset i succe sore p\",\"second_seat\":\"lius puer et in successorue per\",\"why_it_differs\":\"The readings differ at the start of the line ('lius' vs '[..] ub'), at 'puer et' vs 'pulset', and at 'successorue' vs 'succe sore'. The second seat also turns the raised p into 'per'.\"},{\"id\":\"D3\",\"line\":2,\"blind\":\"a re[...1...] bitent f perpat ali\",\"constrained\":\"a re[...1...] bitent f perpat ali\",\"second_seat\":\"antem utriuscou perpetuam talis\",\"why_it_differs\":\"The second seat joins 'a re..' into 'antem' and 'bitent f' into 'utriuscou', and expands 'perpat ali' to 'perpetuam talis'. These are word-division and minim-count differences.\"},{\"id\":\"D4\",\"line\":3,\"blind\":\"conce[...1...] adotek e pene adu\",\"constrained\":\"conce[...1...] adotek e pene adu\",\"second_seat\":\"concessourat adotere seruit perene adun\",\"why_it_differs\":\"The second seat expands the suspension in 'conce.', reads 'adotek' as 'adotere', reads 'e' as 'seruit', and adds 'per' before 'ene'.\"},{\"id\":\"D5\",\"line\":4,\"blind\":\"nite qfirmat h; d; jac\",\"constrained\":\"nite qfirmat h; d; jac\",\"second_seat\":\"cter qui fermanetur habedur quiarum.\",\"why_it_differs\":\"The second seat reads the 9-shaped sign as 'qui' (I take it as con-) and the h;/d; suspensions as whole words, and turns the final 'jac' into 'quiarum'.\"},{\"id\":\"D6\",\"line\":\"above L1\",\"blind\":\"'10' with overbar; M7 sign\",\"constrained\":\"same\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat does not record the numeral or the sign written between the lines.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "ADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01JEfjzUvPppTbY3JVdhbidk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01V24gTpcz3RXHi9f4mx1Lt3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01XMtyHDMnFcHbeGZWEGgrc3",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_018VWgk2Kgzj2NdoVQ1gkWSk",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 4}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01JEfjzUvPppTbY3JVdhbidk",
+   "content": "line 1: rows 241-309, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01V24gTpcz3RXHi9f4mx1Lt3",
+   "content": "line 2: rows 293-326, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XMtyHDMnFcHbeGZWEGgrc3",
+   "content": "line 3: rows 310-351, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018VWgk2Kgzj2NdoVQ1gkWSk",
+   "content": "line 4: rows 335-388, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r05__zoom1.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r05__zoom2.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r05__zoom3.png"
+    },
+    {
+     "type": "image",
+     "path": "traces_compact/p_00068/g1r05__zoom4.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I checked every disagreement against the magnified lines. Only the obvious misreadings could be settled from the ink. The rest stay as gaps with a letter count. I didn't use any of the reference banks: none of these spans had a short list of possible readings for a bank to choose between. All 15 decisions are below. Three are worth noting:\n- **D1:** the second reader's five lines come from another region's ink, so they are dropped.\n- **D2a:** I'm replacing my own earlier 'pulset' with a 5-letter gap. Under magnification the ink fits 'pudet' just as well.\n- **D4c:** a stroke in front of my 'e' may be a long s or the descender of the p beside it, so it is now a 2-letter gap.\n\n```json\n{\"decisions\":[\n{\"id\":\"D1\",\"line\":\"faint block\",\"span\":\"\",\"text\":\"\",\"evidence\":\"G\",\"why\":\"The second seat's five lines lie in painted-out ink from another region; nothing of g1r05 is there.\",\"authority\":null,\"rejected_rivals\":[\"ffid au / reunens / que hoc / ad .i. / addes\"],\"glyph_count\":null},\n{\"id\":\"D2\",\"line\":1,\"span\":\"[...2...]\",\"text\":\"[...2...]\",\"evidence\":\"unresolved\",\"why\":\"Two letters at the start of the line, fi or si; 'lius' has too many letters for the ink.\",\"authority\":null,\"rejected_rivals\":[\"lius\"],\"glyph_count\":2},\n{\"id\":\"D2a\",\"line\":1,\"span\":\"pulset\",\"text\":\"[...5...]\",\"evidence\":\"unresolved\",\"why\":\"Magnified, the ink fits pudet as well as pulset; it does not fit 'puer et'.\",\"authority\":null,\"rejected_rivals\":[\"puer et\",\"pulset\"],\"glyph_count\":5},\n{\"id\":\"D2b\",\"line\":1,\"span\":\"succe sore\",\"text\":\"succe so[...1...]e\",\"evidence\":\"unresolved\",\"why\":\"There is a clear space after 'succe'; the third letter of the second part could be n or r; 'successorue' has extra letters.\",\"authority\":null,\"rejected_rivals\":[\"successorue\"],\"glyph_count\":1},\n{\"id\":\"D2c\",\"line\":1,\"span\":\"p\",\"text\":\"p\",\"evidence\":\"G\",\"why\":\"Only a p with a raised mark is written; 'per' is not spelled out.\",\"authority\":null,\"rejected_rivals\":[\"per\"],\"glyph_count\":null},\n{\"id\":\"D3\",\"line\":2,\"span\":\"re[...1...]\",\"text\":\"[...3...]\",\"evidence\":\"unresolved\",\"why\":\"The three letters after 'a' could be read tem or rem; I cannot tell them apart.\",\"authority\":null,\"rejected_rivals\":[\"antem\"],\"glyph_count\":3},\n{\"id\":\"D3a\",\"line\":2,\"span\":\"bitent\",\"text\":\"bitent\",\"evidence\":\"G\",\"why\":\"The letters b-i-t-e-n-t are clear; 'utriuscou' does not fit the strokes.\",\"authority\":null,\"rejected_rivals\":[\"utriuscou\"],\"glyph_count\":null},\n{\"id\":\"D3b\",\"line\":2,\"span\":\"perpat ali\",\"text\":\"perpat ali\",\"evidence\":\"G\",\"why\":\"The line ends in 'ali'; no t before it and no s after it are written.\",\"authority\":null,\"rejected_rivals\":[\"perpetuam talis\"],\"glyph_count\":null},\n{\"id\":\"D4\",\"line\":3,\"span\":\"conce[...1...]\",\"text\":\"conce[...1...]\",\"evidence\":\"unresolved\",\"why\":\"After 'conce' there is one sign, either a letter or an abbreviation hook; nothing supports 'concessourat'.\",\"authority\":null,\"rejected_rivals\":[\"concessourat\"],\"glyph_count\":1},\n{\"id\":\"D4b\",\"line\":3,\"span\":\"adotek\",\"text\":\"adote[...1...]\",\"evidence\":\"unresolved\",\"why\":\"The last sign could be a z, a k or an abbreviation mark; there is no 're' ending.\",\"authority\":null,\"rejected_rivals\":[\"adotere\"],\"glyph_count\":1},\n{\"id\":\"D4c\",\"line\":3,\"span\":\"e\",\"text\":\"[...2...]\",\"evidence\":\"unresolved\",\"why\":\"There is a stroke like a long s before the e, possibly the descender of the nearby p; 'seruit' is too long.\",\"authority\":null,\"rejected_rivals\":[\"seruit\"],\"glyph_count\":2},\n{\"id\":\"D4d\",\"line\":3,\"span\":\"pene adu\",\"text\":\"pene adu\",\"evidence\":\"G\",\"why\":\"'pene' is clear with no 'per' sign; the bar over the u is a mark, not a written n.\",\"authority\":null,\"rejected_rivals\":[\"perene adun\"],\"glyph_count\":null},\n{\"id\":\"D5\",\"line\":4,\"span\":\"nite\",\"text\":\"[...4...]\",\"evidence\":\"unresolved\",\"why\":\"The minims could be read mtz or nite; 'cter' does not fit.\",\"authority\":null,\"rejected_rivals\":[\"cter\"],\"glyph_count\":4},\n{\"id\":\"D5a\",\"line\":4,\"span\":\"qfirmat h; d; jac\",\"text\":\"qfirmat h; d; jac\",\"evidence\":\"G\",\"why\":\"The con- sign and the h; and d; abbreviations are clear, and 'jac' ends the note.\",\"authority\":null,\"rejected_rivals\":[\"qui fermanetur habedur quiarum\"],\"glyph_count\":null},\n{\"id\":\"D6\",\"line\":\"above L1\",\"span\":\"\",\"text\":\"'10' with overbar; M7 sign\",\"evidence\":\"G\",\"why\":\"Above line 1 the numeral and the sign are plainly present; the second seat left them out.\",\"authority\":null,\"rejected_rivals\":[\"(omitted)\"],\"glyph_count\":null}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "id": "A1",
+     "line": 1,
+     "position": "after 'i' (word 4)",
+     "form": "the letter 'i' standing alone, possibly with a stroke over it",
+     "note": "may be a suspension; not expanded here"
+    },
+    {
+     "id": "A2",
+     "line": 1,
+     "position": "end of line, raised above it",
+     "form": "a superscript letter shaped like p",
+     "note": "may be a suspension of the next word or a reference sign"
+    },
+    {
+     "id": "A3",
+     "line": 2,
+     "position": "over the 2nd word ('re..'), x 138-153",
+     "form": "a short horizontal stroke between the lines (M9)",
+     "note": "probably a nasal or suspension bar"
+    },
+    {
+     "id": "A4",
+     "line": 2,
+     "position": "in 'perpat'",
+     "form": "p with a stroke through its descender, followed by a shortened ending",
+     "note": "per/pro type mark plus a suspension"
+    },
+    {
+     "id": "A5",
+     "line": 2,
+     "position": "end, 'ali'",
+     "form": "the word stops short with no visible mark",
+     "note": "may be a truncation"
+    },
+    {
+     "id": "A6",
+     "line": 3,
+     "position": "word 1 'conce.'",
+     "form": "ending in an apostrophe-like hook",
+     "note": "suspension"
+    },
+    {
+     "id": "A7",
+     "line": 3,
+     "position": "word 3",
+     "form": "a letter like k or an 'est'-type sign",
+     "note": "undetermined"
+    },
+    {
+     "id": "A8",
+     "line": 4,
+     "position": "word 2 'qfirmat'",
+     "form": "a 9-shaped con- sign at the start of the word",
+     "note": "con-"
+    },
+    {
+     "id": "A9",
+     "line": 4,
+     "position": "'h;'",
+     "form": "h followed by a semicolon-like sign",
+     "note": "suspension"
+    },
+    {
+     "id": "A10",
+     "line": 4,
+     "position": "'d;'",
+     "form": "d with a semicolon-like sign or a bar",
+     "note": "suspension"
+    },
+    {
+     "id": "A11",
+     "line": 4,
+     "position": "final 'Jac'",
+     "form": "Jac with a flourish",
+     "note": "possibly a name abbreviated as a siglum"
+    },
+    {
+     "id": "A12",
+     "line": "above L1",
+     "position": "x 415-439, y 226-233 (M3)",
+     "form": "an overbar above the figures '10'",
+     "note": "a numeral or reference mark"
+    },
+    {
+     "id": "A13",
+     "line": "above L1, right",
+     "position": "x 422-456, y 258-271 (M7)",
+     "form": "9-shaped sign with a trailing dash",
+     "note": "could be the con- sign or a reference sign; not expanded"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...2...] ub pulset i succe sore p",
+     "unresolved_spans": [
+      "[...2...] at the start of the line: the first letters could be h/si/fi"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "a re[...1...] bitent f perpat ali",
+     "unresolved_spans": [
+      "[...1...] after 're': m or u"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "conce[...1...] adotek e pene adu",
+     "unresolved_spans": [
+      "[...1...] after 'conce': a d or a hook"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nite qfirmat h; d; jac",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "A gloss about bringing an action (pulset) against a successor. It goes on to something made perpetual, a grant, a penalty and confirmation, and it ends with what may be a gloss-writer's siglum 'Jac.' (perhaps Jacobus). The context is too thin to drive the reading of the unclear spans, so they stay unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...2...] ub pulset i succe sore p",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "a re[...1...] bitent f perpat ali",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "conce[...1...] adotek e pene adu",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    },
+    {
+     "line": 4,
+     "text": "nite qfirmat h; d; jac",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "i",
+     "expanded": "in",
+     "confidence": "medium"
+    },
+    {
+     "line": 2,
+     "diplomatic": "perpat",
+     "expanded": "perpetuat (tentative)",
+     "confidence": "low"
+    },
+    {
+     "line": 4,
+     "diplomatic": "qfirmat",
+     "expanded": "confirmat",
+     "confidence": "medium"
+    },
+    {
+     "line": 4,
+     "diplomatic": "h;",
+     "expanded": "hoc (tentative)",
+     "confidence": "low"
+    },
+    {
+     "line": 4,
+     "diplomatic": "d;",
+     "expanded": "dicit (tentative)",
+     "confidence": "low"
+    },
+    {
+     "line": 4,
+     "diplomatic": "jac",
+     "expanded": "Jac(obus)? (tentative siglum)",
+     "confidence": "low"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not use any of the reference banks. Every expansion rests only on the letter shapes, and all of them except 'in' and 'confirmat' are tentative.",
+    "Line 1 'succe sore': there is a gap inside what looks like one word ('successore'?). I wrote it as I saw it and did not join the two parts.",
+    "Line 3 'adotek': this may hide 'ad' plus an 'est'-type sign; it is left as seen."
+   ],
+   "unclassified_marks": [
+    "The faint block at the upper right (x about 415-530, y about 60-165) and the faint column at the far right edge belong to other regions; their ink is painted out. M1 and M2 sit inside that faint block and are specks, not this region's writing.",
+    "'10' with an overbar (M3-M6) above the right end of line 1: a numeral or reference mark, not part of the running text."
+   ],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "rows": "249-301",
+      "answer": "read as '[...2...] ub pulset i succe sore p'. The 4 small strokes just off the line are the raised p at the end of the line, the M7 sign, and the '10' figures above."
+     },
+     {
+      "line": 2,
+      "rows": "301-318",
+      "answer": "read as 'a re[...1...] bitent f perpat ali'. The small stroke just off the line is the M9 bar."
+     },
+     {
+      "line": 3,
+      "rows": "318-343",
+      "answer": "read as 'conce[...1...] adotek e pene adu'"
+     },
+     {
+      "line": 4,
+      "rows": "343-380",
+      "answer": "read as 'nite qfirmat h; d; jac'. The small stroke just off the line is the flourish on 'jac'."
+     }
+    ],
+    "items": [
+     {
+      "id": "M1",
+      "answer": "not writing: a speck inside the painted-out faint block of a neighbouring region"
+     },
+     {
+      "id": "M2",
+      "answer": "not writing: a speck inside the same faint neighbouring block"
+     },
+     {
+      "id": "M3",
+      "answer": "read above line 1 as the overbar over '10'"
+     },
+     {
+      "id": "M4",
+      "answer": "read above line 1 as the figure '1' of '10'"
+     },
+     {
+      "id": "M5",
+      "answer": "read above line 1 as the upper part of the '0' of '10'"
+     },
+     {
+      "id": "M6",
+      "answer": "read above line 1 as the lower part of the '0' of '10'"
+     },
+     {
+      "id": "M7",
+      "answer": "read between the lines over the end of line 1: a 9-shaped sign with a dash (con- or a reference sign), not expanded"
+     },
+     {
+      "id": "M8",
+      "answer": "attached to the p of 'perpat' (line 2) and the p of 'pene' (line 3) as their long descenders running down through lines 2-4"
+     },
+     {
+      "id": "M9",
+      "answer": "attached to 're[...1...]' in line 2 as a stroke written above it (abbreviation bar)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": "faint block",
+     "blind": "(not read: other region)",
+     "constrained": "(not read)",
+     "second_seat": "ffid au / reunens / que hoc / ad .i. / addes",
+     "why_it_differs": "The second seat transcribed the faint neighbouring region (its ink is painted out). It is not g1r05 writing."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...2...] ub pulset i succe sore p",
+     "constrained": "[...2...] ub pulset i succe sore p",
+     "second_seat": "lius puer et in successorue per",
+     "why_it_differs": "The readings differ at the start of the line ('lius' vs '[..] ub'), at 'puer et' vs 'pulset', and at 'successorue' vs 'succe sore'. The second seat also turns the raised p into 'per'."
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "blind": "a re[...1...] bitent f perpat ali",
+     "constrained": "a re[...1...] bitent f perpat ali",
+     "second_seat": "antem utriuscou perpetuam talis",
+     "why_it_differs": "The second seat joins 'a re..' into 'antem' and 'bitent f' into 'utriuscou', and expands 'perpat ali' to 'perpetuam talis'. These are word-division and minim-count differences."
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "blind": "conce[...1...] adotek e pene adu",
+     "constrained": "conce[...1...] adotek e pene adu",
+     "second_seat": "concessourat adotere seruit perene adun",
+     "why_it_differs": "The second seat expands the suspension in 'conce.', reads 'adotek' as 'adotere', reads 'e' as 'seruit', and adds 'per' before 'ene'."
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "blind": "nite qfirmat h; d; jac",
+     "constrained": "nite qfirmat h; d; jac",
+     "second_seat": "cter qui fermanetur habedur quiarum.",
+     "why_it_differs": "The second seat reads the 9-shaped sign as 'qui' (I take it as con-) and the h;/d; suspensions as whole words, and turns the final 'jac' into 'quiarum'."
+    },
+    {
+     "id": "D6",
+     "line": "above L1",
+     "blind": "'10' with overbar; M7 sign",
+     "constrained": "same",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat does not record the numeral or the sign written between the lines."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": "faint block",
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "The second seat's five lines lie in painted-out ink from another region; nothing of g1r05 is there.",
+     "authority": null,
+     "rejected_rivals": [
+      "ffid au / reunens / que hoc / ad .i. / addes"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "span": "[...2...]",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "Two letters at the start of the line, fi or si; 'lius' has too many letters for the ink.",
+     "authority": null,
+     "rejected_rivals": [
+      "lius"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D2a",
+     "line": 1,
+     "span": "pulset",
+     "text": "[...5...]",
+     "evidence": "unresolved",
+     "why": "Magnified, the ink fits pudet as well as pulset; it does not fit 'puer et'.",
+     "authority": null,
+     "rejected_rivals": [
+      "puer et",
+      "pulset"
+     ],
+     "glyph_count": 5
+    },
+    {
+     "id": "D2b",
+     "line": 1,
+     "span": "succe sore",
+     "text": "succe so[...1...]e",
+     "evidence": "unresolved",
+     "why": "There is a clear space after 'succe'; the third letter of the second part could be n or r; 'successorue' has extra letters.",
+     "authority": null,
+     "rejected_rivals": [
+      "successorue"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D2c",
+     "line": 1,
+     "span": "p",
+     "text": "p",
+     "evidence": "G",
+     "why": "Only a p with a raised mark is written; 'per' is not spelled out.",
+     "authority": null,
+     "rejected_rivals": [
+      "per"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3",
+     "line": 2,
+     "span": "re[...1...]",
+     "text": "[...3...]",
+     "evidence": "unresolved",
+     "why": "The three letters after 'a' could be read tem or rem; I cannot tell them apart.",
+     "authority": null,
+     "rejected_rivals": [
+      "antem"
+     ],
+     "glyph_count": 3
+    },
+    {
+     "id": "D3a",
+     "line": 2,
+     "span": "bitent",
+     "text": "bitent",
+     "evidence": "G",
+     "why": "The letters b-i-t-e-n-t are clear; 'utriuscou' does not fit the strokes.",
+     "authority": null,
+     "rejected_rivals": [
+      "utriuscou"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D3b",
+     "line": 2,
+     "span": "perpat ali",
+     "text": "perpat ali",
+     "evidence": "G",
+     "why": "The line ends in 'ali'; no t before it and no s after it are written.",
+     "authority": null,
+     "rejected_rivals": [
+      "perpetuam talis"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D4",
+     "line": 3,
+     "span": "conce[...1...]",
+     "text": "conce[...1...]",
+     "evidence": "unresolved",
+     "why": "After 'conce' there is one sign, either a letter or an abbreviation hook; nothing supports 'concessourat'.",
+     "authority": null,
+     "rejected_rivals": [
+      "concessourat"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4b",
+     "line": 3,
+     "span": "adotek",
+     "text": "adote[...1...]",
+     "evidence": "unresolved",
+     "why": "The last sign could be a z, a k or an abbreviation mark; there is no 're' ending.",
+     "authority": null,
+     "rejected_rivals": [
+      "adotere"
+     ],
+     "glyph_count": 1
+    },
+    {
+     "id": "D4c",
+     "line": 3,
+     "span": "e",
+     "text": "[...2...]",
+     "evidence": "unresolved",
+     "why": "There is a stroke like a long s before the e, possibly the descender of the nearby p; 'seruit' is too long.",
+     "authority": null,
+     "rejected_rivals": [
+      "seruit"
+     ],
+     "glyph_count": 2
+    },
+    {
+     "id": "D4d",
+     "line": 3,
+     "span": "pene adu",
+     "text": "pene adu",
+     "evidence": "G",
+     "why": "'pene' is clear with no 'per' sign; the bar over the u is a mark, not a written n.",
+     "authority": null,
+     "rejected_rivals": [
+      "perene adun"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D5",
+     "line": 4,
+     "span": "nite",
+     "text": "[...4...]",
+     "evidence": "unresolved",
+     "why": "The minims could be read mtz or nite; 'cter' does not fit.",
+     "authority": null,
+     "rejected_rivals": [
+      "cter"
+     ],
+     "glyph_count": 4
+    },
+    {
+     "id": "D5a",
+     "line": 4,
+     "span": "qfirmat h; d; jac",
+     "text": "qfirmat h; d; jac",
+     "evidence": "G",
+     "why": "The con- sign and the h; and d; abbreviations are clear, and 'jac' ends the note.",
+     "authority": null,
+     "rejected_rivals": [
+      "qui fermanetur habedur quiarum"
+     ],
+     "glyph_count": null
+    },
+    {
+     "id": "D6",
+     "line": "above L1",
+     "span": "",
+     "text": "'10' with overbar; M7 sign",
+     "evidence": "G",
+     "why": "Above line 1 the numeral and the sign are plainly present; the second seat left them out.",
+     "authority": null,
+     "rejected_rivals": [
+      "(omitted)"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  20480,
+  9201,
+  11598
+ ],
+ "usd": 0.2706,
+ "protocol": "compact"
+}

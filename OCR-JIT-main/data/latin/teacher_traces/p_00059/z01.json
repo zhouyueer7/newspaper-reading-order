@@ -1,0 +1,231 @@
+{
+ "leaf": "p_00059",
+ "region": "z01",
+ "unit": "z01",
+ "first_line": 1,
+ "role": "residual-zone",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00059 (role recorded: residual-zone).\nINK CHECKLIST for z01: 1 line(s), 2 item(s).\n  L1: rows 71-94 of the image\n  M1: isolated, at x 23-1502, y 26-44 (2% across, 22% down)\n  M2: isolated, at x 931-939, y 99-105 (61% across, 83% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  Meeting on Friday 1st June at 2pm\n  Please reply by 3rd June\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\": [\n  {\"line\": 1, \"position\": \"over the 2nd letter group (about x 1225-1265)\", \"mark\": \"a raised stroke or loop above the letters, probably a general abbreviation sign; its form is not certain\"},\n  {\"line\": 1, \"position\": \"over the 4th letter group (about x 1440-1470)\", \"mark\": \"a raised stroke above the letters, probably a general abbreviation sign\"},\n  {\"line\": 1, \"position\": \"end of the line (about x 1480-1500)\", \"mark\": \"a raised curl or flourish; could be an abbreviation sign or a flourish\"}\n],\n\"blind\": [\n  {\"line\": 1, \"text\": \"[...2...] [...6...] [...10...] [...4...]\", \"unresolved_spans\": [\"about x 1190-1212: 2 glyphs, very faint\", \"about x 1218-1268: about 6 glyphs, faint, with a mark above\", \"about x 1278-1400: about 10 glyphs of evenly spaced short letters, letters not distinct\", \"about x 1410-1500: about 4 glyphs with a mark above and a final curl\"]}\n],\n\"context_named\": \"One very faint line in the lower right corner of a residual zone. It is probably a later note, a catchword or offset ink, not glossa text. The letters can't be made out, so I can't test any reading against what the context would expect, and I didn't use the reference banks. A bank hit chosen without letter evidence would be a guess.\",\n\"diplomatic\": [\n  {\"line\": 1, \"text\": \"[...2...] [...6...] [...10...] [...4...]\", \"unresolved_spans\": [\"2 glyphs\", \"about 6 glyphs\", \"about 10 glyphs\", \"about 4 glyphs\"]}\n],\n\"expansion\": [],\n\"constrained_by_authority\": [],\n\"flags\": [\n  \"The first 2-glyph group looks somewhat like 'de', but the ink doesn't confirm it, so I left it as a gap.\",\n  \"I didn't use any reference bank, so no reading depends on one.\",\n  \"The line is extremely faint. It may be a later hand or ink transferred from the facing page. I didn't decide which.\",\n  \"All glyph counts are approximate, ±1 per group.\"\n],\n\"unclassified_marks\": [\n  \"M1: a long, slightly wavy dark line running almost the full width of the image (x 23-1502). It is the page edge or a ruling or crease, not writing.\",\n  \"M2: a small isolated dot (x 931-939, y 99-105). It is probably a stain or a pinprick, not writing.\",\n  \"There are other scattered small specks (for example near x 440, y 85 and x 1095, y 87). They are not writing.\"\n],\n\"ink_checklist\": {\n  \"lines\": [\"L1: read in line 1 as 4 groups, all unresolved: [...2...] [...6...] [...10...] [...4...]\"],\n  \"items\": [\"M1: not writing. It is the page edge or a ruling or crease running across the region.\", \"M2: not writing. It is an isolated dot, probably a stain or pinprick.\"]\n},\n\"disagreements\": [\n  {\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...] [...6...] [...10...] [...4...]\", \"constrained\": \"[...2...] [...6...] [...10...] [...4...]\", \"second_seat\": \"Meeting on Friday 1st June at 2pm\", \"why_it_differs\": \"The second reader gives a modern English sentence that the ink doesn't support. There are about 22 glyphs in 4 groups on one faint line, not about 33 characters, and nothing matches its word shapes or numerals. It reads like text from outside this region, so I reject it.\"},\n  {\"id\": \"D2\", \"line\": 2, \"blind\": \"(no line 2 in the ink)\", \"constrained\": \"(no line 2)\", \"second_seat\": \"Please reply by 3rd June\", \"why_it_differs\": \"The second reader gives a second line, but the region has only one line of writing (L1). No ink supports this line.\"}\n]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/z01__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Region z01 of leaf p_00059 (role recorded: residual-zone).\nINK CHECKLIST for z01: 1 line(s), 2 item(s).\n  L1: rows 71-94 of the image\n  M1: isolated, at x 23-1502, y 26-44 (2% across, 22% down)\n  M2: isolated, at x 931-939, y 99-105 (61% across, 83% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"[...2...] [...6...] [...10...] [...4...]\", \"constrained\": \"[...2...] [...6...] [...10...] [...4...]\", \"second_seat\": \"Meeting on Friday 1st June at 2pm\", \"why_it_differs\": \"The second reader gives a modern English sentence that the ink doesn't support. There are about 22 glyphs in 4 groups on one faint line, not about 33 characters, and nothing matches its word shapes or numerals. It reads like text from outside this region, so I reject it.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"(no line 2 in the ink)\", \"constrained\": \"(no line 2)\", \"second_seat\": \"Please reply by 3rd June\", \"why_it_differs\": \"The second reader gives a second line, but the region has only one line of writing (L1). No ink supports this line.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01CWGptjduhRjoGFVs55ePeF",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01SToyr1rAV7EiiK71qxjyJb",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CWGptjduhRjoGFVs55ePeF",
+   "content": "line 1: rows 63-102, magnified x1.06; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SToyr1rAV7EiiK71qxjyJb",
+   "content": "no checklist line 2; the region has lines 1-1"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00059/z01__adj__zoom1.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"[...2...] [...6...] [...10...] [...4...]\", \"text\": \"[...2...] [...6...] [...10...] [...4...]\", \"evidence\": \"unresolved\", \"why\": \"Faint ink in four groups at right edge; zoom shows it cut off and blurred. Letters undetermined; English reading unsupported.\", \"authority\": null, \"rejected_rivals\": [\"Meeting on Friday 1st June at 2pm\"], \"glyph_count\": 22}, {\"id\": \"D2\", \"line\": 2, \"span\": \"\", \"text\": \"\", \"evidence\": \"G\", \"why\": \"Region has only checklist line 1; zoom confirms no line 2 exists, so nothing is inserted.\", \"authority\": null, \"rejected_rivals\": [\"Please reply by 3rd June\"], \"glyph_count\": null}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "position": "over the 2nd letter group (about x 1225-1265)",
+     "mark": "a raised stroke or loop above the letters, probably a general abbreviation sign; its form is not certain"
+    },
+    {
+     "line": 1,
+     "position": "over the 4th letter group (about x 1440-1470)",
+     "mark": "a raised stroke above the letters, probably a general abbreviation sign"
+    },
+    {
+     "line": 1,
+     "position": "end of the line (about x 1480-1500)",
+     "mark": "a raised curl or flourish; could be an abbreviation sign or a flourish"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "[...2...] [...6...] [...10...] [...4...]",
+     "unresolved_spans": [
+      "about x 1190-1212: 2 glyphs, very faint",
+      "about x 1218-1268: about 6 glyphs, faint, with a mark above",
+      "about x 1278-1400: about 10 glyphs of evenly spaced short letters, letters not distinct",
+      "about x 1410-1500: about 4 glyphs with a mark above and a final curl"
+     ]
+    }
+   ],
+   "context_named": "One very faint line in the lower right corner of a residual zone. It is probably a later note, a catchword or offset ink, not glossa text. The letters can't be made out, so I can't test any reading against what the context would expect, and I didn't use the reference banks. A bank hit chosen without letter evidence would be a guess.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "[...2...] [...6...] [...10...] [...4...]",
+     "unresolved_spans": [
+      "2 glyphs",
+      "about 6 glyphs",
+      "about 10 glyphs",
+      "about 4 glyphs"
+     ]
+    }
+   ],
+   "expansion": [],
+   "constrained_by_authority": [],
+   "flags": [
+    "The first 2-glyph group looks somewhat like 'de', but the ink doesn't confirm it, so I left it as a gap.",
+    "I didn't use any reference bank, so no reading depends on one.",
+    "The line is extremely faint. It may be a later hand or ink transferred from the facing page. I didn't decide which.",
+    "All glyph counts are approximate, ±1 per group."
+   ],
+   "unclassified_marks": [
+    "M1: a long, slightly wavy dark line running almost the full width of the image (x 23-1502). It is the page edge or a ruling or crease, not writing.",
+    "M2: a small isolated dot (x 931-939, y 99-105). It is probably a stain or a pinprick, not writing.",
+    "There are other scattered small specks (for example near x 440, y 85 and x 1095, y 87). They are not writing."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read in line 1 as 4 groups, all unresolved: [...2...] [...6...] [...10...] [...4...]"
+    ],
+    "items": [
+     "M1: not writing. It is the page edge or a ruling or crease running across the region.",
+     "M2: not writing. It is an isolated dot, probably a stain or pinprick."
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "[...2...] [...6...] [...10...] [...4...]",
+     "constrained": "[...2...] [...6...] [...10...] [...4...]",
+     "second_seat": "Meeting on Friday 1st June at 2pm",
+     "why_it_differs": "The second reader gives a modern English sentence that the ink doesn't support. There are about 22 glyphs in 4 groups on one faint line, not about 33 characters, and nothing matches its word shapes or numerals. It reads like text from outside this region, so I reject it."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "(no line 2 in the ink)",
+     "constrained": "(no line 2)",
+     "second_seat": "Please reply by 3rd June",
+     "why_it_differs": "The second reader gives a second line, but the region has only one line of writing (L1). No ink supports this line."
+    }
+   ]
+  },
+  "adjudicate": {
+   "decisions": [
+    {
+     "id": "D1",
+     "line": 1,
+     "span": "[...2...] [...6...] [...10...] [...4...]",
+     "text": "[...2...] [...6...] [...10...] [...4...]",
+     "evidence": "unresolved",
+     "why": "Faint ink in four groups at right edge; zoom shows it cut off and blurred. Letters undetermined; English reading unsupported.",
+     "authority": null,
+     "rejected_rivals": [
+      "Meeting on Friday 1st June at 2pm"
+     ],
+     "glyph_count": 22
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "span": "",
+     "text": "",
+     "evidence": "G",
+     "why": "Region has only checklist line 1; zoom confirms no line 2 exists, so nothing is inserted.",
+     "authority": null,
+     "rejected_rivals": [
+      "Please reply by 3rd June"
+     ],
+     "glyph_count": null
+    }
+   ]
+  }
+ },
+ "usage": [
+  2546,
+  2586,
+  5482
+ ],
+ "usd": 0.0641,
+ "protocol": "compact-fresh-adj"
+}

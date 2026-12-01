@@ -1,0 +1,442 @@
+{
+ "leaf": "p_00061",
+ "region": "g1r04",
+ "unit": "g1r04_b07",
+ "first_line": 49,
+ "role": "gloss-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b07: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-69 of the image\n  L3: rows 69-109 of the image\n  L4: rows 109-139 of the image\n  L5: rows 139-171 of the image; 2 small stroke(s) just off the line\n  L6: rows 171-208 of the image; 1 small stroke(s) just off the line\n  L7: rows 208-243 of the image\n  L8: rows 243-274 of the image; 2 small stroke(s) just off the line\n  M7: large, at x 50-181, y -23-40 (11% across, -8% down)\n  M8: large, at x 48-120, y 73-200 (11% across, 26% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  p̄ceꝗend̄i.\n  l.\n  Fois poſt\n  tectum.\n  ſ. p.\n  fo. p.\n  ad. ſpe\n  ſd̄. diu̓m\n  fu̓. i. oſi.\n  m.\n  Subypo\n  th. tacitꝑ\n  id qꝫ dicit\n  ad ſilicuꝫ\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\"mark_layer\":[{\"line\":1,\"mark\":\"point after the marginal letter 'l'\",\"position\":\"left margin, before the initial\"},{\"line\":2,\"mark\":\"closing point\",\"position\":\"after 'tectum'\"},{\"line\":3,\"mark\":\"point after the marginal letter 'm'\",\"position\":\"left margin, before the initial ſ\"},{\"line\":4,\"mark\":\"point after 'th'\",\"position\":\"after the first word\"},{\"line\":4,\"mark\":\"stroke through the descender of the final p (ꝑ type)\",\"position\":\"word-final, 'tacitꝑ'\"},{\"line\":5,\"mark\":\"apostrophe-like stroke after q (q' type)\",\"position\":\"after 'q', before 'dicit'\"},{\"line\":6,\"mark\":\"possible abbreviation sign on the final glyph\",\"position\":\"word-final, after 'ſilici'\"},{\"line\":7,\"mark\":\"macron over e\",\"position\":\"'nē'\"},{\"line\":7,\"mark\":\"points around 'ut' and 'ſ'\",\"position\":\"mid-line\"},{\"line\":8,\"mark\":\"points after 'admi' and after the final word\",\"position\":\"mid-line and line end\"}],\n\"blind\":[{\"line\":1,\"text\":\"l. [...1...]dis poſt\",\"unresolved_spans\":[\"[...1...] = the large initial, with letter shapes that fit E, F or C\"]},{\"line\":2,\"text\":\"tectum.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"m. ſubypo\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"th. tacitꝑ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ioq' dicit\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"adſilici[...2...]\",\"unresolved_spans\":[\"[...2...] = the final glyphs, either 'tq' or 'uꝫ'\"]},{\"line\":7,\"text\":\"nē. ut. ſ. de\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"admi. t[...1...].\",\"unresolved_spans\":[\"[...1...] = the glyph after t, either u or i\"]}],\n\"context_named\":\"A gloss column with lettered gloss sigla (l., m.) in the margin. Gloss 'm' begins 'sub ypoth(eca) tacit...', a gloss on a tacit hypothec. Gloss 'l' runs '...dis post tectum.' I made no bank calls, so this context did not choose any letters. Every span the letters do not settle stays unresolved.\",\n\"diplomatic\":[{\"line\":1,\"text\":\"l. [...1...]dis poſt\",\"unresolved_spans\":[\"[...1...] = the initial (E, F or C)\"]},{\"line\":2,\"text\":\"tectum.\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"m. ſubypo\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"th. tacitꝑ\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"ioq' dicit\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"adſilici[...2...]\",\"unresolved_spans\":[\"[...2...]\"]},{\"line\":7,\"text\":\"nē. ut. ſ. de\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"admi. t[...1...].\",\"unresolved_spans\":[\"[...1...]\"]}],\n\"expansion\":[{\"line\":3,\"text\":\"m. sub ypo-\"},{\"line\":4,\"text\":\"th(eca) tacit[...]\"},{\"line\":7,\"text\":\"ne(m). ut s(upra) de\"}],\n\"constrained_by_authority\":[],\n\"flags\":[\"L1: the initial could be E, F or C. The second glyph reads as d to me; the second seat reads o ('Fois').\",\"L4: I did not expand the final 'ꝑ' of 'tacitꝑ'; 'tacite' and 'tacita' both stay open.\",\"L5: 'ioq'' could be 'id q'' if the second glyph is d rather than o. I have left it as written.\",\"L6: the word ending is undetermined.\",\"L8: 'tu'/'ti' is undetermined.\"],\n\"unclassified_marks\":[\"Faint, small later writing to the right of lines 3-7 (about x 170-250). The other region's ink seems not to have been fully painted out, or this is a marginal addition. Tentatively it reads 'ſc. p', 'fo. p.', 'ad. ſpe', 'ſd̄ diu̓m', 'fu̓ i. oſi'. I have not included it in this region's reading.\"],\n\"ink_checklist\":{\"lines\":[\"L1: read as 'l. [...1...]dis poſt'\",\"L2: read as 'tectum.'\",\"L3: read as 'm. ſubypo'\",\"L4: read as 'th. tacitꝑ'\",\"L5: read as 'ioq' dicit'. The 2 small strokes just off the line belong to the faint marginal notes to the right (see unclassified_marks).\",\"L6: read as 'adſilici[...2...]'. The 1 small stroke just off the line belongs to the faint marginal note.\",\"L7: read as 'nē. ut. ſ. de'\",\"L8: read as 'admi. t[...1...].'. The 2 small strokes just off the line are points or descenders from the next line, which is cut off.\"],\"items\":[\"M7: attached to line 1 as its large initial (E/F/C) and the flourish running right along the top of the image\",\"M8: attached to line 3 as the large initial ſ of 'ſubypo' and its descending flourish through lines 4-6\"]},\n\"disagreements\":[{\"id\":\"D1\",\"line\":0,\"blind\":\"(nothing)\",\"constrained\":\"(nothing)\",\"second_seat\":\"p̄ceꝗend̄i.\",\"why_it_differs\":\"The second seat reads a line above line 1. Only flourish strokes are visible there (M7), so it probably belongs to the region above.\"},{\"id\":\"D2\",\"line\":1,\"blind\":\"[...1...]dis poſt\",\"constrained\":\"[...1...]dis poſt\",\"second_seat\":\"Fois poſt\",\"why_it_differs\":\"The second seat names the initial as F and reads the second glyph as o. I read d and leave the initial undetermined.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"(faint notes not included)\",\"constrained\":\"(not included)\",\"second_seat\":\"ſ. p. / fo. p. / ad. ſpe / ſd̄. diu̓m / fu̓. i. oſi.\",\"why_it_differs\":\"The second seat counts the faint marginal notes as part of the text. I list them under unclassified_marks.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"ioq' dicit\",\"constrained\":\"ioq' dicit\",\"second_seat\":\"id qꝫ dicit\",\"why_it_differs\":\"Two differences: o or d as the second glyph, and q' or qꝫ for the mark after q.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"adſilici[...2...]\",\"constrained\":\"adſilici[...2...]\",\"second_seat\":\"ad ſilicuꝫ\",\"why_it_differs\":\"The word ending is undetermined (tq or uꝫ). There is also a word-division difference: I read it as one word, the second seat as 'ad ſilicuꝫ'.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"nē. ut. ſ. de\",\"constrained\":\"nē. ut. ſ. de\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat stops at line 6.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"admi. t[...1...].\",\"constrained\":\"admi. t[...1...].\",\"second_seat\":\"(omitted)\",\"why_it_differs\":\"The second seat stops at line 6.\"}]}\n```",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 0
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 49-56 of the 72-line region g1r04 of leaf p_00061 (role recorded: gloss-column), numbered here from 1.\nINK CHECKLIST for g1r04_b07: 8 line(s), 2 item(s).\n  L1: rows 8-41 of the image\n  L2: rows 41-69 of the image\n  L3: rows 69-109 of the image\n  L4: rows 109-139 of the image\n  L5: rows 139-171 of the image; 2 small stroke(s) just off the line\n  L6: rows 171-208 of the image; 1 small stroke(s) just off the line\n  L7: rows 208-243 of the image\n  L8: rows 243-274 of the image; 2 small stroke(s) just off the line\n  M7: large, at x 50-181, y -23-40 (11% across, -8% down)\n  M8: large, at x 48-120, y 73-200 (11% across, 26% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 0, \"blind\": \"(nothing)\", \"constrained\": \"(nothing)\", \"second_seat\": \"p̄ceꝗend̄i.\", \"why_it_differs\": \"The second seat reads a line above line 1. Only flourish strokes are visible there (M7), so it probably belongs to the region above.\"}, {\"id\": \"D2\", \"line\": 1, \"blind\": \"[...1...]dis poſt\", \"constrained\": \"[...1...]dis poſt\", \"second_seat\": \"Fois poſt\", \"why_it_differs\": \"The second seat names the initial as F and reads the second glyph as o. I read d and leave the initial undetermined.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"(faint notes not included)\", \"constrained\": \"(not included)\", \"second_seat\": \"ſ. p. / fo. p. / ad. ſpe / ſd̄. diu̓m / fu̓. i. oſi.\", \"why_it_differs\": \"The second seat counts the faint marginal notes as part of the text. I list them under unclassified_marks.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"ioq' dicit\", \"constrained\": \"ioq' dicit\", \"second_seat\": \"id qꝫ dicit\", \"why_it_differs\": \"Two differences: o or d as the second glyph, and q' or qꝫ for the mark after q.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"adſilici[...2...]\", \"constrained\": \"adſilici[...2...]\", \"second_seat\": \"ad ſilicuꝫ\", \"why_it_differs\": \"The word ending is undetermined (tq or uꝫ). There is also a word-division difference: I read it as one word, the second seat as 'ad ſilicuꝫ'.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"nē. ut. ſ. de\", \"constrained\": \"nē. ut. ſ. de\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat stops at line 6.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"admi. t[...1...].\", \"constrained\": \"admi. t[...1...].\", \"second_seat\": \"(omitted)\", \"why_it_differs\": \"The second seat stops at line 6.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_01Aygx5L8xqRdgTnohBA2qs1",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01QFeDYHxnwMUgEJezfgcGFL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_01TWxYvWznRVpxgrxawQTcDL",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01AYyj1Tx7iij2g1J7LYMtYS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_01GGqrj7En8wsDPi3dB7axup",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01C3PQC5YXAXqn3WBFD75RkJ",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Aygx5L8xqRdgTnohBA2qs1",
+   "content": "line 1: rows 0-49, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QFeDYHxnwMUgEJezfgcGFL",
+   "content": "line 3: rows 61-117, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01TWxYvWznRVpxgrxawQTcDL",
+   "content": "line 5: rows 131-179, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01AYyj1Tx7iij2g1J7LYMtYS",
+   "content": "line 6: rows 163-216, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01GGqrj7En8wsDPi3dB7axup",
+   "content": "line 7: rows 200-251, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01C3PQC5YXAXqn3WBFD75RkJ",
+   "content": "line 8: rows 235-282, magnified x2.00; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00061/g1r04_b07__adj__zoom106.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "point after the marginal letter 'l'",
+     "position": "left margin, before the initial"
+    },
+    {
+     "line": 2,
+     "mark": "closing point",
+     "position": "after 'tectum'"
+    },
+    {
+     "line": 3,
+     "mark": "point after the marginal letter 'm'",
+     "position": "left margin, before the initial ſ"
+    },
+    {
+     "line": 4,
+     "mark": "point after 'th'",
+     "position": "after the first word"
+    },
+    {
+     "line": 4,
+     "mark": "stroke through the descender of the final p (ꝑ type)",
+     "position": "word-final, 'tacitꝑ'"
+    },
+    {
+     "line": 5,
+     "mark": "apostrophe-like stroke after q (q' type)",
+     "position": "after 'q', before 'dicit'"
+    },
+    {
+     "line": 6,
+     "mark": "possible abbreviation sign on the final glyph",
+     "position": "word-final, after 'ſilici'"
+    },
+    {
+     "line": 7,
+     "mark": "macron over e",
+     "position": "'nē'"
+    },
+    {
+     "line": 7,
+     "mark": "points around 'ut' and 'ſ'",
+     "position": "mid-line"
+    },
+    {
+     "line": 8,
+     "mark": "points after 'admi' and after the final word",
+     "position": "mid-line and line end"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "l. [...1...]dis poſt",
+     "unresolved_spans": [
+      "[...1...] = the large initial, with letter shapes that fit E, F or C"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tectum.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "m. ſubypo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "th. tacitꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ioq' dicit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "adſilici[...2...]",
+     "unresolved_spans": [
+      "[...2...] = the final glyphs, either 'tq' or 'uꝫ'"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "nē. ut. ſ. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "admi. t[...1...].",
+     "unresolved_spans": [
+      "[...1...] = the glyph after t, either u or i"
+     ]
+    }
+   ],
+   "context_named": "A gloss column with lettered gloss sigla (l., m.) in the margin. Gloss 'm' begins 'sub ypoth(eca) tacit...', a gloss on a tacit hypothec. Gloss 'l' runs '...dis post tectum.' I made no bank calls, so this context did not choose any letters. Every span the letters do not settle stays unresolved.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "l. [...1...]dis poſt",
+     "unresolved_spans": [
+      "[...1...] = the initial (E, F or C)"
+     ]
+    },
+    {
+     "line": 2,
+     "text": "tectum.",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "m. ſubypo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "th. tacitꝑ",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "ioq' dicit",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "adſilici[...2...]",
+     "unresolved_spans": [
+      "[...2...]"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "nē. ut. ſ. de",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "admi. t[...1...].",
+     "unresolved_spans": [
+      "[...1...]"
+     ]
+    }
+   ],
+   "expansion": [
+    {
+     "line": 3,
+     "text": "m. sub ypo-"
+    },
+    {
+     "line": 4,
+     "text": "th(eca) tacit[...]"
+    },
+    {
+     "line": 7,
+     "text": "ne(m). ut s(upra) de"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "L1: the initial could be E, F or C. The second glyph reads as d to me; the second seat reads o ('Fois').",
+    "L4: I did not expand the final 'ꝑ' of 'tacitꝑ'; 'tacite' and 'tacita' both stay open.",
+    "L5: 'ioq'' could be 'id q'' if the second glyph is d rather than o. I have left it as written.",
+    "L6: the word ending is undetermined.",
+    "L8: 'tu'/'ti' is undetermined."
+   ],
+   "unclassified_marks": [
+    "Faint, small later writing to the right of lines 3-7 (about x 170-250). The other region's ink seems not to have been fully painted out, or this is a marginal addition. Tentatively it reads 'ſc. p', 'fo. p.', 'ad. ſpe', 'ſd̄ diu̓m', 'fu̓ i. oſi'. I have not included it in this region's reading."
+   ],
+   "ink_checklist": {
+    "lines": [
+     "L1: read as 'l. [...1...]dis poſt'",
+     "L2: read as 'tectum.'",
+     "L3: read as 'm. ſubypo'",
+     "L4: read as 'th. tacitꝑ'",
+     "L5: read as 'ioq' dicit'. The 2 small strokes just off the line belong to the faint marginal notes to the right (see unclassified_marks).",
+     "L6: read as 'adſilici[...2...]'. The 1 small stroke just off the line belongs to the faint marginal note.",
+     "L7: read as 'nē. ut. ſ. de'",
+     "L8: read as 'admi. t[...1...].'. The 2 small strokes just off the line are points or descenders from the next line, which is cut off."
+    ],
+    "items": [
+     "M7: attached to line 1 as its large initial (E/F/C) and the flourish running right along the top of the image",
+     "M8: attached to line 3 as the large initial ſ of 'ſubypo' and its descending flourish through lines 4-6"
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 0,
+     "blind": "(nothing)",
+     "constrained": "(nothing)",
+     "second_seat": "p̄ceꝗend̄i.",
+     "why_it_differs": "The second seat reads a line above line 1. Only flourish strokes are visible there (M7), so it probably belongs to the region above."
+    },
+    {
+     "id": "D2",
+     "line": 1,
+     "blind": "[...1...]dis poſt",
+     "constrained": "[...1...]dis poſt",
+     "second_seat": "Fois poſt",
+     "why_it_differs": "The second seat names the initial as F and reads the second glyph as o. I read d and leave the initial undetermined."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "(faint notes not included)",
+     "constrained": "(not included)",
+     "second_seat": "ſ. p. / fo. p. / ad. ſpe / ſd̄. diu̓m / fu̓. i. oſi.",
+     "why_it_differs": "The second seat counts the faint marginal notes as part of the text. I list them under unclassified_marks."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "ioq' dicit",
+     "constrained": "ioq' dicit",
+     "second_seat": "id qꝫ dicit",
+     "why_it_differs": "Two differences: o or d as the second glyph, and q' or qꝫ for the mark after q."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "adſilici[...2...]",
+     "constrained": "adſilici[...2...]",
+     "second_seat": "ad ſilicuꝫ",
+     "why_it_differs": "The word ending is undetermined (tq or uꝫ). There is also a word-division difference: I read it as one word, the second seat as 'ad ſilicuꝫ'."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "nē. ut. ſ. de",
+     "constrained": "nē. ut. ſ. de",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat stops at line 6."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "admi. t[...1...].",
+     "constrained": "admi. t[...1...].",
+     "second_seat": "(omitted)",
+     "why_it_differs": "The second seat stops at line 6."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  16284,
+  7134,
+  26510
+ ],
+ "usd": 0.5319,
+ "protocol": "compact-fresh-adj"
+}

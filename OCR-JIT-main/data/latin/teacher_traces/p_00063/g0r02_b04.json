@@ -1,0 +1,546 @@
+{
+ "leaf": "p_00063",
+ "region": "g0r02",
+ "unit": "g0r02_b04",
+ "first_line": 25,
+ "role": "text-column",
+ "model": "claude-opus-5-5",
+ "messages": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r02 of leaf p_00063 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 2 item(s).\n  L1: rows 8-50 of the image; 4 small stroke(s) just off the line\n  L2: rows 50-98 of the image; 2 small stroke(s) just off the line\n  L3: rows 98-141 of the image; 3 small stroke(s) just off the line\n  L4: rows 141-185 of the image\n  L5: rows 185-230 of the image\n  L6: rows 230-273 of the image\n  L7: rows 273-316 of the image; 2 small stroke(s) just off the line\n  L8: rows 316-361 of the image; 2 small stroke(s) just off the line\n  M6: large, at x 588-659, y -40-45 (61% across, -11% down)\n  M7: large, at x 185-286, y -29-130 (19% across, -8% down)\n\nDo passes 1-4 in ONE answer, writing the fields in this order and never revising an earlier field once a later one is begun (generation order is the freeze):\n1 `mark_layer`: every abbreviation mark and where it sits, nothing expanded.\n2 `blind`: the letters line by line with no reference to what the text means; a non-word is acceptable; undetermined spans as [...n...] with the glyph count.\n3 `context_named` then `diplomatic`, `expansion`, `constrained_by_authority` (authority + rejected rival), `flags`, `unclassified_marks`, `ink_checklist`: the reading in context - for each word, do the letters admit what the context expects? You may call the banks before answering.\n4 `disagreements`: every difference between `blind`, `diplomatic` and the SECOND SEAT below, as named work items.\nSECOND SEAT (an independent reader, another model family):\n  tenti fuĩnt dñiare. Imꝑ.\n  Oſpneti hͦrtici peuldubio i\n  nouĩt omnia ſibi loci ad\n  miẽdae cẽ ſiue ecc̃arum ro\n  mine teneantur: ſiue diac\n  omita appellantur: uel ecti\n  am decanica ſiue inprua\n  tis domibꝰ uel locis himo\n  diectibꝰ copiam p̃bẽ urde\n  antur ſuis edibꝰ uel locis i\nAnswer: {\"mark_layer\": [...], \"blind\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"context_named\": \"...\", \"diplomatic\": [{\"line\": 1, \"text\": \"...\", \"unresolved_spans\": []}], \"expansion\": [...], \"constrained_by_authority\": [...], \"flags\": [...], \"unclassified_marks\": [...], \"ink_checklist\": {\"lines\": [...], \"items\": [...]}, \"disagreements\": [{\"id\": \"D1\", \"line\": 1, \"blind\": \"...\", \"constrained\": \"...\", \"second_seat\": \"...\", \"why_it_differs\": \"...\"}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "{\"mark_layer\":[{\"line\":1,\"mark\":\"superscript stroke/curl after the S that follows the initial O\",\"position\":\"above S, word 1\"},{\"line\":1,\"mark\":\"ꝫ-like or superscript sign after h\",\"position\":\"word 3, 'h?tici'\"},{\"line\":1,\"mark\":\"p with a stroke through the descender (ꝑ)\",\"position\":\"start of word 4\"},{\"line\":2,\"mark\":\"tilde over a minim group\",\"position\":\"word 1, 'nou?nt'\"},{\"line\":3,\"mark\":\"tilde over e\",\"position\":\"word 1, 'imiẽda'\"},{\"line\":3,\"mark\":\"tilde over e\",\"position\":\"word 2, 'cẽ'\"},{\"line\":3,\"mark\":\"suspension over the second c\",\"position\":\"word 4, 'ecc̃arum'\"},{\"line\":4,\"mark\":\"punctus/colon after 'teneantur'\",\"position\":\"middle of line\"},{\"line\":5,\"mark\":\"punctus/colon after 'appellantur'\",\"position\":\"middle of line\"},{\"line\":7,\"mark\":\"ꝰ/ꝫ-shaped sign after b\",\"position\":\"'domibꝰ'\"},{\"line\":7,\"mark\":\"stroke or ꝰ over the minims after h\",\"position\":\"last word, 'h?mo'\"},{\"line\":8,\"mark\":\"ꝰ/ꝫ-shaped sign after b\",\"position\":\"'cetibꝰ'\"},{\"line\":8,\"mark\":\"stroke on the p descender (ꝑ) and tilde over e\",\"position\":\"'ꝑbẽ'\"}],\"blind\":[{\"line\":1,\"text\":\"O s[mark] necti h[mark]tici ꝑculdubio i\",\"unresolved_spans\":[]},{\"line\":2,\"text\":\"nouĩnt omnia sibi loca ad\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"imiẽda cẽ ſiue ecc̃arum ro\",\"unresolved_spans\":[]},{\"line\":4,\"text\":\"mine teneantur: ſiue diac\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"omca appellantur: uel eti\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"am decamca ſiue in priua\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"tis domibꝰ uel locis h[mark]mo\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"di cetibꝰ copiam ꝑbẽ uide\",\"unresolved_spans\":[]}],\"context_named\":\"Codex rubric/constitution text on heretics (title De haereticis): heretics are to know that all places are to be taken from them, whether held under the name of churches, called diaconica or decanica, or in private houses or places of this kind offering room for gatherings. I did not consult any title lookup or printed edition; the context only tests whether the letters allow a reading.\",\"diplomatic\":[{\"line\":1,\"text\":\"Os̃ [...5...] hꝫtici ꝑculdubio i\",\"unresolved_spans\":[{\"span\":\"[...5...]\",\"glyphs\":5,\"note\":\"The letters look like n-e-c-t-i. Context expects 'uero' or something similar, but the shapes do not allow it, so I left the span undecided rather than force it.\"}]},{\"line\":2,\"text\":\"nouĩnt omnia sibi loca ad\",\"unresolved_spans\":[]},{\"line\":3,\"text\":\"imiẽda cẽ ſiue ecc̃arum [...2...]\",\"unresolved_spans\":[{\"span\":\"[...2...]\",\"glyphs\":2,\"note\":\"Context needs 'no' (no|mine = nomine), but the first letter looks like r. Unresolved.\"}]},{\"line\":4,\"text\":\"mine teneantur: ſiue diac\",\"unresolved_spans\":[]},{\"line\":5,\"text\":\"onica appellantur: uel eti\",\"unresolved_spans\":[]},{\"line\":6,\"text\":\"am decanica ſiue in priua\",\"unresolved_spans\":[]},{\"line\":7,\"text\":\"tis domibꝰ uel locis hꝰmo\",\"unresolved_spans\":[]},{\"line\":8,\"text\":\"di cetibꝰ copiam ꝑbẽ uide\",\"unresolved_spans\":[]}],\"expansion\":[{\"line\":1,\"diplomatic\":\"Os̃\",\"expanded\":\"O(mne)s\",\"basis\":\"large initial O plus s with a mark above\"},{\"line\":1,\"diplomatic\":\"hꝫtici\",\"expanded\":\"h(ere)tici\"},{\"line\":1,\"diplomatic\":\"ꝑculdubio\",\"expanded\":\"p(ro)culdubio\"},{\"line\":3,\"diplomatic\":\"cẽ\",\"expanded\":\"e(ss)e (?)\",\"basis\":\"tentative; the mark is not checked against the bank\"},{\"line\":3,\"diplomatic\":\"ecc̃arum\",\"expanded\":\"ecc(lesi)arum\"},{\"line\":7,\"diplomatic\":\"domibꝰ\",\"expanded\":\"domib(us)\"},{\"line\":7,\"diplomatic\":\"hꝰmo|di\",\"expanded\":\"hu(ius)modi\"},{\"line\":8,\"diplomatic\":\"cetibꝰ\",\"expanded\":\"cetib(us)\"},{\"line\":8,\"diplomatic\":\"ꝑbẽ\",\"expanded\":\"p(rae)be(re)\"}],\"constrained_by_authority\":[],\"flags\":[\"I did not call any of the authority banks, so none of the expansions are checked against the inventory. Treat them as unverified.\",\"L1 'necti': the ink reads n-e-c-t-i and does not allow the expected word. Kept as [...5...].\",\"L3 line-end 'ro' versus the expected 'no': left unresolved.\",\"L3 'imiẽda' with 'ad' at the end of L2: the letter count does not settle 'adimenda' cleanly. Read diplomatically.\",\"L5 'omca' / L6 'decamca': I resolved the three minims as 'ni' (onica, decanica), which the ink allows. 'm' is the rival reading.\",\"L2 'nouĩnt' follows 'i' at the end of L1. The word division is uncertain ('i|nouint').\"],\"unclassified_marks\":[],\"ink_checklist\":{\"lines\":[{\"line\":1,\"answer\":\"read in line 1; the 4 small strokes are the mark over s, the sign after h, the ꝑ stroke and the dot of the final i\"},{\"line\":2,\"answer\":\"read in line 2; the 2 small strokes are the tilde in 'nouĩnt' and the ascender top of 'ad'\"},{\"line\":3,\"answer\":\"read in line 3; the 3 small strokes are the tildes over 'imiẽda' and 'cẽ' and the suspension in 'ecc̃arum'\"},{\"line\":4,\"answer\":\"read in line 4\"},{\"line\":5,\"answer\":\"read in line 5\"},{\"line\":6,\"answer\":\"read in line 6\"},{\"line\":7,\"answer\":\"read in line 7; the 2 small strokes are the ꝰ of 'domibꝰ' and the mark in 'hꝰmo'\"},{\"line\":8,\"answer\":\"read in line 8; the 2 small strokes are the ꝰ of 'cetibꝰ' and the tilde/stroke in 'ꝑbẽ'\"}],\"items\":[{\"item\":\"M6\",\"answer\":\"not writing of this block: a letter stroke from the region's preceding line 24 (the 'Imp.' rubric seen at the top right), which is outside lines 25-32\"},{\"item\":\"M7\",\"answer\":\"attached to line 1 as the large initial O of 'Os̃' (Omnes)\"}]},\"disagreements\":[{\"id\":\"D1\",\"line\":1,\"blind\":\"O s[mark] necti h[mark]tici ꝑculdubio i\",\"constrained\":\"Os̃ [...5...] hꝫtici ꝑculdubio i\",\"second_seat\":\"Oſpneti hͦrtici peuldubio i\",\"why_it_differs\":\"The second seat joins s+p ('Oſpneti') where I see a separate word 'necti'. It reads the mark after h as ͦ, and reads 'peuldubio' without the ꝑ stroke or the c.\"},{\"id\":\"D2\",\"line\":2,\"blind\":\"nouĩnt ... loca\",\"constrained\":\"nouĩnt ... loca\",\"second_seat\":\"nouĩt ... loci\",\"why_it_differs\":\"Count of the minims after the tilde, and the final vowel of loca/loci.\"},{\"id\":\"D3\",\"line\":3,\"blind\":\"imiẽda cẽ ... ro\",\"constrained\":\"imiẽda cẽ ... [...2...]\",\"second_seat\":\"miẽdae cẽ ... ro\",\"why_it_differs\":\"The second seat drops the initial i and adds an e before the space. The line-end letter (r versus n) is left unresolved in my diplomatic text.\"},{\"id\":\"D4\",\"line\":5,\"blind\":\"omca ... eti\",\"constrained\":\"onica ... eti\",\"second_seat\":\"omita ... ecti\",\"why_it_differs\":\"Minim grouping (ni/m/mi) and c versus t. The second seat has an extra c in 'ecti'.\"},{\"id\":\"D5\",\"line\":6,\"blind\":\"decamca ... in priua\",\"constrained\":\"decanica ... in priua\",\"second_seat\":\"decanica ... inprua\",\"why_it_differs\":\"Minim grouping. The second seat leaves out the i of 'priua' and the word space.\"},{\"id\":\"D6\",\"line\":7,\"blind\":\"h[mark]mo\",\"constrained\":\"hꝰmo\",\"second_seat\":\"himo\",\"why_it_differs\":\"The second seat reads the abbreviation mark as a letter i.\"},{\"id\":\"D7\",\"line\":8,\"blind\":\"di cetibꝰ ... ꝑbẽ uide\",\"constrained\":\"di cetibꝰ ... ꝑbẽ uide\",\"second_seat\":\"diectibꝰ ... p̃bẽ urde\",\"why_it_differs\":\"Word division, and the extra e/c. The second seat has a different mark on p, and reads r for i in 'uide'.\"},{\"id\":\"D8\",\"line\":0,\"blind\":\"(not in block)\",\"constrained\":\"(not in block)\",\"second_seat\":\"tenti fuĩnt dñiare. Imꝑ. / antur ſuis edibꝰ uel locis i\",\"why_it_differs\":\"The second seat transcribes region lines 24 and 33, which fall outside this block. Only M6 (part of line 24) appears in the image.\"}]}",
+   "finish": "stop",
+   "fallback": false,
+   "retries": 2
+  }
+ ],
+ "messages_adj": [
+  {
+   "role": "system",
+   "content": "\nSTANDING ORDER. You are reading ONE region of Munich, BSB, Clm 3501, a 13th-14th century Italian glossed legal\nmanuscript. Your only tools are the AUTHORITY BANKS (lookup_abbreviation, lookup_titulus, lookup_term_of_art) and,\nwhen adjudicating, zoom_line. The banks hold closed INVENTORIES - the abbreviation code, the titles of the Corpus,\nterms of art - and never the running text. Use them to FILTER what the letters admit; a hit the letters do not admit\nis not the answer. Nothing from a printed edition, ever: Krüger is the EXAMINER, not an ingredient.\n\nTHE IMAGE HOLDS ONLY THIS REGION'S INK: every other region's strokes are painted out. Read ALL of it. EVERY ITEM ON\nTHE INK CHECKLIST GETS AN ANSWER - \"read in line n as ...\", \"attached to <word> as ...\", or \"not writing: <what>\".\n\nA DECLARED GAP IS A FINISHED OUTPUT AND A GUESS IS NOT. Where the ink does not determine the letters, write the span\nunresolved WITH ITS GLYPH COUNT - `[...7...]`. FINDING NOTHING IS A CORRECT ANSWER: a region with no medieval writing\ngets an EMPTY reading and a note in `unclassified_marks`. NEVER `other`.\n\nEvery pass answers with ONE JSON object and nothing else.\n\nYou will work in five passes, each answered separately and never revised afterwards: (1) the abbreviation marks,\n(2) a blind reading of the letters, (3) a reading in context with the reference banks, (4) a comparison of the\nreadings, (5) a decision on each difference after looking closely at the line.\n"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__unit.png"
+    },
+    {
+     "type": "text",
+     "text": "Lines 25-32 of the 44-line region g0r02 of leaf p_00063 (role recorded: text-column), numbered here from 1.\nINK CHECKLIST for g0r02_b04: 8 line(s), 2 item(s).\n  L1: rows 8-50 of the image; 4 small stroke(s) just off the line\n  L2: rows 50-98 of the image; 2 small stroke(s) just off the line\n  L3: rows 98-141 of the image; 3 small stroke(s) just off the line\n  L4: rows 141-185 of the image\n  L5: rows 185-230 of the image\n  L6: rows 230-273 of the image\n  L7: rows 273-316 of the image; 2 small stroke(s) just off the line\n  L8: rows 316-361 of the image; 2 small stroke(s) just off the line\n  M6: large, at x 588-659, y -40-45 (61% across, -11% down)\n  M7: large, at x 185-286, y -29-130 (19% across, -8% down)\n\nWORK ITEMS - the disagreements an earlier pass found between its blind reading, its constrained reading and a second seat; `constrained` is the span as it stands in the constrained text:\n[{\"id\": \"D1\", \"line\": 1, \"blind\": \"O s[mark] necti h[mark]tici ꝑculdubio i\", \"constrained\": \"Os̃ [...5...] hꝫtici ꝑculdubio i\", \"second_seat\": \"Oſpneti hͦrtici peuldubio i\", \"why_it_differs\": \"The second seat joins s+p ('Oſpneti') where I see a separate word 'necti'. It reads the mark after h as ͦ, and reads 'peuldubio' without the ꝑ stroke or the c.\"}, {\"id\": \"D2\", \"line\": 2, \"blind\": \"nouĩnt ... loca\", \"constrained\": \"nouĩnt ... loca\", \"second_seat\": \"nouĩt ... loci\", \"why_it_differs\": \"Count of the minims after the tilde, and the final vowel of loca/loci.\"}, {\"id\": \"D3\", \"line\": 3, \"blind\": \"imiẽda cẽ ... ro\", \"constrained\": \"imiẽda cẽ ... [...2...]\", \"second_seat\": \"miẽdae cẽ ... ro\", \"why_it_differs\": \"The second seat drops the initial i and adds an e before the space. The line-end letter (r versus n) is left unresolved in my diplomatic text.\"}, {\"id\": \"D4\", \"line\": 5, \"blind\": \"omca ... eti\", \"constrained\": \"onica ... eti\", \"second_seat\": \"omita ... ecti\", \"why_it_differs\": \"Minim grouping (ni/m/mi) and c versus t. The second seat has an extra c in 'ecti'.\"}, {\"id\": \"D5\", \"line\": 6, \"blind\": \"decamca ... in priua\", \"constrained\": \"decanica ... in priua\", \"second_seat\": \"decanica ... inprua\", \"why_it_differs\": \"Minim grouping. The second seat leaves out the i of 'priua' and the word space.\"}, {\"id\": \"D6\", \"line\": 7, \"blind\": \"h[mark]mo\", \"constrained\": \"hꝰmo\", \"second_seat\": \"himo\", \"why_it_differs\": \"The second seat reads the abbreviation mark as a letter i.\"}, {\"id\": \"D7\", \"line\": 8, \"blind\": \"di cetibꝰ ... ꝑbẽ uide\", \"constrained\": \"di cetibꝰ ... ꝑbẽ uide\", \"second_seat\": \"diectibꝰ ... p̃bẽ urde\", \"why_it_differs\": \"Word division, and the extra e/c. The second seat has a different mark on p, and reads r for i in 'uide'.\"}, {\"id\": \"D8\", \"line\": 0, \"blind\": \"(not in block)\", \"constrained\": \"(not in block)\", \"second_seat\": \"tenti fuĩnt dñiare. Imꝑ. / antur ſuis edibꝰ uel locis i\", \"why_it_differs\": \"The second seat transcribes region lines 24 and 33, which fall outside this block. Only M6 (part of line 24) appears in the image.\"}]\n\nADJUDICATION - against the ink, one work item at a time. For each disagreement, call zoom_line on its line and LOOK. If the ink admits exactly one candidate, take it: evidence G. If it admits more than one and a bank selects among them, take it as evidence external, naming the authority and the rejected rival. If nothing selects, or the ink admits none, it is UNRESOLVED: write it as [...n...] with its glyph count. Never vote: agreement between readers is not evidence. Do NOT rewrite the text: give only the decisions. `span` is the exact substring of your `diplomatic` line that the decision replaces (empty if it inserts); `why` is at most 20 words.\nAnswer: {\"decisions\": [{\"id\": \"D1\", \"line\": 1, \"span\": \"...\", \"text\": \"...\", \"evidence\": \"G|external|unresolved\", \"why\": \"...\", \"authority\": null, \"rejected_rivals\": [\"...\"], \"glyph_count\": null}]}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "tool_calls",
+   "fallback": false,
+   "retries": 0,
+   "tool_calls": [
+    {
+     "id": "toolu_016fVXYYdikFybmfKjWctqsH",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 1}"
+     }
+    },
+    {
+     "id": "toolu_01DyKoGJJMP9roWUrt9u4yCM",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 2}"
+     }
+    },
+    {
+     "id": "toolu_01MAJcRrtmZWek6skzKW2Tib",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 3}"
+     }
+    },
+    {
+     "id": "toolu_017bftFswr81DEnHJXT4KCyq",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 5}"
+     }
+    },
+    {
+     "id": "toolu_01CpYzStUCFeuu4WYCDF5KC8",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 6}"
+     }
+    },
+    {
+     "id": "toolu_019QF4L3hdv96pwoLh2VmwvU",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 7}"
+     }
+    },
+    {
+     "id": "toolu_01U3Cg3NKr7rSCUX6YBhUuNS",
+     "type": "function",
+     "function": {
+      "name": "zoom_line",
+      "arguments": "{\"line\": 8}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016fVXYYdikFybmfKjWctqsH",
+   "content": "line 1: rows 0-58, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DyKoGJJMP9roWUrt9u4yCM",
+   "content": "line 2: rows 42-106, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MAJcRrtmZWek6skzKW2Tib",
+   "content": "line 3: rows 90-149, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017bftFswr81DEnHJXT4KCyq",
+   "content": "line 5: rows 177-238, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01CpYzStUCFeuu4WYCDF5KC8",
+   "content": "line 6: rows 222-281, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019QF4L3hdv96pwoLh2VmwvU",
+   "content": "line 7: rows 265-324, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01U3Cg3NKr7rSCUX6YBhUuNS",
+   "content": "line 8: rows 308-369, magnified x1.66; the crop follows as an image"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom101.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom102.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom103.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom104.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom105.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom106.png"
+    },
+    {
+     "type": "image",
+     "path": "/Users/xyrus/Desktop/historical-ocr/jit/traces_compact/p_00063/g0r02_b04__adj__zoom107.png"
+    },
+    {
+     "type": "text",
+     "text": "(zoom_line crops, in call order)"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "finish": "content_filter",
+   "fallback": true,
+   "retries": 7
+  }
+ ],
+ "parsed": {
+  "read": {
+   "mark_layer": [
+    {
+     "line": 1,
+     "mark": "superscript stroke/curl after the S that follows the initial O",
+     "position": "above S, word 1"
+    },
+    {
+     "line": 1,
+     "mark": "ꝫ-like or superscript sign after h",
+     "position": "word 3, 'h?tici'"
+    },
+    {
+     "line": 1,
+     "mark": "p with a stroke through the descender (ꝑ)",
+     "position": "start of word 4"
+    },
+    {
+     "line": 2,
+     "mark": "tilde over a minim group",
+     "position": "word 1, 'nou?nt'"
+    },
+    {
+     "line": 3,
+     "mark": "tilde over e",
+     "position": "word 1, 'imiẽda'"
+    },
+    {
+     "line": 3,
+     "mark": "tilde over e",
+     "position": "word 2, 'cẽ'"
+    },
+    {
+     "line": 3,
+     "mark": "suspension over the second c",
+     "position": "word 4, 'ecc̃arum'"
+    },
+    {
+     "line": 4,
+     "mark": "punctus/colon after 'teneantur'",
+     "position": "middle of line"
+    },
+    {
+     "line": 5,
+     "mark": "punctus/colon after 'appellantur'",
+     "position": "middle of line"
+    },
+    {
+     "line": 7,
+     "mark": "ꝰ/ꝫ-shaped sign after b",
+     "position": "'domibꝰ'"
+    },
+    {
+     "line": 7,
+     "mark": "stroke or ꝰ over the minims after h",
+     "position": "last word, 'h?mo'"
+    },
+    {
+     "line": 8,
+     "mark": "ꝰ/ꝫ-shaped sign after b",
+     "position": "'cetibꝰ'"
+    },
+    {
+     "line": 8,
+     "mark": "stroke on the p descender (ꝑ) and tilde over e",
+     "position": "'ꝑbẽ'"
+    }
+   ],
+   "blind": [
+    {
+     "line": 1,
+     "text": "O s[mark] necti h[mark]tici ꝑculdubio i",
+     "unresolved_spans": []
+    },
+    {
+     "line": 2,
+     "text": "nouĩnt omnia sibi loca ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "imiẽda cẽ ſiue ecc̃arum ro",
+     "unresolved_spans": []
+    },
+    {
+     "line": 4,
+     "text": "mine teneantur: ſiue diac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "omca appellantur: uel eti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "am decamca ſiue in priua",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tis domibꝰ uel locis h[mark]mo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "di cetibꝰ copiam ꝑbẽ uide",
+     "unresolved_spans": []
+    }
+   ],
+   "context_named": "Codex rubric/constitution text on heretics (title De haereticis): heretics are to know that all places are to be taken from them, whether held under the name of churches, called diaconica or decanica, or in private houses or places of this kind offering room for gatherings. I did not consult any title lookup or printed edition; the context only tests whether the letters allow a reading.",
+   "diplomatic": [
+    {
+     "line": 1,
+     "text": "Os̃ [...5...] hꝫtici ꝑculdubio i",
+     "unresolved_spans": [
+      {
+       "span": "[...5...]",
+       "glyphs": 5,
+       "note": "The letters look like n-e-c-t-i. Context expects 'uero' or something similar, but the shapes do not allow it, so I left the span undecided rather than force it."
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "text": "nouĩnt omnia sibi loca ad",
+     "unresolved_spans": []
+    },
+    {
+     "line": 3,
+     "text": "imiẽda cẽ ſiue ecc̃arum [...2...]",
+     "unresolved_spans": [
+      {
+       "span": "[...2...]",
+       "glyphs": 2,
+       "note": "Context needs 'no' (no|mine = nomine), but the first letter looks like r. Unresolved."
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "text": "mine teneantur: ſiue diac",
+     "unresolved_spans": []
+    },
+    {
+     "line": 5,
+     "text": "onica appellantur: uel eti",
+     "unresolved_spans": []
+    },
+    {
+     "line": 6,
+     "text": "am decanica ſiue in priua",
+     "unresolved_spans": []
+    },
+    {
+     "line": 7,
+     "text": "tis domibꝰ uel locis hꝰmo",
+     "unresolved_spans": []
+    },
+    {
+     "line": 8,
+     "text": "di cetibꝰ copiam ꝑbẽ uide",
+     "unresolved_spans": []
+    }
+   ],
+   "expansion": [
+    {
+     "line": 1,
+     "diplomatic": "Os̃",
+     "expanded": "O(mne)s",
+     "basis": "large initial O plus s with a mark above"
+    },
+    {
+     "line": 1,
+     "diplomatic": "hꝫtici",
+     "expanded": "h(ere)tici"
+    },
+    {
+     "line": 1,
+     "diplomatic": "ꝑculdubio",
+     "expanded": "p(ro)culdubio"
+    },
+    {
+     "line": 3,
+     "diplomatic": "cẽ",
+     "expanded": "e(ss)e (?)",
+     "basis": "tentative; the mark is not checked against the bank"
+    },
+    {
+     "line": 3,
+     "diplomatic": "ecc̃arum",
+     "expanded": "ecc(lesi)arum"
+    },
+    {
+     "line": 7,
+     "diplomatic": "domibꝰ",
+     "expanded": "domib(us)"
+    },
+    {
+     "line": 7,
+     "diplomatic": "hꝰmo|di",
+     "expanded": "hu(ius)modi"
+    },
+    {
+     "line": 8,
+     "diplomatic": "cetibꝰ",
+     "expanded": "cetib(us)"
+    },
+    {
+     "line": 8,
+     "diplomatic": "ꝑbẽ",
+     "expanded": "p(rae)be(re)"
+    }
+   ],
+   "constrained_by_authority": [],
+   "flags": [
+    "I did not call any of the authority banks, so none of the expansions are checked against the inventory. Treat them as unverified.",
+    "L1 'necti': the ink reads n-e-c-t-i and does not allow the expected word. Kept as [...5...].",
+    "L3 line-end 'ro' versus the expected 'no': left unresolved.",
+    "L3 'imiẽda' with 'ad' at the end of L2: the letter count does not settle 'adimenda' cleanly. Read diplomatically.",
+    "L5 'omca' / L6 'decamca': I resolved the three minims as 'ni' (onica, decanica), which the ink allows. 'm' is the rival reading.",
+    "L2 'nouĩnt' follows 'i' at the end of L1. The word division is uncertain ('i|nouint')."
+   ],
+   "unclassified_marks": [],
+   "ink_checklist": {
+    "lines": [
+     {
+      "line": 1,
+      "answer": "read in line 1; the 4 small strokes are the mark over s, the sign after h, the ꝑ stroke and the dot of the final i"
+     },
+     {
+      "line": 2,
+      "answer": "read in line 2; the 2 small strokes are the tilde in 'nouĩnt' and the ascender top of 'ad'"
+     },
+     {
+      "line": 3,
+      "answer": "read in line 3; the 3 small strokes are the tildes over 'imiẽda' and 'cẽ' and the suspension in 'ecc̃arum'"
+     },
+     {
+      "line": 4,
+      "answer": "read in line 4"
+     },
+     {
+      "line": 5,
+      "answer": "read in line 5"
+     },
+     {
+      "line": 6,
+      "answer": "read in line 6"
+     },
+     {
+      "line": 7,
+      "answer": "read in line 7; the 2 small strokes are the ꝰ of 'domibꝰ' and the mark in 'hꝰmo'"
+     },
+     {
+      "line": 8,
+      "answer": "read in line 8; the 2 small strokes are the ꝰ of 'cetibꝰ' and the tilde/stroke in 'ꝑbẽ'"
+     }
+    ],
+    "items": [
+     {
+      "item": "M6",
+      "answer": "not writing of this block: a letter stroke from the region's preceding line 24 (the 'Imp.' rubric seen at the top right), which is outside lines 25-32"
+     },
+     {
+      "item": "M7",
+      "answer": "attached to line 1 as the large initial O of 'Os̃' (Omnes)"
+     }
+    ]
+   },
+   "disagreements": [
+    {
+     "id": "D1",
+     "line": 1,
+     "blind": "O s[mark] necti h[mark]tici ꝑculdubio i",
+     "constrained": "Os̃ [...5...] hꝫtici ꝑculdubio i",
+     "second_seat": "Oſpneti hͦrtici peuldubio i",
+     "why_it_differs": "The second seat joins s+p ('Oſpneti') where I see a separate word 'necti'. It reads the mark after h as ͦ, and reads 'peuldubio' without the ꝑ stroke or the c."
+    },
+    {
+     "id": "D2",
+     "line": 2,
+     "blind": "nouĩnt ... loca",
+     "constrained": "nouĩnt ... loca",
+     "second_seat": "nouĩt ... loci",
+     "why_it_differs": "Count of the minims after the tilde, and the final vowel of loca/loci."
+    },
+    {
+     "id": "D3",
+     "line": 3,
+     "blind": "imiẽda cẽ ... ro",
+     "constrained": "imiẽda cẽ ... [...2...]",
+     "second_seat": "miẽdae cẽ ... ro",
+     "why_it_differs": "The second seat drops the initial i and adds an e before the space. The line-end letter (r versus n) is left unresolved in my diplomatic text."
+    },
+    {
+     "id": "D4",
+     "line": 5,
+     "blind": "omca ... eti",
+     "constrained": "onica ... eti",
+     "second_seat": "omita ... ecti",
+     "why_it_differs": "Minim grouping (ni/m/mi) and c versus t. The second seat has an extra c in 'ecti'."
+    },
+    {
+     "id": "D5",
+     "line": 6,
+     "blind": "decamca ... in priua",
+     "constrained": "decanica ... in priua",
+     "second_seat": "decanica ... inprua",
+     "why_it_differs": "Minim grouping. The second seat leaves out the i of 'priua' and the word space."
+    },
+    {
+     "id": "D6",
+     "line": 7,
+     "blind": "h[mark]mo",
+     "constrained": "hꝰmo",
+     "second_seat": "himo",
+     "why_it_differs": "The second seat reads the abbreviation mark as a letter i."
+    },
+    {
+     "id": "D7",
+     "line": 8,
+     "blind": "di cetibꝰ ... ꝑbẽ uide",
+     "constrained": "di cetibꝰ ... ꝑbẽ uide",
+     "second_seat": "diectibꝰ ... p̃bẽ urde",
+     "why_it_differs": "Word division, and the extra e/c. The second seat has a different mark on p, and reads r for i in 'uide'."
+    },
+    {
+     "id": "D8",
+     "line": 0,
+     "blind": "(not in block)",
+     "constrained": "(not in block)",
+     "second_seat": "tenti fuĩnt dñiare. Imꝑ. / antur ſuis edibꝰ uel locis i",
+     "why_it_differs": "The second seat transcribes region lines 24 and 33, which fall outside this block. Only M6 (part of line 24) appears in the image."
+    }
+   ]
+  },
+  "adjudicate": {
+   "_parse_error": "no complete JSON object: line 1 column 1 (char 0)"
+  }
+ },
+ "usage": [
+  26763,
+  12118,
+  34907
+ ],
+ "usd": 0.5832,
+ "protocol": "compact-fresh-adj"
+}
